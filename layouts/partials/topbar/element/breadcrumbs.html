@@ -15,8 +15,7 @@
 	{{- /* only needed for a trail cut off on screen; on paper it wraps instead */}}
 	{{- $breadcrumbTitle := "" }}
 	{{- if not (or $isPrint $isDisabled) }}
-		{{- /* the `replaceRE` removes the space `plainify` adds behind each divider since
-			Hugo 0.169; only required as long as the minimum Hugo version is <= 0.168 */}}
+		{{- /* the `replaceRE` removes the space `plainify` adds behind each divider */}}
 		{{- $breadcrumbTitle = trim ($breadcrumb | replaceRE `(?s)<li[^>]*class="a11y-only"[^>]*>.*?</li>` "" | plainify | htmlUnescape | replaceRE `\x{00A0} +` "\u00A0") "\n\r\t " }}
 	{{- end }}
             <nav class="topbar-breadcrumbs{{ if $isPaperOnly }} topbar-breadcrumbs-paper{{ end }} breadcrumbs highlightable" aria-label="{{ T "Breadcrumbs" }}"{{ with $breadcrumbTitle }} data-overflow-title="{{ . }}"{{ end }}>
