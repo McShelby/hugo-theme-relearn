@@ -710,10 +710,6 @@ Write yet non-dynamic stuff
 	{{- $chromacontent := "" }}
 	{{- /* an imported file is recognized by the start of its name, which follows a quote,
 		a parenthesis or a directory; the search stays within one statement */}}
-	{{- range findRESubmatch `[ \t]*@import\s+[^$;]*?[('"/\s]chroma-([^.]*?)\.css` $themecontent }}
-		{{- $chroma = index . 1 }}
-		{{- errorf "\"theme-%s.css\": UNSUPPORTED use of @import for chroma stylesheet, instead use '--CODE-theme: %s;'; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/6/#6-0-0" $identifier $chroma }}
-	{{- end }}
 	{{- /* an imported file takes the place of its @import by replaceRE, which reads
 		a $ in the inserted text as a reference to a group of the match, so each $
 		is doubled to keep it as it is */}}
