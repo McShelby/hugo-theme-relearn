@@ -40,12 +40,6 @@
       {{- errorf "UNSUPPORTED option 'disableSearchIndex', 'searchIndexURL', 'disableSearchPage' and/or 'searchPageURL' found, migrate your search configuration under the 'search' table instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-0-0" }}
     {{- end }}
     {{- .Store.Set "needsSearch" true }}
-    {{- with site.Home.OutputFormats.Get "search" }}
-      {{- warnf "UNSUPPORTED usage of 'search' output format found, remove it from your config; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/7/#7-0-0" }}
-    {{- end }}
-    {{- with site.Home.OutputFormats.Get "searchpage" }}
-      {{- warnf "UNSUPPORTED usage of 'searchpage' output format found, remove it from your config; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/7/#7-0-0" }}
-    {{- end }}
   {{- end }}
 {{- else if eq $location "header" }}
   {{- with $page }}
