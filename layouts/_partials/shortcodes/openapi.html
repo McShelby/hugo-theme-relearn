@@ -11,10 +11,9 @@
   {{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
   {{- warnf "%q: WARNING parameter 'lang' for shortcode 'openapi' is '%s' which is not a language of this site, using the language of the page instead" $filepath $lang }}
 {{- end }}
-{{- $i18n := $site.Home.Render "_relearn_i18n" | string | transform.Unmarshal }}
-{{- $expandAll := index $i18n "Expand-all" }}
-{{- $collapseAll := index $i18n "Collapse-all" }}
-{{- $dir := $site.Language.Direction | default (index $i18n "Reading-direction") | default "ltr" }}
+{{- $expandAll := $site.Language.Translate "Expand-all" }}
+{{- $collapseAll := $site.Language.Translate "Collapse-all" }}
+{{- $dir := $site.Language.Direction | default ($site.Language.Translate "Reading-direction") | default "ltr" }}
 {{- $id := cond (or (eq .id nil) (eq .id "")) (partial "_relearn/makeRandomMd5.gotmpl" $page) .id }}
 {{- if $u.IsAbs }}
   {{- partialCached "_relearn/urlExists.gotmpl" (dict "url" $url "page" $page "type" "OpenAPI spec link") $u.String }}
