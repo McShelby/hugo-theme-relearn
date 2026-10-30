@@ -2,7 +2,6 @@
 {{- $content := trim .content "\n\r\t " }}
 {{- $type := .type }}
 {{- $align := .align }}
-{{- $codefence := .codefence }}
 
 {{- /* options of `transform.ToMath` for this formula, given in `options` or as
   any other parameter */}}
@@ -10,7 +9,7 @@
 {{- $display := true }}
 {{- $otherOptions := dict }}
 {{- range $k, $v := . }}
-  {{- if not (in (slice "page" "content" "type" "align" "codefence" "attributes" "options") $k) }}
+  {{- if not (in (slice "page" "content" "type" "align" "attributes" "options") $k) }}
     {{- $otherOptions = merge $otherOptions (dict $k $v) }}
   {{- end }}
 {{- end }}
@@ -39,9 +38,6 @@
 
 {{- /* enrich attributes */}}
 {{- $attributes = merge $attributes (dict "class" (delimit (append (index $attributes "class" | default slice) "math" slice) " ")) }}
-{{- /* without an alignment of its own, a formula takes the one of an enclosing
-  formula; that is where Passthrough syntax puts the formulae it finds in a
-  shortcode or codefence */}}
 {{- with $align }}
   {{- $attributes = merge $attributes (dict "class" (delimit (append (index $attributes "class" | default slice) (printf "align-%s" .) slice) " ")) }}
 {{- end }}
@@ -55,39 +51,12 @@
     {{- .Store.Set "hasMathKatex" true }}
   {{- end }}
 
-  {{- $html := "" }}
-  {{- if $type }}
-    {{- /* one formula, its delimiters already taken off by Passthrough syntax;
-      counted, so the caller of `RenderString` below learns it was found */}}
-    {{- $html = partial "inline/math-render" (dict "tex" $content "display" (eq $type "block") "options" $options "filepath" $filepath) }}
-    {{- .Store.Add "relearnMathCount" 1 }}
-    {{- if eq $type "inline" }}
-      {{- .Store.Add "relearnMathInlineCount" 1 }}
-    {{- end }}
-  {{- else }}
-    {{- /* delimited formulae, possibly among text; Passthrough syntax finds
-      them by the delimiters configured for Hugo and hands each one back to
-      this partial; if it found none, the content is one formula without
-      delimiters; delimiters are deprecated and will be taken as part of the
-      formula with 10.0.0 */}}
-    {{- $count := .Store.Get "relearnMathCount" | default 0 }}
-    {{- $inlineCount := .Store.Get "relearnMathInlineCount" | default 0 }}
-    {{- $html = .RenderString $content }}
-    {{- if eq $count (.Store.Get "relearnMathCount" | default 0) }}
-      {{- $html = partial "inline/math-render" (dict "tex" $content "display" $display "options" $options "filepath" $filepath) }}
-    {{- else }}
-      {{- $inline := ne $inlineCount (.Store.Get "relearnMathInlineCount" | default 0) }}
-      {{- if and $codefence $inline }}
-        {{- warnf "%q: DEPRECATED delimiters in codefence 'math' found, remove them; a codefence always displays its formula as a block, for an inline formula use the 'math' shortcode with 'displayMode' set to 'false' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath }}
-      {{- else if $codefence }}
-        {{- warnf "%q: DEPRECATED delimiters in codefence 'math' found, remove them around your formula; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath }}
-      {{- else if $inline }}
-        {{- warnf "%q: DEPRECATED delimiters in shortcode 'math' found, remove them around your formula and set 'displayMode' to 'false' to keep it inline; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath }}
-      {{- else }}
-        {{- warnf "%q: DEPRECATED delimiters in shortcode 'math' found, remove them around your formula; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath }}
-      {{- end }}
-    {{- end }}
-  {{- end -}}
+  {{- /* the content is one formula; Passthrough syntax has taken its delimiters
+    off and tells by them whether it is displayed as a block */}}
+  {{- with $type }}
+    {{- $display = eq . "block" }}
+  {{- end }}
+  {{- $html := partial "inline/math-render" (dict "tex" $content "display" $display "options" $options "filepath" $filepath) -}}
 <span
   {{- range $k, $v := $attributes }}
     {{- if $v }} {{ $k | safeHTMLAttr }}="{{ $v }}"
