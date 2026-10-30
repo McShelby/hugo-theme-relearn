@@ -41,7 +41,7 @@
 {{- $href = replaceRE `\?format=\w*&\b` "?" $href }}
 {{- $href = replaceRE `\?format=\w*\b` "" $href }}
 {{- return $href }}
-{{- define "partials/inline/decoratedLink/validate-fragment.html" }}
+{{- define "_partials/inline/decoratedLink/validate-fragment.html" }}
 	{{- $u := .parsedURL }}
 	{{- with $u.Fragment }}
 		{{- if $.linkObject.Fragments.Identifiers.Contains . }}
@@ -56,7 +56,7 @@
 		{{- end }}
 	{{- end }}
 {{- end }}
-{{- define "partials/inline/decoratedLink/print-error" }}
+{{- define "_partials/inline/decoratedLink/print-error" }}
 	{{- $targetpath := "" }}
 	{{- with .linkObject.File }}
 		{{- $targetpath = .Path }}

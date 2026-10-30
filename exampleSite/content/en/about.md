@@ -32,9 +32,9 @@ While minimal in configuration, this showcase contains an auto translation into 
 
 - `content/pir/`
 - `i18n/`
-- `layouts/partials/shortcodes/piratify.html`
-- `layouts/partials/toc.html`
-- `layouts/shortcodes/piratify.html`
+- `layouts/_partials/shortcodes/piratify.html`
+- `layouts/_partials/toc.html`
+- `layouts/_shortcodes/piratify.html`
 
 You will also have to add this to the `hugo.yaml` to deactivate the translation:
 

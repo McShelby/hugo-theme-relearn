@@ -121,7 +121,7 @@ npm ci
 npm run sbom:update
 ````
 
-The release workflow regenerates the file too, after it has stamped the new version - the document's own version and timestamp come from `layouts/partials/version.txt` and `CHANGELOG.md`, which hold the values of the release being made only from that point on. Until then those two fields keep naming the previous release, while the components track whatever is vendored.
+The release workflow regenerates the file too, after it has stamped the new version - the document's own version and timestamp come from `layouts/_partials/version.txt` and `CHANGELOG.md`, which hold the values of the release being made only from that point on. Until then those two fields keep naming the previous release, while the components track whatever is vendored.
 
 ## Making Releases
 

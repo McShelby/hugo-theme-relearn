@@ -10,7 +10,7 @@ Logo Detection:
 - Detect default/global logo source from site.Params.logo.src
 - Auto-detect from /images/logo.* if not configured
 */}}
-{{- define "partials/inline/themeVariants/get-logo-src" }}
+{{- define "_partials/inline/themeVariants/get-logo-src" }}
 	{{- $src := .src | default "" }}
 	{{- $logoSrc := .fallback }}
 	{{- if $src }}
@@ -125,7 +125,7 @@ Generator run:
 - generate logo variant show/hide CSS
 - pass dividers and variants of a script through without CSS
 */}}
-{{- define "partials/inline/themeVariants/get-logo-css" }}
+{{- define "_partials/inline/themeVariants/get-logo-css" }}
 	{{- $variant := . }}
 	{{- $logocss := print
 		"\n  #R-logo.R-default:not(:has(> .logo-image[data-r-logo-variant~='" $variant "'])):not(:has(> .logo-title)) { display: none; }"
@@ -135,7 +135,7 @@ Generator run:
 	{{- return $logocss }}
 {{- end }}
 {{- /* the configured non-auto variant of an identifier, if any */}}
-{{- define "partials/inline/themeVariants/get-variant" }}
+{{- define "_partials/inline/themeVariants/get-variant" }}
 	{{- $variant := dict }}
 	{{- range .themevariants }}
 		{{- if and (ne .type "divider") (not (isset . "auto")) (not (isset . "script")) (eq .identifier $.identifier) }}
@@ -154,7 +154,7 @@ Generator run:
 	already visited is an error; an auto variant prints with the print variants
 	of its light and dark variant */}}
 {{- $defaultprintthemevariant := site.Params.themeVariantPrint | default "relearn-light" }}
-{{- define "partials/inline/themeVariants/get-print-variant" }}
+{{- define "_partials/inline/themeVariants/get-print-variant" }}
 	{{- $chain := slice .identifier }}
 	{{- $current := .identifier }}
 	{{- /* every variant of the chain is a different one, so it can't be longer
@@ -279,7 +279,7 @@ Print run:
   specificity: the print variants, the print variables and the chroma stylesheet
   of the print variables or else of the print variant
 */}}
-{{- define "partials/inline/themeVariants/get-print-blocks" }}
+{{- define "_partials/inline/themeVariants/get-print-blocks" }}
 	{{- $keys := slice }}
 	{{- range . }}
 		{{- if not (in $keys .key) }}
@@ -416,7 +416,7 @@ Print run:
 	resolved like the print does it: the print variables win over the print
 	variant unless only the print variant marks its value `!important`, and
 	`initial` falls back to the theme's default */}}
-{{- define "partials/inline/themeVariants/get-print-theme" }}
+{{- define "_partials/inline/themeVariants/get-print-theme" }}
 	{{- $value := "" }}
 	{{- range $name := .names }}
 		{{- $pattern := printf `[ \t]*--%s\s*:\s*([^;]*?)\s*;` $name }}
@@ -667,7 +667,7 @@ Write yet non-dynamic stuff
 
 {{- return (dict "themevariants" $themevariants "printvariants" $printthemevariants "configuredvariants" $configuredthemevariants "variantscripts" $variantscripts "logolayout" $defaultLogoLayout "css" $css "integrity" $integrity) }}
 
-{{- define "partials/inline/themeVariants/get-theme-details" }}
+{{- define "_partials/inline/themeVariants/get-theme-details" }}
 	{{- $themevariant := .themevariant }}
 	{{- $identifier := .identifier }}
 	{{- /* the imports of the variant's configuration are taken as if they were
@@ -737,7 +737,7 @@ Write yet non-dynamic stuff
 	`var()`, is skipped; a root-relative URL, a query string or fragment and a file
 	that can't be found stop the build, as the browser could not reach the file from
 	every page */}}
-{{- define "partials/inline/themeVariants/publish-css-files" }}
+{{- define "_partials/inline/themeVariants/publish-css-files" }}
 	{{- $file := .file }}
 	{{- range findRESubmatch `(?i)url\(\s*['"]?\s*([^'")\s]+)` (replaceRE `(?s)/\*.*?\*/` "" .content) }}
 		{{- $url := index . 1 }}
@@ -762,7 +762,7 @@ Write yet non-dynamic stuff
 	{{- return "" }}
 {{- end }}
 
-{{- define "partials/inline/themeVariants/get-effect" }}
+{{- define "_partials/inline/themeVariants/get-effect" }}
 	{{- $effect := .effect }}
 	{{- /* the effects importing this one, to stop at one that comes back */}}
 	{{- $chain := (.chain | default slice) | append $effect }}
@@ -794,7 +794,7 @@ Write yet non-dynamic stuff
 	{{- return $effectcontent }}
 {{- end }}
 
-{{- define "partials/inline/themeVariants/get-chroma" }}
+{{- define "_partials/inline/themeVariants/get-chroma" }}
 	{{- $chroma := . }}
 	{{- if eq $chroma "neon" }}
 		{{- warnf "DEPRECATED chroma stylesheet 'chroma-neon.css' found, use 'unicorn-dark' for '--CODE-theme' instead, or to keep it copy 'chroma-neon.css' into your site's 'assets/css' under a different name and use that; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}

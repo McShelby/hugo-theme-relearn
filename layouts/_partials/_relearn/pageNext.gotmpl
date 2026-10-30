@@ -15,7 +15,7 @@
 {{- end }}
 {{- return $next }}
 
-{{- define "partials/inline/next-term" }}
+{{- define "_partials/inline/next-term" }}
 	{{- $collection := .collection }}
 	{{- $item := .item }}
 	{{- $found := false }}
@@ -31,7 +31,7 @@
 	{{- return $result }}
 {{- end }}
 
-{{- define "partials/inline/next-page" }}
+{{- define "_partials/inline/next-page" }}
 	{{- $nextVisible := "" }}
 	{{- $currentNode := . }}
 	{{- $pages := partialCached "_relearn/pages.gotmpl" (dict "page" $currentNode) $currentNode.Path }}
@@ -47,7 +47,7 @@
 	{{- return $nextVisible }}
 {{- end }}
 
-{{- define "partials/inline/next_sibling_or_ancestor" }}
+{{- define "_partials/inline/next_sibling_or_ancestor" }}
 	{{- $currentNode := . }}
 	{{- $nextSibling := "" }}
 	{{- with (partial "inline/parent" $currentNode) }}
@@ -77,7 +77,7 @@
 	{{- return $nextSibling }}
 {{- end }}
 
-{{- define "partials/inline/next_sibling" }}
+{{- define "_partials/inline/next_sibling" }}
 	{{- $siblings := .siblings }}
 	{{- $currentNode := .currentNode }}
 	{{- $nextSibling := "" }}
@@ -93,7 +93,7 @@
 	{{- return $nextSibling }}
 {{- end }}
 
-{{- define "partials/inline/leftmost_descendant" }}
+{{- define "_partials/inline/leftmost_descendant" }}
 	{{- $leftmostVisible := "" }}
 	{{- if not (or (eq .Title "") .Params.hidden .Params.menuUrl .Params.menuPageRef) }}
 		{{- if .RelPermalink }}
@@ -111,7 +111,7 @@
 	{{- return $leftmostVisible }}
 {{- end }}
 
-{{- define "partials/inline/parent" }}
+{{- define "_partials/inline/parent" }}
 	{{- $nonheadless := "" }}
 	{{- $page := . }}
 	{{- $parent := .Parent }}

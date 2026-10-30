@@ -18,7 +18,7 @@
 
 {{- /* an unknown display, be it a typo or inherited by cascade, must not abort the build */}}
 {{- $display := $p.display }}
-{{- if not (templates.Exists (printf "partials/pages/%s.html" $display)) }}
+{{- if not (templates.Exists (printf "_partials/pages/%s.html" $display)) }}
   {{- warnf "%q: unknown display '%s' for shortcode 'pages', falling back to 'tree'; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/pages#parameters" $filepath $display }}
   {{- $display = "tree" }}
 {{- end }}

@@ -158,7 +158,7 @@ The displays differ in how they show a page's level below the listed page. With 
 
 ### Display Template Parameters
 
-A display is a partial in `layouts/partials/pages`, called once for each group. If you place a file `layouts/partials/pages/mine.html` into your site, you can use it with `display=mine`. The group heading is written by the shortcode, not by your display.
+A display is a partial in `layouts/_partials/pages`, called once for each group. If you place a file `layouts/_partials/pages/mine.html` into your site, you can use it with `display=mine`. The group heading is written by the shortcode, not by your display.
 
 The partial is called with the following parameters:
 

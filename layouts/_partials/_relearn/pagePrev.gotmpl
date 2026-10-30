@@ -13,7 +13,7 @@
 {{- end }}
 {{- return $prev }}
 
-{{- define "partials/inline/prev-term" }}
+{{- define "_partials/inline/prev-term" }}
 	{{- $collection := .collection }}
 	{{- $item := .item }}
 	{{- $last := "" }}
@@ -28,7 +28,7 @@
 	{{- return $result }}
 {{- end }}
 
-{{- define "partials/inline/prev_page" }}
+{{- define "_partials/inline/prev_page" }}
 	{{- $previousVisible := "" }}
 	{{- $currentNode := . }}
 	{{- with (partial "inline/parent" $currentNode) }}
@@ -55,7 +55,7 @@
 	{{- return $previousVisible }}
 {{- end }}
 
-{{- define "partials/inline/prev_sibling" }}
+{{- define "_partials/inline/prev_sibling" }}
 	{{- $previousSibling := "" }}
 	{{- $siblings := .siblings }}
 	{{- $currentNode := .currentNode }}
@@ -69,7 +69,7 @@
 	{{- return $previousSibling }}
 {{- end }}
 
-{{- define "partials/inline/rightmost_descendant" }}
+{{- define "_partials/inline/rightmost_descendant" }}
 	{{- $rightmostVisible := . }}
 	{{- $pages := (partialCached "_relearn/pages.gotmpl" (dict "page" $rightmostVisible) $rightmostVisible.Path) | collections.Reverse }}
 	{{- range $pages }}
@@ -85,7 +85,7 @@
 	{{- return $rightmostVisible }}
 {{- end }}
 
-{{- define "partials/inline/parent" }}
+{{- define "_partials/inline/parent" }}
 	{{- $nonheadless := "" }}
 	{{- $page := . }}
 	{{- $parent := .Parent }}

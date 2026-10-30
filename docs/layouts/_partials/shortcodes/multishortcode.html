@@ -11,12 +11,12 @@
 {{- $outputType := .outputtype }}
 
 {{- /* Helper: Escape string for partial syntax */}}
-{{- define "partials/inline/msc-escape.html" }}
+{{- define "_partials/inline/msc-escape.html" }}
   {{- return (. | replaceRE `\\` `\\` | replaceRE `\n` `\n` | replaceRE `\r` `\r` | replaceRE `\t` `\t` | replaceRE `"` `\"`) }}
 {{- end }}
 
 {{- /* Helper: Get tag delimiters based on outputType and hasNested */}}
-{{- define "partials/inline/msc-tags.html" }}
+{{- define "_partials/inline/msc-tags.html" }}
   {{- $outputType := .outputType }}
   {{- $hasNested := .hasNested | default false }}
   {{- $start := "%" }}
@@ -32,7 +32,7 @@
 {{- end }}
 
 {{- /* Helper: Get compactor info from parameters */}}
-{{- define "partials/inline/msc-compactor-info.html" }}
+{{- define "_partials/inline/msc-compactor-info.html" }}
   {{- $parameters := . }}
   {{- $compactorName := "" }}
   {{- $nonCompactable := slice }}
@@ -49,7 +49,7 @@
 {{- end }}
 
 {{- /* Helper: Build compacted value from params */}}
-{{- define "partials/inline/msc-compact-params.html" }}
+{{- define "_partials/inline/msc-compact-params.html" }}
   {{- $params := .params }}
   {{- $compactorName := .compactorName }}
   {{- $nonCompactable := .nonCompactable }}
@@ -63,7 +63,7 @@
 {{- end }}
 
 {{- /* Recursive: Process nested multishortcode for execution */}}
-{{- define "partials/inline/multishortcode-recurse.html" }}
+{{- define "_partials/inline/multishortcode-recurse.html" }}
   {{- $page := .page }}
   {{- $item := .item }}
   {{- $rawContent := .rawContent }}
@@ -119,7 +119,7 @@
 {{- end }}
 
 {{- /* Recursive: Generate shortcode syntax for nested structures */}}
-{{- define "partials/inline/multishortcode-syntax.html" }}
+{{- define "_partials/inline/multishortcode-syntax.html" }}
   {{- $item := .item }}
   {{- $nestedShortcodeInfo := .nestedShortcodeInfo }}
   {{- $nestedName := $nestedShortcodeInfo.name }}
@@ -172,7 +172,7 @@
 {{- end }}
 
 {{- /* Recursive: Generate partial syntax for nested structures */}}
-{{- define "partials/inline/multishortcode-partial-syntax.html" }}
+{{- define "_partials/inline/multishortcode-partial-syntax.html" }}
   {{- $item := .item }}
   {{- $indent := .indent | default "      " }}
   {{- $baseIndent := .baseIndent | default "    " }}

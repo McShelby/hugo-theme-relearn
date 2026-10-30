@@ -65,7 +65,7 @@
   {{- .Store.Set "hasMath" true }}
 {{- end }}
 
-{{- define "partials/inline/math-render" }}
+{{- define "_partials/inline/math-render" }}
   {{- $html := "" }}
   {{- with try (transform.ToMath .tex (merge .options (dict "displaymode" .display))) }}
     {{- with .Err }}
@@ -80,7 +80,7 @@
   {{- return $html }}
 {{- end }}
 
-{{- define "partials/inline/math-markdown-proof" }}
+{{- define "_partials/inline/math-markdown-proof" }}
   {{- /* the rendered formula may go through Markdown once more, eg. if the
     shortcode's output is handed to `RenderString`; its text is written as character references
     wherever Markdown would take a character as syntax, so the formula comes

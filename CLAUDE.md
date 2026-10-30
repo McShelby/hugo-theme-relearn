@@ -160,11 +160,11 @@ test-hugo min
 
 ### Directory Structure
 
-- **layouts/** - Hugo templates organized by type
-  - **_default/** - Base layouts (baseof.html, single.html, list.html, etc.)
-  - **partials/** - Reusable template partials
+- **layouts/** - Hugo templates in Hugo's template structure; base layouts (baseof.html, single.html, list.html, etc.) sit at its root
+  - **_markup/** - Render hooks
+  - **_partials/** - Reusable template partials
     - **_relearn/** - Core theme helper functions (.gotmpl files)
-  - **shortcodes/** - Theme shortcodes (badge, button, card, tabs, mermaid, etc.)
+  - **_shortcodes/** - Theme shortcodes (badge, button, card, tabs, mermaid, etc.)
   - **chapter/**, **home/** - Specialized page layouts
 
 - **assets/** - Source files processed by Hugo Pipes
@@ -185,13 +185,13 @@ test-hugo min
 
 ### Key Template Concepts
 
-**Partials in `layouts/partials/_relearn/`:**
+**Partials in `layouts/_partials/_relearn/`:**
 - `.gotmpl` extension indicates Hugo template functions
 - Core utilities: `boxStyle`, `decoratedLink`, `imageAttributes`, `linkAttributes`, `menuObject`, `dependencies`
 - These are helper functions, not rendered partials
 
 **Shortcodes:**
-- Highly modular - each shortcode in `layouts/shortcodes/`
+- Highly modular - each shortcode in `layouts/_shortcodes/`
 - Support both inline and block syntax
 - Examples: badge, button, callout, card/cards, details, icon, include, math, mermaid, openapi, tab/tabs, tree
 
@@ -288,7 +288,7 @@ stay here rather than moving to the infra repo, and are installed into
 python3 .githooks/post-commit.py
 ```
 
-- `post-commit.py` - stamps the commit hash into `layouts/partials/version.txt`
+- `post-commit.py` - stamps the commit hash into `layouts/_partials/version.txt`
 
 ## Important Files
 

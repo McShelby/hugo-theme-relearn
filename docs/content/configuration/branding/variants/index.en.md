@@ -145,5 +145,5 @@ You may feel tempted to add further modifications besides just setting CSS varia
 
 While this is possible, please note that due to the way the theme uses the variant files, the following will not work:
 
-- `@font-face` rules - they need to be moved to `assets/css/fonts.css`, `assets/css/custom.css` or `layouts/partials/custom-header.html`
+- `@font-face` rules - they need to be moved to `assets/css/fonts.css`, `assets/css/custom.css` or `layouts/_partials/custom-header.html`
 - rules selecting the `html` element - replace `html` with `:root`

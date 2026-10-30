@@ -28,7 +28,7 @@ Hugo uses a [union file system](https://gohugo.io/getting-started/directory-stru
 
 By default, it puts your root directory on top of the Relearn theme directory. Files in your root directory will replace theme files in the same location.
 
-For example, if you create a file at `layouts/partials/heading.html`, it will override the theme's `themes/hugo-theme-relearn/layouts/partials/heading.html`.
+For example, if you create a file at `layouts/_partials/heading.html`, it will override the theme's `themes/hugo-theme-relearn/layouts/_partials/heading.html`.
 
 [See this list](configuration/customization/partials), to learn which files are allowed to be overridden by you.
 

@@ -181,7 +181,7 @@
 
 {{- return $groups }}
 
-{{- define "partials/inline/pagesQuery/walk" }}
+{{- define "_partials/inline/pagesQuery/walk" }}
 	{{- $nodes := slice }}
 	{{- range partial "_relearn/pages.gotmpl" (dict "page" .node) }}
 		{{- if or $.hidden (not (or .Params.hidden (eq .Title ""))) }}
@@ -195,7 +195,7 @@
 	{{- return $nodes }}
 {{- end }}
 
-{{- define "partials/inline/pagesQuery/flatten" }}
+{{- define "_partials/inline/pagesQuery/flatten" }}
 	{{- $nodes := slice }}
 	{{- range . }}
 		{{- $nodes = $nodes | append (dict "Page" .Page "Label" .Label "Children" slice) }}
@@ -206,7 +206,7 @@
 	{{- return $nodes }}
 {{- end }}
 
-{{- define "partials/inline/pagesQuery/filter" }}
+{{- define "_partials/inline/pagesQuery/filter" }}
 	{{- $nodes := slice }}
 	{{- range .nodes }}
 		{{- $p := .Page }}
@@ -228,7 +228,7 @@
 	{{- end }}
 	{{- return $nodes }}
 {{- end }}
-{{- define "partials/inline/pagesQuery/where" }}
+{{- define "_partials/inline/pagesQuery/where" }}
 	{{- $w := .where }}
 	{{- $value := partial "_relearn/pagesExpr.gotmpl" (dict "page" .page "expr" $w.expr) }}
 	{{- $op := $w.op }}
@@ -273,7 +273,7 @@
 	{{- return $result }}
 {{- end }}
 
-{{- define "partials/inline/pagesQuery/order" }}
+{{- define "_partials/inline/pagesQuery/order" }}
 	{{- $nodes := slice }}
 	{{- range .nodes }}
 		{{- $children := .Children }}
@@ -311,7 +311,7 @@
 	{{- return $nodes }}
 {{- end }}
 
-{{- define "partials/inline/pagesQuery/sort" }}
+{{- define "_partials/inline/pagesQuery/sort" }}
 	{{- /* numbers, dates among them, and text have no common order, as Hugo
 		compares text with a number as if it were one or else as 0; each is
 		ordered on its own, the numbers first whatever the direction */}}
@@ -335,7 +335,7 @@
 	{{- return $items }}
 {{- end }}
 
-{{- define "partials/inline/pagesQuery/entries" }}
+{{- define "_partials/inline/pagesQuery/entries" }}
 	{{- $entries := slice }}
 	{{- range .nodes }}
 		{{- $entries = $entries | append (dict "Page" .Page "Label" .Label "Level" $.level) }}
@@ -348,7 +348,7 @@
 	{{- return $entries }}
 {{- end }}
 
-{{- define "partials/inline/pagesQuery/text" }}
+{{- define "_partials/inline/pagesQuery/text" }}
 	{{- $text := "" }}
 	{{- if eq (printf "%T" .) "time.Time" }}
 		{{- $text = time.Format ":date_long" . }}

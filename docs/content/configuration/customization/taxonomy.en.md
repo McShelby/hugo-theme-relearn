@@ -36,7 +36,7 @@ To add custom taxonomies, update your project configuration. You also have to ad
 
 ## Showing Custom Taxonomies
 
-To display your custom taxonomy terms, add this to your page (usually in `layouts/partials/content-footer.html`):
+To display your custom taxonomy terms, add this to your page (usually in `layouts/_partials/content-footer.html`):
 
 ````go
 {{ partial "term-list.html" (dict

@@ -10,12 +10,12 @@
 {{- range $elements }}
 	{{- $type := .type | default "" }}
 	{{- $partial := printf "topbar/element/%s.html" $type }}
-	{{- if and $type (templates.Exists (printf "partials/%s" $partial)) }}
+	{{- if and $type (templates.Exists (printf "_partials/%s" $partial)) }}
 		{{- /* like the elements of the sidebar menus, the element receives its
 			configuration apart from the page and the area it is written into */}}
 		{{- partial $partial (dict "page" $page "config" $config "element" .) }}
 	{{- else }}
-		{{- errorf "unknown element type '%s' found in parameter 'topbar%s'; use one of the theme's predefined elements or add your own element as 'layouts/partials/%s'; see https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/topbar/#defining-own-elements" $type $area $partial }}
+		{{- errorf "unknown element type '%s' found in parameter 'topbar%s'; use one of the theme's predefined elements or add your own element as 'layouts/_partials/%s'; see https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/topbar/#defining-own-elements" $type $area $partial }}
 	{{- end }}
 {{- end }}
 {{- $page.Store.Set "relearnTopbarArea" $outerArea }}

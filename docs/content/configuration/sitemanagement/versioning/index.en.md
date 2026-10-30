@@ -198,7 +198,7 @@ A version has the following fields:
 
 ### Method 2
 
-You can override `layouts/partials/versioning-warning.html`. This is called once a version conflict was recognized. So the only thing for you to do is writing the message.
+You can override `layouts/_partials/versioning-warning.html`. This is called once a version conflict was recognized. So the only thing for you to do is writing the message.
 
 The following parameters are available in this partial:
 
