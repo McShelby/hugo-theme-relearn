@@ -193,7 +193,7 @@ test-hugo min
 **Shortcodes:**
 - Highly modular - each shortcode in `layouts/shortcodes/`
 - Support both inline and block syntax
-- Examples: badge, button, card/cards, details, icon, include, math, mermaid, notice, openapi, tab/tabs, tree
+- Examples: badge, button, callout, card/cards, details, icon, include, math, mermaid, openapi, tab/tabs, tree
 
 **Dependencies System:**
 - Theme uses a dependency loading system defined in `hugo.yaml` under `params.relearn.dependencies`
