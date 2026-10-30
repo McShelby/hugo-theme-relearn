@@ -6,12 +6,8 @@
 	{{- partial $dep (dict "page" $ "location" "default") }}
 
 	{{- $wantsPage := "" }}
-	{{- $filepath := "[virtual file]" }}{{ with and $.File $.File.Filename }}{{ $filepath = . }}{{ end }}
 	{{- $valuePage := index $.Params $enable }}
 	{{- if eq (printf "%T" $valuePage) "bool" }}
-		{{- if and (eq .name "Math") (not $valuePage) }}
-			{{- warnf "%q: WARNING front matter 'math' set to 'false' found, remove it or set 'math.disable' to 'true' instead if you really meant to turn it off; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-0-0" $filepath }}
-		{{- end }}
 		{{- $wantsPage = $valuePage }}
 	{{- else if reflect.IsMap $valuePage }}
 		{{- if eq (index $valuePage "disable") true }}
@@ -24,9 +20,6 @@
 	{{- $wantsSite := "" }}
 	{{- $valueSite := index site.Params $enable }}
 	{{- if eq (printf "%T" $valueSite) "bool" }}
-		{{- if and (eq .name "Math") (not $valueSite) }}
-			{{- warnf "WARNING option 'math' set to 'false' found, remove it or set 'math.disable' to 'true' instead if you really meant to turn it off; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-0-0" }}
-		{{- end }}
 		{{- $wantsSite = $valueSite }}
 	{{- else if reflect.IsMap $valueSite }}
 		{{- if eq (index $valueSite "disable") true }}
