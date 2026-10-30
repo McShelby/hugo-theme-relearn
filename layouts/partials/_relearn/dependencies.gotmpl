@@ -1,25 +1,13 @@
 {{- range $k, $v := site.Params.relearn.dependencies }}
 	{{- $needs := printf "needs%s" .name }}
-	{{- $disable := printf "disable%s" .name }}
 	{{- $enable := printf "%s" (lower .name) }}
 
 	{{- $dep := printf "dependencies/%s.html" $k }}
 	{{- partial $dep (dict "page" $ "location" "default") }}
-	{{- $default := $.Store.Get $needs | default false }}
 
 	{{- $wantsPage := "" }}
 	{{- $filepath := "[virtual file]" }}{{ with and $.File $.File.Filename }}{{ $filepath = . }}{{ end }}
-	{{- if index $.Params $disable }}
-		{{- $wantsPage = false }}
-		{{- warnf "%q: DEPRECATED front matter 'disable%s' set to 'true' found, set '%s' to 'false' or '%s.disable' to 'true' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-0-0" $filepath .name (lower .name) (lower .name) }}
-	{{- else if ne (index $.Params $disable) nil }}
-		{{- $wantsPage = true }}
-		{{- if $default }}
-			{{- warnf "%q: DEPRECATED front matter 'disable%s' set to 'false' found, remove it or set '%s.disable' to 'false' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-0-0" $filepath .name (lower .name) }}
-		{{- else }}
-			{{- warnf "%q: DEPRECATED front matter 'disable%s' set to 'false' found, set '%s.force' to 'true' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/7/#7-0-0" $filepath .name (lower .name) }}
-		{{- end }}
-	{{- else if and (eq .name "Math") (ne (index $.Params "disableMathJax") nil) }}
+	{{- if and (eq .name "Math") (ne (index $.Params "disableMathJax") nil) }}
 		{{- $wantsPage = true }}
 		{{- warnf "%q: DEPRECATED front matter 'disableMathJax' found, use 'math' or 'math.force' instead and invert the value; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/7/#7-0-0" $filepath }}
 	{{- end }}
@@ -38,17 +26,7 @@
 	{{- end }}
 
 	{{- $wantsSite := "" }}
-	{{- if index site.Params $disable }}
-		{{- $wantsSite = false }}
-		{{- warnf "DEPRECATED option 'disable%s' set to 'true' found, set '%s' to 'false' or '%s.disable' to 'true' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-0-0" .name (lower .name) (lower .name) }}
-	{{- else if ne (index site.Params $disable) nil }}
-		{{- $wantsSite = true }}
-		{{- if $default }}
-			{{- warnf "DEPRECATED option 'disable%s' set to 'false' found, remove it or set '%s.disable' to 'false' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-0-0" .name (lower .name) }}
-		{{- else }}
-			{{- warnf "DEPRECATED option 'disable%s' set to 'false' found, set '%s.force' to 'true' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/7/#7-0-0" .name (lower .name) (lower .name) }}
-		{{- end }}
-	{{- else if and (eq .name "Math") (ne (index site.Params "disableMathJax") nil) }}
+	{{- if and (eq .name "Math") (ne (index site.Params "disableMathJax") nil) }}
 		{{- $wantsSite = true }}
 		{{- warnf "DEPRECATED option 'disableMathJax' found, use 'math' or 'math.force' instead and invert the value; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/7/#7-0-0" }}
 	{{- end }}
