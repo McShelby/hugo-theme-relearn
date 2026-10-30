@@ -23,32 +23,7 @@
 {{- $transSite := "" }}
 {{- $transPage := "" }}
 {{- $lang := $u.Query.Get "lang" }}
-{{- if and $site.Params.enableLegacyLanguageLinks (not $lang) }}
-	{{- /* is it a legacy link into another translation? */}}
-	{{- if strings.HasPrefix $path "/" }}
-		{{- range hugo.Sites }}
-			{{- $lang = .Language.Name }}
-			{{- $prefix := printf "/%s" $lang }}
-			{{- $suffix := strings.TrimPrefix $prefix $path | default "/" }}
-			{{- /* with the second check we check if the prefix was finished;
-				eg. /pir/index.html vs. /pirate/index.html, were the latter is
-				an external address outside of this site */}}
-			{{- if and (strings.HasPrefix $path $prefix) (strings.HasPrefix $suffix "/") }}
-				{{- $filepath := "[virtual file]" }}{{ with and $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-				{{- warnf "%q: DEPRECATED link '%s' with a language prefix found, use '%s?lang=%s' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-2-0" $filepath $path $suffix $lang }}
-				{{- $path = $suffix }}
-				{{- $transSite = . }}
-				{{- $transPage = $transSite.GetPage $bundle.Path }}
-				{{- break }}
-			{{- end }}
-		{{- end }}
-	{{- end }}
-	{{- if not $transSite }}
-		{{- $lang = $site.Language.Name }}
-		{{- $transSite = $site }}
-		{{- $transPage = $bundle }}
-	{{- end }}
-{{- else if $lang }}
+{{- if $lang }}
 	{{- /* the same site in another language of Hugo's sites matrix */}}
 	{{- range $site.Home.Rotate "language" }}
 		{{- if eq .Site.Language.Name $lang }}
