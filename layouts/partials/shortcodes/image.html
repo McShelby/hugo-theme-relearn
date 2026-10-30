@@ -1,10 +1,5 @@
 {{- /* based on Hugo 0.125.5 render-image.html */}}
 {{- $page := .page }}
-{{- if and (not $page) .context }}
-  {{- $page = .context }}
-  {{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-  {{- warnf "%q: DEPRECATED parameter 'context' for shortcode 'image' found, use 'page' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/5/#5-18-0" $filepath }}
-{{- end }}
 {{- $title := .title }}
 {{- $alt := .alt }}
 {{- $attributes := .attributes | default dict }}

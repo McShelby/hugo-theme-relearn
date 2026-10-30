@@ -1,9 +1,4 @@
 {{- $page := .page }}
-{{- if and (not $page) .context }}
-  {{- $page = .context }}
-  {{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-  {{- warnf "%q: DEPRECATED parameter 'context' for shortcode 'math' found, use 'page' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/5/#5-18-0" $filepath }}
-{{- end }}
 {{- $content := trim .content "\n\r\t " }}
 {{- $type := .type }}
 {{- $align := .align }}
@@ -15,7 +10,7 @@
 {{- $display := true }}
 {{- $otherOptions := dict }}
 {{- range $k, $v := . }}
-  {{- if not (in (slice "page" "context" "content" "type" "align" "codefence" "attributes" "options") $k) }}
+  {{- if not (in (slice "page" "content" "type" "align" "codefence" "attributes" "options") $k) }}
     {{- $otherOptions = merge $otherOptions (dict $k $v) }}
   {{- end }}
 {{- end }}
