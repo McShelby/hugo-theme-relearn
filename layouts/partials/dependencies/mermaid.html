@@ -3,12 +3,6 @@
 {{- if eq $location "default" }}
   {{- with $page }}
     {{- $filepath := "[virtual file]" }}{{ with and .File .File.Filename }}{{ $filepath = . }}{{ end }}
-    {{- if and (isset .Params "custommermaidurl") .Params.customMermaidURL }}
-      {{- warnf "%q: DEPRECATED front matter 'customMermaidURL' found, replace the shipped library with your own 'assets/js/mermaid/mermaid.min.js' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-2-0" $filepath }}
-    {{- end }}
-    {{- if and .IsHome (isset .Site.Params "custommermaidurl") .Site.Params.customMermaidURL }}
-      {{- warnf "DEPRECATED option 'customMermaidURL' found, replace the shipped library with your own 'assets/js/mermaid/mermaid.min.js' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-2-0" }}
-    {{- end }}
     {{- if isset .Params "mermaidzoom" }}
       {{- warnf "%q: DEPRECATED front matter 'mermaidZoom' found, use 'mermaid.zoom' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-6-0" $filepath }}
     {{- end }}
@@ -54,14 +48,8 @@
     {{- with partial "asset.gotmpl" "/js/d3/d3-zoom.min.js" }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
     {{- end }}
-    {{- if and (isset .Params "custommermaidurl") .Params.customMermaidURL }}
-    <script src="{{ .Params.customMermaidURL }}" defer></script>
-    {{- else if and (isset .Site.Params "custommermaidurl") .Site.Params.customMermaidURL }}
-    <script src="{{ .Site.Params.customMermaidURL }}" defer></script>
-    {{- else }}
-      {{- with partial "asset.gotmpl" "/js/mermaid/mermaid.min.js" }}
+    {{- with partial "asset.gotmpl" "/js/mermaid/mermaid.min.js" }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-      {{- end }}
     {{- end }}
     {{- $init := "{}" }}
     {{- range slice .Site.Params .Params }}
