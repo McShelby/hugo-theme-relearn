@@ -261,7 +261,7 @@ Common scopes:
 - **Common:** browser, shortcodes, theme
 - **Features:** a11y, archetypes, alias, generator, i18n, mobile, print, rss, variant
 - **Structure:** favicon, search, menu, history, scrollbar, nav, toc, clipboard, syntaxhighlight, boxes, table
-- **Shortcodes:** attachments, badge, button, callout, children, details, icon, include, math, mermaid, openapi, piratify, siteparam, tabs
+- **Shortcodes:** badge, button, callout, children, details, icon, include, math, mermaid, openapi, piratify, siteparam, tabs
 
 Example: `feat(table): make columns sortable #1339`
 

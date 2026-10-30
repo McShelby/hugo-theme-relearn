@@ -58,18 +58,17 @@ Following is an incomplete list of some of the used scopes. Be creative.
 
 | Common     | Feature    | Structure       | Shortcodes  |
 |------------|------------|-----------------|-------------|
-| browser    | a11y       | favicon         | attachments |
-| shortcodes | archetypes | search          | badge       |
-| theme      | alias      | menu            | button      |
-|            | generator  | history         | callout     |
-|            | i18n       | scrollbar       | children    |
-|            | mobile     | nav             | details     |
-|            | print      | toc             | icon        |
-|            | rss        | clipboard       | include     |
-|            | variant    | syntaxhighlight | math        |
-|            |            | boxes           | mermaid     |
-|            |            | table           | openapi     |
-|            |            |                 | piratify    |
+| browser    | a11y       | favicon         | badge       |
+| shortcodes | archetypes | search          | button      |
+| theme      | alias      | menu            | callout     |
+|            | generator  | history         | children    |
+|            | i18n       | scrollbar       | details     |
+|            | mobile     | nav             | icon        |
+|            | print      | toc             | include     |
+|            | rss        | clipboard       | math        |
+|            | variant    | syntaxhighlight | mermaid     |
+|            |            | boxes           | openapi     |
+|            |            | table           | piratify    |
 |            |            |                 | siteparam   |
 |            |            |                 | tabs        |
 

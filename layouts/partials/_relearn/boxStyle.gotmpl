@@ -8,8 +8,8 @@
 {{- $title := .title | default "" }}
 
 {{- $base := dict "identifier" "" "style" "" "color" "" "icon" "" "title" "" }}
-{{- if eq $mode "attachments" }}
-	{{- $base = index $styles "attachments" }}
+{{- if eq $mode "resources" }}
+	{{- $base = index $styles "resources" }}
 	{{- if eq $color "" }}
 		{{- $style = $style | default "transparent" }}
 	{{- else }}
@@ -46,9 +46,9 @@
 	{{- $style = $style | default "" }}
 {{- end }}
 
-{{- if eq $style "attachments" }}
-	{{- /* sadly attachment styles are so quirky that they need special handling; this code here differs from the above which checks for $mode while this is for the case the user explicitly selected the attachments $style */}}
-	{{- $base = index $styles "attachments" }}
+{{- if eq $style "resources" }}
+	{{- /* sadly resources styles are so quirky that they need special handling; this code here differs from the above which checks for $mode while this is for the case the user explicitly selected the resources $style */}}
+	{{- $base = index $styles "resources" }}
 	{{- if eq $color "" }}
 		{{- $style = "transparent" }}
 	{{- else }}
