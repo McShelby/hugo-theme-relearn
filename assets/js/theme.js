@@ -2457,7 +2457,7 @@ function handleVersionSwitcher() {
   document.querySelectorAll('.R-versionswitcher select').forEach(function (select) {
     select.addEventListener('change', function (event) {
       const option = this.selectedOptions[0];
-      const url = option.dataset.url ?? (option.dataset.abs == 'true' ? '' : window.relearn.relBaseUri) + option.dataset.uri + window.relearn.path;
+      const url = option.dataset.url;
       this.value = this.querySelector('[data-selected]')?.value ?? select.value;
       window.location = url;
     });
@@ -3219,80 +3219,3 @@ function normalizeColor(c) {
   c = c.replace(/ +/g, ' ');
   return c;
 }
-
-function initVersionIndex(index) {
-  if (!index || !index.length) {
-    return;
-  }
-
-  document.querySelectorAll('.R-versionswitcher select').forEach(function (select) {
-    var preSelectedOption = select.querySelector('[data-selected]')?.cloneNode(true);
-
-    var selectedOption = null;
-    if (select.selectedIndex >= 0) {
-      selectedOption = select.options[select.selectedIndex].cloneNode(true);
-    }
-
-    // Remove all existing options
-    while (select.firstChild) {
-      select.removeChild(select.firstChild);
-    }
-
-    // Add all options from the index
-    index.forEach(function (version) {
-      // Create new option element
-      var option = document.createElement('option');
-      option.value = version.value;
-      option.dataset.abs = version.isAbs;
-      option.dataset.uri = version.baseURL;
-      option.dataset.identifier = version.identifier;
-      option.textContent = version.title;
-
-      // Add the option to the select
-      select.appendChild(option);
-    });
-
-    if (preSelectedOption) {
-      const option = select.querySelector(`option[value="${preSelectedOption.value}"]`);
-      if (!option) {
-        select.appendChild(preSelectedOption);
-      } else {
-        option.dataset.selected = '';
-      }
-    }
-    if (selectedOption) {
-      // Re-select the previously selected option if it exists
-      const option = select.querySelector(`option[value="${selectedOption.value}"]`);
-      if (!option) {
-        select.appendChild(selectedOption);
-      }
-      select.value = selectedOption.value;
-    } else if (select.options.length > 0) {
-      // If there was no selection before, select the first option
-      select.selectedIndex = 0;
-      return;
-    }
-  });
-}
-
-function initVersionJs() {
-  if (window.relearn.version_js_url) {
-    var js = document.createElement('script');
-    // we need to add a random number on each call to read this file fresh from the server;
-    // it may reside in a different Hugo instance and therefore we do not know when it changes
-    var url = new URL(window.relearn.version_js_url, window.location.href);
-    var randomNum = Math.floor(Math.random() * 1000000);
-    url.searchParams.set('v', randomNum.toString());
-    js.src = url.toString();
-    js.setAttribute('async', '');
-    js.addEventListener('load', function () {
-      initVersionIndex(relearn_versionindex);
-    });
-    js.addEventListener('error', function (e) {
-      console.error('Error getting version index file');
-    });
-    document.head.appendChild(js);
-  }
-}
-
-initVersionJs();

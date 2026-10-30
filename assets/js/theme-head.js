@@ -21,8 +21,6 @@ window.relearn = window.relearn || {};
   // served, which may be another host than the configured `baseURL` or the file
   // system; this script sits in the `js` directory of that root, whatever page loads it
   window.relearn.absBaseUri = new URL('..', document.currentScript.src).href.replace(/\/+$/, '');
-
-  window.relearn.version_js_url = element.dataset.versionJsUrl;
 })();
 
 // stylesheets marked `R-async-style` are fetched for print media so they do not hold

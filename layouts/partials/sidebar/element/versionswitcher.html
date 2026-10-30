@@ -1,7 +1,5 @@
 {{- $pageVersions := partial "_relearn/pageVersions.gotmpl" .page }}
-{{- $versions := partialCached "_relearn/siteVersions.gotmpl" site.Home }}
-{{- if or $pageVersions $versions }}
-  {{- $pageVersion := site.Params.version | default "" }}
+{{- if $pageVersions }}
   {{- $icon := .element.icon | default "code-branch" }}
   {{- if and $icon (not (findRE ".*?\\bfa-\\w.*?" $icon)) }}
     {{- $icon = printf "fa-fw fas fa-%s" $icon }}
@@ -12,14 +10,8 @@
                 <span>&nbsp;</span>
                 <div class="control-style">
                   <select aria-label="{{ T "Version" }}">
-                    {{- if $pageVersions }}
                     {{- range $pageVersions }}
                     <option value="{{ .identifier | anchorize }}" data-identifier="{{ .identifier }}" data-url="{{ .url }}"{{ if .isCurrent }} selected data-selected{{ end }}>{{ .title }}</option>
-                    {{- end }}
-                    {{- else }}
-                    {{- range $versions }}
-                    <option value="{{ .identifier | anchorize }}" data-identifier="{{ .identifier }}" data-abs="{{ .isAbs }}" data-uri="{{ .baseURL }}"{{ if eq $pageVersion .identifier }} selected data-selected{{ end }}>{{ .title }}</option>
-                    {{- end }}
                     {{- end }}
                   </select>
                 </div>

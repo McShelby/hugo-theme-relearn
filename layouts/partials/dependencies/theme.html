@@ -39,26 +39,7 @@
     {{- end }}
     <link href="{{ $themecss.theme }}" rel="stylesheet"{{ partial "_relearn/integrityAttribute.gotmpl" $themeintegrity.theme }}>
     <link href="{{ index $themecss (printf "format-%s" $outputFormat) }}" rel="stylesheet"{{ partial "_relearn/integrityAttribute.gotmpl" (index $themeintegrity (printf "format-%s" $outputFormat)) }} id="R-format-style">
-    {{- $versionIndexUrl := "" }}
-    {{- $versions := partialCached "_relearn/siteVersions.gotmpl" site.Home }}
-    {{- if and $versions (le (len (site.Home.Rotate "version")) 1) }}
-      {{- $versionIndexUrl = trim (or site.Params.versionIndexURL "versionindex.js") "/" }}
-      {{- $versionIndexUrl = path.Join (path.Dir $versionIndexUrl) (print (path.BaseName $versionIndexUrl) "." site.Language.Name (path.Ext $versionIndexUrl)) }}
-      {{- if .IsHome }}
-        {{- $templateres := resources.Get "/_relearn_versionindex.js" }}
-        {{- $resultres := $templateres | resources.ExecuteAsTemplate $versionIndexUrl site.Home }}
-        {{- /* the following code causes Hugo to generate our file in public */}}
-        {{- $url := $resultres.RelPermalink }}
-      {{- end }}
-      {{- with (where $versions "isLatest" true | first 1) }}
-        {{- range . }}
-          {{- $versionIndexUrl = print .baseURL "/" $versionIndexUrl }}
-        {{- end }}
-      {{- end }}
-    {{- end }}
-    {{- $path := partial "_relearn/pageLangPath.gotmpl" . }}
     {{- $config := dict
-      "path" $path
       "relBasePath" (partial "_relearn/relBasePath.gotmpl" .)
       "relBaseUri" (partial "_relearn/relBaseUri.gotmpl" .)
       "disableInlineCopyToClipboard" (eq $disableInlineCopyToClipboard true)
@@ -96,12 +77,7 @@
       "indent" "  "
       "prefix" "    "
     }}
-    {{- /* URLs are not part of it but ride as `data-*-url` attributes: Hugo only rewrites
-      a value for `relativeURLs` where the text `url=` precedes it, which no JSON key
-      can offer */}}
-    {{- /* no cache busting for the version index: this URL points into the latest version's build, so its
-      hash is unknowable from here and a build time id would pin the very file that must change */}}
-    <script type="application/json" id="R-theme-config"{{ with $versionIndexUrl }} data-version-js-url="{{ . | relURL }}"{{ end }}>{{ $config | jsonify $jsonOptions | safeJS }}</script>
+    <script type="application/json" id="R-theme-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
     {{- /* the translations stay globals of their own, that is how our scripts read them */}}
     {{- $headcontent := printf "(function (translations) {\n  Object.keys(translations).forEach(function (key) {\n    window['T_' + key] = translations[key];\n  });\n})(%s);\n" (jsonify $translations) }}
     {{- $headcontent = print $headcontent (printf "window.relearn = window.relearn || {};\nwindow.relearn.themeVariants = %s;\nwindow.relearn.forceDefaultThemeVariant = %t;\n" (jsonify $themevariantsdata.configuredvariants) (eq site.Params.forceDefaultThemeVariant true)) }}

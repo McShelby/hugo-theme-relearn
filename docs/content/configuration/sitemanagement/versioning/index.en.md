@@ -212,7 +212,7 @@ The following parameters are available in this partial:
 
 Previously, versions were configured with the theme's options `versions`, `version` and `versionIndexURL`. Each version was a separate project that had to be generated and deployed on its own, and an archived version asked the latest version for the list of available versions when a page was displayed.
 
-Your configuration is still honored as long as your project has not more than one of Hugo's versions configured, but your build will give you a deprecation warning. Start to migrate early, as this will be removed with the next major update of the theme.
+This configuration is not used anymore.
 
 To migrate
 
