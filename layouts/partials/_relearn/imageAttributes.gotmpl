@@ -59,11 +59,6 @@
 	{{- end }}
 
 	{{- /* 4.3 special case parameter */}}
-	{{- if $u.Query.Has "featherlight" }}
-		{{- $filepath := "[virtual file]" }}{{ with and .page .page.File .page.File.Filename }}{{ $filepath = . }}{{ end }}
-		{{- warnf "%q: DEPRECATED usage of 'featherlight' image CSS class found, use 'lightbox' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/5/#5-11-0" $filepath }}
-		{{- $attributes = merge $attributes (dict "lightbox" (ne ($u.Query.Get "featherlight") "false")) }}
-	{{- end }}
 	{{- if or ($u.Query.Get "height") ($u.Query.Get "width") }}
 		{{- $height = $u.Query.Get "height" }}
 		{{- $width = $u.Query.Get "width" }}
