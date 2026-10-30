@@ -3,14 +3,6 @@
 {{- if eq $location "default" }}
   {{- with $page }}
     {{- $filepath := "[virtual file]" }}{{ with and .File .File.Filename }}{{ $filepath = . }}{{ end }}
-    {{- range slice "mathJaxInitialize" "customMathJaxURL" }}
-      {{- if isset $page.Params (lower .) }}
-        {{- warnf "%q: UNSUPPORTED front matter '%s' found, math is rendered by KaTeX now, configure it with 'math' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-2-0" $filepath . }}
-      {{- end }}
-      {{- if and $page.IsHome (isset site.Params (lower .)) }}
-        {{- warnf "UNSUPPORTED option '%s' found, math is rendered by KaTeX now, configure it with 'math' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-2-0" . }}
-      {{- end }}
-    {{- end }}
     {{- with partial "inline/math-misplaced-options" (index $page.Params "math") }}
       {{- range .deprecated }}
         {{- if eq . "macros" }}
