@@ -172,8 +172,6 @@ Your template receives
 
 For example, with the configuration `{ type = 'homebutton', label = 'Start' }` your template finds `Start` in `.element.label`.
 
-The parameters of the element's configuration are also given directly, like `.label`, for templates written before 9.5.0. This is deprecated and will be removed with 10.0.0.
-
 The topbar manages what the [button](#button) function writes: it shows, hides and moves it depending on the screen width. So use this function to display your element, even if it is not a plain button, putting what you want to show into the content of the button.
 
 The function only knows what your template passes to it. So pass on the [screen width parameters](#element-parameters) of your element's configuration, if you want them to be configurable.
@@ -430,7 +428,7 @@ If your template showed different buttons depending on the page, set the option 
 
 Move your button templates from `layouts/partials/topbar/button` to `layouts/partials/topbar/element`. Once the area template calling them is deleted, list them in the option by their file name.
 
-An element receives the displayed page as `page` and the parameters of its entry as `element`, where your button previously received what your area template passed to it next to the page. So a template reading `.onwidths` should read `.element.onwidths`; reading the parameter directly still works until 10.0.0. A template only reading `.page` doesn't need to be changed.
+An element receives the displayed page as `page` and the parameters of its entry as `element`, where your button previously received what your area template passed to it next to the page. So a template reading `.onwidths` must read `.element.onwidths`. A template only reading `.page` doesn't need to be changed.
 
 ### Overridden Buttons
 
