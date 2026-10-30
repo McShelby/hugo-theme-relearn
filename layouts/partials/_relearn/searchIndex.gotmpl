@@ -17,18 +17,6 @@ the page prepends its own path.
 */}}
 {{- $url := .url }}
 {{- $tpl := resources.Get .template }}
-{{- if eq (path.Ext .template) ".js" }}
-  {{- warnf "DEPRECATED search index template '%s' returning JavaScript found, return only the JSON data from a '.json' template instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-4-0" .template }}
-  {{- if .json }}
-    {{- errorf "UNSUPPORTED option 'search.index.json' found together with search index template '%s' returning JavaScript, return only the JSON data from a '.json' template instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-4-0" .template }}
-  {{- end }}
-  {{- $res := $tpl | resources.ExecuteAsTemplate $url site.Home }}
-  {{- /* execute the template here rather than lazily; without asset busting the
-    returned resource still holds it unexecuted, and `--templateMetricsHints`
-    executing it while hashing the return value deadlocks Hugo */}}
-  {{- $_ := $res.Content }}
-  {{- return partial "asset.gotmpl" $res }}
-{{- end }}
 {{- $jsonUrl := path.Join (path.Dir $url) (print (path.BaseName $url) ".json") }}
 {{- $json := $tpl | resources.ExecuteAsTemplate $jsonUrl site.Home }}
 {{- if .json }}
