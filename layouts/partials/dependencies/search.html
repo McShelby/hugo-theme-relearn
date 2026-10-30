@@ -31,14 +31,6 @@
 
 {{- if eq $location "default" }}
   {{- with $page }}
-    {{- if or
-      (ne (index site.Params "disableSearchIndex") nil)
-      (ne (index site.Params "searchIndexURL") nil)
-      (ne (index site.Params "disableSearchPage") nil)
-      (ne (index site.Params "searchPageURL") nil)
-    }}
-      {{- errorf "UNSUPPORTED option 'disableSearchIndex', 'searchIndexURL', 'disableSearchPage' and/or 'searchPageURL' found, migrate your search configuration under the 'search' table instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-0-0" }}
-    {{- end }}
     {{- .Store.Set "needsSearch" true }}
   {{- end }}
 {{- else if eq $location "header" }}
