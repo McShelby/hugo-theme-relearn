@@ -1,4 +1,4 @@
-{{- $element := partial "_relearn/topbarElementParams.gotmpl" (dict "context" . "type" "tocbutton") }}
+{{- $element := .element | default dict }}
 {{- $onempty := cond (isset $element "onempty") $element.onempty "hide" }}
 {{- $onwidths := cond (isset $element "onwidths") $element.onwidths "show" }}
 {{- $onwidthm := cond (isset $element "onwidthm") $element.onwidthm "show" }}
