@@ -36,12 +36,6 @@ Logo Layout Detection:
 {{- $defaultLogoLayout := "" }}
 {{- with site.Params.logo }}
 	{{- $defaultLogoLayout = .layout | default "" }}
-	{{- with .direction }}
-		{{- warnf "DEPRECATED option 'logo.direction=%s' found, use 'logo.layout=sidebar-%s' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-2-0" . . }}
-		{{- if not $defaultLogoLayout }}
-			{{- $defaultLogoLayout = printf "sidebar-%s" . }}
-		{{- end }}
-	{{- end }}
 {{- end }}
 {{- $defaultLogoLayout = $defaultLogoLayout | default "sidebar-row" }}
 
