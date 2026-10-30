@@ -17,12 +17,7 @@
   {{- end }}
 {{- else if eq $location "header" }}
   {{- with $page }}
-    {{- $outputFormat := "html" }}
-    {{- with .Store.Get "relearnOutputFormat" }}
-      {{- $outputFormat = . }}
-    {{- else }}
-      {{- warnf "WARNING no key `relearnOutputFormat` found in page store; define a block `storeOutputFormat` for your HTML based output format templates and add `{{- .Store.Set \"relearnOutputFormat\" \"<your-output-format-name>\" }}`; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/8/#8-0-0" }}
-    {{- end }}
+    {{- $outputFormat := .Store.Get "relearnOutputFormat" }}
     {{- $themevariantsdata := partialCached "_relearn/themeVariants.gotmpl" site.Home }}
     {{- $themecss := $themevariantsdata.css }}
     {{- $themeintegrity := $themevariantsdata.integrity }}

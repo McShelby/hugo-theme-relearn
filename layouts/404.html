@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 {{- .Store.Set "relearnOutputFormat" "html" }}
-<html id="R-html" lang="{{ .Page.Language.Locale }}" dir="{{ .Page.Language.Direction | default (T "Reading-direction") | default "ltr" }}" itemscope itemtype="http://schema.org/Article" data-r-output-format="{{ with .Store.Get "relearnOutputFormat" }}{{ . }}{{ else }}html{{ end }}">
+<html id="R-html" lang="{{ .Page.Language.Locale }}" dir="{{ .Page.Language.Direction | default (T "Reading-direction") | default "ltr" }}" itemscope itemtype="http://schema.org/Article" data-r-output-format="{{ .Store.Get "relearnOutputFormat" }}">
   <head>
     {{- partial "meta.html" . }}
     {{- $title := partial "title.gotmpl" (dict "page" . "fullyQualified" true "reverse" true) }}
@@ -13,7 +13,7 @@
     {{- partial "dependencies.html" (dict "page" . "location" "header") }}
     {{- partial "custom-header.html" . }}
   </head>
-  <body class="mobile-support {{ with .Store.Get "relearnOutputFormat" }}{{ . }}{{ else }}html{{ end }}{{- if site.Params.link.underline }} link-underline{{ end }}" data-origin="{{ partial "permalink.gotmpl" (dict "to" .) }}">
+  <body class="mobile-support {{ .Store.Get "relearnOutputFormat" }}{{- if site.Params.link.underline }} link-underline{{ end }}" data-origin="{{ partial "permalink.gotmpl" (dict "to" .) }}">
     <div id="R-body" class="default-animation">
       <main id="R-main" class="highlightable chapter">
         <div class="flex-block-wrapper">
