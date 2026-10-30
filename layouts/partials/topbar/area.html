@@ -1,31 +1,23 @@
 {{- $page := .page }}
 {{- $area := .area }}
-{{- $legacy := printf "topbar/area/%s.html" $area }}
 {{- /* the buttons of the elements learn the area they are written into from
 	here; an area of a button is written in the middle of its outer area, which
 	takes over again afterwards */}}
 {{- $outerArea := $page.Store.Get "relearnTopbarArea" }}
 {{- $page.Store.Set "relearnTopbarArea" $area }}
-{{- if templates.Exists (printf "partials/%s" $legacy) }}
-	{{- /* the theme ships no area templates, so this one is of the site and
-		written before areas were configurable; it still defines the area */}}
-	{{- warnf "DEPRECATED area template 'layouts/partials/%s' found, remove it and configure its elements with the 'topbar%s' option instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-2-0" $legacy $area }}
-	{{- partial $legacy $page }}
-{{- else }}
-	{{- $elements := partial "_relearn/topbarElements.gotmpl" (dict "page" $page "area" $area) }}
-	{{- $config := dict "area" $area "elements" $elements }}
-	{{- range $elements }}
-		{{- $type := .type | default "" }}
-		{{- $partial := printf "topbar/element/%s.html" $type }}
-		{{- if and $type (templates.Exists (printf "partials/%s" $partial)) }}
-			{{- /* like the elements of the sidebar menus, the element receives its
-				configuration apart from the page and the area it is written into;
-				until 10.0.0, its configuration is also given directly, as elements
-				written before 9.5.0 read it from there */}}
-			{{- partial $partial (merge . (dict "page" $page "config" $config "element" .)) }}
-		{{- else }}
-			{{- errorf "unknown element type '%s' found in parameter 'topbar%s'; use one of the theme's predefined elements or add your own element as 'layouts/partials/%s'; see https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/topbar/#defining-own-elements" $type $area $partial }}
-		{{- end }}
+{{- $elements := partial "_relearn/topbarElements.gotmpl" (dict "page" $page "area" $area) }}
+{{- $config := dict "area" $area "elements" $elements }}
+{{- range $elements }}
+	{{- $type := .type | default "" }}
+	{{- $partial := printf "topbar/element/%s.html" $type }}
+	{{- if and $type (templates.Exists (printf "partials/%s" $partial)) }}
+		{{- /* like the elements of the sidebar menus, the element receives its
+			configuration apart from the page and the area it is written into;
+			until 10.0.0, its configuration is also given directly, as elements
+			written before 9.5.0 read it from there */}}
+		{{- partial $partial (merge . (dict "page" $page "config" $config "element" .)) }}
+	{{- else }}
+		{{- errorf "unknown element type '%s' found in parameter 'topbar%s'; use one of the theme's predefined elements or add your own element as 'layouts/partials/%s'; see https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/topbar/#defining-own-elements" $type $area $partial }}
 	{{- end }}
 {{- end }}
 {{- $page.Store.Set "relearnTopbarArea" $outerArea }}

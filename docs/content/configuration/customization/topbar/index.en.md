@@ -377,7 +377,7 @@ Call this from your own element templates if you want to implement a button with
 
 Previously, the content of an area was defined by a template in `layouts/partials/topbar/area` that you had to override in your site to change it, calling button templates from `layouts/partials/topbar/button`. Now the areas are [configured by options](#defining-topbar-elements), the same way as the [sidebar menus](configuration/sidebar/menus#defining-sidebar-menus), listing elements stored in `layouts/partials/topbar/element`.
 
-The theme's button templates in `layouts/partials/topbar/button` are gone. Your area templates are still honored. If the theme finds one, it defines the area and takes precedence over the options, and your build gives you a deprecation warning naming the file. Start to migrate early, as this will be removed with the next major update of the theme.
+Your area templates and the theme's button templates are not used anymore. Migrate them as described below.
 
 ### Predefined Areas
 
@@ -434,7 +434,7 @@ An element receives the displayed page as `page` and the parameters of its entry
 
 ### Overridden Buttons
 
-If you have overridden one of the theme's button templates in `layouts/partials/topbar/button`, your version is only used by your own area templates. The configured elements don't know of it.
+If you have overridden one of the theme's button templates in `layouts/partials/topbar/button`, the theme doesn't use your version.
 
 Move it to `layouts/partials/topbar/element`, renaming it according to the table above.
 
