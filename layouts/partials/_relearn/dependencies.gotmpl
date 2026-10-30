@@ -7,10 +7,6 @@
 
 	{{- $wantsPage := "" }}
 	{{- $filepath := "[virtual file]" }}{{ with and $.File $.File.Filename }}{{ $filepath = . }}{{ end }}
-	{{- if and (eq .name "Math") (ne (index $.Params "disableMathJax") nil) }}
-		{{- $wantsPage = true }}
-		{{- warnf "%q: DEPRECATED front matter 'disableMathJax' found, use 'math' or 'math.force' instead and invert the value; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/7/#7-0-0" $filepath }}
-	{{- end }}
 	{{- $valuePage := index $.Params $enable }}
 	{{- if eq (printf "%T" $valuePage) "bool" }}
 		{{- if and (eq .name "Math") (not $valuePage) }}
@@ -26,10 +22,6 @@
 	{{- end }}
 
 	{{- $wantsSite := "" }}
-	{{- if and (eq .name "Math") (ne (index site.Params "disableMathJax") nil) }}
-		{{- $wantsSite = true }}
-		{{- warnf "DEPRECATED option 'disableMathJax' found, use 'math' or 'math.force' instead and invert the value; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/7/#7-0-0" }}
-	{{- end }}
 	{{- $valueSite := index site.Params $enable }}
 	{{- if eq (printf "%T" $valueSite) "bool" }}
 		{{- if and (eq .name "Math") (not $valueSite) }}
