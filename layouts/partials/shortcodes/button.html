@@ -47,12 +47,6 @@
 {{- $icon = $boxStyle.icon }}
 {{- $title = $boxStyle.title }}
 
-{{- if .iconposition }}
-  {{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-  {{- warnf "%q: DEPRECATED parameter 'iconposition' or 'icon-position' for shortcode 'button' found, remove it as the icon is always shown in front of the title; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath }}
-{{- end }}
-{{- $iconposition := .iconposition | default "left" }}
-
 {{- $params := dict }}
 {{- $classes := slice }}
 {{- $classes = $classes | append "btn" }}
@@ -100,11 +94,9 @@
   {{- else -}}
   <span>
   {{- end }}
-  {{- if and $icon (eq $iconposition "left") }}<i class="{{ $icon }}" aria-hidden="true"></i>{{ end }}
-  {{- if and $icon (eq $iconposition "left") $title }} {{ end }}
+  {{- if $icon }}<i class="{{ $icon }}" aria-hidden="true"></i>{{ end }}
+  {{- if and $icon $title }} {{ end }}
   {{- if $title }}<span class="title">{{- $title | safeHTML }}</span>{{ end }}
-  {{- if and $icon (eq $iconposition "right") $title }} {{ end }}
-  {{- if and $icon (eq $iconposition "right") }}<i class="{{ $icon }}" aria-hidden="true"></i>{{ end }}
   {{- if $isButton -}}
   </button>
   {{- else if $isLink -}}
