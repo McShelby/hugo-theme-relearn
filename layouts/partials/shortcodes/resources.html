@@ -31,9 +31,6 @@
 {{- end }}
 {{- $sort := .sort | default "asc" }}
 {{- $pattern := .pattern | default "" }}
-{{- if eq $page.BundleType "" }}
-  {{- warnf "%q: UNSUPPORTED usage of 'resources' shortcode found, use a page bundle instead; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/resources" $filepath }}
-{{- end }}
 {{- $content := partial "inline/resource-list" (dict
   "page"     $page
   "sort"     $sort
