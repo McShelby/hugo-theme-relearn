@@ -49,7 +49,6 @@ Logo Layout Detection:
 Unification run:
 - convert from old forms to slice of dicts
 - add default name property, translated if an i18n key is given
-- move deprecated root logo property into params
 - convert auto property to slice
 - remember default variants for auto mode
 - compute effective logo for non-auto variants
@@ -79,12 +78,6 @@ Unification run:
 		{{- $themevariant = collections.Merge $themevariant (dict "name" ($themevariant.identifier | humanize | strings.Title)) }}
 	{{- end }}
 	{{- $variantparams := $themevariant.params | default dict }}
-	{{- if isset $themevariant "logo" }}
-		{{- warnf "DEPRECATED option 'logo' found for variant '%s', use 'params.logo' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-3-0" $themevariant.identifier }}
-		{{- if not (isset $variantparams "logo") }}
-			{{- $variantparams = collections.Merge $variantparams (dict "logo" $themevariant.logo) }}
-		{{- end }}
-	{{- end }}
 	{{- $themevariant = collections.Merge $themevariant (dict "params" $variantparams) }}
 	{{- if eq $themevariant.identifier "auto" }}
 		{{- $themevariant = collections.Merge $themevariant (dict "auto" ($themevariant.auto | default slice)) }}
