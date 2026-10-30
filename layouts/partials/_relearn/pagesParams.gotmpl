@@ -1,7 +1,6 @@
 {{- /* resolves all parameters of a `pages` listing; a parameter given on the call
-	wins over the `params.pages` front matter, which wins over the deprecated
-	`params.children` front matter of taxonomy and term pages, which wins over
-	the defaults for the page kind; front matter is left out if the call names
+	wins over the `params.pages` front matter, which wins over the defaults for
+	the page kind; front matter is left out if the call names
 	its page by `pageref`; like everywhere in the theme, an empty value
 	counts as unset while a value of only whitespace is set and resets the
 	parameter to empty, so `groupby=" "` switches grouping off; a `false` is set;
@@ -21,17 +20,6 @@
 {{- $frontmatter := cond $useFrontmatter ($page.Params.pages | default dict) dict }}
 {{- $layers := slice $call $frontmatter }}
 {{- $isGrouped := and (or $isTaxonomy $isTerm) (not $frontmatter) }}
-{{- if and $useFrontmatter (or $isTaxonomy $isTerm) }}
-	{{- with $page.Params.children }}
-		{{- /* the deprecated front matter kept the grouping unless it set another type */}}
-		{{- if and .type (ne (lower (printf "%v" .type)) "group") }}
-			{{- $isGrouped = false }}
-		{{- end }}
-		{{- $filepath := "[virtual file]" }}{{ with and $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-		{{- warnf "%q: DEPRECATED front matter 'children' found, use 'pages' instead; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/children#migration" $filepath }}
-		{{- $layers = $layers | append (partial "_relearn/pagesLegacy.gotmpl" (dict "page" $page "params" .)) }}
-	{{- end }}
-{{- end }}
 
 {{- /* taxonomy and term listings are synthesized and have no order of their
 	own; they are ordered by the title shown and ignore `ordersectionsby` */}}

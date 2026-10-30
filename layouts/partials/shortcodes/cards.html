@@ -68,7 +68,7 @@
     {{- if $image }}
       {{- $page := $page }}
       {{- with $params.page }}
-        {{- /* in case of the children shortcode, we are called in the context of a children page, and need to use that to resolve relative image paths */ -}}
+        {{- /* in case of the pages shortcode, we are called in the context of a children page, and need to use that to resolve relative image paths */ -}}
         {{- $page = . }}
       {{- end }}
       {{- $image = (partial "_relearn/urlResolve.gotmpl" (dict "url" .image "page" $page "param" "image")).href }}
