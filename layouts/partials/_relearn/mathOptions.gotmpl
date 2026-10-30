@@ -5,10 +5,6 @@ They are read from the `math.toMath` map of the site's params, overwritten key
 by key by the one of the page's front matter. `displayMode` is left out, which
 every formula says for itself.
 
-Options set directly in `math` are deprecated but still read, each overwritten
-by the same option in `math.toMath` of the same level. `force` and `disable`
-belong to the dependency loader and are left out.
-
 Hugo lowercases the keys of params and so the names of macros; `macros` is
 therefore given as a list of name and definition pairs and turned into the map
 `transform.ToMath` expects. A map is still taken as it is. The macros of the
@@ -26,13 +22,6 @@ stylesheet.
 	{{- if reflect.IsMap $math }}
 		{{- $level := dict }}
 		{{- $levelMacros := "" }}
-		{{- range $k, $v := $math }}
-			{{- if eq (lower $k) "macros" }}
-				{{- $levelMacros = $v }}
-			{{- else if not (in (slice "force" "disable" "displaymode" "tomath") (lower $k)) }}
-				{{- $level = merge $level (dict (lower $k) $v) }}
-			{{- end }}
-		{{- end }}
 		{{- with index $math "tomath" }}
 			{{- if reflect.IsMap . }}
 				{{- range $k, $v := . }}

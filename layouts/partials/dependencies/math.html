@@ -3,31 +3,11 @@
 {{- if eq $location "default" }}
   {{- with $page }}
     {{- $filepath := "[virtual file]" }}{{ with and .File .File.Filename }}{{ $filepath = . }}{{ end }}
-    {{- with partial "inline/math-misplaced-options" (index $page.Params "math") }}
-      {{- range .deprecated }}
-        {{- if eq . "macros" }}
-          {{- warnf "%q: DEPRECATED front matter 'math.macros' found, use 'math.toMath.macros' as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath }}
-        {{- else }}
-          {{- warnf "%q: DEPRECATED front matter 'math.%s' found, use 'math.toMath.%s' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath . . }}
-        {{- end }}
-      {{- end }}
-      {{- if .macrosMap }}
-        {{- warnf "%q: WARNING front matter 'math.toMath.macros' given as a map found, Hugo lowercases the names of your macros; give them as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath }}
-      {{- end }}
+    {{- if partial "inline/math-macros-map" (index $page.Params "math") }}
+      {{- warnf "%q: WARNING front matter 'math.toMath.macros' given as a map found, Hugo lowercases the names of your macros; give them as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath }}
     {{- end }}
-    {{- if $page.IsHome }}
-      {{- with partial "inline/math-misplaced-options" (index site.Params "math") }}
-        {{- range .deprecated }}
-          {{- if eq . "macros" }}
-            {{- warnf "DEPRECATED option 'math.macros' found, use 'math.toMath.macros' as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" }}
-          {{- else }}
-            {{- warnf "DEPRECATED option 'math.%s' found, use 'math.toMath.%s' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" . . }}
-          {{- end }}
-        {{- end }}
-        {{- if .macrosMap }}
-          {{- warnf "WARNING option 'math.toMath.macros' given as a map found, Hugo lowercases the names of your macros; give them as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" }}
-        {{- end }}
-      {{- end }}
+    {{- if and $page.IsHome (partial "inline/math-macros-map" (index site.Params "math")) }}
+      {{- warnf "WARNING option 'math.toMath.macros' given as a map found, Hugo lowercases the names of your macros; give them as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" }}
     {{- end }}
   {{- end }}
 {{- else if eq $location "header" }}
@@ -42,22 +22,15 @@
   {{- end }}
 {{- end }}
 
-{{- define "partials/inline/math-misplaced-options" }}
-  {{- /* options of `transform.ToMath` set directly in `math` instead of
-    `math.toMath`, and macros given as a map, whose names Hugo lowercased */}}
-  {{- $deprecated := slice }}
+{{- define "partials/inline/math-macros-map" }}
+  {{- /* macros given as a map, whose names Hugo lowercased */}}
   {{- $macrosMap := false }}
   {{- if reflect.IsMap . }}
-    {{- range $k, $v := . }}
-      {{- if not (in (slice "force" "disable" "displaymode" "tomath") (lower $k)) }}
-        {{- $deprecated = $deprecated | append (lower $k) }}
-      {{- end }}
-    {{- end }}
     {{- with index . "tomath" }}
       {{- if and (reflect.IsMap .) (reflect.IsMap (index . "macros")) }}
         {{- $macrosMap = true }}
       {{- end }}
     {{- end }}
   {{- end }}
-  {{- return dict "deprecated" $deprecated "macrosMap" $macrosMap }}
+  {{- return $macrosMap }}
 {{- end }}
