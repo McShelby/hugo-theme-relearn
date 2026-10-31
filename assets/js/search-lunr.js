@@ -43,6 +43,7 @@ Each array item needs the following layout:
 ````
 {
     index: string, // optional, id of the page in the search index
+    score: number, // optional, how well the page matches; higher is better, and only comparable between results of the same search
     matches: string[], // optional, array of found terms; will be used to show an excerpt of the content positioned at the term
     page: {
         breadcrumb: string,
@@ -157,7 +158,7 @@ Each array item needs the following layout:
     return !searchTerm || !lunrIndex
       ? []
       : lunrIndex.search(searchTerm).map(function (result) {
-          return { index: result.ref, matches: [term, ...Object.keys(result.matchData.metadata)], page: pagesIndex[result.ref] };
+          return { index: result.ref, score: result.score, matches: [term, ...Object.keys(result.matchData.metadata)], page: pagesIndex[result.ref] };
         });
   }
 

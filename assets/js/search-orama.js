@@ -1,6 +1,6 @@
 /*!
  * Hugo Relearn theme search adapter, bundling Orama 3.0.8
- * https://github.com/McShelby/hugo-theme-relearn-search-orama
+ * https://github.com/McShelby/hugo-theme-relearn-orama
  * MIT license
  */ (() => {
   'use strict';
@@ -10,11 +10,11 @@
       },
       o: (e, t) => Object.prototype.hasOwnProperty.call(e, t),
       r: (e) => {
-        'undefined' != typeof Symbol && Symbol.toStringTag && Object.defineProperty(e, Symbol.toStringTag, { value: 'Module' }), Object.defineProperty(e, '__esModule', { value: !0 });
+        ('undefined' != typeof Symbol && Symbol.toStringTag && Object.defineProperty(e, Symbol.toStringTag, { value: 'Module' }), Object.defineProperty(e, '__esModule', { value: !0 }));
       },
     },
     t = {};
-  e.r(t), e.d(t, { init: () => on, search: () => an });
+  (e.r(t), e.d(t, { init: () => mn, search: () => bn }));
   const n = { arabic: 'ar', armenian: 'am', bulgarian: 'bg', danish: 'dk', dutch: 'nl', english: 'en', finnish: 'fi', french: 'fr', german: 'de', greek: 'gr', hungarian: 'hu', indian: 'in', indonesian: 'id', irish: 'ie', italian: 'it', lithuanian: 'lt', nepali: 'np', norwegian: 'no', portuguese: 'pt', romanian: 'ro', russian: 'ru', serbian: 'rs', slovenian: 'ru', spanish: 'es', swedish: 'se', tamil: 'ta', turkish: 'tr', ukrainian: 'uk', sanskrit: 'sk' },
     r = { dutch: /[^A-Za-zàèéìòóù0-9_'-]+/gim, english: /[^A-Za-zàèéìòóù0-9_'-]+/gim, french: /[^a-z0-9äâàéèëêïîöôùüûœç-]+/gim, italian: /[^A-Za-zàèéìòóù0-9_'-]+/gim, norwegian: /[^a-z0-9_æøåÆØÅäÄöÖüÜ]+/gim, portuguese: /[^a-z0-9à-úÀ-Ú]/gim, russian: /[^a-z0-9а-яА-ЯёЁ]+/gim, spanish: /[^a-z0-9A-Zá-úÁ-ÚñÑüÜ]+/gim, swedish: /[^a-z0-9_åÅäÄöÖüÜ-]+/gim, german: /[^a-z0-9A-ZäöüÄÖÜß]+/gim, finnish: /[^a-z0-9äöÄÖ]+/gim, danish: /[^a-z0-9æøåÆØÅ]+/gim, hungarian: /[^a-z0-9áéíóöőúüűÁÉÍÓÖŐÚÜŰ]+/gim, romanian: /[^a-z0-9ăâîșțĂÂÎȘȚ]+/gim, serbian: /[^a-z0-9čćžšđČĆŽŠĐ]+/gim, turkish: /[^a-z0-9çÇğĞıİöÖşŞüÜ]+/gim, lithuanian: /[^a-z0-9ąčęėįšųūžĄČĘĖĮŠŲŪŽ]+/gim, arabic: /[^a-z0-9أ-ي]+/gim, nepali: /[^a-z0-9अ-ह]+/gim, irish: /[^a-z0-9áéíóúÁÉÍÓÚ]+/gim, indian: /[^a-z0-9अ-ह]+/gim, armenian: /[^a-z0-9ա-ֆ]+/gim, greek: /[^a-z0-9α-ωά-ώ]+/gim, indonesian: /[^a-z0-9]+/gim, ukrainian: /[^a-z0-9а-яА-ЯіїєІЇЄ]+/gim, slovenian: /[^a-z0-9čžšČŽŠ]+/gim, bulgarian: /[^a-z0-9а-яА-Я]+/gim, tamil: /[^a-z0-9அ-ஹ]+/gim, sanskrit: /[^a-z0-9A-Zāīūṛḷṃṁḥśṣṭḍṇṅñḻḹṝ]+/gim },
     o = Object.keys(n);
@@ -35,7 +35,7 @@
     return BigInt(Math.floor(1e6 * performance.now()));
   }
   function h(e) {
-    return 'number' == typeof e && (e = BigInt(e)), e < a ? `${e}ns` : e < c ? e / a + 'μs' : e < l ? e / c + 'ms' : e / l + 's';
+    return ('number' == typeof e && (e = BigInt(e)), e < a ? `${e}ns` : e < c ? e / a + 'μs' : e < l ? e / c + 'ms' : e / l + 's');
   }
   function p() {
     return 'undefined' != typeof WorkerGlobalScope && self instanceof WorkerGlobalScope ? d() : ('undefined' != typeof process && process.release && 'node' === process.release.name) || ('undefined' != typeof process && 'function' == typeof process?.hrtime?.bigint) ? process.hrtime.bigint() : 'undefined' != typeof performance ? d() : BigInt(0);
@@ -55,7 +55,7 @@
     for (let t = 1; t < e.length; t++)
       if (e[t].length < e[0].length) {
         const n = e[0];
-        (e[0] = e[t]), (e[t] = n);
+        ((e[0] = e[t]), (e[t] = n));
       }
     const t = new Map();
     for (const n of e[0]) t.set(n, 1);
@@ -69,10 +69,10 @@
     }
     return e[0].filter((n) => {
       const r = t.get(n);
-      return void 0 !== r && t.set(n, 0), r === e.length;
+      return (void 0 !== r && t.set(n, 0), r === e.length);
     });
   }
-  function S(e, t) {
+  function w(e, t) {
     const n = {},
       r = t.length;
     for (let o = 0; o < r; o++) {
@@ -98,13 +98,13 @@
     }
     return n;
   }
-  function w(e, t) {
-    return S(e, [t])[t];
+  function S(e, t) {
+    return w(e, [t])[t];
   }
   const v = { cm: 0.01, m: 1, km: 1e3, ft: 0.3048, yd: 0.9144, mi: 1609.344 };
   function I(e, t) {
     const n = v[t];
-    if (void 0 === n) throw new Error(x('INVALID_DISTANCE_SUFFIX', e).message);
+    if (void 0 === n) throw new Error(D('INVALID_DISTANCE_SUFFIX', e).message);
     return e * n;
   }
   function O(e, t) {
@@ -116,8 +116,8 @@
           const n = t.split('.'),
             r = n.pop();
           let o = e;
-          for (const e of n) (o[e] = o[e] ?? {}), (o = o[e]);
-          return (o[r] = null), e;
+          for (const e of n) ((o[e] = o[e] ?? {}), (o = o[e]));
+          return ((o[r] = null), e);
         }, e.document),
       },
     }));
@@ -127,10 +127,10 @@
   }
   const N = 'intersection' in new Set();
   const A = 'union' in new Set();
-  function _(e, t) {
+  function x(e, t) {
     return A ? (e ? e.union(t) : t) : e ? new Set([...e, ...t]) : new Set(t);
   }
-  function D(e) {
+  function E(e) {
     if ('undefined' != typeof SharedArrayBuffer && 'undefined' != typeof Atomics) {
       const t = new Int32Array(new SharedArrayBuffer(4));
       if (!1 === (e > 0 && e < 1 / 0)) {
@@ -144,11 +144,11 @@
         throw RangeError('sleep: ms must be a number that is greater than 0 but less than Infinity');
       }
       const t = Date.now() + Number(e);
-      for (; t > Date.now(); );
+      for (; t > Date.now(););
     }
   }
-  const E = { NO_LANGUAGE_WITH_CUSTOM_TOKENIZER: 'Do not pass the language option to create when using a custom tokenizer.', LANGUAGE_NOT_SUPPORTED: `Language "%s" is not supported.\nSupported languages are:\n - ${o.join('\n - ')}`, INVALID_STEMMER_FUNCTION_TYPE: 'config.stemmer property must be a function.', MISSING_STEMMER: 'As of version 1.0.0 @orama/orama does not ship non English stemmers by default. To solve this, please explicitly import and specify the "%s" stemmer from the package @orama/stemmers. See https://docs.orama.com/open-source/text-analysis/stemming for more information.', CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY: 'Custom stop words array must only contain strings.', UNSUPPORTED_COMPONENT: 'Unsupported component "%s".', COMPONENT_MUST_BE_FUNCTION: 'The component "%s" must be a function.', COMPONENT_MUST_BE_FUNCTION_OR_ARRAY_FUNCTIONS: 'The component "%s" must be a function or an array of functions.', INVALID_SCHEMA_TYPE: 'Unsupported schema type "%s" at "%s". Expected "string", "boolean" or "number" or array of them.', DOCUMENT_ID_MUST_BE_STRING: 'Document id must be of type "string". Got "%s" instead.', DOCUMENT_ALREADY_EXISTS: 'A document with id "%s" already exists.', DOCUMENT_DOES_NOT_EXIST: 'A document with id "%s" does not exists.', MISSING_DOCUMENT_PROPERTY: 'Missing searchable property "%s".', INVALID_DOCUMENT_PROPERTY: 'Invalid document property "%s": expected "%s", got "%s"', UNKNOWN_INDEX: 'Invalid property name "%s". Expected a wildcard string ("*") or array containing one of the following properties: %s', INVALID_BOOST_VALUE: 'Boost value must be a number greater than, or less than 0.', INVALID_FILTER_OPERATION: 'You can only use one operation per filter, you requested %d.', SCHEMA_VALIDATION_FAILURE: 'Cannot insert document due schema validation failure on "%s" property.', INVALID_SORT_SCHEMA_TYPE: 'Unsupported sort schema type "%s" at "%s". Expected "string" or "number".', CANNOT_SORT_BY_ARRAY: 'Cannot configure sort for "%s" because it is an array (%s).', UNABLE_TO_SORT_ON_UNKNOWN_FIELD: 'Unable to sort on unknown field "%s". Allowed fields: %s', SORT_DISABLED: 'Sort is disabled. Please read the documentation at https://docs.oramasearch for more information.', UNKNOWN_GROUP_BY_PROPERTY: 'Unknown groupBy property "%s".', INVALID_GROUP_BY_PROPERTY: 'Invalid groupBy property "%s". Allowed types: "%s", but given "%s".', UNKNOWN_FILTER_PROPERTY: 'Unknown filter property "%s".', INVALID_VECTOR_SIZE: 'Vector size must be a number greater than 0. Got "%s" instead.', INVALID_VECTOR_VALUE: 'Vector value must be a number greater than 0. Got "%s" instead.', INVALID_INPUT_VECTOR: 'Property "%s" was declared as a %s-dimensional vector, but got a %s-dimensional vector instead.\nInput vectors must be of the size declared in the schema, as calculating similarity between vectors of different sizes can lead to unexpected results.', WRONG_SEARCH_PROPERTY_TYPE: 'Property "%s" is not searchable. Only "string" properties are searchable.', FACET_NOT_SUPPORTED: 'Facet doens\'t support the type "%s".', INVALID_DISTANCE_SUFFIX: 'Invalid distance suffix "%s". Valid suffixes are: cm, m, km, mi, yd, ft.', INVALID_SEARCH_MODE: 'Invalid search mode "%s". Valid modes are: "fulltext", "vector", "hybrid".', MISSING_VECTOR_AND_SECURE_PROXY: 'No vector was provided and no secure proxy was configured. Please provide a vector or configure an Orama Secure Proxy to perform hybrid search.', MISSING_TERM: '"term" is a required parameter when performing hybrid search. Please provide a search term.', INVALID_VECTOR_INPUT: 'Invalid "vector" property. Expected an object with "value" and "property" properties, but got "%s" instead.', PLUGIN_CRASHED: 'A plugin crashed during initialization. Please check the error message for more information:', PLUGIN_SECURE_PROXY_NOT_FOUND: "Could not find '@orama/secure-proxy-plugin' installed in your Orama instance.\nPlease install it before proceeding with creating an answer session.\nRead more at https://docs.orama.com/open-source/plugins/plugin-secure-proxy#plugin-secure-proxy\n", PLUGIN_SECURE_PROXY_MISSING_CHAT_MODEL: 'Could not find a chat model defined in the secure proxy plugin configuration.\nPlease provide a chat model before proceeding with creating an answer session.\nRead more at https://docs.orama.com/open-source/plugins/plugin-secure-proxy#plugin-secure-proxy\n', ANSWER_SESSION_LAST_MESSAGE_IS_NOT_ASSISTANT: 'The last message in the session is not an assistant message. Cannot regenerate non-assistant messages.', PLUGIN_COMPONENT_CONFLICT: 'The component "%s" is already defined. The plugin "%s" is trying to redefine it.' };
-  function x(e, ...t) {
+  const _ = { NO_LANGUAGE_WITH_CUSTOM_TOKENIZER: 'Do not pass the language option to create when using a custom tokenizer.', LANGUAGE_NOT_SUPPORTED: `Language "%s" is not supported.\nSupported languages are:\n - ${o.join('\n - ')}`, INVALID_STEMMER_FUNCTION_TYPE: 'config.stemmer property must be a function.', MISSING_STEMMER: 'As of version 1.0.0 @orama/orama does not ship non English stemmers by default. To solve this, please explicitly import and specify the "%s" stemmer from the package @orama/stemmers. See https://docs.orama.com/open-source/text-analysis/stemming for more information.', CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY: 'Custom stop words array must only contain strings.', UNSUPPORTED_COMPONENT: 'Unsupported component "%s".', COMPONENT_MUST_BE_FUNCTION: 'The component "%s" must be a function.', COMPONENT_MUST_BE_FUNCTION_OR_ARRAY_FUNCTIONS: 'The component "%s" must be a function or an array of functions.', INVALID_SCHEMA_TYPE: 'Unsupported schema type "%s" at "%s". Expected "string", "boolean" or "number" or array of them.', DOCUMENT_ID_MUST_BE_STRING: 'Document id must be of type "string". Got "%s" instead.', DOCUMENT_ALREADY_EXISTS: 'A document with id "%s" already exists.', DOCUMENT_DOES_NOT_EXIST: 'A document with id "%s" does not exists.', MISSING_DOCUMENT_PROPERTY: 'Missing searchable property "%s".', INVALID_DOCUMENT_PROPERTY: 'Invalid document property "%s": expected "%s", got "%s"', UNKNOWN_INDEX: 'Invalid property name "%s". Expected a wildcard string ("*") or array containing one of the following properties: %s', INVALID_BOOST_VALUE: 'Boost value must be a number greater than, or less than 0.', INVALID_FILTER_OPERATION: 'You can only use one operation per filter, you requested %d.', SCHEMA_VALIDATION_FAILURE: 'Cannot insert document due schema validation failure on "%s" property.', INVALID_SORT_SCHEMA_TYPE: 'Unsupported sort schema type "%s" at "%s". Expected "string" or "number".', CANNOT_SORT_BY_ARRAY: 'Cannot configure sort for "%s" because it is an array (%s).', UNABLE_TO_SORT_ON_UNKNOWN_FIELD: 'Unable to sort on unknown field "%s". Allowed fields: %s', SORT_DISABLED: 'Sort is disabled. Please read the documentation at https://docs.oramasearch for more information.', UNKNOWN_GROUP_BY_PROPERTY: 'Unknown groupBy property "%s".', INVALID_GROUP_BY_PROPERTY: 'Invalid groupBy property "%s". Allowed types: "%s", but given "%s".', UNKNOWN_FILTER_PROPERTY: 'Unknown filter property "%s".', INVALID_VECTOR_SIZE: 'Vector size must be a number greater than 0. Got "%s" instead.', INVALID_VECTOR_VALUE: 'Vector value must be a number greater than 0. Got "%s" instead.', INVALID_INPUT_VECTOR: 'Property "%s" was declared as a %s-dimensional vector, but got a %s-dimensional vector instead.\nInput vectors must be of the size declared in the schema, as calculating similarity between vectors of different sizes can lead to unexpected results.', WRONG_SEARCH_PROPERTY_TYPE: 'Property "%s" is not searchable. Only "string" properties are searchable.', FACET_NOT_SUPPORTED: 'Facet doens\'t support the type "%s".', INVALID_DISTANCE_SUFFIX: 'Invalid distance suffix "%s". Valid suffixes are: cm, m, km, mi, yd, ft.', INVALID_SEARCH_MODE: 'Invalid search mode "%s". Valid modes are: "fulltext", "vector", "hybrid".', MISSING_VECTOR_AND_SECURE_PROXY: 'No vector was provided and no secure proxy was configured. Please provide a vector or configure an Orama Secure Proxy to perform hybrid search.', MISSING_TERM: '"term" is a required parameter when performing hybrid search. Please provide a search term.', INVALID_VECTOR_INPUT: 'Invalid "vector" property. Expected an object with "value" and "property" properties, but got "%s" instead.', PLUGIN_CRASHED: 'A plugin crashed during initialization. Please check the error message for more information:', PLUGIN_SECURE_PROXY_NOT_FOUND: "Could not find '@orama/secure-proxy-plugin' installed in your Orama instance.\nPlease install it before proceeding with creating an answer session.\nRead more at https://docs.orama.com/open-source/plugins/plugin-secure-proxy#plugin-secure-proxy\n", PLUGIN_SECURE_PROXY_MISSING_CHAT_MODEL: 'Could not find a chat model defined in the secure proxy plugin configuration.\nPlease provide a chat model before proceeding with creating an answer session.\nRead more at https://docs.orama.com/open-source/plugins/plugin-secure-proxy#plugin-secure-proxy\n', ANSWER_SESSION_LAST_MESSAGE_IS_NOT_ASSISTANT: 'The last message in the session is not an assistant message. Cannot regenerate non-assistant messages.', PLUGIN_COMPONENT_CONFLICT: 'The component "%s" is already defined. The plugin "%s" is trying to redefine it.' };
+  function D(e, ...t) {
     const n = new Error(
       (function (e, ...t) {
         return e.replace(/%(?:(?<position>\d+)\$)?(?<width>-?\d*\.?\d*)(?<type>[dfs])/g, function (...e) {
@@ -162,7 +162,7 @@
             case 'f': {
               let e = i;
               const [t, n] = r.split('.').map((e) => Number.parseFloat(e));
-              return 'number' == typeof n && n >= 0 && (e = e.toFixed(n)), 'number' == typeof t && t >= 0 ? e.toString().padStart(a, '0') : e.toString();
+              return ('number' == typeof n && n >= 0 && (e = e.toFixed(n)), 'number' == typeof t && t >= 0 ? e.toString().padStart(a, '0') : e.toString());
             }
             case 's':
               return a < 0 ? i.toString().padEnd(-a, ' ') : i.toString().padStart(a, ' ');
@@ -170,16 +170,16 @@
               return i;
           }
         });
-      })(E[e] ?? `Unsupported Orama Error code: ${e}`, ...t)
+      })(_[e] ?? `Unsupported Orama Error code: ${e}`, ...t)
     );
-    return (n.code = e), 'captureStackTrace' in Error.prototype && Error.captureStackTrace(n), n;
+    return ((n.code = e), 'captureStackTrace' in Error.prototype && Error.captureStackTrace(n), n);
   }
   function P(e) {
     return { raw: Number(e), formatted: h(e) };
   }
   function k(e) {
     if (e.id) {
-      if ('string' != typeof e.id) throw x('DOCUMENT_ID_MUST_BE_STRING', typeof e.id);
+      if ('string' != typeof e.id) throw D('DOCUMENT_ID_MUST_BE_STRING', typeof e.id);
       return e.id;
     }
     return g();
@@ -191,10 +191,10 @@
         if ('enum[]' === r && Array.isArray(t)) {
           const e = t.length;
           for (let r = 0; r < e; r++) if ('string' != typeof t[r] && 'number' != typeof t[r]) return n + '.' + r;
-        } else if (C(r)) {
-          const e = B(r);
-          if (!Array.isArray(t) || t.length !== e) throw x('INVALID_INPUT_VECTOR', n, e, t.length);
         } else if (z(r)) {
+          const e = B(r);
+          if (!Array.isArray(t) || t.length !== e) throw D('INVALID_INPUT_VECTOR', n, e, t.length);
+        } else if (C(r)) {
           if (!Array.isArray(t)) return n;
           const e = U(r),
             o = t.length;
@@ -210,10 +210,10 @@
   }
   const M = { 'string': !1, 'number': !1, 'boolean': !1, 'enum': !1, 'geopoint': !1, 'string[]': !0, 'number[]': !0, 'boolean[]': !0, 'enum[]': !0 },
     L = { 'string[]': 'string', 'number[]': 'number', 'boolean[]': 'boolean', 'enum[]': 'enum' };
-  function C(e) {
+  function z(e) {
     return 'string' == typeof e && /^vector\[\d+\]$/.test(e);
   }
-  function z(e) {
+  function C(e) {
     return 'string' == typeof e && M[e];
   }
   function U(e) {
@@ -223,9 +223,9 @@
     const t = Number(e.slice(7, -1));
     switch (!0) {
       case isNaN(t):
-        throw x('INVALID_VECTOR_VALUE', e);
+        throw D('INVALID_VECTOR_VALUE', e);
       case t <= 0:
-        throw x('INVALID_VECTOR_SIZE', e);
+        throw D('INVALID_VECTOR_SIZE', e);
       default:
         return t;
     }
@@ -235,38 +235,38 @@
   }
   function W(e, t) {
     const { internalIdToId: n } = t;
-    e.internalDocumentIDStore.idToInternalId.clear(), (e.internalDocumentIDStore.internalIdToId = []);
+    (e.internalDocumentIDStore.idToInternalId.clear(), (e.internalDocumentIDStore.internalIdToId = []));
     const r = n.length;
     for (let t = 0; t < r; t++) {
       const r = n[t];
-      e.internalDocumentIDStore.idToInternalId.set(r, t + 1), e.internalDocumentIDStore.internalIdToId.push(r);
+      (e.internalDocumentIDStore.idToInternalId.set(r, t + 1), e.internalDocumentIDStore.internalIdToId.push(r));
     }
   }
-  function V(e, t) {
+  function $(e, t) {
     if ('string' == typeof t) {
       const n = e.idToInternalId.get(t);
       if (n) return n;
       const r = e.idToInternalId.size + 1;
-      return e.idToInternalId.set(t, r), e.internalIdToId.push(t), r;
+      return (e.idToInternalId.set(t, r), e.internalIdToId.push(t), r);
     }
-    return t > e.internalIdToId.length ? V(e, t.toString()) : t;
+    return t > e.internalIdToId.length ? $(e, t.toString()) : t;
   }
-  function F(e, t) {
+  function V(e, t) {
     if (e.internalIdToId.length < t) throw new Error(`Invalid internalId ${t}`);
     return e.internalIdToId[t - 1];
   }
-  function $(e, t) {
+  function F(e, t) {
     return { sharedInternalDocumentStore: t, docs: {}, count: 0 };
   }
   function G(e, t) {
-    const n = V(e.sharedInternalDocumentStore, t);
+    const n = $(e.sharedInternalDocumentStore, t);
     return e.docs[n];
   }
   function J(e, t) {
     const n = t.length,
       r = Array.from({ length: n });
     for (let o = 0; o < n; o++) {
-      const n = V(e.sharedInternalDocumentStore, t[o]);
+      const n = $(e.sharedInternalDocumentStore, t[o]);
       r[o] = e.docs[n];
     }
     return r;
@@ -278,7 +278,7 @@
     return void 0 === e.docs[n] && ((e.docs[n] = r), e.count++, !0);
   }
   function K(e, t) {
-    const n = V(e.sharedInternalDocumentStore, t);
+    const n = $(e.sharedInternalDocumentStore, t);
     return void 0 !== e.docs[n] && (delete e.docs[n], e.count--, !0);
   }
   function q(e) {
@@ -301,7 +301,7 @@
         const r = e.plugins[o];
         'function' == typeof r[t] && n.push(r[t]);
       } catch (e) {
-        throw (console.error('Caught error in getAllPluginsByHook:', e), x('PLUGIN_CRASHED'));
+        throw (console.error('Caught error in getAllPluginsByHook:', e), D('PLUGIN_CRASHED'));
       }
     return n;
   }
@@ -342,7 +342,7 @@
     r = null;
     h = 1;
     constructor(e, t) {
-      (this.k = e), (this.v = new Set(t));
+      ((this.k = e), (this.v = new Set(t)));
     }
     updateHeight() {
       this.h = Math.max(ae.getHeight(this.l), ae.getHeight(this.r)) + 1;
@@ -355,18 +355,18 @@
     }
     rotateLeft() {
       const e = this.r;
-      return (this.r = e.l), (e.l = this), this.updateHeight(), e.updateHeight(), e;
+      return ((this.r = e.l), (e.l = this), this.updateHeight(), e.updateHeight(), e);
     }
     rotateRight() {
       const e = this.l;
-      return (this.l = e.r), (e.r = this), this.updateHeight(), e.updateHeight(), e;
+      return ((this.l = e.r), (e.r = this), this.updateHeight(), e.updateHeight(), e);
     }
     toJSON() {
       return { k: this.k, v: Array.from(this.v), l: this.l ? this.l.toJSON() : null, r: this.r ? this.r.toJSON() : null, h: this.h };
     }
     static fromJSON(e) {
       const t = new ae(e.k, e.v);
-      return (t.l = e.l ? ae.fromJSON(e.l) : null), (t.r = e.r ? ae.fromJSON(e.r) : null), (t.h = e.h), t;
+      return ((t.l = e.l ? ae.fromJSON(e.l) : null), (t.r = e.r ? ae.fromJSON(e.r) : null), (t.h = e.h), t);
     }
   }
   class ce {
@@ -389,27 +389,27 @@
     }
     static fromJSON(e) {
       const t = new ce();
-      return (t.root = e.root ? ae.fromJSON(e.root) : null), (t.insertCount = e.insertCount || 0), t;
+      return ((t.root = e.root ? ae.fromJSON(e.root) : null), (t.insertCount = e.insertCount || 0), t);
     }
     insertNode(e, t, n, r) {
       if (null === e) return new ae(t, [n]);
       const o = [];
       let s = e,
         i = null;
-      for (; null !== s; )
+      for (; null !== s;)
         if ((o.push({ parent: i, node: s }), t < s.k)) {
           if (null === s.l) {
-            (s.l = new ae(t, [n])), o.push({ parent: s, node: s.l });
+            ((s.l = new ae(t, [n])), o.push({ parent: s, node: s.l }));
             break;
           }
-          (i = s), (s = s.l);
+          ((i = s), (s = s.l));
         } else {
-          if (!(t > s.k)) return s.v.add(n), e;
+          if (!(t > s.k)) return (s.v.add(n), e);
           if (null === s.r) {
-            (s.r = new ae(t, [n])), o.push({ parent: s, node: s.r });
+            ((s.r = new ae(t, [n])), o.push({ parent: s, node: s.r }));
             break;
           }
-          (i = s), (s = s.r);
+          ((i = s), (s = s.r));
         }
       let a = !1;
       this.insertCount++ % r == 0 && (a = !0);
@@ -426,11 +426,11 @@
       const t = e.getBalanceFactor();
       if (t > 1) {
         if (e.l && e.l.getBalanceFactor() >= 0) return e.rotateRight();
-        if (e.l) return (e.l = e.l.rotateLeft()), e.rotateRight();
+        if (e.l) return ((e.l = e.l.rotateLeft()), e.rotateRight());
       }
       if (t < -1) {
         if (e.r && e.r.getBalanceFactor() <= 0) return e.rotateLeft();
-        if (e.r) return (e.r = e.r.rotateRight()), e.rotateLeft();
+        if (e.r) return ((e.r = e.r.rotateRight()), e.rotateLeft());
       }
       return e;
     }
@@ -445,20 +445,20 @@
       let e = 0;
       const t = [];
       let n = this.root;
-      for (; n || t.length > 0; ) {
-        for (; n; ) t.push(n), (n = n.l);
-        (n = t.pop()), e++, (n = n.r);
+      for (; n || t.length > 0;) {
+        for (; n;) (t.push(n), (n = n.l));
+        ((n = t.pop()), e++, (n = n.r));
       }
       return e;
     }
     isBalanced() {
       if (!this.root) return !0;
       const e = [this.root];
-      for (; e.length > 0; ) {
+      for (; e.length > 0;) {
         const t = e.pop(),
           n = t.getBalanceFactor();
         if (Math.abs(n) > 1) return !1;
-        t.l && e.push(t.l), t.r && e.push(t.r);
+        (t.l && e.push(t.l), t.r && e.push(t.r));
       }
       return !0;
     }
@@ -471,7 +471,7 @@
     }
     findNodeByKey(e) {
       let t = this.root;
-      for (; t; )
+      for (; t;)
         if (e < t.k) t = t.l;
         else {
           if (!(e > t.k)) return t;
@@ -483,7 +483,7 @@
       if (null === e) return null;
       const n = [];
       let r = e;
-      for (; null !== r && r.k !== t; ) n.push(r), (r = t < r.k ? r.l : r.r);
+      for (; null !== r && r.k !== t;) (n.push(r), (r = t < r.k ? r.l : r.r));
       if (null === r) return e;
       if (null === r.l || null === r.r) {
         const t = r.l ? r.l : r.r;
@@ -495,8 +495,8 @@
       } else {
         let e = r,
           t = r.r;
-        for (; null !== t.l; ) (e = t), (t = t.l);
-        (r.k = t.k), (r.v = t.v), e.l === t ? (e.l = t.r) : (e.r = t.r), (r = e);
+        for (; null !== t.l;) ((e = t), (t = t.l));
+        ((r.k = t.k), (r.v = t.v), e.l === t ? (e.l = t.r) : (e.r = t.r), (r = e));
       }
       n.push(r);
       for (let t = n.length - 1; t >= 0; t--) {
@@ -514,9 +514,9 @@
       let n = new Set();
       const r = [];
       let o = this.root;
-      for (; o || r.length > 0; ) {
-        for (; o; ) r.push(o), (o = o.l);
-        if (((o = r.pop()), o.k >= e && o.k <= t && (n = _(n, o.v)), o.k > t)) break;
+      for (; o || r.length > 0;) {
+        for (; o;) (r.push(o), (o = o.l));
+        if (((o = r.pop()), o.k >= e && o.k <= t && (n = x(n, o.v)), o.k > t)) break;
         o = o.r;
       }
       return n;
@@ -525,9 +525,9 @@
       let n = new Set();
       const r = [];
       let o = this.root;
-      for (; o || r.length > 0; ) {
-        for (; o; ) r.push(o), (o = o.r);
-        if (((o = r.pop()), (t && o.k >= e) || (!t && o.k > e))) n = _(n, o.v);
+      for (; o || r.length > 0;) {
+        for (; o;) (r.push(o), (o = o.r));
+        if (((o = r.pop()), (t && o.k >= e) || (!t && o.k > e))) n = x(n, o.v);
         else if (o.k <= e) break;
         o = o.l;
       }
@@ -537,9 +537,9 @@
       let n = new Set();
       const r = [];
       let o = this.root;
-      for (; o || r.length > 0; ) {
-        for (; o; ) r.push(o), (o = o.l);
-        if (((o = r.pop()), (t && o.k <= e) || (!t && o.k < e))) n = _(n, o.v);
+      for (; o || r.length > 0;) {
+        for (; o;) (r.push(o), (o = o.l));
+        if (((o = r.pop()), (t && o.k <= e) || (!t && o.k < e))) n = x(n, o.v);
         else if (o.k > e) break;
         o = o.r;
       }
@@ -651,7 +651,7 @@
     }
     for (let s = 1; s <= r; s++) {
       let r = 1 / 0;
-      for (let n = 1; n <= o; n++) e[s - 1] === t[n - 1] ? (i[s][n] = i[s - 1][n - 1]) : (i[s][n] = Math.min(i[s - 1][n] + 1, i[s][n - 1] + 1, i[s - 1][n - 1] + 1)), (r = Math.min(r, i[s][n]));
+      for (let n = 1; n <= o; n++) (e[s - 1] === t[n - 1] ? (i[s][n] = i[s - 1][n - 1]) : (i[s][n] = Math.min(i[s - 1][n] + 1, i[s][n - 1] + 1, i[s - 1][n - 1] + 1)), (r = Math.min(r, i[s][n])));
       if (r > n) return -1;
     }
     return i[r][o] <= n ? i[r][o] : -1;
@@ -668,7 +668,7 @@
     e;
     w = '';
     constructor(e, t, n) {
-      (this.k = e), (this.s = t), (this.e = n);
+      ((this.k = e), (this.s = t), (this.e = n));
     }
     updateParent(e) {
       this.w = e.w + this.s;
@@ -681,7 +681,7 @@
     }
     findAllWords(e, t, n, r) {
       const o = [this];
-      for (; o.length > 0; ) {
+      for (; o.length > 0;) {
         const s = o.pop();
         if (s.e) {
           const { w: o, d: i } = s;
@@ -704,16 +704,16 @@
       let n = this,
         r = 0;
       const o = e.length;
-      for (; r < o; ) {
+      for (; r < o;) {
         const s = e[r],
           i = n.c.get(s);
         if (i) {
           const s = i.s,
             a = s.length;
           let c = 0;
-          for (; c < a && r + c < o && s[c] === e[r + c]; ) c++;
+          for (; c < a && r + c < o && s[c] === e[r + c];) c++;
           if (c === a) {
-            if (((n = i), (r += c), r === o)) return i.e || (i.e = !0), void i.addDocument(t);
+            if (((n = i), (r += c), r === o)) return (i.e || (i.e = !0), void i.addDocument(t));
             continue;
           }
           const l = s.slice(0, c),
@@ -722,20 +722,20 @@
             d = new de(l[0], l, !1);
           if ((n.c.set(l[0], d), d.updateParent(n), (i.s = u), (i.k = u[0]), d.c.set(u[0], i), i.updateParent(d), f)) {
             const e = new de(f[0], f, !0);
-            e.addDocument(t), d.c.set(f[0], e), e.updateParent(d);
-          } else (d.e = !0), d.addDocument(t);
+            (e.addDocument(t), d.c.set(f[0], e), e.updateParent(d));
+          } else ((d.e = !0), d.addDocument(t));
           return;
         }
         {
           const o = new de(s, e.slice(r), !0);
-          return o.addDocument(t), n.c.set(s, o), void o.updateParent(n);
+          return (o.addDocument(t), n.c.set(s, o), void o.updateParent(n));
         }
       }
-      n.e || (n.e = !0), n.addDocument(t);
+      (n.e || (n.e = !0), n.addDocument(t));
     }
     _findLevenshtein(e, t, n, r, o) {
       const s = [{ node: this, index: t, tolerance: n }];
-      for (; s.length > 0; ) {
+      for (; s.length > 0;) {
         const { node: t, index: n, tolerance: i } = s.pop();
         if (t.w.startsWith(e)) {
           t.findAllWords(o, e, !1, 0);
@@ -757,20 +757,20 @@
           s.push({ node: e, index: n + 1, tolerance: i });
         }
         s.push({ node: t, index: n + 1, tolerance: i - 1 });
-        for (const [e, r] of t.c) s.push({ node: r, index: n, tolerance: i - 1 }), e !== a && s.push({ node: r, index: n + 1, tolerance: i - 1 });
+        for (const [e, r] of t.c) (s.push({ node: r, index: n, tolerance: i - 1 }), e !== a && s.push({ node: r, index: n + 1, tolerance: i - 1 }));
       }
     }
     find(e) {
       const { term: t, exact: n, tolerance: r } = e;
       if (r && !n) {
         const e = {};
-        return this._findLevenshtein(t, 0, r, r, e), e;
+        return (this._findLevenshtein(t, 0, r, r, e), e);
       }
       {
         let e = this,
           o = 0;
         const s = t.length;
-        for (; o < s; ) {
+        for (; o < s;) {
           const i = t[o],
             a = e.c.get(i);
           if (!a) return {};
@@ -778,29 +778,29 @@
             const i = a.s,
               c = i.length;
             let l = 0;
-            for (; l < c && o + l < s && i[l] === t[o + l]; ) l++;
+            for (; l < c && o + l < s && i[l] === t[o + l];) l++;
             if (l !== c) {
               if (o + l === s) {
                 if (n) return {};
                 {
                   const e = {};
-                  return a.findAllWords(e, t, n, r), e;
+                  return (a.findAllWords(e, t, n, r), e);
                 }
               }
               return {};
             }
-            (e = a), (o += l);
+            ((e = a), (o += l));
           }
         }
         const i = {};
-        return e.findAllWords(i, t, n, r), i;
+        return (e.findAllWords(i, t, n, r), i);
       }
     }
     contains(e) {
       let t = this,
         n = 0;
       const r = e.length;
-      for (; n < r; ) {
+      for (; n < r;) {
         const o = e[n],
           s = t.c.get(o);
         if (!s) return !1;
@@ -808,9 +808,9 @@
           const o = s.s,
             i = o.length;
           let a = 0;
-          for (; a < i && n + a < r && o[a] === e[n + a]; ) a++;
+          for (; a < i && n + a < r && o[a] === e[n + a];) a++;
           if (a < i) return !1;
-          (n += i), (t = s);
+          ((n += i), (t = s));
         }
       }
       return !0;
@@ -825,12 +825,12 @@
         if (!t.c.has(n)) return !1;
         {
           const e = t.c.get(n);
-          r.push({ parent: t, character: n }), (o += e.s.length - 1), (t = e);
+          (r.push({ parent: t, character: n }), (o += e.s.length - 1), (t = e));
         }
       }
-      for (t.d.clear(), t.e = !1; r.length > 0 && 0 === t.c.size && !t.e && 0 === t.d.size; ) {
+      for (t.d.clear(), t.e = !1; r.length > 0 && 0 === t.c.size && !t.e && 0 === t.d.size;) {
         const { parent: e, character: n } = r.pop();
-        e.c.delete(n), (t = e);
+        (e.c.delete(n), (t = e));
       }
       return !0;
     }
@@ -843,7 +843,7 @@
         if (!r.c.has(o)) return !1;
         {
           const i = r.c.get(o);
-          (s += i.s.length - 1), (r = i), (n && r.w !== e) || r.removeDocument(t);
+          ((s += i.s.length - 1), (r = i), (n && r.w !== e) || r.removeDocument(t));
         }
       }
       return !0;
@@ -851,7 +851,7 @@
     static getCommonPrefix(e, t) {
       const n = Math.min(e.length, t.length);
       let r = 0;
-      for (; r < n && e.charCodeAt(r) === t.charCodeAt(r); ) r++;
+      for (; r < n && e.charCodeAt(r) === t.charCodeAt(r);) r++;
       return e.slice(0, r);
     }
     toJSON() {
@@ -859,7 +859,7 @@
     }
     static fromJSON(e) {
       const t = new de(e.k, e.s, e.e);
-      return (t.w = e.w), (t.d = new Set(e.d)), (t.c = new Map(e?.c?.map(([e, t]) => [e, de.fromJSON(t)]))), t;
+      return ((t.w = e.w), (t.d = new Set(e.d)), (t.c = new Map(e?.c?.map(([e, t]) => [e, de.fromJSON(t)]))), t);
     }
   }
   class he extends de {
@@ -868,7 +868,7 @@
     }
     static fromJSON(e) {
       const t = new he();
-      return (t.w = e.w), (t.s = e.s), (t.e = e.e), (t.k = e.k), (t.d = new Set(e.d)), (t.c = new Map(e.c?.map(([e, t]) => [e, de.fromJSON(t)]))), t;
+      return ((t.w = e.w), (t.s = e.s), (t.e = e.e), (t.k = e.k), (t.d = new Set(e.d)), (t.c = new Map(e.c?.map(([e, t]) => [e, de.fromJSON(t)]))), t);
     }
     toJSON() {
       return super.toJSON();
@@ -881,21 +881,21 @@
     right;
     parent;
     constructor(e, t) {
-      (this.point = e), (this.docIDs = new Set(t)), (this.left = null), (this.right = null), (this.parent = null);
+      ((this.point = e), (this.docIDs = new Set(t)), (this.left = null), (this.right = null), (this.parent = null));
     }
     toJSON() {
       return { point: this.point, docIDs: Array.from(this.docIDs), left: this.left ? this.left.toJSON() : null, right: this.right ? this.right.toJSON() : null };
     }
     static fromJSON(e, t = null) {
       const n = new pe(e.point, e.docIDs);
-      return (n.parent = t), e.left && (n.left = pe.fromJSON(e.left, n)), e.right && (n.right = pe.fromJSON(e.right, n)), n;
+      return ((n.parent = t), e.left && (n.left = pe.fromJSON(e.left, n)), e.right && (n.right = pe.fromJSON(e.right, n)), n);
     }
   }
   class ge {
     root;
     nodeMap;
     constructor() {
-      (this.root = null), (this.nodeMap = new Map());
+      ((this.root = null), (this.nodeMap = new Map()));
     }
     getPointKey(e) {
       return `${e.lon},${e.lat}`;
@@ -911,17 +911,17 @@
       for (;;) {
         if (0 === i % 2)
           if (e.lon < s.point.lon) {
-            if (null == s.left) return (s.left = o), void (o.parent = s);
+            if (null == s.left) return ((s.left = o), void (o.parent = s));
             s = s.left;
           } else {
-            if (null == s.right) return (s.right = o), void (o.parent = s);
+            if (null == s.right) return ((s.right = o), void (o.parent = s));
             s = s.right;
           }
         else if (e.lat < s.point.lat) {
-          if (null == s.left) return (s.left = o), void (o.parent = s);
+          if (null == s.left) return ((s.left = o), void (o.parent = s));
           s = s.left;
         } else {
-          if (null == s.right) return (s.right = o), void (o.parent = s);
+          if (null == s.right) return ((s.right = o), void (o.parent = s));
           s = s.right;
         }
         i++;
@@ -944,17 +944,17 @@
     deleteNode(e) {
       const t = e.parent,
         n = e.left ? e.left : e.right;
-      n && (n.parent = t), t ? (t.left === e ? (t.left = n) : t.right === e && (t.right = n)) : ((this.root = n), this.root && (this.root.parent = null));
+      (n && (n.parent = t), t ? (t.left === e ? (t.left = n) : t.right === e && (t.right = n)) : ((this.root = n), this.root && (this.root.parent = null)));
     }
     searchByRadius(e, t, n = !0, r = 'asc', o = !1) {
       const s = o ? ge.vincentyDistance : ge.haversineDistance,
         i = [{ node: this.root, depth: 0 }],
         a = [];
-      for (; i.length > 0; ) {
+      for (; i.length > 0;) {
         const { node: r, depth: o } = i.pop();
         if (null == r) continue;
         const c = s(e, r.point);
-        (n ? c <= t : c > t) && a.push({ point: r.point, docIDs: Array.from(r.docIDs) }), null != r.left && i.push({ node: r.left, depth: o + 1 }), null != r.right && i.push({ node: r.right, depth: o + 1 });
+        ((n ? c <= t : c > t) && a.push({ point: r.point, docIDs: Array.from(r.docIDs) }), null != r.left && i.push({ node: r.left, depth: o + 1 }), null != r.right && i.push({ node: r.right, depth: o + 1 }));
       }
       return (
         r &&
@@ -969,10 +969,10 @@
     searchByPolygon(e, t = !0, n = null, r = !1) {
       const o = [{ node: this.root, depth: 0 }],
         s = [];
-      for (; o.length > 0; ) {
+      for (; o.length > 0;) {
         const { node: n, depth: r } = o.pop();
         if (null == n) continue;
-        null != n.left && o.push({ node: n.left, depth: r + 1 }), null != n.right && o.push({ node: n.right, depth: r + 1 });
+        (null != n.left && o.push({ node: n.left, depth: r + 1 }), null != n.right && o.push({ node: n.right, depth: r + 1 }));
         const i = ge.isPointInPolygon(e, n.point);
         ((i && t) || (!i && !t)) && s.push({ point: n.point, docIDs: Array.from(n.docIDs) });
       }
@@ -992,12 +992,12 @@
     }
     static fromJSON(e) {
       const t = new ge();
-      return e.root && ((t.root = pe.fromJSON(e.root)), t.buildNodeMap(t.root)), t;
+      return (e.root && ((t.root = pe.fromJSON(e.root)), t.buildNodeMap(t.root)), t);
     }
     buildNodeMap(e) {
       if (null == e) return;
       const t = this.getPointKey(e.point);
-      this.nodeMap.set(t, e), e.left && this.buildNodeMap(e.left), e.right && this.buildNodeMap(e.right);
+      (this.nodeMap.set(t, e), e.left && this.buildNodeMap(e.left), e.right && this.buildNodeMap(e.right));
     }
     static calculatePolygonCentroid(e) {
       let t = 0,
@@ -1010,11 +1010,11 @@
           c = e[i].lon,
           l = e[i].lat,
           u = o * l - c * a;
-        (t += u), (n += (o + c) * u), (r += (a + l) * u);
+        ((t += u), (n += (o + c) * u), (r += (a + l) * u));
       }
       t /= 2;
       const s = 6 * t;
-      return (n /= s), (r /= s), { lon: n, lat: r };
+      return ((n /= s), (r /= s), { lon: n, lat: r });
     }
     static isPointInPolygon(e, t) {
       let n = !1;
@@ -1057,8 +1057,8 @@
         m,
         y,
         b,
-        S,
         w,
+        S,
         v,
         I = c,
         O = 1e3;
@@ -1066,12 +1066,12 @@
         const e = Math.sin(I),
           t = Math.cos(I);
         if (((m = Math.sqrt(p * e * (p * e) + (d * h - f * p * t) * (d * h - f * p * t))), 0 === m)) return 0;
-        (y = f * h + d * p * t), (b = Math.atan2(m, y)), (S = (d * p * e) / m), (w = 1 - S * S), (v = y - (2 * f * h) / w), isNaN(v) && (v = 0);
-        const n = (r / 16) * w * (4 + r * (4 - 3 * w));
-        (g = I), (I = c + (1 - n) * r * S * (b + n * m * (v + n * y * (2 * v * v - 1))));
+        ((y = f * h + d * p * t), (b = Math.atan2(m, y)), (w = (d * p * e) / m), (S = 1 - w * w), (v = y - (2 * f * h) / S), isNaN(v) && (v = 0));
+        const n = (r / 16) * S * (4 + r * (4 - 3 * S));
+        ((g = I), (I = c + (1 - n) * r * w * (b + n * m * (v + n * y * (2 * v * v - 1)))));
       } while (Math.abs(I - g) > 1e-12 && --O > 0);
       if (0 === O) return NaN;
-      const T = (w * (n * n - o * o)) / (o * o),
+      const T = (S * (n * n - o * o)) / (o * o),
         N = (T / 1024) * (256 + T * (T * (74 - 47 * T) - 128));
       return o * (1 + (T / 16384) * (4096 + T * (T * (320 - 175 * T) - 768))) * (b - N * m * (v + (N / 4) * (y * (2 * v * v - 1) - (N / 6) * v * (4 * m * m - 3) * (4 * v * v - 3))));
     }
@@ -1080,7 +1080,7 @@
     true;
     false;
     constructor() {
-      (this.true = new Set()), (this.false = new Set());
+      ((this.true = new Set()), (this.false = new Set()));
     }
     insert(e, t) {
       t ? this.true.add(e) : this.false.add(e);
@@ -1096,7 +1096,7 @@
     }
     static fromJSON(e) {
       const t = new me();
-      return (t.true = new Set(e.true)), (t.false = new Set(e.false)), t;
+      return ((t.true = new Set(e.true)), (t.false = new Set(e.false)), t);
     }
   }
   function ye(e, t, n, r, o, { k: s, b: i, d: a }) {
@@ -1110,7 +1110,7 @@
     }
     add(e, t) {
       t instanceof Float32Array || (t = new Float32Array(t));
-      const n = Se(t, this.size);
+      const n = we(t, this.size);
       this.vectors.set(e, [n, t]);
     }
     remove(e) {
@@ -1119,7 +1119,7 @@
     find(e, t, n) {
       e instanceof Float32Array || (e = new Float32Array(e));
       const r = (function (e, t, n, r, o) {
-        const s = Se(e, r),
+        const s = we(e, r),
           i = [],
           a = t || n.keys();
         for (const t of a) {
@@ -1148,25 +1148,25 @@
       return n;
     }
   }
-  function Se(e, t) {
+  function we(e, t) {
     let n = 0;
     for (let r = 0; r < t; r++) n += e[r] * e[r];
     return Math.sqrt(n);
   }
-  function we(e, t, n, r, o) {
-    const s = V(e.sharedInternalDocumentStore, n);
-    (e.avgFieldLength[t] = ((e.avgFieldLength[t] ?? 0) * (o - 1) + r.length) / o), (e.fieldLengths[t][s] = r.length), (e.frequencies[t][s] = {});
+  function Se(e, t, n, r, o) {
+    const s = $(e.sharedInternalDocumentStore, n);
+    ((e.avgFieldLength[t] = ((e.avgFieldLength[t] ?? 0) * (o - 1) + r.length) / o), (e.fieldLengths[t][s] = r.length), (e.frequencies[t][s] = {}));
   }
   function ve(e, t, n, r, o) {
     let s = 0;
     for (const e of r) e === o && s++;
-    const i = V(e.sharedInternalDocumentStore, n),
+    const i = $(e.sharedInternalDocumentStore, n),
       a = s / r.length;
-    (e.frequencies[t][i][o] = a), o in e.tokenOccurrences[t] || (e.tokenOccurrences[t][o] = 0), (e.tokenOccurrences[t][o] = (e.tokenOccurrences[t][o] ?? 0) + 1);
+    ((e.frequencies[t][i][o] = a), o in e.tokenOccurrences[t] || (e.tokenOccurrences[t][o] = 0), (e.tokenOccurrences[t][o] = (e.tokenOccurrences[t][o] ?? 0) + 1));
   }
   function Ie(e, t, n, r) {
-    const o = V(e.sharedInternalDocumentStore, n);
-    (e.avgFieldLength[t] = r > 1 ? (e.avgFieldLength[t] * r - e.fieldLengths[t][o]) / (r - 1) : void 0), (e.fieldLengths[t][o] = void 0), (e.frequencies[t][o] = void 0);
+    const o = $(e.sharedInternalDocumentStore, n);
+    ((e.avgFieldLength[t] = r > 1 ? (e.avgFieldLength[t] * r - e.fieldLengths[t][o]) / (r - 1) : void 0), (e.fieldLengths[t][o] = void 0), (e.frequencies[t][o] = void 0));
   }
   function Oe(e, t, n) {
     e.tokenOccurrences[t][n]--;
@@ -1176,7 +1176,7 @@
     for (const [s, i] of Object.entries(n)) {
       const n = `${o}${o ? '.' : ''}${s}`;
       if ('object' != typeof i || Array.isArray(i))
-        if (C(i)) r.searchableProperties.push(n), (r.searchablePropertiesWithTypes[n] = i), (r.vectorIndexes[n] = { type: 'Vector', node: new be(B(i)), isArray: !1 });
+        if (z(i)) (r.searchableProperties.push(n), (r.searchablePropertiesWithTypes[n] = i), (r.vectorIndexes[n] = { type: 'Vector', node: new be(B(i)), isArray: !1 }));
         else {
           const e = /\[/.test(i);
           switch (i) {
@@ -1190,7 +1190,7 @@
               break;
             case 'string':
             case 'string[]':
-              (r.indexes[n] = { type: 'Radix', node: new he(), isArray: e }), (r.avgFieldLength[n] = 0), (r.frequencies[n] = {}), (r.tokenOccurrences[n] = {}), (r.fieldLengths[n] = {});
+              ((r.indexes[n] = { type: 'Radix', node: new he(), isArray: e }), (r.avgFieldLength[n] = 0), (r.frequencies[n] = {}), (r.tokenOccurrences[n] = {}), (r.fieldLengths[n] = {}));
               break;
             case 'enum':
             case 'enum[]':
@@ -1200,16 +1200,16 @@
               r.indexes[n] = { type: 'BKD', node: new ge(), isArray: e };
               break;
             default:
-              throw x('INVALID_SCHEMA_TYPE', Array.isArray(i) ? 'array' : i, n);
+              throw D('INVALID_SCHEMA_TYPE', Array.isArray(i) ? 'array' : i, n);
           }
-          r.searchableProperties.push(n), (r.searchablePropertiesWithTypes[n] = i);
+          (r.searchableProperties.push(n), (r.searchablePropertiesWithTypes[n] = i));
         }
       else Te(e, t, i, r, n);
     }
     return r;
   }
   function Ne(e, t, n, r, o, s, i, a, c, l, u) {
-    if (C(i))
+    if (z(i))
       return (function (e, t, n, r, o) {
         e.vectorIndexes[t].node.add(o, n);
       })(t, n, s, 0, o);
@@ -1228,7 +1228,7 @@
           case 'Radix': {
             const a = s.tokenize(c, o, n, !1);
             e.insertDocumentScoreParameters(t, n, r, a, i);
-            for (const o of a) e.insertTokenScoreParameters(t, n, r, a, o), u.insert(o, r);
+            for (const o of a) (e.insertTokenScoreParameters(t, n, r, a, o), u.insert(o, r));
             break;
           }
           case 'Flat':
@@ -1239,46 +1239,46 @@
         }
       };
     })(e, t, n, o, a, c, l, u);
-    if (!z(i)) return f(s);
+    if (!C(i)) return f(s);
     const d = s,
       h = d.length;
     for (let e = 0; e < h; e++) f(d[e]);
   }
   function Ae(e, t, n, r, o, s, i, a, c, l) {
-    if (C(i)) return t.vectorIndexes[n].node.remove(o), !0;
+    if (z(i)) return (t.vectorIndexes[n].node.remove(o), !0);
     const { type: u, node: f } = t.indexes[n];
     switch (u) {
       case 'AVL':
-        return f.removeDocument(s, o), !0;
+        return (f.removeDocument(s, o), !0);
       case 'Bool':
-        return f[s ? 'true' : 'false'].delete(o), !0;
+        return (f[s ? 'true' : 'false'].delete(o), !0);
       case 'Radix': {
         const i = c.tokenize(s, a, n);
         e.removeDocumentScoreParameters(t, n, r, l);
-        for (const r of i) e.removeTokenScoreParameters(t, n, r), f.removeDocumentByWord(r, o);
+        for (const r of i) (e.removeTokenScoreParameters(t, n, r), f.removeDocumentByWord(r, o));
         return !0;
       }
       case 'Flat':
-        return f.removeDocument(o, s), !0;
+        return (f.removeDocument(o, s), !0);
       case 'BKD':
-        return f.removeDocByID(s, o), !1;
+        return (f.removeDocByID(s, o), !1);
     }
   }
-  function _e(e, t, n, r, o, s, i, a, c, l) {
-    if (!z(i)) return Ae(e, t, n, r, o, s, i, a, c, l);
+  function xe(e, t, n, r, o, s, i, a, c, l) {
+    if (!C(i)) return Ae(e, t, n, r, o, s, i, a, c, l);
     const u = U(i),
       f = s,
       d = f.length;
     for (let s = 0; s < d; s++) Ae(e, t, n, r, o, f[s], u, a, c, l);
     return !0;
   }
-  function De(e, t, n, r, o, s, i, a, c, l) {
+  function Ee(e, t, n, r, o, s, i, a, c, l) {
     const u = Array.from(r),
       f = e.avgFieldLength[t],
       d = e.fieldLengths[t],
       h = e.tokenOccurrences[t],
       p = e.frequencies[t],
-      g = 'number' == typeof h[n] ? h[n] ?? 0 : 0,
+      g = 'number' == typeof h[n] ? (h[n] ?? 0) : 0,
       m = u.length;
     for (let e = 0; e < m; e++) {
       const r = u[e];
@@ -1290,7 +1290,7 @@
       i.has(r) ? i.set(r, i.get(r) + m * a) : i.set(r, m * a);
     }
   }
-  function Ee(e, t, n, r, o, s, i, a, c, l, u, f) {
+  function _e(e, t, n, r, o, s, i, a, c, l, u, f) {
     const d = r.length;
     for (let h = 0; h < d; h++) {
       const d = r[h],
@@ -1299,11 +1299,11 @@
         m = g.length;
       for (let t = 0; t < m; t++) {
         const r = g[t];
-        De(e, n, r, p[r], l, c, i, a, u, f);
+        Ee(e, n, r, p[r], l, c, i, a, u, f);
       }
     }
   }
-  function xe(e, t, n, r, o, s, i, a, c, l, u, f = 0) {
+  function De(e, t, n, r, o, s, i, a, c, l, u, f = 0) {
     const d = n.tokenize(t, r),
       h = d.length || 1,
       p = new Map(),
@@ -1312,10 +1312,10 @@
       if (!(n in e.indexes)) continue;
       const r = e.indexes[n],
         { type: o } = r;
-      if ('Radix' !== o) throw x('WRONG_SEARCH_PROPERTY_TYPE', n);
+      if ('Radix' !== o) throw D('WRONG_SEARCH_PROPERTY_TYPE', n);
       const f = a[n] ?? 1;
-      if (f <= 0) throw x('INVALID_BOOST_VALUE', f);
-      0 !== d.length || t || d.push(''), Ee(e, r.node, n, d, s, i, g, f, c, l, u, p);
+      if (f <= 0) throw D('INVALID_BOOST_VALUE', f);
+      (0 !== d.length || t || d.push(''), _e(e, r.node, n, d, s, i, g, f, c, l, u, p));
     }
     const m = Array.from(g.entries())
       .map(([e, t]) => [e, t])
@@ -1339,12 +1339,12 @@
       s = o.reduce((e, t) => ({ [t]: new Set(), ...e }), {});
     for (const i of o) {
       const o = n[i];
-      if (void 0 === e.indexes[i]) throw x('UNKNOWN_FILTER_PROPERTY', i);
+      if (void 0 === e.indexes[i]) throw D('UNKNOWN_FILTER_PROPERTY', i);
       const { node: a, type: c, isArray: l } = e.indexes[i];
       if ('Bool' === c) {
         const e = a,
           t = o ? e.true : e.false;
-        s[i] = _(s[i], t);
+        s[i] = x(s[i], t);
         continue;
       }
       if ('BKD' === c) {
@@ -1358,11 +1358,11 @@
           const { value: t, coordinates: n, unit: r = 'm', inside: c = !0, highPrecision: l = !1 } = o[e],
             u = I(t, r),
             f = a.searchByRadius(n, u, c, void 0, l);
-          s[i] = Ce(s[i], f);
+          s[i] = ze(s[i], f);
         } else {
           const { coordinates: t, inside: n = !0, highPrecision: r = !1 } = o[e],
             c = a.searchByPolygon(t, n, void 0, r);
-          s[i] = Ce(s[i], c);
+          s[i] = ze(s[i], c);
         }
         continue;
       }
@@ -1371,13 +1371,13 @@
           const n = t.tokenize(e, r, i);
           for (const e of n) {
             const t = a.find({ term: e, exact: !0 });
-            s[i] = ze(s[i], t);
+            s[i] = Ce(s[i], t);
           }
         }
         continue;
       }
       const u = Object.keys(o);
-      if (u.length > 1) throw x('INVALID_FILTER_OPERATION', u.length);
+      if (u.length > 1) throw D('INVALID_FILTER_OPERATION', u.length);
       if ('Flat' !== c) {
         if ('AVL' === c) {
           const e = u[0],
@@ -1405,13 +1405,13 @@
               break;
             }
             default:
-              throw x('INVALID_FILTER_OPERATION', e);
+              throw D('INVALID_FILTER_OPERATION', e);
           }
-          s[i] = _(s[i], n);
+          s[i] = x(s[i], n);
         }
       } else {
         const e = new Set(l ? a.filterArr(o) : a.filter(o));
-        s[i] = _(s[i], e);
+        s[i] = x(s[i], e);
       }
     }
     return (function (...e) {
@@ -1489,7 +1489,7 @@
     }
     return { indexes: u, vectorIndexes: l, searchableProperties: r, searchablePropertiesWithTypes: o, frequencies: s, tokenOccurrences: i, avgFieldLength: a, fieldLengths: c };
   }
-  function Ce(e, t) {
+  function ze(e, t) {
     e || (e = new Set());
     const n = t.length;
     for (let r = 0; r < n; r++) {
@@ -1499,7 +1499,7 @@
     }
     return e;
   }
-  function ze(e, t) {
+  function Ce(e, t) {
     e || (e = new Set());
     const n = Object.keys(t),
       r = n.length;
@@ -1516,12 +1516,12 @@
       const n = `${o}${o ? '.' : ''}${i}`;
       if (!r.includes(n))
         if ('object' != typeof a || Array.isArray(a)) {
-          if (!C(a))
+          if (!z(a))
             switch (a) {
               case 'boolean':
               case 'number':
               case 'string':
-                s.sortableProperties.push(n), (s.sortablePropertiesWithTypes[n] = a), (s.sorts[n] = { docs: new Map(), orderedDocsToRemove: new Map(), orderedDocs: [], type: a });
+                (s.sortableProperties.push(n), (s.sortablePropertiesWithTypes[n] = a), (s.sorts[n] = { docs: new Map(), orderedDocsToRemove: new Map(), orderedDocs: [], type: a }));
                 break;
               case 'geopoint':
               case 'enum':
@@ -1531,11 +1531,11 @@
               case 'string[]':
                 continue;
               default:
-                throw x('INVALID_SORT_SCHEMA_TYPE', Array.isArray(a) ? 'array' : a, n);
+                throw D('INVALID_SORT_SCHEMA_TYPE', Array.isArray(a) ? 'array' : a, n);
             }
         } else {
           const o = Ue(e, t, a, r, n);
-          f(s.sortableProperties, o.sortableProperties), (s.sorts = { ...s.sorts, ...o.sorts }), (s.sortablePropertiesWithTypes = { ...s.sortablePropertiesWithTypes, ...o.sortablePropertiesWithTypes });
+          (f(s.sortableProperties, o.sortableProperties), (s.sorts = { ...s.sorts, ...o.sorts }), (s.sortablePropertiesWithTypes = { ...s.sortablePropertiesWithTypes, ...o.sortablePropertiesWithTypes }));
         }
     }
     return s;
@@ -1546,9 +1546,9 @@
   function je(e, t, n, r) {
     if (!e.enabled) return;
     e.isSorted = !1;
-    const o = V(e.sharedInternalDocumentStore, n),
+    const o = $(e.sharedInternalDocumentStore, n),
       s = e.sorts[t];
-    s.orderedDocsToRemove.has(o) && Je(e, t), s.docs.set(o, s.orderedDocs.length), s.orderedDocs.push([o, r]);
+    (s.orderedDocsToRemove.has(o) && Je(e, t), s.docs.set(o, s.orderedDocs.length), s.orderedDocs.push([o, r]));
   }
   function We(e) {
     if (e.isSorted || !e.enabled) return;
@@ -1556,7 +1556,7 @@
     for (const n of t) Ge(e, n);
     e.isSorted = !0;
   }
-  function Ve(e, t, r) {
+  function $e(e, t, r) {
     return t[1].localeCompare(
       r[1],
       (function (e) {
@@ -1564,10 +1564,10 @@
       })(e)
     );
   }
-  function Fe(e, t) {
+  function Ve(e, t) {
     return e[1] - t[1];
   }
-  function $e(e, t) {
+  function Fe(e, t) {
     return t[1] ? -1 : 1;
   }
   function Ge(e, t) {
@@ -1575,13 +1575,13 @@
     let r;
     switch (n.type) {
       case 'string':
-        r = Ve.bind(null, e.language);
+        r = $e.bind(null, e.language);
         break;
       case 'number':
-        r = Fe.bind(null);
+        r = Ve.bind(null);
         break;
       case 'boolean':
-        r = $e.bind(null);
+        r = Fe.bind(null);
     }
     n.orderedDocs.sort(r);
     const o = n.orderedDocs.length;
@@ -1597,21 +1597,21 @@
   function Ye(e, t, n) {
     if (!e.enabled) return;
     const r = e.sorts[t],
-      o = V(e.sharedInternalDocumentStore, n);
+      o = $(e.sharedInternalDocumentStore, n);
     r.docs.get(o) && (r.docs.delete(o), r.orderedDocsToRemove.set(o, !0));
   }
   function He(e, t, n) {
-    if (!e.enabled) throw x('SORT_DISABLED');
+    if (!e.enabled) throw D('SORT_DISABLED');
     const r = n.property,
       o = 'DESC' === n.order,
       s = e.sorts[r];
-    if (!s) throw x('UNABLE_TO_SORT_ON_UNKNOWN_FIELD', r, e.sortableProperties.join(', '));
+    if (!s) throw D('UNABLE_TO_SORT_ON_UNKNOWN_FIELD', r, e.sortableProperties.join(', '));
     return (
       Je(e, r),
       We(e),
       t.sort((t, n) => {
-        const r = s.docs.get(V(e.sharedInternalDocumentStore, t[0])),
-          i = s.docs.get(V(e.sharedInternalDocumentStore, n[0])),
+        const r = s.docs.get($(e.sharedInternalDocumentStore, t[0])),
+          i = s.docs.get($(e.sharedInternalDocumentStore, n[0])),
           a = void 0 !== r,
           c = void 0 !== i;
         return a || c ? (a ? (c ? (o ? i - r : r - i) : -1) : 1) : 0;
@@ -1630,20 +1630,20 @@
     if (!n.enabled) return { enabled: !1 };
     const r = Object.keys(n.sorts).reduce((e, t) => {
       const { docs: r, orderedDocs: o, type: s } = n.sorts[t];
-      return (e[t] = { docs: new Map(Object.entries(r).map(([e, t]) => [+e, t])), orderedDocsToRemove: new Map(), orderedDocs: o, type: s }), e;
+      return ((e[t] = { docs: new Map(Object.entries(r).map(([e, t]) => [+e, t])), orderedDocsToRemove: new Map(), orderedDocs: o, type: s }), e);
     }, {});
     return { sharedInternalDocumentStore: e, language: n.language, sortableProperties: n.sortableProperties, sortablePropertiesWithTypes: n.sortablePropertiesWithTypes, sorts: r, enabled: !0, isSorted: n.isSorted };
   }
   function Ze(e) {
     if (!e.enabled) return { enabled: !1 };
-    !(function (e) {
+    (!(function (e) {
       const t = Object.keys(e.sorts);
       for (const n of t) Je(e, n);
     })(e),
-      We(e);
+      We(e));
     const t = Object.keys(e.sorts).reduce((t, n) => {
       const { docs: r, orderedDocs: o, type: s } = e.sorts[n];
-      return (t[n] = { docs: Object.fromEntries(r.entries()), orderedDocs: o, type: s }), t;
+      return ((t[n] = { docs: Object.fromEntries(r.entries()), orderedDocs: o, type: s }), t);
     }, {});
     return { language: e.language, sortableProperties: e.sortableProperties, sortablePropertiesWithTypes: e.sortablePropertiesWithTypes, sorts: t, enabled: e.enabled, isSorted: e.isSorted };
   }
@@ -1663,53 +1663,53 @@
     const a = e.substring(0, 1);
     if (('y' == a && (e = a.toUpperCase() + e.substring(1)), (r = /^(.+?)(ss|i)es$/), (o = /^(.+?)([^s])s$/), r.test(e) ? (e = e.replace(r, '$1$2')) : o.test(e) && (e = e.replace(o, '$1$2')), (r = /^(.+?)eed$/), (o = /^(.+?)(ed|ing)$/), r.test(e))) {
       const t = r.exec(e);
-      (r = new RegExp(st)), r.test(t[1]) && ((r = /.$/), (e = e.replace(r, '')));
+      ((r = new RegExp(st)), r.test(t[1]) && ((r = /.$/), (e = e.replace(r, ''))));
     } else if (o.test(e)) {
-      (t = o.exec(e)[1]), (o = new RegExp(ct)), o.test(t) && ((e = t), (o = /(at|bl|iz)$/), (s = new RegExp('([^aeiouylsz])\\1$')), (i = new RegExp('^' + rt + nt + '[^aeiouwxy]$')), o.test(e) ? (e += 'e') : s.test(e) ? ((r = /.$/), (e = e.replace(r, ''))) : i.test(e) && (e += 'e'));
+      ((t = o.exec(e)[1]), (o = new RegExp(ct)), o.test(t) && ((e = t), (o = /(at|bl|iz)$/), (s = new RegExp('([^aeiouylsz])\\1$')), (i = new RegExp('^' + rt + nt + '[^aeiouwxy]$')), o.test(e) ? (e += 'e') : s.test(e) ? ((r = /.$/), (e = e.replace(r, ''))) : i.test(e) && (e += 'e')));
     }
     if (((r = /^(.+?)y$/), r.test(e))) {
       const n = r.exec(e);
-      (t = n?.[1]), (r = new RegExp(ct)), t && r.test(t) && (e = t + 'i');
+      ((t = n?.[1]), (r = new RegExp(ct)), t && r.test(t) && (e = t + 'i'));
     }
     if (((r = /^(.+?)(ational|tional|enci|anci|izer|bli|alli|entli|eli|ousli|ization|ation|ator|alism|iveness|fulness|ousness|aliti|iviti|biliti|logi)$/), r.test(e))) {
       const o = r.exec(e);
-      (t = o?.[1]), (n = o?.[2]), (r = new RegExp(st)), t && r.test(t) && (e = t + et[n]);
+      ((t = o?.[1]), (n = o?.[2]), (r = new RegExp(st)), t && r.test(t) && (e = t + et[n]));
     }
     if (((r = /^(.+?)(icate|ative|alize|iciti|ical|ful|ness)$/), r.test(e))) {
       const o = r.exec(e);
-      (t = o?.[1]), (n = o?.[2]), (r = new RegExp(st)), t && r.test(t) && (e = t + tt[n]);
+      ((t = o?.[1]), (n = o?.[2]), (r = new RegExp(st)), t && r.test(t) && (e = t + tt[n]));
     }
     if (((r = /^(.+?)(al|ance|ence|er|ic|able|ible|ant|ement|ment|ent|ou|ism|ate|iti|ous|ive|ize)$/), (o = /^(.+?)(s|t)(ion)$/), r.test(e))) {
       const n = r.exec(e);
-      (t = n?.[1]), (r = new RegExp(at)), t && r.test(t) && (e = t);
+      ((t = n?.[1]), (r = new RegExp(at)), t && r.test(t) && (e = t));
     } else if (o.test(e)) {
       const n = o.exec(e);
-      (t = n?.[1] ?? '' + n?.[2] ?? ''), (o = new RegExp(at)), o.test(t) && (e = t);
+      ((t = n?.[1] ?? '' + n?.[2] ?? ''), (o = new RegExp(at)), o.test(t) && (e = t));
     }
     if (((r = /^(.+?)e$/), r.test(e))) {
       const n = r.exec(e);
-      (t = n?.[1]), (r = new RegExp(at)), (o = new RegExp(it)), (s = new RegExp('^' + rt + nt + '[^aeiouwxy]$')), t && (r.test(t) || (o.test(t) && !s.test(t))) && (e = t);
+      ((t = n?.[1]), (r = new RegExp(at)), (o = new RegExp(it)), (s = new RegExp('^' + rt + nt + '[^aeiouwxy]$')), t && (r.test(t) || (o.test(t) && !s.test(t))) && (e = t));
     }
-    return (r = /ll$/), (o = new RegExp(at)), r.test(e) && o.test(e) && ((r = /.$/), (e = e.replace(r, ''))), 'y' == a && (e = a.toLowerCase() + e.substring(1)), e;
+    return ((r = /ll$/), (o = new RegExp(at)), r.test(e) && o.test(e) && ((r = /.$/), (e = e.replace(r, ''))), 'y' == a && (e = a.toLowerCase() + e.substring(1)), e);
   }
   function ut(e, t, n = !0) {
     const r = `${this.language}:${e}:${t}`;
     return n && this.normalizationCache.has(r)
       ? this.normalizationCache.get(r)
       : this.stopWords?.includes(t)
-      ? (n && this.normalizationCache.set(r, ''), '')
-      : (this.stemmer && !this.stemmerSkipProperties.has(e) && (t = this.stemmer(t)),
-        (t = (function (e) {
-          const t = [];
-          for (let r = 0; r < e.length; r++) t[r] = (n = e.charCodeAt(r)) < 192 || n > 383 ? n : Qe[n - 192] || n;
-          var n;
-          return String.fromCharCode(...t);
-        })(t)),
-        n && this.normalizationCache.set(r, t),
-        t);
+        ? (n && this.normalizationCache.set(r, ''), '')
+        : (this.stemmer && !this.stemmerSkipProperties.has(e) && (t = this.stemmer(t)),
+          (t = (function (e) {
+            const t = [];
+            for (let r = 0; r < e.length; r++) t[r] = (n = e.charCodeAt(r)) < 192 || n > 383 ? n : Qe[n - 192] || n;
+            var n;
+            return String.fromCharCode(...t);
+          })(t)),
+          n && this.normalizationCache.set(r, t),
+          t);
   }
   function ft(e, t, n, o = !0) {
-    if (t && t !== this.language) throw x('LANGUAGE_NOT_SUPPORTED', t);
+    if (t && t !== this.language) throw D('LANGUAGE_NOT_SUPPORTED', t);
     if ('string' != typeof e) return [e];
     const s = this.normalizeToken.bind(this, n ?? '');
     let i;
@@ -1723,44 +1723,44 @@
         .filter(Boolean);
     }
     const a = (function (e) {
-      for (; '' === e[e.length - 1]; ) e.pop();
-      for (; '' === e[0]; ) e.shift();
+      for (; '' === e[e.length - 1];) e.pop();
+      for (; '' === e[0];) e.shift();
       return e;
     })(i);
     return this.allowDuplicates ? a : Array.from(new Set(a));
   }
   function dt(e = {}) {
     if (e.language) {
-      if (!o.includes(e.language)) throw x('LANGUAGE_NOT_SUPPORTED', e.language);
+      if (!o.includes(e.language)) throw D('LANGUAGE_NOT_SUPPORTED', e.language);
     } else e.language = 'english';
     let t, n;
     if (e.stemming || (e.stemmer && !('stemming' in e)))
       if (e.stemmer) {
-        if ('function' != typeof e.stemmer) throw x('INVALID_STEMMER_FUNCTION_TYPE');
+        if ('function' != typeof e.stemmer) throw D('INVALID_STEMMER_FUNCTION_TYPE');
         t = e.stemmer;
       } else {
-        if ('english' !== e.language) throw x('MISSING_STEMMER', e.language);
+        if ('english' !== e.language) throw D('MISSING_STEMMER', e.language);
         t = lt;
       }
     if (!1 !== e.stopWords) {
       if (((n = []), Array.isArray(e.stopWords))) n = e.stopWords;
       else if ('function' == typeof e.stopWords) n = e.stopWords(n);
-      else if (e.stopWords) throw x('CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY');
-      if (!Array.isArray(n)) throw x('CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY');
-      for (const e of n) if ('string' != typeof e) throw x('CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY');
+      else if (e.stopWords) throw D('CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY');
+      if (!Array.isArray(n)) throw D('CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY');
+      for (const e of n) if ('string' != typeof e) throw D('CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY');
     }
     const r = { tokenize: ft, language: e.language, stemmer: t, stemmerSkipProperties: new Set(e.stemmerSkipProperties ? [e.stemmerSkipProperties].flat() : []), tokenizeSkipProperties: new Set(e.tokenizeSkipProperties ? [e.tokenizeSkipProperties].flat() : []), stopWords: n, allowDuplicates: Boolean(e.allowDuplicates), normalizeToken: ut, normalizationCache: new Map() };
-    return (r.tokenize = ft.bind(r)), (r.normalizeToken = ut), r;
+    return ((r.tokenize = ft.bind(r)), (r.normalizeToken = ut), r);
   }
   function ht(e) {
-    const t = { formatElapsedTime: P, getDocumentIndexId: k, getDocumentProperties: S, validateSchema: R };
+    const t = { formatElapsedTime: P, getDocumentIndexId: k, getDocumentProperties: w, validateSchema: R };
     for (const n of ne) {
       const r = n;
       if (e[r]) {
-        if ('function' != typeof e[r]) throw x('COMPONENT_MUST_BE_FUNCTION', r);
+        if ('function' != typeof e[r]) throw D('COMPONENT_MUST_BE_FUNCTION', r);
       } else e[r] = t[r];
     }
-    for (const t of Object.keys(e)) if (!te.includes(t) && !ne.includes(t)) throw x('UNSUPPORTED_COMPONENT', t);
+    for (const t of Object.keys(e)) if (!te.includes(t) && !ne.includes(t)) throw D('UNSUPPORTED_COMPONENT', t);
   }
   function pt({ schema: e, sort: t, language: n, components: r, id: o, plugins: s }) {
     r || (r = {});
@@ -1769,7 +1769,7 @@
       if ('function' != typeof t.getComponents) continue;
       const n = t.getComponents(e),
         o = Object.keys(n);
-      for (const e of o) if (r[e]) throw x('PLUGIN_COMPONENT_CONFLICT', e, t.name);
+      for (const e of o) if (r[e]) throw D('PLUGIN_COMPONENT_CONFLICT', e, t.name);
       r = { ...r, ...n };
     }
     o || (o = g());
@@ -1782,9 +1782,9 @@
         i = i;
       } else i = dt(i);
     else i = dt({ language: n ?? 'english' });
-    if (r.tokenizer && n) throw x('NO_LANGUAGE_WITH_CUSTOM_TOKENIZER');
+    if (r.tokenizer && n) throw D('NO_LANGUAGE_WITH_CUSTOM_TOKENIZER');
     const u = { idToInternalId: new Map(), internalIdToId: [], save: j, load: W };
-    (a ||= { create: Te, insert: Ne, remove: _e, insertDocumentScoreParameters: we, insertTokenScoreParameters: ve, removeDocumentScoreParameters: Ie, removeTokenScoreParameters: Oe, calculateResultScores: De, search: xe, searchByWhereClause: Pe, getSearchableProperties: ke, getSearchablePropertiesWithTypes: Re, load: Me, save: Le }), (l ||= { create: Be, insert: je, remove: Ye, save: Ze, load: Xe, sortBy: He, getSortableProperties: Ke, getSortablePropertiesWithTypes: qe }), (c ||= { create: $, get: G, getMultiple: J, getAll: Y, store: H, remove: K, count: q, load: X, save: Z }), ht(r);
+    ((a ||= { create: Te, insert: Ne, remove: xe, insertDocumentScoreParameters: Se, insertTokenScoreParameters: ve, removeDocumentScoreParameters: Ie, removeTokenScoreParameters: Oe, calculateResultScores: Ee, search: De, searchByWhereClause: Pe, getSearchableProperties: ke, getSearchablePropertiesWithTypes: Re, load: Me, save: Le }), (l ||= { create: Be, insert: je, remove: Ye, save: Ze, load: Xe, sortBy: He, getSortableProperties: Ke, getSortablePropertiesWithTypes: qe }), (c ||= { create: F, get: G, getMultiple: J, getAll: Y, store: H, remove: K, count: q, load: X, save: Z }), ht(r));
     const { getDocumentProperties: f, getDocumentIndexId: d, validateSchema: h, formatElapsedTime: p } = r,
       m = { data: {}, caches: {}, schema: e, tokenizer: i, index: a, sorter: l, documentsStore: c, internalDocumentIDStore: u, getDocumentProperties: f, getDocumentIndexId: d, validateSchema: h, beforeInsert: [], afterInsert: [], beforeRemove: [], afterRemove: [], beforeUpdate: [], afterUpdate: [], beforeSearch: [], afterSearch: [], beforeInsertMultiple: [], afterInsertMultiple: [], beforeRemoveMultiple: [], afterRemoveMultiple: [], afterUpdateMultiple: [], beforeUpdateMultiple: [], afterCreate: [], formatElapsedTime: p, id: o, plugins: s, version: '{{VERSION}}' };
     m.data = { index: m.index.create(m, u, e), docs: m.documentsStore.create(m, u), sorting: m.sorter.create(m, u, e, t) };
@@ -1810,23 +1810,23 @@
           console.warn(`[WARNING] [${t.code}] ${e}`);
         });
   function yt(e) {
-    'number' != typeof e[gt] &&
+    ('number' != typeof e[gt] &&
       (queueMicrotask(() => {
         e[gt] = void 0;
       }),
       (e[gt] = 0)),
-      e[gt] > 1e3 ? (mt("Orama's insert operation is synchronous. Please avoid inserting a large number of document in a single operation in order not to block the main thread or, in alternative, please use insertMultiple.", { code: 'ORAMA0001' }), (e[gt] = -1)) : e[gt] >= 0 && e[gt]++;
+      e[gt] > 1e3 ? (mt("Orama's insert operation is synchronous. Please avoid inserting a large number of document in a single operation in order not to block the main thread or, in alternative, please use insertMultiple.", { code: 'ORAMA0001' }), (e[gt] = -1)) : e[gt] >= 0 && e[gt]++);
   }
   function bt(e, t, n, r, o) {
     const s = e.validateSchema(t, e.schema);
-    if (s) throw x('SCHEMA_VALIDATION_FAILURE', s);
+    if (s) throw D('SCHEMA_VALIDATION_FAILURE', s);
     return T(e.beforeInsert) || T(e.afterInsert) || T(e.index.beforeInsert) || T(e.index.insert) || T(e.index.afterInsert)
       ? (async function (e, t, n, r, o) {
           const { index: s, docs: i } = e.data,
             a = e.getDocumentIndexId(t);
-          if ('string' != typeof a) throw x('DOCUMENT_ID_MUST_BE_STRING', typeof a);
-          const c = V(e.internalDocumentIDStore, a);
-          if (!e.documentsStore.store(i, a, c, t)) throw x('DOCUMENT_ALREADY_EXISTS', a);
+          if ('string' != typeof a) throw D('DOCUMENT_ID_MUST_BE_STRING', typeof a);
+          const c = $(e.internalDocumentIDStore, a);
+          if (!e.documentsStore.store(i, a, c, t)) throw D('DOCUMENT_ALREADY_EXISTS', a);
           const l = e.documentsStore.count(i);
           r || (await re(e.beforeInsert, e, a, t));
           const u = e.index.getSearchableProperties(s),
@@ -1836,14 +1836,14 @@
             if (void 0 === t) continue;
             vt(typeof t, f[e], e, t);
           }
-          await (async function (e, t, n, r, o, s, i, a) {
+          (await (async function (e, t, n, r, o, s, i, a) {
             for (const i of n) {
               const n = r[i];
               if (void 0 === n) continue;
               const c = e.index.getSearchablePropertiesWithTypes(e.data.index)[i];
               await e.index.beforeInsert?.(e.data.index, i, t, n, c, s, e.tokenizer, o);
               const l = e.internalDocumentIDStore.idToInternalId.get(t);
-              await e.index.insert(e.index, e.data.index, i, t, l, n, c, s, e.tokenizer, o, a), await e.index.afterInsert?.(e.data.index, i, t, n, c, s, e.tokenizer, o);
+              (await e.index.insert(e.index, e.data.index, i, t, l, n, c, s, e.tokenizer, o, a), await e.index.afterInsert?.(e.data.index, i, t, n, c, s, e.tokenizer, o));
             }
             const c = e.sorter.getSortableProperties(e.data.sorting),
               l = e.getDocumentProperties(i, c);
@@ -1854,15 +1854,15 @@
               e.sorter.insert(e.data.sorting, n, t, r, o, s);
             }
           })(e, a, u, d, l, n, t, o),
-            r || (await re(e.afterInsert, e, a, t));
-          return yt(e), a;
+            r || (await re(e.afterInsert, e, a, t)));
+          return (yt(e), a);
         })(e, t, n, r, o)
       : (function (e, t, n, r, o) {
           const { index: s, docs: i } = e.data,
             a = e.getDocumentIndexId(t);
-          if ('string' != typeof a) throw x('DOCUMENT_ID_MUST_BE_STRING', typeof a);
-          const c = V(e.internalDocumentIDStore, a);
-          if (!e.documentsStore.store(i, a, c, t)) throw x('DOCUMENT_ALREADY_EXISTS', a);
+          if ('string' != typeof a) throw D('DOCUMENT_ID_MUST_BE_STRING', typeof a);
+          const c = $(e.internalDocumentIDStore, a);
+          if (!e.documentsStore.store(i, a, c, t)) throw D('DOCUMENT_ALREADY_EXISTS', a);
           const l = e.documentsStore.count(i);
           r || re(e.beforeInsert, e, a, t);
           const u = e.index.getSearchableProperties(s),
@@ -1872,13 +1872,13 @@
             if (void 0 === t) continue;
             vt(typeof t, f[e], e, t);
           }
-          (function (e, t, n, r, o, s, i, a) {
+          ((function (e, t, n, r, o, s, i, a) {
             for (const i of n) {
               const n = r[i];
               if (void 0 === n) continue;
               const c = e.index.getSearchablePropertiesWithTypes(e.data.index)[i],
-                l = V(e.internalDocumentIDStore, t);
-              e.index.beforeInsert?.(e.data.index, i, t, n, c, s, e.tokenizer, o), e.index.insert(e.index, e.data.index, i, t, l, n, c, s, e.tokenizer, o, a), e.index.afterInsert?.(e.data.index, i, t, n, c, s, e.tokenizer, o);
+                l = $(e.internalDocumentIDStore, t);
+              (e.index.beforeInsert?.(e.data.index, i, t, n, c, s, e.tokenizer, o), e.index.insert(e.index, e.data.index, i, t, l, n, c, s, e.tokenizer, o, a), e.index.afterInsert?.(e.data.index, i, t, n, c, s, e.tokenizer, o));
             }
             const c = e.sorter.getSortableProperties(e.data.sorting),
               l = e.getDocumentProperties(i, c);
@@ -1889,16 +1889,19 @@
               e.sorter.insert(e.data.sorting, n, t, r, o, s);
             }
           })(e, a, u, d, l, n, t, o),
-            r || re(e.afterInsert, e, a, t);
-          return yt(e), a;
+            r || re(e.afterInsert, e, a, t));
+          return (yt(e), a);
         })(e, t, n, r, o);
   }
-  const St = new Set(['enum', 'enum[]']),
-    wt = new Set(['string', 'number']);
+  const wt = new Set(['enum', 'enum[]']),
+    St = new Set(['string', 'number']);
   function vt(e, t, n, r) {
-    if (('geopoint' !== t || 'object' != typeof r || 'number' != typeof r.lon || 'number' != typeof r.lat) && !((C(t) && Array.isArray(r)) || (z(t) && Array.isArray(r)) || (St.has(t) && wt.has(e)) || e === t)) throw x('INVALID_DOCUMENT_PROPERTY', n, t, e);
+    if (('geopoint' !== t || 'object' != typeof r || 'number' != typeof r.lon || 'number' != typeof r.lat) && !((z(t) && Array.isArray(r)) || (C(t) && Array.isArray(r)) || (wt.has(t) && St.has(e)) || e === t)) throw D('INVALID_DOCUMENT_PROPERTY', n, t, e);
   }
-  async function It(e, t, n = 1e3, r, o, s = 0) {
+  function It(e, t, n, r, o, s) {
+    return T(e.afterInsertMultiple) || T(e.beforeInsertMultiple) || T(e.index.beforeInsert) || T(e.index.insert) || T(e.index.afterInsert) ? Ot(e, t, n, r, o, s) : Tt(e, t, n, r, o, s);
+  }
+  async function Ot(e, t, n = 1e3, r, o, s = 0) {
     const i = [],
       a = async (s) => {
         const a = Math.min(s + n, t.length),
@@ -1913,12 +1916,12 @@
     return (
       await (async () => {
         let e = 0;
-        for (; e < t.length; ) {
+        for (; e < t.length;) {
           const t = Date.now();
           if (((e = await a(e)), s > 0)) {
             const e = Date.now() - t,
               n = s - e;
-            n > 0 && D(n);
+            n > 0 && E(n);
           }
         }
       })(),
@@ -1926,7 +1929,7 @@
       i
     );
   }
-  function Ot(e, t, n = 1e3, r, o, s = 0) {
+  function Tt(e, t, n = 1e3, r, o, s = 0) {
     const i = [];
     let a = 0;
     function c() {
@@ -1937,7 +1940,7 @@
           a = bt(e, t, r, o, n);
         i.push(a);
       }
-      return a++, !0;
+      return (a++, !0);
     }
     return (
       (function () {
@@ -1948,7 +1951,7 @@
             const t = Date.now() - e;
             if (t >= s) {
               const e = s - (t % s);
-              e > 0 && D(e);
+              e > 0 && E(e);
             }
           }
         }
@@ -1957,17 +1960,17 @@
       i
     );
   }
-  const Tt = 'fulltext';
-  function Nt(e, t) {
+  const Nt = 'fulltext';
+  function At(e, t) {
     return e[1] - t[1];
   }
-  function At(e, t) {
+  function xt(e, t) {
     return t[1] - e[1];
   }
-  function _t(e = 'desc') {
-    return 'asc' === e.toLowerCase() ? Nt : At;
+  function Et(e = 'desc') {
+    return 'asc' === e.toLowerCase() ? At : xt;
   }
-  function Dt(e, t, n) {
+  function _t(e, t, n) {
     const r = {},
       o = t.map(([e]) => e),
       s = e.documentsStore.getMultiple(e.data.docs, o),
@@ -1991,33 +1994,33 @@
     for (let e = 0; e < c; e++) {
       const t = s[e];
       for (const e of i) {
-        const o = e.includes('.') ? w(t, e) : t[e],
+        const o = e.includes('.') ? S(t, e) : t[e],
           s = a[e],
           i = r[e].values;
         switch (s) {
           case 'number':
-            Et(n[e].ranges, i)(o);
+            Dt(n[e].ranges, i)(o);
             break;
           case 'number[]': {
             const t = new Set(),
-              r = Et(n[e].ranges, i, t);
+              r = Dt(n[e].ranges, i, t);
             for (const e of o) r(e);
             break;
           }
           case 'boolean':
           case 'enum':
           case 'string':
-            xt(i, s)(o);
+            Pt(i, s)(o);
             break;
           case 'boolean[]':
           case 'enum[]':
           case 'string[]': {
-            const e = xt(i, 'boolean[]' === s ? 'boolean' : 'string', new Set());
+            const e = Pt(i, 'boolean[]' === s ? 'boolean' : 'string', new Set());
             for (const t of o) e(t);
             break;
           }
           default:
-            throw x('FACET_NOT_SUPPORTED', s);
+            throw D('FACET_NOT_SUPPORTED', s);
         }
       }
     }
@@ -2025,7 +2028,7 @@
       const t = r[e];
       if (((t.count = Object.keys(t.values).length), 'string' === a[e])) {
         const r = n[e],
-          o = _t(r.sort);
+          o = Et(r.sort);
         t.values = Object.fromEntries(
           Object.entries(t.values)
             .sort(o)
@@ -2035,7 +2038,7 @@
     }
     return r;
   }
-  function Et(e, t, n) {
+  function Dt(e, t, n) {
     return (r) => {
       for (const o of e) {
         const e = `${o.from}-${o.to}`;
@@ -2043,25 +2046,25 @@
       }
     };
   }
-  function xt(e, t, n) {
+  function Pt(e, t, n) {
     const r = 'boolean' === t ? 'false' : '';
     return (t) => {
       const o = t?.toString() ?? r;
       n?.has(o) || ((e[o] = (e[o] ?? 0) + 1), n?.add(o));
     };
   }
-  const Pt = { reducer: (e, t, n, r) => ((t[r] = n), t), getInitialValue: (e) => Array.from({ length: e }) },
-    kt = ['string', 'number', 'boolean'];
-  function Rt(e, t, n) {
+  const kt = { reducer: (e, t, n, r) => ((t[r] = n), t), getInitialValue: (e) => Array.from({ length: e }) },
+    Rt = ['string', 'number', 'boolean'];
+  function Mt(e, t, n) {
     const r = n.properties,
       o = r.length,
       s = e.index.getSearchablePropertiesWithTypes(e.data.index);
     for (let e = 0; e < o; e++) {
       const t = r[e];
-      if (void 0 === s[t]) throw x('UNKNOWN_GROUP_BY_PROPERTY', t);
-      if (!kt.includes(s[t])) throw x('INVALID_GROUP_BY_PROPERTY', t, kt.join(', '), s[t]);
+      if (void 0 === s[t]) throw D('UNKNOWN_GROUP_BY_PROPERTY', t);
+      if (!Rt.includes(s[t])) throw D('INVALID_GROUP_BY_PROPERTY', t, Rt.join(', '), s[t]);
     }
-    const i = t.map(([t]) => F(e.internalDocumentIDStore, t)),
+    const i = t.map(([t]) => V(e.internalDocumentIDStore, t)),
       a = e.documentsStore.getMultiple(e.data.docs, i),
       c = a.length,
       l = n.maxResult || Number.MAX_SAFE_INTEGER,
@@ -2072,15 +2075,15 @@
         n = { property: t, perValue: {} },
         o = new Set();
       for (let e = 0; e < c; e++) {
-        const r = w(a[e], t);
+        const r = S(a[e], t);
         if (void 0 === r) continue;
         const s = 'boolean' != typeof r ? r : '' + r,
           i = n.perValue[s] ?? { indexes: [], count: 0 };
         i.count >= l || (i.indexes.push(e), i.count++, (n.perValue[s] = i), o.add(r));
       }
-      u.push(Array.from(o)), (f[t] = n);
+      (u.push(Array.from(o)), (f[t] = n));
     }
-    const d = Mt(u),
+    const d = Lt(u),
       h = d.length,
       p = [];
     for (let e = 0; e < h; e++) {
@@ -2091,15 +2094,15 @@
       for (let e = 0; e < n; e++) {
         const n = t[e],
           i = r[e];
-        s.push(f[i].perValue['boolean' != typeof n ? n : '' + n].indexes), o.values.push(n);
+        (s.push(f[i].perValue['boolean' != typeof n ? n : '' + n].indexes), o.values.push(n));
       }
-      (o.indexes = b(s).sort((e, t) => e - t)), 0 !== o.indexes.length && p.push(o);
+      ((o.indexes = b(s).sort((e, t) => e - t)), 0 !== o.indexes.length && p.push(o));
     }
     const g = p.length,
       m = Array.from({ length: g });
     for (let e = 0; e < g; e++) {
       const r = p[e],
-        o = n.reduce || Pt,
+        o = n.reduce || kt,
         s = r.indexes.map((e) => ({ id: i[e], score: t[e][1], document: a[e] })),
         c = o.reducer.bind(null, r.values),
         l = o.getInitialValue(r.indexes.length),
@@ -2108,28 +2111,28 @@
     }
     return m;
   }
-  function Mt(e, t = 0) {
+  function Lt(e, t = 0) {
     if (t + 1 === e.length) return e[t].map((e) => [e]);
     const n = e[t],
-      r = Mt(e, t + 1),
+      r = Lt(e, t + 1),
       o = [];
     for (const e of n)
       for (const t of r) {
         const n = [e];
-        f(n, t), o.push(n);
+        (f(n, t), o.push(n));
       }
     return o;
   }
-  function Lt(e, t, n) {
+  function zt(e, t, n) {
     const { term: r, properties: o } = t,
       s = e.data.index;
     let i = e.caches.propertiesToSearch;
     if (!i) {
       const t = e.index.getSearchablePropertiesWithTypes(s);
-      (i = e.index.getSearchableProperties(s)), (i = i.filter((e) => t[e].startsWith('string'))), (e.caches.propertiesToSearch = i);
+      ((i = e.index.getSearchableProperties(s)), (i = i.filter((e) => t[e].startsWith('string'))), (e.caches.propertiesToSearch = i));
     }
     if (o && '*' !== o) {
-      for (const e of o) if (!i.includes(e)) throw x('UNKNOWN_INDEX', e, i.join(', '));
+      for (const e of o) if (!i.includes(e)) throw D('UNKNOWN_INDEX', e, i.join(', '));
       i = i.filter((e) => o.includes(e));
     }
     let a, c;
@@ -2146,7 +2149,7 @@
         t.boost || {},
         (function (e) {
           const t = e ?? {};
-          return (t.k = t.k ?? zt.k), (t.b = t.b ?? zt.b), (t.d = t.d ?? zt.d), t;
+          return ((t.k = t.k ?? Ut.k), (t.b = t.b ?? Ut.b), (t.d = t.d ?? Ut.d), t);
         })(t.relevance),
         o,
         a,
@@ -2166,13 +2169,13 @@
         { limit: i = 10, offset: a = 0, distinctOn: c, includeVectors: l = !1 } = t,
         u = !0 === t.preflight;
       let f,
-        d = Lt(e, t, n);
+        d = zt(e, t, n);
       if (t.sortBy)
         if ('function' == typeof t.sortBy) {
           const n = d.map(([e]) => e),
             r = e.documentsStore.getMultiple(e.data.docs, n).map((e, t) => [d[t][0], d[t][1], e]);
-          r.sort(t.sortBy), (d = r.map(([e, t]) => [e, t]));
-        } else d = e.sorter.sortBy(e.data.sorting, d, t.sortBy).map(([t, n]) => [V(e.internalDocumentIDStore, t), n]);
+          (r.sort(t.sortBy), (d = r.map(([e, t]) => [e, t])));
+        } else d = e.sorter.sortBy(e.data.sorting, d, t.sortBy).map(([t, n]) => [$(e.internalDocumentIDStore, t), n]);
       else d = d.sort(y);
       u ||
         (f = c
@@ -2189,51 +2192,51 @@
                 const [d, h] = l;
                 if (c.has(d)) continue;
                 const p = e.documentsStore.get(s, d),
-                  g = w(p, o);
-                if (void 0 !== g && !i.has(g) && (i.set(g, !0), u++, !(u <= n) && (a.push({ id: F(e.internalDocumentIDStore, d), score: h, document: p }), c.add(d), u >= n + r))) break;
+                  g = S(p, o);
+                if (void 0 !== g && !i.has(g) && (i.set(g, !0), u++, !(u <= n) && (a.push({ id: V(e.internalDocumentIDStore, d), score: h, document: p }), c.add(d), u >= n + r))) break;
               }
               return a;
             })(e, d, a, i, c)
           : Ft(e, d, a, i));
       const h = { elapsed: { formatted: '', raw: 0 }, hits: [], count: d.length };
       if ((void 0 !== f && ((h.hits = f.filter(Boolean)), l || O(h, o)), s)) {
-        const n = Dt(e, d, t.facets);
+        const n = _t(e, d, t.facets);
         h.facets = n;
       }
-      return t.groupBy && (h.groups = Rt(e, d, t.groupBy)), (h.elapsed = e.formatElapsedTime(p() - r)), h;
+      return (t.groupBy && (h.groups = Mt(e, d, t.groupBy)), (h.elapsed = e.formatElapsedTime(p() - r)), h);
     }
     return e.beforeSearch?.length || e.afterSearch?.length
       ? (async function () {
           e.beforeSearch && (await ie(e.beforeSearch, e, t, n));
           const r = o();
-          return e.afterSearch && (await se(e.afterSearch, e, t, n, r)), r;
+          return (e.afterSearch && (await se(e.afterSearch, e, t, n, r)), r);
         })()
       : o();
   }
-  const zt = { k: 1.2, b: 0.75, d: 0.5 };
-  function Ut(e, t, n) {
+  const Ut = { k: 1.2, b: 0.75, d: 0.5 };
+  function Bt(e, t, n) {
     const r = t.vector;
-    if (r && (!('value' in r) || !('property' in r))) throw x('INVALID_VECTOR_INPUT', Object.keys(r).join(', '));
+    if (r && (!('value' in r) || !('property' in r))) throw D('INVALID_VECTOR_INPUT', Object.keys(r).join(', '));
     const o = e.data.index.vectorIndexes[r.property],
       s = o.node.size;
     if (r?.value.length !== s) {
-      if (void 0 === r?.property || void 0 === r?.value.length) throw x('INVALID_INPUT_VECTOR', 'undefined', s, 'undefined');
-      throw x('INVALID_INPUT_VECTOR', r.property, s, r.value.length);
+      if (void 0 === r?.property || void 0 === r?.value.length) throw D('INVALID_INPUT_VECTOR', 'undefined', s, 'undefined');
+      throw D('INVALID_INPUT_VECTOR', r.property, s, r.value.length);
     }
     const i = e.data.index;
     let a;
-    return Object.keys(t.where ?? {}).length > 0 && (a = e.index.searchByWhereClause(i, e.tokenizer, t.where, n)), o.node.find(r.value, t.similarity ?? 0.8, a);
+    return (Object.keys(t.where ?? {}).length > 0 && (a = e.index.searchByWhereClause(i, e.tokenizer, t.where, n)), o.node.find(r.value, t.similarity ?? 0.8, a));
   }
-  function Bt(e, t, n) {
+  function jt(e, t, n) {
     const r = (function (e) {
-        const t = Math.max.apply(Math, e.map(jt));
+        const t = Math.max.apply(Math, e.map(Wt));
         return e.map(([e, n]) => [e, n / t]);
-      })(Lt(e, t, n)),
-      o = Ut(e, t, n),
+      })(zt(e, t, n)),
+      o = Bt(e, t, n),
       s = t.hybridWeights;
     return (function (e, t, n, r) {
-      const o = Math.max.apply(Math, e.map(jt)),
-        s = Math.max.apply(Math, t.map(jt)),
+      const o = Math.max.apply(Math, e.map(Wt)),
+        s = Math.max.apply(Math, t.map(Wt)),
         i = r && r.text && r.vector,
         { text: a, vector: c } = i ? r : { text: 0.5, vector: 0.5 },
         l = new Map(),
@@ -2243,35 +2246,35 @@
         })(a, c);
       for (let t = 0; t < u; t++) {
         const [n, r] = e[t],
-          s = f(Wt(r, o), 0);
+          s = f($t(r, o), 0);
         l.set(n, s);
       }
       const d = t.length;
       for (let e = 0; e < d; e++) {
         const [n, r] = t[e],
-          o = Wt(r, s),
+          o = $t(r, s),
           i = l.get(n) ?? 0;
         l.set(n, i + f(0, o));
       }
       return [...l].sort((e, t) => t[1] - e[1]);
     })(r, o, t.term, s);
   }
-  function jt(e) {
+  function Wt(e) {
     return e[1];
   }
-  function Wt(e, t) {
+  function $t(e, t) {
     return e / t;
   }
   function Vt(e, t, n) {
-    const r = t.mode ?? Tt;
-    if (r === Tt) return Ct(e, t, n);
+    const r = t.mode ?? Nt;
+    if (r === Nt) return Ct(e, t, n);
     if ('vector' === r)
       return (function (e, t, n = 'english') {
         const r = p();
         function o() {
-          const o = Ut(e, t, n).sort(y);
+          const o = Bt(e, t, n).sort(y);
           let s = [];
-          t.facets && Object.keys(t.facets).length > 0 && (s = Dt(e, o, t.facets));
+          t.facets && Object.keys(t.facets).length > 0 && (s = _t(e, o, t.facets));
           const i = t.vector.property,
             a = t.includeVectors ?? !1,
             c = t.limit ?? 10,
@@ -2283,12 +2286,12 @@
             const r = e.data.docs.docs[n[0]];
             if (r) {
               a || (r[i] = null);
-              const o = { id: F(e.internalDocumentIDStore, n[0]), score: n[1], document: r };
+              const o = { id: V(e.internalDocumentIDStore, n[0]), score: n[1], document: r };
               u[t] = o;
             }
           }
           let f = [];
-          t.groupBy && (f = Rt(e, o, t.groupBy));
+          t.groupBy && (f = Mt(e, o, t.groupBy));
           const d = p() - r;
           return { count: o.length, hits: u.filter(Boolean), elapsed: { raw: Number(d), formatted: h(d) }, ...(s ? { facets: s } : {}), ...(f ? { groups: f } : {}) };
         }
@@ -2296,7 +2299,7 @@
           ? (async function () {
               e.beforeSearch && (await ie(e.beforeSearch, e, t, n));
               const r = o();
-              return e.afterSearch && (await se(e.afterSearch, e, t, n, r)), r;
+              return (e.afterSearch && (await se(e.afterSearch, e, t, n, r)), r);
             })()
           : o();
       })(e, t);
@@ -2304,25 +2307,25 @@
       return (function (e, t, n) {
         const r = p();
         function o() {
-          const o = Bt(e, t, n);
+          const o = jt(e, t, n);
           let s, i;
-          t.facets && Object.keys(t.facets).length > 0 && (s = Dt(e, o, t.facets)), t.groupBy && (i = Rt(e, o, t.groupBy));
+          (t.facets && Object.keys(t.facets).length > 0 && (s = _t(e, o, t.facets)), t.groupBy && (i = Mt(e, o, t.groupBy)));
           const a = t.offset ?? 0,
             c = t.limit ?? 10,
             l = Ft(e, o, a, c).filter(Boolean),
             u = p(),
             f = { count: o.length, elapsed: { raw: Number(u - r), formatted: h(u - r) }, hits: l, ...(s ? { facets: s } : {}), ...(i ? { groups: i } : {}) };
-          return t.includeVectors || O(f, Object.keys(e.data.index.vectorIndexes)), f;
+          return (t.includeVectors || O(f, Object.keys(e.data.index.vectorIndexes)), f);
         }
         return e.beforeSearch?.length || e.afterSearch?.length
           ? (async function () {
               e.beforeSearch && (await ie(e.beforeSearch, e, t, n));
               const r = o();
-              return e.afterSearch && (await se(e.afterSearch, e, t, n, r)), r;
+              return (e.afterSearch && (await se(e.afterSearch, e, t, n, r)), r);
             })()
           : o();
       })(e, t);
-    throw x('INVALID_SEARCH_MODE', r);
+    throw D('INVALID_SEARCH_MODE', r);
   }
   function Ft(e, t, n, r) {
     const o = e.data.docs,
@@ -2334,19 +2337,19 @@
       const [r, c] = n;
       if (!i.has(r)) {
         const t = e.documentsStore.get(o, r);
-        (s[a] = { id: F(e.internalDocumentIDStore, r), score: c, document: t }), i.add(r);
+        ((s[a] = { id: V(e.internalDocumentIDStore, r), score: c, document: t }), i.add(r));
       }
     }
     return s;
   }
-  function $t() {
+  function Gt() {
     return Object.create(null);
   }
-  function Gt(e, t, n) {
+  function Jt(e, t, n) {
     for (let [r, o] of Object.entries(t)) {
       let t = `${n}${n ? '.' : ''}${r}`;
       if ('object' != typeof o || Array.isArray(o))
-        if (C(o)) e.searchableProperties.push(t), (e.searchablePropertiesWithTypes[t] = o), (e.vectorIndexes[t] = { type: 'Vector', node: new be(B(o)), isArray: !1 });
+        if (z(o)) (e.searchableProperties.push(t), (e.searchablePropertiesWithTypes[t] = o), (e.vectorIndexes[t] = { type: 'Vector', node: new be(B(o)), isArray: !1 }));
         else {
           let n = /\[/.test(o);
           switch (o) {
@@ -2360,7 +2363,7 @@
               break;
             case 'string':
             case 'string[]':
-              e.indexes[t] = { type: 'Position', node: [$t(), $t(), $t(), $t(), $t(), $t(), $t(), $t(), $t(), $t(), $t(), $t(), $t(), $t(), $t()], isArray: n };
+              e.indexes[t] = { type: 'Position', node: [Gt(), Gt(), Gt(), Gt(), Gt(), Gt(), Gt(), Gt(), Gt(), Gt(), Gt(), Gt(), Gt(), Gt(), Gt()], isArray: n };
               break;
             case 'enum':
             case 'enum[]':
@@ -2372,27 +2375,27 @@
             default:
               throw new Error('INVALID_SCHEMA_TYPE: ' + t);
           }
-          e.searchableProperties.push(t), (e.searchablePropertiesWithTypes[t] = o);
+          (e.searchableProperties.push(t), (e.searchablePropertiesWithTypes[t] = o));
         }
-      else Gt(e, o, t);
+      else Jt(e, o, t);
     }
   }
-  function Jt(e, t, n, r, o, s) {
+  function Yt(e, t, n, r, o, s) {
     let i = s.tokenize(e, o, n),
       a = i.length;
     for (let e = 0; e < a; e++) {
       let n = i[e],
-        o = t[15 - Yt(e, a) - 1];
+        o = t[15 - Ht(e, a) - 1];
       for (let e = n.length; e > 0; e--) {
         let t = n.slice(0, e);
-        (o[t] = o[t] || []), o[t].push(r);
+        ((o[t] = o[t] || []), o[t].push(r));
       }
     }
   }
-  function Yt(e, t) {
+  function Ht(e, t) {
     return t < 15 ? e : Math.floor((15 * e) / t);
   }
-  function Ht(e, t, n, r, o) {
+  function Kt(e, t, n, r, o) {
     let s = e.tokenize(t),
       i = new Map();
     for (let e of s)
@@ -2410,12 +2413,12 @@
       }
     return i;
   }
-  function Kt(e, t, n, r, o, s) {
+  function qt(e, t, n, r, o, s) {
     let i = o.tokenize(e, s, n),
       a = i.length;
     for (let e = 0; e < a; e++) {
       let n = i[e],
-        o = t[15 - Yt(e, a) - 1];
+        o = t[15 - Ht(e, a) - 1];
       for (let e = n.length; e > 0; e--) {
         let t = o[n.slice(0, e)];
         if (t) {
@@ -2425,29 +2428,28 @@
       }
     }
   }
-  function qt() {
+  function Xt() {
     return {
       name: 'orama-plugin-pt15',
       getComponents: function (e) {
-        return (
-          (t = e),
-          {
+        return (function (e) {
+          return {
             index: {
               create: function () {
-                let e = { indexes: {}, vectorIndexes: {}, searchableProperties: [], searchablePropertiesWithTypes: {} };
-                return Gt(e, t, ''), e;
+                let t = { indexes: {}, vectorIndexes: {}, searchableProperties: [], searchablePropertiesWithTypes: {} };
+                return (Jt(t, e, ''), t);
               },
               insert: function (e, t, n, r, o, s, i, a, c, l) {
                 if ('string' !== i && 'string[]' !== i) return Ne(e, t, n, 0, o, s, i, a, c, l);
                 let u = t.indexes[n].node;
-                if (Array.isArray(s)) for (let e of s) Jt(e, u, n, o, a, c);
-                else Jt(s, u, n, o, a, c);
+                if (Array.isArray(s)) for (let e of s) Yt(e, u, n, o, a, c);
+                else Yt(s, u, n, o, a, c);
               },
               remove: function (e, t, n, r, o, s, i, a, c, l) {
-                if ('string' !== i && 'string[]' !== i) return _e(e, t, n, r, o, s, i, a, c, l);
+                if ('string' !== i && 'string[]' !== i) return xe(e, t, n, r, o, s, i, a, c, l);
                 let u = t.indexes[n].node;
-                if (Array.isArray(s)) for (let e of s) Kt(e, u, n, o, c, a);
-                else Kt(s, u, n, o, c, a);
+                if (Array.isArray(s)) for (let e of s) qt(e, u, n, o, c, a);
+                else qt(s, u, n, o, c, a);
                 return !0;
               },
               insertDocumentScoreParameters: () => {
@@ -2473,8 +2475,8 @@
                   h = { score: -1 / 0, id: -1 };
                 for (let r = 0; r < d; r++) {
                   let s = o[r],
-                    i = Ht(n, t, e.indexes[s].node, a[s] ?? 1, u);
-                  i.size > h.score && (h = { score: i.size, id: r }), f.push(i);
+                    i = Kt(n, t, e.indexes[s].node, a[s] ?? 1, u);
+                  (i.size > h.score && (h = { score: i.size, id: r }), f.push(i));
                 }
                 if (1 === f.length) return Array.from(f[0]);
                 let p = f[h.id];
@@ -2502,19 +2504,62 @@
               },
               save: function (e) {
                 let t = e,
-                  n = Object.entries(e.indexes).filter(([, { type: e }]) => 'Position' !== e);
-                return [Le({ ...t, indexes: Object.fromEntries(n) }), Object.entries(e.indexes).filter(([, { type: e }]) => 'Position' === e)];
+                  n = Object.entries(e.indexes).filter(([, { type: e }]) => 'Position' !== e),
+                  r = Le({ ...t, indexes: Object.fromEntries(n) }),
+                  o = Object.entries(e.indexes).filter(([, { type: e }]) => 'Position' === e);
+                return [r, o];
               },
             },
-          }
-        );
-        var t;
+          };
+        })(e);
       },
     };
   }
-  function Xt(e) {
+  let Zt = { ational: 'ate', tional: 'tion', enci: 'ence', anci: 'ance', izer: 'ize', bli: 'ble', alli: 'al', entli: 'ent', eli: 'e', ousli: 'ous', ization: 'ize', ation: 'ate', ator: 'ate', alism: 'al', iveness: 'ive', fulness: 'ful', ousness: 'ous', aliti: 'al', iviti: 'ive', biliti: 'ble', logi: 'log' },
+    Qt = { icate: 'ic', ative: '', alize: 'al', iciti: 'ic', ical: 'ic', ful: '', ness: '' },
+    en = '[aeiouy]',
+    tn = '[^aeiou][^aeiouy]*',
+    nn = en + '[aeiou]*',
+    rn = '^(' + tn + ')?' + nn + tn,
+    on = '^(' + tn + ')?' + nn + tn + '(' + nn + ')?$',
+    sn = '^(' + tn + ')?' + nn + tn + nn + tn,
+    an = '^(' + tn + ')?' + en;
+  function cn(e) {
+    let t, n, r, o, s, i;
+    if (e.length < 3) return e;
+    let a = e.substring(0, 1);
+    if (('y' == a && (e = a.toUpperCase() + e.substring(1)), (o = /^(.+?)([^s])s$/), (r = /^(.+?)(ss|i)es$/).test(e) ? (e = e.replace(r, '$1$2')) : o.test(e) && (e = e.replace(o, '$1$2')), (o = /^(.+?)(ed|ing)$/), (r = /^(.+?)eed$/).test(e))) {
+      let t = r.exec(e);
+      (r = new RegExp(rn)).test(t[1]) && ((r = /.$/), (e = e.replace(r, '')));
+    } else o.test(e) && ((t = o.exec(e)[1]), (o = new RegExp(an)).test(t) && ((e = t), (o = /(at|bl|iz)$/), (s = RegExp('([^aeiouylsz])\\1$')), (i = RegExp('^' + tn + en + '[^aeiouwxy]$')), o.test(e) ? (e += 'e') : s.test(e) ? ((r = /.$/), (e = e.replace(r, ''))) : i.test(e) && (e += 'e')));
+    if ((r = /^(.+?)y$/).test(e)) {
+      let n = r.exec(e);
+      ((t = n?.[1]), (r = new RegExp(an)), t && r.test(t) && (e = t + 'i'));
+    }
+    if ((r = /^(.+?)(ational|tional|enci|anci|izer|bli|alli|entli|eli|ousli|ization|ation|ator|alism|iveness|fulness|ousness|aliti|iviti|biliti|logi)$/).test(e)) {
+      let o = r.exec(e);
+      ((t = o?.[1]), (n = o?.[2]), (r = new RegExp(rn)), t && r.test(t) && (e = t + Zt[n]));
+    }
+    if ((r = /^(.+?)(icate|ative|alize|iciti|ical|ful|ness)$/).test(e)) {
+      let o = r.exec(e);
+      ((t = o?.[1]), (n = o?.[2]), (r = new RegExp(rn)), t && r.test(t) && (e = t + Qt[n]));
+    }
+    if (((o = /^(.+?)(s|t)(ion)$/), (r = /^(.+?)(al|ance|ence|er|ic|able|ible|ant|ement|ment|ent|ou|ism|ate|iti|ous|ive|ize)$/).test(e))) {
+      let n = r.exec(e);
+      ((t = n?.[1]), (r = new RegExp(sn)), t && r.test(t) && (e = t));
+    } else if (o.test(e)) {
+      let n = o.exec(e);
+      ((t = n?.[1] ?? '' + n?.[2] ?? ''), (o = new RegExp(sn)).test(t) && (e = t));
+    }
+    if ((r = /^(.+?)e$/).test(e)) {
+      let n = r.exec(e);
+      ((t = n?.[1]), (r = new RegExp(sn)), (o = new RegExp(on)), (s = RegExp('^' + tn + en + '[^aeiouwxy]$')), t && (r.test(t) || (o.test(t) && !s.test(t))) && (e = t));
+    }
+    return ((r = /ll$/), (o = new RegExp(sn)), r.test(e) && o.test(e) && ((r = /.$/), (e = e.replace(r, ''))), 'y' == a && (e = a.toLowerCase() + e.substring(1)), e);
+  }
+  function ln(e) {
     return (
-      (Xt =
+      (ln =
         'function' == typeof Symbol && 'symbol' == typeof Symbol.iterator
           ? function (e) {
               return typeof e;
@@ -2522,22 +2567,22 @@
           : function (e) {
               return e && 'function' == typeof Symbol && e.constructor === Symbol && e !== Symbol.prototype ? 'symbol' : typeof e;
             }),
-      Xt(e)
+      ln(e)
     );
   }
-  function Zt(e) {
+  function un(e) {
     return (
       (function (e) {
-        if (Array.isArray(e)) return Qt(e);
+        if (Array.isArray(e)) return fn(e);
       })(e) ||
       (function (e) {
         if (('undefined' != typeof Symbol && null != e[Symbol.iterator]) || null != e['@@iterator']) return Array.from(e);
       })(e) ||
       (function (e, t) {
         if (e) {
-          if ('string' == typeof e) return Qt(e, t);
+          if ('string' == typeof e) return fn(e, t);
           var n = {}.toString.call(e).slice(8, -1);
-          return 'Object' === n && e.constructor && (n = e.constructor.name), 'Map' === n || 'Set' === n ? Array.from(e) : 'Arguments' === n || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n) ? Qt(e, t) : void 0;
+          return ('Object' === n && e.constructor && (n = e.constructor.name), 'Map' === n || 'Set' === n ? Array.from(e) : 'Arguments' === n || /^(?:Ui|I)nt(?:8|16|32)(?:Clamped)?Array$/.test(n) ? fn(e, t) : void 0);
         }
       })(e) ||
       (function () {
@@ -2545,13 +2590,13 @@
       })()
     );
   }
-  function Qt(e, t) {
+  function fn(e, t) {
     (null == t || t > e.length) && (t = e.length);
     for (var n = 0, r = Array(t); n < t; n++) r[n] = e[n];
     return r;
   }
-  function en() {
-    /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ en = function () {
+  function dn() {
+    /*! regenerator-runtime -- Copyright (c) 2014-present, Facebook, Inc. -- license (MIT): https://github.com/facebook/regenerator/blob/main/LICENSE */ dn = function () {
       return t;
     };
     var e,
@@ -2568,7 +2613,7 @@
       a = s.asyncIterator || '@@asyncIterator',
       c = s.toStringTag || '@@toStringTag';
     function l(e, t, n) {
-      return Object.defineProperty(e, t, { value: n, enumerable: !0, configurable: !0, writable: !0 }), e[t];
+      return (Object.defineProperty(e, t, { value: n, enumerable: !0, configurable: !0, writable: !0 }), e[t]);
     }
     try {
       l({}, '');
@@ -2580,8 +2625,8 @@
     function u(e, t, n, r) {
       var s = t && t.prototype instanceof y ? t : y,
         i = Object.create(s.prototype),
-        a = new x(r || []);
-      return o(i, '_invoke', { value: A(e, n, a) }), i;
+        a = new D(r || []);
+      return (o(i, '_invoke', { value: A(e, n, a) }), i);
     }
     function f(e, t, n) {
       try {
@@ -2598,15 +2643,15 @@
       m = {};
     function y() {}
     function b() {}
-    function S() {}
-    var w = {};
-    l(w, i, function () {
+    function w() {}
+    var S = {};
+    l(S, i, function () {
       return this;
     });
     var v = Object.getPrototypeOf,
       I = v && v(v(P([])));
-    I && I !== n && r.call(I, i) && (w = I);
-    var O = (S.prototype = y.prototype = Object.create(w));
+    I && I !== n && r.call(I, i) && (S = I);
+    var O = (w.prototype = y.prototype = Object.create(S));
     function T(e) {
       ['next', 'throw', 'return'].forEach(function (t) {
         l(e, t, function (e) {
@@ -2620,7 +2665,7 @@
         if ('throw' !== c.type) {
           var l = c.arg,
             u = l.value;
-          return u && 'object' == Xt(u) && r.call(u, '__await')
+          return u && 'object' == ln(u) && r.call(u, '__await')
             ? t.resolve(u.__await).then(
                 function (e) {
                   n('next', e, i, a);
@@ -2631,7 +2676,7 @@
               )
             : t.resolve(u).then(
                 function (e) {
-                  (l.value = e), i(l);
+                  ((l.value = e), i(l));
                 },
                 function (e) {
                   return n('throw', e, i, a);
@@ -2660,10 +2705,10 @@
           if ('throw' === s) throw i;
           return { value: e, done: !0 };
         }
-        for (r.method = s, r.arg = i; ; ) {
+        for (r.method = s, r.arg = i; ;) {
           var a = r.delegate;
           if (a) {
-            var c = _(a, r);
+            var c = x(a, r);
             if (c) {
               if (c === m) continue;
               return c;
@@ -2684,25 +2729,25 @@
         }
       };
     }
-    function _(t, n) {
+    function x(t, n) {
       var r = n.method,
         o = t.iterator[r];
-      if (o === e) return (n.delegate = null), ('throw' === r && t.iterator.return && ((n.method = 'return'), (n.arg = e), _(t, n), 'throw' === n.method)) || ('return' !== r && ((n.method = 'throw'), (n.arg = new TypeError("The iterator does not provide a '" + r + "' method")))), m;
+      if (o === e) return ((n.delegate = null), ('throw' === r && t.iterator.return && ((n.method = 'return'), (n.arg = e), x(t, n), 'throw' === n.method)) || ('return' !== r && ((n.method = 'throw'), (n.arg = new TypeError("The iterator does not provide a '" + r + "' method")))), m);
       var s = f(o, t.iterator, n.arg);
-      if ('throw' === s.type) return (n.method = 'throw'), (n.arg = s.arg), (n.delegate = null), m;
+      if ('throw' === s.type) return ((n.method = 'throw'), (n.arg = s.arg), (n.delegate = null), m);
       var i = s.arg;
       return i ? (i.done ? ((n[t.resultName] = i.value), (n.next = t.nextLoc), 'return' !== n.method && ((n.method = 'next'), (n.arg = e)), (n.delegate = null), m) : i) : ((n.method = 'throw'), (n.arg = new TypeError('iterator result is not an object')), (n.delegate = null), m);
     }
-    function D(e) {
-      var t = { tryLoc: e[0] };
-      1 in e && (t.catchLoc = e[1]), 2 in e && ((t.finallyLoc = e[2]), (t.afterLoc = e[3])), this.tryEntries.push(t);
-    }
     function E(e) {
-      var t = e.completion || {};
-      (t.type = 'normal'), delete t.arg, (e.completion = t);
+      var t = { tryLoc: e[0] };
+      (1 in e && (t.catchLoc = e[1]), 2 in e && ((t.finallyLoc = e[2]), (t.afterLoc = e[3])), this.tryEntries.push(t));
     }
-    function x(e) {
-      (this.tryEntries = [{ tryLoc: 'root' }]), e.forEach(D, this), this.reset(!0);
+    function _(e) {
+      var t = e.completion || {};
+      ((t.type = 'normal'), delete t.arg, (e.completion = t));
+    }
+    function D(e) {
+      ((this.tryEntries = [{ tryLoc: 'root' }]), e.forEach(E, this), this.reset(!0));
     }
     function P(t) {
       if (t || '' === t) {
@@ -2712,25 +2757,25 @@
         if (!isNaN(t.length)) {
           var o = -1,
             s = function n() {
-              for (; ++o < t.length; ) if (r.call(t, o)) return (n.value = t[o]), (n.done = !1), n;
-              return (n.value = e), (n.done = !0), n;
+              for (; ++o < t.length;) if (r.call(t, o)) return ((n.value = t[o]), (n.done = !1), n);
+              return ((n.value = e), (n.done = !0), n);
             };
           return (s.next = s);
         }
       }
-      throw new TypeError(Xt(t) + ' is not iterable');
+      throw new TypeError(ln(t) + ' is not iterable');
     }
     return (
-      (b.prototype = S),
-      o(O, 'constructor', { value: S, configurable: !0 }),
-      o(S, 'constructor', { value: b, configurable: !0 }),
-      (b.displayName = l(S, c, 'GeneratorFunction')),
+      (b.prototype = w),
+      o(O, 'constructor', { value: w, configurable: !0 }),
+      o(w, 'constructor', { value: b, configurable: !0 }),
+      (b.displayName = l(w, c, 'GeneratorFunction')),
       (t.isGeneratorFunction = function (e) {
         var t = 'function' == typeof e && e.constructor;
         return !!t && (t === b || 'GeneratorFunction' === (t.displayName || t.name));
       }),
       (t.mark = function (e) {
-        return Object.setPrototypeOf ? Object.setPrototypeOf(e, S) : ((e.__proto__ = S), l(e, c, 'GeneratorFunction')), (e.prototype = Object.create(O)), e;
+        return (Object.setPrototypeOf ? Object.setPrototypeOf(e, w) : ((e.__proto__ = w), l(e, c, 'GeneratorFunction')), (e.prototype = Object.create(O)), e);
       }),
       (t.awrap = function (e) {
         return { __await: e };
@@ -2764,19 +2809,19 @@
         return (
           n.reverse(),
           function e() {
-            for (; n.length; ) {
+            for (; n.length;) {
               var r = n.pop();
-              if (r in t) return (e.value = r), (e.done = !1), e;
+              if (r in t) return ((e.value = r), (e.done = !1), e);
             }
-            return (e.done = !0), e;
+            return ((e.done = !0), e);
           }
         );
       }),
       (t.values = P),
-      (x.prototype = {
-        constructor: x,
+      (D.prototype = {
+        constructor: D,
         reset: function (t) {
-          if (((this.prev = 0), (this.next = 0), (this.sent = this._sent = e), (this.done = !1), (this.delegate = null), (this.method = 'next'), (this.arg = e), this.tryEntries.forEach(E), !t)) for (var n in this) 't' === n.charAt(0) && r.call(this, n) && !isNaN(+n.slice(1)) && (this[n] = e);
+          if (((this.prev = 0), (this.next = 0), (this.sent = this._sent = e), (this.done = !1), (this.delegate = null), (this.method = 'next'), (this.arg = e), this.tryEntries.forEach(_), !t)) for (var n in this) 't' === n.charAt(0) && r.call(this, n) && !isNaN(+n.slice(1)) && (this[n] = e);
         },
         stop: function () {
           this.done = !0;
@@ -2788,7 +2833,7 @@
           if (this.done) throw t;
           var n = this;
           function o(r, o) {
-            return (a.type = 'throw'), (a.arg = t), (n.next = r), o && ((n.method = 'next'), (n.arg = e)), !!o;
+            return ((a.type = 'throw'), (a.arg = t), (n.next = r), o && ((n.method = 'next'), (n.arg = e)), !!o);
           }
           for (var s = this.tryEntries.length - 1; s >= 0; --s) {
             var i = this.tryEntries[s],
@@ -2819,16 +2864,16 @@
           }
           s && ('break' === e || 'continue' === e) && s.tryLoc <= t && t <= s.finallyLoc && (s = null);
           var i = s ? s.completion : {};
-          return (i.type = e), (i.arg = t), s ? ((this.method = 'next'), (this.next = s.finallyLoc), m) : this.complete(i);
+          return ((i.type = e), (i.arg = t), s ? ((this.method = 'next'), (this.next = s.finallyLoc), m) : this.complete(i));
         },
         complete: function (e, t) {
           if ('throw' === e.type) throw e.arg;
-          return 'break' === e.type || 'continue' === e.type ? (this.next = e.arg) : 'return' === e.type ? ((this.rval = this.arg = e.arg), (this.method = 'return'), (this.next = 'end')) : 'normal' === e.type && t && (this.next = t), m;
+          return ('break' === e.type || 'continue' === e.type ? (this.next = e.arg) : 'return' === e.type ? ((this.rval = this.arg = e.arg), (this.method = 'return'), (this.next = 'end')) : 'normal' === e.type && t && (this.next = t), m);
         },
         finish: function (e) {
           for (var t = this.tryEntries.length - 1; t >= 0; --t) {
             var n = this.tryEntries[t];
-            if (n.finallyLoc === e) return this.complete(n.completion, n.afterLoc), E(n), m;
+            if (n.finallyLoc === e) return (this.complete(n.completion, n.afterLoc), _(n), m);
           }
         },
         catch: function (e) {
@@ -2838,7 +2883,7 @@
               var r = n.completion;
               if ('throw' === r.type) {
                 var o = r.arg;
-                E(n);
+                _(n);
               }
               return o;
             }
@@ -2846,13 +2891,13 @@
           throw Error('illegal catch attempt');
         },
         delegateYield: function (t, n, r) {
-          return (this.delegate = { iterator: P(t), resultName: n, nextLoc: r }), 'next' === this.method && (this.arg = e), m;
+          return ((this.delegate = { iterator: P(t), resultName: n, nextLoc: r }), 'next' === this.method && (this.arg = e), m);
         },
       }),
       t
     );
   }
-  function tn(e, t, n, r, o, s, i) {
+  function hn(e, t, n, r, o, s, i) {
     try {
       var a = e[s](i),
         c = a.value;
@@ -2861,52 +2906,51 @@
     }
     a.done ? t(c) : Promise.resolve(c).then(r, o);
   }
-  function nn(e) {
+  function pn(e) {
     return function () {
       var t = this,
         n = arguments;
       return new Promise(function (r, o) {
         var s = e.apply(t, n);
         function i(e) {
-          tn(s, r, o, i, a, 'next', e);
+          hn(s, r, o, i, a, 'next', e);
         }
         function a(e) {
-          tn(s, r, o, i, a, 'throw', e);
+          hn(s, r, o, i, a, 'throw', e);
         }
         i(void 0);
       });
     };
   }
-  var rn = null;
-  function on() {
-    return sn.apply(this, arguments);
+  var gn = null;
+  function mn() {
+    return yn.apply(this, arguments);
   }
-  function sn() {
+  function yn() {
     return (
-      (sn = nn(
-        en().mark(function e() {
+      (yn = pn(
+        dn().mark(function e() {
           var t, n, r;
-          return en().wrap(function (e) {
+          return dn().wrap(function (e) {
             for (;;)
               switch ((e.prev = e.next)) {
                 case 0:
-                  (n = function () {
-                    return (n = nn(
-                      en().mark(function e(t) {
-                        return en().wrap(function (e) {
+                  ((n = function () {
+                    return (n = pn(
+                      dn().mark(function e(t) {
+                        return dn().wrap(function (e) {
                           for (;;)
                             switch ((e.prev = e.next)) {
                               case 0:
-                                return (e.next = 2), pt({ schema: { title: 'string', content: 'string', uri: 'string', breadcrumb: 'string', description: 'string', tags: 'string[]' }, plugins: [qt()] });
+                                return ((e.next = 2), pt({ schema: { title: 'string', content: 'string', uri: 'string', breadcrumb: 'string', description: 'string', tags: 'string[]' }, plugins: [Xt()], components: { tokenizer: { stemming: !0, language: 'english', stemmer: cn } } }));
                               case 2:
-                                return (rn = e.sent), (e.next = 5), (r = t), (o = void 0), (s = void 0), (i = void 0), (a = void 0), T((n = rn).afterInsertMultiple) || T(n.beforeInsertMultiple) || T(n.index.beforeInsert) || T(n.index.insert) || T(n.index.afterInsert) ? It(n, r, o, s, i, a) : Ot(n, r, o, s, i, a);
+                                return ((gn = e.sent), (e.next = 5), It(gn, t));
                               case 5:
-                                (window.relearn.isSearchEngineReady = !0), window.relearn.executeInitialSearch();
+                                ((window.relearn.isSearchEngineReady = !0), window.relearn.executeInitialSearch());
                               case 7:
                               case 'end':
                                 return e.stop();
                             }
-                          var n, r, o, s, i, a;
                         }, e);
                       })
                     )).apply(this, arguments);
@@ -2923,7 +2967,7 @@
                       (r.onerror = function (e) {
                         console.error('Error getting Hugo index file');
                       }),
-                      document.head.appendChild(r));
+                      document.head.appendChild(r)));
                 case 3:
                 case 'end':
                   return e.stop();
@@ -2931,21 +2975,21 @@
           }, e);
         })
       )),
-      sn.apply(this, arguments)
+      yn.apply(this, arguments)
     );
   }
-  function an(e) {
-    return cn.apply(this, arguments);
+  function bn(e) {
+    return wn.apply(this, arguments);
   }
-  function cn() {
-    return (cn = nn(
-      en().mark(function e(t) {
+  function wn() {
+    return (wn = pn(
+      dn().mark(function e(t) {
         var n;
-        return en().wrap(function (e) {
+        return dn().wrap(function (e) {
           for (;;)
             switch ((e.prev = e.next)) {
               case 0:
-                return (e.next = 2), Vt(rn, { term: t, properties: '*', threshold: 0, limit: 99, boost: { tags: 1.8, title: 1.5, description: 1.3, breadcrumb: 1.2 } });
+                return ((e.next = 2), Vt(gn, { term: t, properties: '*', threshold: 0, limit: 99, boost: { tags: 1.8, title: 1.5, description: 1.3, breadcrumb: 1.2 } }));
               case 2:
                 return (
                   (n = e.sent),
@@ -2956,7 +3000,7 @@
                   e.abrupt(
                     'return',
                     n.hits.map(function (e) {
-                      return { matches: [t].concat(Zt(t.split(' '))), page: e.document };
+                      return { score: e.score, matches: [t].concat(un(t.split(' '))), page: e.document };
                     })
                   )
                 );

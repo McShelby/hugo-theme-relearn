@@ -96,7 +96,7 @@ async function search(term) {
   });
   console.log('new term', term);
   searchResponse.hits.forEach((hit) => console.log(hit.score, hit.document.uri));
-  return searchResponse.hits.map((hit) => ({ matches: [term, ...term.split(' ')], page: hit.document }));
+  return searchResponse.hits.map((hit) => ({ score: hit.score, matches: [term, ...term.split(' ')], page: hit.document }));
 }
 
 window.relearn = window.relearn ?? {};
