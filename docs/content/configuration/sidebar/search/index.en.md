@@ -74,6 +74,8 @@ search.adapter.identifier = 'lunr'
 
 `lunr` is the default search adapter.
 
+It finds other forms of a word, so "installing" finds "install", if the [language support of Lunr](https://github.com/MihaiValentin/lunr-languages) has a stemmer for your page's language. Common words, like "the" or "and", are left out of the search index. In French, Hungarian, Italian, Polish, Portuguese, Romanian, Spanish and Turkish, words are also found if typed without their accents.
+
 #### Supported Languages
 
 Lunr doesn't support all languages of the theme. Content of an unsupported language is dropped from the search index, so searching it will not return any results. The theme warns you about this during your Hugo build. Currently unsupported are
@@ -96,6 +98,8 @@ You can add multiple languages to this array.
 
 > [!note]
 > Use the base language code. For example, if your page is using `zh-CN`, add `zh` to this parameter.
+
+All languages of a page share one search index, so every word is treated by the rules of all of them. The common words of one language are left out for the other as well, the accents one language ignores are ignored in the other's words too, and each word is reduced by the stemmers of all languages one after the other, which can make it match more broadly than any of the languages alone would.
 
 ### Hugo
 

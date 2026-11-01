@@ -57,7 +57,230 @@ Each array item needs the following layout:
 */
 
 (function () {
-  let lunrIndex, pagesIndex;
+  // searchSetup holds what a search term runs through: the tokenizer of the
+  // index, all steps of the search, and those for a wildcard term
+  let lunrIndex, pagesIndex, searchSetup;
+
+  // Lunr warns about every function added to a pipeline it doesn't know by a
+  // label, and not every language file registers all of its own
+  function register(fn, label) {
+    if (!fn.label) {
+      lunr.Pipeline.registerFunction(fn, label);
+    }
+    return fn;
+  }
+
+  // languages whose readers often type words without their accents, but whose
+  // language file doesn't fold them in its pipelines before lunr-languages 2.0;
+  // to be removed with that version
+  var foldedLangs = ['es', 'hu', 'it', 'pl', 'pt', 'ro', 'tr'];
+
+  // stands in for the folding a language file lacks: adds a copy without
+  // accents of every word with accents to the index, so a term typed without
+  // them finds the word; the word itself stays, as the stemmer needs its accents
+  // to find its stem; composed again, so scripts that decompose without accents,
+  // like Hangul, come out as they went in
+  function foldAccents(token) {
+    var word = token.toString();
+    var folded = word
+      .normalize('NFD')
+      .replace(/[\u0300-\u036f]/g, '')
+      .normalize('NFC')
+      // letters of their own in Unicode, but typed without their mark as well
+      .replace(/ł/g, 'l')
+      .replace(/ı/g, 'i');
+    return folded == word
+      ? token
+      : [
+          token,
+          token.clone(function () {
+            return folded;
+          }),
+        ];
+  }
+
+  // what the file of a language sets up: its letters, its tokenizer and its
+  // steps; lunr.multiLanguage of lunr-languages would only take trimmer,
+  // stopword filter and stemmer by name and drop everything else, so we read
+  // them from the language's own setup and combine the languages ourselves
+  function languageSteps(lang) {
+    var steps = { stopwords: [], index: [], search: [], stemmers: [] };
+    if (lang == 'en') {
+      // English is built into Lunr and has no file of its own
+      steps.letters = '\\w';
+      steps.stopwords.push(lunr.stopWordFilter);
+      steps.stemmers.push(lunr.stemmer);
+      return steps;
+    }
+    var plugin = lunr[lang];
+    steps.letters = plugin.wordCharacters;
+    // languages without spaces between their words, like Japanese
+    steps.tokenizer = typeof plugin.tokenizer == 'function' ? plugin.tokenizer : null;
+    // the plugin sets up a stand-in that only collects what it adds, as a
+    // pipeline of Lunr warns about every function the language file didn't
+    // register, and has no accessor for its functions
+    var collector = function () {
+      var fns = [];
+      return {
+        fns: fns,
+        reset: function () {
+          fns.length = 0;
+        },
+        add: function () {
+          fns.push.apply(fns, arguments);
+        },
+      };
+    };
+    var setup = { pipeline: collector(), searchPipeline: collector() };
+    plugin.call(setup);
+    ['index', 'search'].forEach(function (kind) {
+      var fns = kind == 'index' ? setup.pipeline.fns : setup.searchPipeline.fns;
+      fns.forEach(function (fn, i) {
+        // before it is added to a pipeline, which would warn
+        register(fn, 'relearn-' + lang + '-' + kind + '-' + i);
+        if (fn === plugin.trimmer) {
+          // replaced by the trimmer shared by all content languages
+        } else if (fn === plugin.stopWordFilter) {
+          // filtering what is searched for finds nothing more
+          kind == 'index' && steps.stopwords.push(fn);
+        } else if (fn === plugin.stemmer) {
+          // the search takes the stemmers of the index, as a stem the index
+          // holds can only be found by a stemmed term
+          kind == 'index' && steps.stemmers.push(fn);
+        } else {
+          steps[kind].push(fn);
+        }
+      });
+    });
+    if (foldedLangs.indexOf(lang) >= 0) {
+      if (typeof plugin.accentFold != 'function') {
+        steps.index.push(register(foldAccents, 'relearn-foldAccents'));
+      } else if (steps.index.indexOf(plugin.accentFold) < 0) {
+        // the folding Spanish offers but doesn't use itself goes into both
+        // pipelines, as lunr-languages documents it
+        register(plugin.accentFold, 'relearn-' + lang + '-accentFold');
+        steps.index.push(plugin.accentFold);
+        steps.search.push(plugin.accentFold);
+      }
+    }
+    return steps;
+  }
+
+  // lunr-languages expects every language in Unicode NFC; per word, after the
+  // tokenizer recorded where the word is, so positions keep pointing into the
+  // text as written
+  function nfc(token) {
+    return token.update(function (s) {
+      return s.normalize('NFC');
+    });
+  }
+
+  function chain(fns, token, i, tokens) {
+    return fns.reduce(function (t, fn) {
+      return t && fn(t, i, tokens);
+    }, token);
+  }
+
+  // the index holds every word as written and as its stem, so a term typed so
+  // far still finds the word, as Lunr doesn't stem wildcard terms
+  function wordAndStem(stemmers, label) {
+    return register(function (token, i, tokens) {
+      var stem = chain(stemmers, token.clone(), i, tokens);
+      return !stem || stem.toString() == token.toString() ? token : [token, stem];
+    }, label);
+  }
+
+  // all stemmers of a search in one function, so a wildcard term can skip the
+  // stemming by leaving out just that one
+  function stemOnly(stemmers, label) {
+    return register(function (token, i, tokens) {
+      return chain(stemmers, token, i, tokens);
+    }, label);
+  }
+
+  // the default tokenizer, plus the words the tokenizers of languages without
+  // spaces between their words find; the same as lunr-languages merges them in
+  // lunr.multi.js; some of these tokenizers, like Hindi's, return plain strings,
+  // which the steps can't change, so they become tokens
+  function mergedTokenizer(tokenizers) {
+    if (!tokenizers.length) {
+      return lunr.tokenizer;
+    }
+    return function (obj, metadata) {
+      var tokens = lunr.tokenizer(obj, metadata);
+      var seen = {};
+      tokens.forEach(function (t) {
+        seen[t.toString()] = true;
+      });
+      tokenizers.forEach(function (tokenizer) {
+        tokenizer(obj, metadata).forEach(function (t) {
+          if (!seen[t.toString()]) {
+            seen[t.toString()] = true;
+            tokens.push(typeof t == 'string' ? new lunr.Token(t, Object.assign({}, metadata)) : t);
+          }
+        });
+      });
+      return tokens;
+    };
+  }
+
+  function setupPipelines(builder, contentLangs, steps) {
+    var langs = contentLangs.join('-');
+    // one trimmer for all content languages, as the trimmer of one language
+    // would cut off the letters of another
+    var trimmer = register(
+      lunr.trimmerSupport.generateTrimmer(
+        steps
+          .map(function (s) {
+            return s.letters;
+          })
+          .join('')
+      ),
+      'relearn-trimmer-' + langs
+    );
+    // the steps of all languages, each only once
+    var all = function (name) {
+      return steps
+        .reduce(function (fns, s) {
+          return fns.concat(s[name]);
+        }, [])
+        .filter(function (fn, i, fns) {
+          return fns.indexOf(fn) == i;
+        });
+    };
+    var stopwords = all('stopwords');
+    var stemmers = all('stemmers');
+    // NFC first, so the trimmer already sees the letters it knows
+    var normalize = register(nfc, 'relearn-nfc');
+    var index = [normalize, trimmer].concat(stopwords, all('index'));
+    // the index keeps every word as written, which only misses the stemming; so
+    // does a wildcard term, as it is a word as typed so far
+    var written = [normalize, trimmer].concat(all('search'));
+    var search = written;
+    if (stemmers.length) {
+      index = index.concat(wordAndStem(stemmers, 'relearn-stemmer-index-' + langs));
+      search = written.concat(stemOnly(stemmers, 'relearn-stemmer-search-' + langs));
+    }
+    builder.pipeline.reset();
+    builder.pipeline.add.apply(builder.pipeline, index);
+    builder.searchPipeline.reset();
+    builder.searchPipeline.add.apply(builder.searchPipeline, search);
+    var wildcard = new lunr.Pipeline();
+    wildcard.add.apply(wildcard, written);
+    // the same for the index and what is searched for, so both split words alike
+    builder.tokenizer = mergedTokenizer(
+      steps
+        .map(function (s) {
+          return s.tokenizer;
+        })
+        .filter(Boolean)
+    );
+    searchSetup = {
+      tokenizer: builder.tokenizer,
+      all: builder.searchPipeline,
+      wildcard: wildcard,
+    };
+  }
 
   function init() {
     var contentLangs = window.relearn.search.config.contentLangs;
@@ -69,8 +292,9 @@ Each array item needs the following layout:
       pagesIndex = index;
       // Set up Lunr by declaring the fields we use
       // Also provide their boost level for the ranking
+      var steps = contentLangs.map(languageSteps);
       lunrIndex = lunr(function () {
-        this.use(lunr.multiLanguage.apply(null, contentLangs));
+        setupPipelines(this, contentLangs, steps);
         this.ref('index');
         this.field('title', {
           boost: 15,
@@ -81,9 +305,6 @@ Each array item needs the following layout:
         this.field('content', {
           boost: 5,
         });
-
-        this.pipeline.remove(lunr.stemmer);
-        this.searchPipeline.remove(lunr.stemmer);
 
         // Feed Lunr with each file and let index them
         pagesIndex.forEach(function (page, idx) {
@@ -113,51 +334,92 @@ Each array item needs the following layout:
     }
   }
 
-  function search(term) {
-    function searchPatterns(word) {
-      // for short words high amounts of typos doesn't make sense
-      // for long words we allow less typos because this largely increases search time
-      var typos = [
-        { len: -1, typos: 1 },
-        { len: 60, typos: 2 },
-        { len: 40, typos: 3 },
-        { len: 20, typos: 4 },
-        { len: 16, typos: 3 },
-        { len: 12, typos: 2 },
-        { len: 8, typos: 1 },
-        { len: 4, typos: 0 },
-      ];
-      var patterns = [word + '^100', word + '*^10', '*' + word + '^10'];
-      // typos are only of interest for a word that isn't found as written;
-      // otherwise similar words bury the hits that were asked for
-      if (!lunrIndex.search(patterns.join(' ')).length) {
-        patterns.push(
-          word +
-            '~' +
-            typos.reduce(function (a, c, i) {
-              return word.length < c.len ? c : a;
-            }).typos +
-            '^1'
-        );
-      }
-      return patterns;
-    }
+  // the words a step leaves of a token; a step may change it, add further ones
+  // or drop it
+  function words(pipeline, token) {
+    return pipeline.run([token.clone()]).filter(function (t) {
+      return t && t.toString();
+    });
+  }
 
-    // Find the item in our index corresponding to the Lunr one to have more info
-    // Remove Lunr special search characters: https://lunrjs.com/guides/searching.html
+  function query(clauses) {
+    return lunrIndex.query(function (q) {
+      clauses.forEach(function (c) {
+        q.term(c.term, Object.assign({ usePipeline: false }, c.options));
+      });
+    });
+  }
+
+  function search(term) {
+    // for short words high amounts of typos doesn't make sense
+    // for long words we allow less typos because this largely increases search time
+    var typos = [
+      { len: -1, typos: 1 },
+      { len: 60, typos: 2 },
+      { len: 40, typos: 3 },
+      { len: 20, typos: 4 },
+      { len: 16, typos: 3 },
+      { len: 12, typos: 2 },
+      { len: 8, typos: 1 },
+      { len: 4, typos: 0 },
+    ];
+
     if (!window.lunr || !lunrIndex) {
       return [];
     }
+    // the query is built term by term, so Lunr's query syntax has no meaning,
+    // except for a hyphen that separates words
     term = term.replace(/[*:^~+-]/g, ' ');
-    var searchTerm = lunr
-      .tokenizer(term)
-      .reduce(function (a, token) {
-        return a.concat(searchPatterns(token.str));
-      }, [])
-      .join(' ');
-    return !searchTerm || !lunrIndex
+    // Lunr skips the search pipeline for wildcard terms, so we run the steps
+    // ourselves: the word as written gets all of them but the stemming, its
+    // stem all of them
+    var clauses = searchSetup.tokenizer(term).reduce(function (a, token) {
+      var written = words(searchSetup.wildcard, token);
+      var texts = written.map(String);
+      var stems = words(searchSetup.all, token).filter(function (stem) {
+        return texts.indexOf(stem.toString()) < 0;
+      });
+      // the word as written first, then other forms of it, then words
+      // starting with it
+      var found = written
+        .map(function (word) {
+          return { term: word, options: { boost: 100 } };
+        })
+        .concat(
+          stems.map(function (stem) {
+            return { term: stem, options: { boost: 50 } };
+          }),
+          written.map(function (word) {
+            return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.TRAILING } };
+          })
+        );
+      // typos are only of interest for a word that isn't found as written;
+      // otherwise similar words bury the hits that were asked for; words
+      // ending with it, the costliest to look up, don't decide this
+      var typo = found.length && !query(found).length;
+      found = found.concat(
+        written.map(function (word) {
+          return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.LEADING } };
+        })
+      );
+      if (typo) {
+        // against the word as written, which the index keeps, so the typos
+        // allowed fit its length
+        found = found.concat(
+          written.map(function (word) {
+            var length = word.toString().length;
+            var editDistance = typos.reduce(function (a, c) {
+              return length < c.len ? c : a;
+            }).typos;
+            return { term: word, options: { boost: 1, editDistance: editDistance } };
+          })
+        );
+      }
+      return a.concat(found);
+    }, []);
+    return !clauses.length
       ? []
-      : lunrIndex.search(searchTerm).map(function (result) {
+      : query(clauses).map(function (result) {
           return { index: result.ref, score: result.score, matches: [term, ...Object.keys(result.matchData.metadata)], page: pagesIndex[result.ref] };
         });
   }
