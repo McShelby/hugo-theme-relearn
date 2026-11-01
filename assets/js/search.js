@@ -227,6 +227,13 @@
     });
   }
 
+  // Chinese, Japanese and Korean write many words with two characters, other
+  // scripts need a third letter before suggestions make sense
+  var shortWords = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
+  function tooShort(term) {
+    return term.trim().length < (shortWords.test(term) ? 2 : 3);
+  }
+
   // how many suggestions there are is told without having to look at them
   function initStatus(list) {
     var status = document.createElement('div');
@@ -311,8 +318,13 @@
         /* selector for the search box element */
         selectorToInsert: 'search:has(.searchbox)',
         selector: box,
+        minChars: 2,
         /* source is the callback to perform the search */
         source: async function (term, response) {
+          if (tooShort(term)) {
+            response([]);
+            return;
+          }
           requestSearchEngine();
           await searchEngineReady;
           let a = await window.relearn.search.adapter.search(term);

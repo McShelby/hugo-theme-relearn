@@ -25,6 +25,7 @@
             - keep the suggestions under the term they were asked for, and show them only while it is still in the box
             - ask for a term even if one of its beginnings had no suggestions
             - keep the suggestions of a term named like a member of an object, like "constructor"
+            - ask for suggestions on input as well, for text coming without a key let go of
 
     Copyright (c) 2014 Simon Steinberger / Pixabay
     GitHub: https://github.com/Pixabay/JavaScript-autoComplete
@@ -294,6 +295,10 @@ var autoComplete = (function(){
                 }
             };
             addEvent(that, 'keyup', that.keyupHandler);
+            // text can come without a key let go of: committed by an input method, pasted by mouse or dictated;
+            // only what the reader does, not a value a script sets, like the term of the last search on page load
+            that.inputHandler = function(e){ if (e.isTrusted) that.keyupHandler(e); };
+            addEvent(that, 'input', that.inputHandler);
 
             that.focusHandler = function(e){
                 that.last_val = '\n';
@@ -313,6 +318,7 @@ var autoComplete = (function(){
                 removeEvent(that, 'focus', that.focusHandler);
                 removeEvent(that, 'keydown', that.keydownHandler);
                 removeEvent(that, 'keyup', that.keyupHandler);
+                removeEvent(that, 'input', that.inputHandler);
                 if (that.autocompleteAttr)
                     that.setAttribute('autocomplete', that.autocompleteAttr);
                 else
