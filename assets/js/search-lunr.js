@@ -45,6 +45,7 @@ Each array item needs the following layout:
     index: string, // optional, id of the page in the search index
     score: number, // optional, how well the page matches; higher is better, and only comparable between results of the same search
     matches: string[], // optional, array of found terms; will be used to show an excerpt of the content positioned at the term
+    marks: string[], // optional, the words found in the page's title and content, as they are written there; used to mark the words on the pages, and for the excerpt where the term itself isn't found as a word
     page: {
         breadcrumb: string,
         title: string,
@@ -169,10 +170,27 @@ Each array item needs the following layout:
   // lunr-languages expects every language in Unicode NFC; per word, after the
   // tokenizer recorded where the word is, so positions keep pointing into the
   // text as written
+  // Hugo writes an apostrophe as typed into the text as a typographic one,
+  // like in the French "l’élève"; readers type the one of their keyboard
+  var apostrophe = new RegExp(String.fromCharCode(0x2019), 'g');
   function nfc(token) {
     return token.update(function (s) {
-      return s.normalize('NFC');
+      return s.normalize('NFC').replace(apostrophe, "'");
     });
+  }
+
+  // Lunr lowercases the Turkish "İ" into an "i" with a dot above, which no
+  // one types and which takes a character more, shifting the positions of all
+  // words after it; in Turkish its lowercase is a plain "i", which is what an
+  // "I" lowercases into
+  function plainI(obj) {
+    if (obj == null) {
+      return obj;
+    }
+    if (Array.isArray(obj)) {
+      return obj.map(plainI);
+    }
+    return obj.toString().replace(/İ/g, 'I');
   }
 
   function chain(fns, token, i, tokens) {
@@ -203,23 +221,71 @@ Each array item needs the following layout:
   // lunr.multi.js; some of these tokenizers, like Hindi's, return plain strings,
   // which the steps can't change, so they become tokens
   function mergedTokenizer(tokenizers) {
-    if (!tokenizers.length) {
-      return lunr.tokenizer;
-    }
     return function (obj, metadata) {
+      obj = plainI(obj);
       var tokens = lunr.tokenizer(obj, metadata);
+      if (!tokenizers.length) {
+        return tokens;
+      }
+      var runs = tokens.slice();
       var seen = {};
       tokens.forEach(function (t) {
         seen[t.toString()] = true;
       });
+      // the tokenizers of Japanese and Chinese count positions in the text
+      // without its leading whitespace, like an ideographic space indenting a
+      // paragraph; the default tokenizer and the marks count in the whole text
+      var lead = Array.isArray(obj) || obj == null ? 0 : obj.toString().match(/^\s*/)[0].length;
+      // where the words of the languages are, in the order they start
+      var located = [];
       tokenizers.forEach(function (tokenizer) {
         tokenizer(obj, metadata).forEach(function (t) {
+          t = typeof t == 'string' ? new lunr.Token(t, Object.assign({}, metadata)) : t;
+          var p = t.metadata && t.metadata.position;
+          if (p) {
+            if (lead) {
+              p = t.metadata.position = [p[0] + lead, p[1]];
+            }
+            located.push([p[0], p[0] + p[1]]);
+          }
           if (!seen[t.toString()]) {
             seen[t.toString()] = true;
-            tokens.push(typeof t == 'string' ? new lunr.Token(t, Object.assign({}, metadata)) : t);
+            tokens.push(t);
           }
         });
       });
+      // the default tokenizer takes all text between two spaces as one word,
+      // for Japanese a whole paragraph; where a language's tokenizer finds
+      // other words in it, it stays in the index, but without its position it
+      // gives no mark, which would cover the whole paragraph; a run the
+      // language finds as one word keeps it, as that word was merged into it
+      if (located.length) {
+        located.sort(function (a, b) {
+          return a[0] - b[0];
+        });
+        var next = 0;
+        runs.forEach(function (t) {
+          var p = t.metadata && t.metadata.position;
+          if (!p) {
+            return;
+          }
+          var start = p[0];
+          var end = p[0] + p[1];
+          while (next < located.length && located[next][0] < start) {
+            next++;
+          }
+          var inside = false;
+          for (var i = next; i < located.length && located[i][0] < end; i++) {
+            if (located[i][0] == start && located[i][1] == end) {
+              return;
+            }
+            inside = inside || located[i][1] <= end;
+          }
+          if (inside) {
+            delete t.metadata.position;
+          }
+        });
+      }
       return tokens;
     };
   }
@@ -295,6 +361,8 @@ Each array item needs the following layout:
       var steps = contentLangs.map(languageSteps);
       lunrIndex = lunr(function () {
         setupPipelines(this, contentLangs, steps);
+        // where each word is, so a result tells the words as they are written
+        this.metadataWhitelist = ['position'];
         this.ref('index');
         this.field('title', {
           boost: 15,
@@ -340,6 +408,41 @@ Each array item needs the following layout:
     return pipeline.run([token.clone()]).filter(function (t) {
       return t && t.toString();
     });
+  }
+
+  // the words of a page the index terms of a result were found at, as they are
+  // written there; the steps may have changed a term into one the page doesn't
+  // hold, like a stem or a word without its accents; tags are indexed as a list,
+  // which Lunr records no positions for; only an index term holding one of the
+  // forms searched for gives marks
+  function marks(page, metadata, forms) {
+    // without a prototype, as a word may be named like one of its members
+    var found = Object.create(null);
+    Object.keys(metadata).forEach(function (term) {
+      if (
+        !forms.some(function (form) {
+          return term.indexOf(form) >= 0;
+        })
+      ) {
+        return;
+      }
+      ['title', 'content'].forEach(function (field) {
+        var text = page[field] || '';
+        ((metadata[term][field] || {}).position || []).forEach(function (p) {
+          // a word added by a language's tokenizer may have no position
+          if (!p) {
+            return;
+          }
+          // a position covers everything between two separators, punctuation
+          // around the word included
+          var word = text.slice(p[0], p[0] + p[1]).replace(/^[^\p{L}\p{M}\p{N}]+|[^\p{L}\p{M}\p{N}]+$/gu, '');
+          if (word) {
+            found[word] = true;
+          }
+        });
+      });
+    });
+    return Object.keys(found);
   }
 
   function query(clauses) {
@@ -417,11 +520,23 @@ Each array item needs the following layout:
       }
       return a.concat(found);
     }, []);
-    return !clauses.length
-      ? []
-      : query(clauses).map(function (result) {
-          return { index: result.ref, score: result.score, matches: [term, ...Object.keys(result.matchData.metadata)], page: pagesIndex[result.ref] };
-        });
+    if (!clauses.length) {
+      return [];
+    }
+    // the forms searched for; the words a typo finds give no marks, as they are
+    // often short, common words, like "the" or "them" for "thme", which would
+    // be marked on every page
+    var forms = clauses
+      .filter(function (c) {
+        return !c.options.editDistance;
+      })
+      .map(function (c) {
+        return c.term.toString();
+      });
+    return query(clauses).map(function (result) {
+      var page = pagesIndex[result.ref];
+      return { index: result.ref, score: result.score, matches: [term, ...Object.keys(result.matchData.metadata)], marks: marks(page, result.matchData.metadata, forms), page: page };
+    });
   }
 
   window.relearn = window.relearn ?? {};

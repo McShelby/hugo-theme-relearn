@@ -11,6 +11,47 @@
     return string.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
   }
 
+  // of two words starting alike, a regex takes the one it is given first
+  function longestFirst(words) {
+    return words.slice().sort(function (a, b) {
+      return b.length - a.length;
+    });
+  }
+
+  // the words all results were found at, for marking them on the pages; the
+  // engine may have found a word by another form than the one typed; a word
+  // holding one of the words typed is marked by that already
+  function rememberMarks(value, results) {
+    if (!window.relearn.setSearchMarks) {
+      return false;
+    }
+    // split like the page splits them for marking
+    var typed = value
+      .toLowerCase()
+      .split(' ')
+      .filter(function (word) {
+        return word.trim() != '';
+      });
+    // once each, but as written, as lowercasing may change a letter into ones
+    // a match ignoring case doesn't take for it, like the Turkish "İ"
+    // without a prototype, as a word may be named like one of its members
+    var marks = Object.create(null);
+    results.forEach(function (item) {
+      (item.marks || []).forEach(function (mark) {
+        var key = mark.toLowerCase();
+        if (
+          !(key in marks) &&
+          !typed.some(function (word) {
+            return key.indexOf(word) >= 0;
+          })
+        ) {
+          marks[key] = mark;
+        }
+      });
+    });
+    return window.relearn.setSearchMarks(value, Object.values(marks));
+  }
+
   // the searchinput of the dedicated search page; its form may be copied into
   // the content, but only the search page lists results
   function getSearchinput() {
@@ -113,15 +154,39 @@
   function renderItem(item) {
     var page = item.page;
     var context = [];
-    if (item.matches && item.matches.length) {
-      var numContextWords = 2;
+    var numContextWords = 2;
+    // the content around one of the words, each as a word of its own; \b only
+    // knows the letters of English, so the letters of all scripts are looked
+    // at instead
+    var around = function (words, bordered) {
+      var pattern = longestFirst(words).map(escapeRegex).join('|');
+      if (bordered) {
+        pattern = '(?<![\\p{L}\\p{M}\\p{N}])(?:' + pattern + ')(?![\\p{L}\\p{M}\\p{N}])';
+      }
+      // without a border, the text around is a run without spaces, so only a
+      // part of it
+      var run = bordered ? '\\S*' : '\\S{0,20}';
+      return page.content.match(new RegExp('(?:\\S+ +){0,' + numContextWords + '}' + run + '(?:' + pattern + ')' + run + '(?: +\\S+){0,' + numContextWords + '}', 'iu'));
+    };
+    var marks = item.marks && item.marks.length ? item.marks : null;
+    if (marks) {
+      // the term as typed first, so a term of several words is shown where
+      // they stand together, then the words as they are written in the content
+      context = (item.matches && item.matches.length && around(item.matches.slice(0, 1), true)) || around(marks, true);
+    }
+    // marks found only in the title leave the content to the terms
+    if (!(context && context.length) && item.matches && item.matches.length) {
       var contextPattern = '(?:\\S+ +){0,' + numContextWords + '}\\S*\\b(?:' + escapeRegex(item.matches[0]) + ')\\b\\S*(?: +\\S+){0,' + numContextWords + '}';
       context = page.content.match(new RegExp(contextPattern, 'i'));
-      if (!context) {
-        item.matches.shift();
-        var contextPattern = '(?:\\S+ +){0,' + numContextWords + '}\\S*\\b(?:' + item.matches.map(escapeRegex).join('|') + ')\\b\\S*(?: +\\S+){0,' + numContextWords + '}';
+      if (!context && item.matches.length > 1) {
+        // the suggestions render a result they kept once more, so it stays as it is
+        var contextPattern = '(?:\\S+ +){0,' + numContextWords + '}\\S*\\b(?:' + item.matches.slice(1).map(escapeRegex).join('|') + ')\\b\\S*(?: +\\S+){0,' + numContextWords + '}';
         context = page.content.match(new RegExp(contextPattern, 'i'));
       }
+    }
+    // languages without spaces between their words have no border to a word
+    if (!(context && context.length) && marks) {
+      context = around(marks, false);
     }
     var divsuggestion = document.createElement('a');
     divsuggestion.className = 'autocomplete-suggestion';
@@ -197,7 +262,10 @@
         a.forEach(function (item) {
           results.appendChild(renderItem(item));
         });
-        window.relearn.markSearch();
+        // new marks mark the page again, the results included
+        if (!rememberMarks(value, a)) {
+          window.relearn.markSearch();
+        }
       } else if (value.length) {
         hint.innerText = resolvePlaceholders(window.T_No_results_found, [value]);
       }
@@ -249,6 +317,7 @@
           await searchEngineReady;
           let a = await window.relearn.search.adapter.search(term);
           response(a);
+          rememberMarks(term, a);
           if (status) {
             status.innerText = resolvePlaceholders(a.length ? window.T_N_results_found : window.T_No_results_found, [term, a.length]);
           }
