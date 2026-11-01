@@ -46,6 +46,7 @@ Each array item needs the following layout:
     score: number, // optional, how well the page matches; higher is better, and only comparable between results of the same search
     matches: string[], // optional, array of found terms; will be used to show an excerpt of the content positioned at the term
     marks: string[], // optional, the words found in the page's title and content, as they are written there; used to mark the words on the pages, and for the excerpt where the term itself isn't found as a word
+    corrected: string, // optional, the term as it was searched for, if some of its words were found nowhere and replaced by the words they were most likely meant as
     page: {
         breadcrumb: string,
         title: string,
@@ -488,20 +489,84 @@ Each array item needs the following layout:
     });
   }
 
-  function search(term) {
-    // for short words high amounts of typos doesn't make sense
-    // for long words we allow less typos because this largely increases search time
-    var typos = [
-      { len: -1, typos: 1 },
-      { len: 60, typos: 2 },
-      { len: 40, typos: 3 },
-      { len: 20, typos: 4 },
-      { len: 16, typos: 3 },
-      { len: 12, typos: 2 },
-      { len: 8, typos: 1 },
-      { len: 4, typos: 0 },
-    ];
+  // how far apart two words are: letters inserted, deleted or replaced, and
+  // two neighbours swapped, the most common typo, counting as one
+  function distance(a, b) {
+    var d = [];
+    for (var i = 0; i <= a.length; i++) {
+      d[i] = [i];
+    }
+    for (var j = 0; j <= b.length; j++) {
+      d[0][j] = j;
+    }
+    for (i = 1; i <= a.length; i++) {
+      for (j = 1; j <= b.length; j++) {
+        d[i][j] = Math.min(d[i - 1][j] + 1, d[i][j - 1] + 1, d[i - 1][j - 1] + (a[i - 1] == b[j - 1] ? 0 : 1));
+        if (i > 1 && j > 1 && a[i - 1] == b[j - 2] && a[i - 2] == b[j - 1]) {
+          d[i][j] = Math.min(d[i][j], d[i - 2][j - 2] + 1);
+        }
+      }
+    }
+    return d[a.length][b.length];
+  }
 
+  // a letter without its accents, so a word typed without them, like the
+  // Turkish "sehir", still starts with the letter of "şehir"
+  function base(letter) {
+    return (letter || '').normalize('NFD').replace(/\p{M}/gu, '');
+  }
+
+  // on how many pages a word of the index is
+  function pagesWith(term) {
+    var fields = lunrIndex.invertedIndex[term] || {};
+    var refs = Object.create(null);
+    Object.keys(fields).forEach(function (field) {
+      if (field != '_index') {
+        Object.keys(fields[field]).forEach(function (ref) {
+          refs[ref] = true;
+        });
+      }
+    });
+    return Object.keys(refs).length;
+  }
+
+  // the word of the index a word found nowhere was most likely meant as: one
+  // typo for a word of four letters, two from eight on; starting with the same
+  // letter, as a typo there is rare and more likely another word; the fewest
+  // typos, and of those the word on the most pages; one word only, as the
+  // reader meant one, and all words close to it bury the pages holding it
+  function correction(word) {
+    var allowed = word.length >= 8 ? 2 : word.length >= 4 ? 1 : 0;
+    if (!allowed) {
+      return null;
+    }
+    var candidates = lunrIndex.tokenSet.intersect(lunr.TokenSet.fromFuzzyString(word, allowed)).toArray();
+    // two neighbours swapped are one typo, which Lunr counts as two
+    for (var i = 0; i + 1 < word.length; i++) {
+      var swapped = word.slice(0, i) + word[i + 1] + word[i] + word.slice(i + 2);
+      if (lunrIndex.invertedIndex[swapped]) {
+        candidates.push(swapped);
+      }
+    }
+    var best = null;
+    candidates.forEach(function (c) {
+      if (c == word || Math.abs(c.length - word.length) > allowed) {
+        return;
+      }
+      var d = distance(word, c);
+      var swappedFirst = d == 1 && c[0] == word[1] && c[1] == word[0];
+      if (d > allowed || (base(c[0]) != base(word[0]) && !swappedFirst)) {
+        return;
+      }
+      var n = pagesWith(c);
+      if (!best || d < best.d || (d == best.d && (n > best.n || (n == best.n && c < best.c)))) {
+        best = { c: c, d: d, n: n };
+      }
+    });
+    return best && best.c;
+  }
+
+  function search(term) {
     if (!window.lunr || !lunrIndex) {
       return [];
     }
@@ -544,8 +609,12 @@ Each array item needs the following layout:
         ),
       };
     };
+    // a word found nowhere is searched for as the word it was most likely
+    // meant as, and the reader is told so
+    var corrected = false;
+    var asSearched = [];
     // the words the index leaves out, like "the" or "how"; searched for, as a
-    // word typed so far may start another one, but neither allowed typos nor
+    // word typed so far may start another one, but neither corrected nor
     // counted below
     var isStopword = function (written) {
       return !!searchSetup.stopwords.length && !chain(searchSetup.stopwords, new lunr.Token(written, {}), 0, []);
@@ -553,23 +622,14 @@ Each array item needs the following layout:
     var groups = searchSetup.tokenizer(term).map(function (token) {
       var word = clausesOf(token);
       var stop = !!word.written.length && isStopword(word.written[0]);
-      var clauses = word.clauses;
-      // typos are only of interest for a word that isn't found as written;
-      // otherwise similar words bury the hits that were asked for
-      if (!word.known && !stop) {
-        // against the word as written, which the index keeps, so the typos
-        // allowed fit its length
-        clauses = clauses.concat(
-          word.written.map(function (written) {
-            var length = written.length;
-            var editDistance = typos.reduce(function (a, c) {
-              return length < c.len ? c : a;
-            }).typos;
-            return { term: written, options: { boost: 1, editDistance: editDistance } };
-          })
-        );
+      var meant = !word.known && !stop && word.written.length && correction(word.written[0]);
+      if (meant) {
+        corrected = true;
+        asSearched.push({ typed: word.written[0], meant: meant });
+        return { clauses: clausesOf(new lunr.Token(meant, {})).clauses, stop: false };
       }
-      return { clauses: clauses, stop: stop };
+      asSearched.push({ text: token.toString() });
+      return { clauses: word.clauses, stop: stop };
     });
     var clauses = groups.reduce(function (a, g) {
       return a.concat(g.clauses);
@@ -617,29 +677,56 @@ Each array item needs the following layout:
     results = results.filter(function (result, i) {
       return i < 10 || result.score >= least;
     });
-    // the forms searched for; the words a typo finds give no marks, as they are
-    // often short, common words, like "the" or "them" for "thme", which would
-    // be marked on every page
-    var forms = clauses
-      .filter(function (c) {
-        return !c.options.editDistance;
-      })
-      .map(function (c) {
-        return c.term.toString();
-      });
+    // the forms searched for
+    var forms = clauses.map(function (c) {
+      return c.term.toString();
+    });
     var related = function (term) {
       return forms.some(function (form) {
         return term.indexOf(form) >= 0;
       });
     };
+    // a correction is a word of the index, which may be a stem, like the French
+    // "elev"; the reader is told the word as a found page writes it, of those
+    // the closest to what was typed
+    var fold = function (s) {
+      return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    };
+    var writtenAs = function (part) {
+      var closest = null;
+      for (var i = 0; i < results.length; i++) {
+        var found = marks(pagesIndex[results[i].ref], results[i].matchData.metadata, function (t) {
+          return t.indexOf(part.meant) >= 0;
+        });
+        // the correction itself, if a page writes it so
+        if (found.indexOf(part.meant) >= 0) {
+          return part.meant;
+        }
+        closest =
+          closest ||
+          (found.length &&
+            found.reduce(function (a, w) {
+              return distance(fold(part.typed), fold(w)) < distance(fold(part.typed), fold(a)) ? w : a;
+            }));
+      }
+      return closest || part.meant;
+    };
+    var meant = corrected
+      ? asSearched
+          .map(function (part) {
+            return part.meant ? writtenAs(part) : part.text;
+          })
+          .join(' ')
+      : undefined;
     return results.map(function (result) {
       var page = pagesIndex[result.ref];
       var metadata = result.matchData.metadata;
       return {
         index: result.ref,
         score: result.score,
-        matches: [term, ...Object.keys(metadata)],
+        matches: [meant || term, ...Object.keys(metadata)],
         marks: marks(page, metadata, related),
+        corrected: meant,
         page: page,
       };
     });

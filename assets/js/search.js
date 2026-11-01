@@ -227,12 +227,13 @@
     });
   }
 
-  // what a search found
+  // what a search found; a term searched for as corrected is told as such
   function resultHint(value, results) {
     if (!results.length) {
       return resolvePlaceholders(window.T_No_results_found, [value]);
     }
-    return resolvePlaceholders(window.T_N_results_found, [value, results.length]);
+    var corrected = results[0].corrected;
+    return resolvePlaceholders(corrected && window.T_Corrected_results_found ? window.T_Corrected_results_found : window.T_N_results_found, [value, results.length, corrected]);
   }
 
   // a search box suggests the best pages only, and leads to the search page
