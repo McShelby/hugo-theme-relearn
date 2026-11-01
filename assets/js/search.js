@@ -227,11 +227,31 @@
     });
   }
 
+  // what a search found
+  function resultHint(value, results) {
+    if (!results.length) {
+      return resolvePlaceholders(window.T_No_results_found, [value]);
+    }
+    return resolvePlaceholders(window.T_N_results_found, [value, results.length]);
+  }
+
+  // a search box suggests the best pages only, and leads to the search page
+  // for all of them
+  var maxSuggestions = 10;
+
   // Chinese, Japanese and Korean write many words with two characters, other
   // scripts need a third letter before suggestions make sense
   var shortWords = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Hangul}]/u;
   function tooShort(term) {
     return term.trim().length < (shortWords.test(term) ? 2 : 3);
+  }
+
+  function renderMore(item) {
+    var more = document.createElement('a');
+    more.className = 'autocomplete-suggestion autocomplete-more';
+    more.setAttribute('href', item.href);
+    more.innerText = item.text;
+    return more;
   }
 
   // how many suggestions there are is told without having to look at them
@@ -265,7 +285,7 @@
       await searchEngineReady;
       var a = await window.relearn.search.adapter.search(value);
       if (a.length) {
-        hint.innerText = resolvePlaceholders(window.T_N_results_found, [value, a.length]);
+        hint.innerText = resultHint(value, a);
         a.forEach(function (item) {
           results.appendChild(renderItem(item));
         });
@@ -314,6 +334,8 @@
       // has its head start while the term is still typed
       box.addEventListener('focus', requestSearchEngine, { once: true });
       var status = null;
+      // the search page the box leads to, if there is one
+      var page = box.form && box.form.getAttribute('action') ? box.form.action : null;
       new autoComplete({
         /* selector for the search box element */
         selectorToInsert: 'search:has(.searchbox)',
@@ -328,15 +350,22 @@
           requestSearchEngine();
           await searchEngineReady;
           let a = await window.relearn.search.adapter.search(term);
-          response(a);
+          var shown = a;
+          if (page && a.length > maxSuggestions) {
+            var url = new URL(page);
+            url.searchParams.set('search-by', term);
+            shown = a.slice(0, maxSuggestions).concat({ more: true, href: url.toString(), text: resultHint(term, a) });
+          }
+          response(shown);
           rememberMarks(term, a);
-          if (status) {
-            status.innerText = resolvePlaceholders(a.length ? window.T_N_results_found : window.T_No_results_found, [term, a.length]);
+          // the answer to an earlier term, coming in late, isn't told
+          if (status && box.value == term) {
+            status.innerText = resultHint(term, a);
           }
         },
         /* renderItem displays individual search results */
         renderItem: function (item, _term) {
-          return renderItem(item).outerHTML;
+          return (item.more ? renderMore(item) : renderItem(item)).outerHTML;
         },
         /* onSelect callback fires when a search suggestion is chosen */
         onSelect: function (e, term, item) {

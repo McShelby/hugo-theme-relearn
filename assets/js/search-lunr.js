@@ -216,6 +216,42 @@ Each array item needs the following layout:
     }, label);
   }
 
+  // the parts of a name written as one word, like "editURL", "Table.sortable"
+  // or "search.adapter.params", each at its position, so a search for its
+  // parts finds it
+  var compound = /[._:/]\p{L}|\p{Ll}\p{Lu}|\p{Lu}\p{Lu}\p{Ll}/u;
+  var part = /\p{Lu}+(?=\p{Lu}[\p{Ll}\p{M}])|\p{Lu}?[\p{Ll}\p{M}]+|\p{Lu}+|\p{N}+/gu;
+  function subwords(obj, tokens) {
+    if (obj == null || Array.isArray(obj)) {
+      return [];
+    }
+    var text = obj.toString();
+    var parts = [];
+    tokens.forEach(function (t) {
+      var p = t.metadata && t.metadata.position;
+      if (!p) {
+        return;
+      }
+      var word = text.slice(p[0], p[0] + p[1]);
+      if (!compound.test(word)) {
+        return;
+      }
+      var found = [];
+      for (var m = part.exec(word); m; m = part.exec(word)) {
+        found.push(m);
+      }
+      part.lastIndex = 0;
+      if (found.length < 2) {
+        return;
+      }
+      found.forEach(function (m) {
+        var metadata = Object.assign({}, t.metadata, { position: [p[0] + m.index, m[0].length] });
+        parts.push(new lunr.Token(m[0].toLowerCase(), metadata));
+      });
+    });
+    return parts;
+  }
+
   // the default tokenizer, plus the words the tokenizers of languages without
   // spaces between their words find; the same as lunr-languages merges them in
   // lunr.multi.js; some of these tokenizers, like Hindi's, return plain strings,
@@ -224,6 +260,7 @@ Each array item needs the following layout:
     return function (obj, metadata) {
       obj = plainI(obj);
       var tokens = lunr.tokenizer(obj, metadata);
+      tokens = tokens.concat(subwords(obj, tokens));
       if (!tokenizers.length) {
         return tokens;
       }
@@ -345,6 +382,8 @@ Each array item needs the following layout:
       tokenizer: builder.tokenizer,
       all: builder.searchPipeline,
       wildcard: wildcard,
+      // the words the index leaves out
+      stopwords: stopwords,
     };
   }
 
@@ -413,17 +452,13 @@ Each array item needs the following layout:
   // the words of a page the index terms of a result were found at, as they are
   // written there; the steps may have changed a term into one the page doesn't
   // hold, like a stem or a word without its accents; tags are indexed as a list,
-  // which Lunr records no positions for; only an index term holding one of the
-  // forms searched for gives marks
-  function marks(page, metadata, forms) {
+  // which Lunr records no positions for; only the index terms related to what
+  // was searched for give marks, all if not told which
+  function marks(page, metadata, related) {
     // without a prototype, as a word may be named like one of its members
     var found = Object.create(null);
     Object.keys(metadata).forEach(function (term) {
-      if (
-        !forms.some(function (form) {
-          return term.indexOf(form) >= 0;
-        })
-      ) {
+      if (related && !related(term)) {
         return;
       }
       ['title', 'content'].forEach(function (field) {
@@ -476,7 +511,7 @@ Each array item needs the following layout:
     // Lunr skips the search pipeline for wildcard terms, so we run the steps
     // ourselves: the word as written gets all of them but the stemming, its
     // stem all of them
-    var clauses = searchSetup.tokenizer(term).reduce(function (a, token) {
+    var clausesOf = function (token) {
       var written = words(searchSetup.wildcard, token);
       var texts = written.map(String);
       var stems = words(searchSetup.all, token).filter(function (stem) {
@@ -496,33 +531,92 @@ Each array item needs the following layout:
             return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.TRAILING } };
           })
         );
+      // words ending with it, the costliest to look up, don't decide whether
+      // the word is found at all
+      var known = found.length && query(found).length;
+      return {
+        written: texts,
+        known: known,
+        clauses: found.concat(
+          written.map(function (word) {
+            return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.LEADING } };
+          })
+        ),
+      };
+    };
+    // the words the index leaves out, like "the" or "how"; searched for, as a
+    // word typed so far may start another one, but neither allowed typos nor
+    // counted below
+    var isStopword = function (written) {
+      return !!searchSetup.stopwords.length && !chain(searchSetup.stopwords, new lunr.Token(written, {}), 0, []);
+    };
+    var groups = searchSetup.tokenizer(term).map(function (token) {
+      var word = clausesOf(token);
+      var stop = !!word.written.length && isStopword(word.written[0]);
+      var clauses = word.clauses;
       // typos are only of interest for a word that isn't found as written;
-      // otherwise similar words bury the hits that were asked for; words
-      // ending with it, the costliest to look up, don't decide this
-      var typo = found.length && !query(found).length;
-      found = found.concat(
-        written.map(function (word) {
-          return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.LEADING } };
-        })
-      );
-      if (typo) {
+      // otherwise similar words bury the hits that were asked for
+      if (!word.known && !stop) {
         // against the word as written, which the index keeps, so the typos
         // allowed fit its length
-        found = found.concat(
-          written.map(function (word) {
-            var length = word.toString().length;
+        clauses = clauses.concat(
+          word.written.map(function (written) {
+            var length = written.length;
             var editDistance = typos.reduce(function (a, c) {
               return length < c.len ? c : a;
             }).typos;
-            return { term: word, options: { boost: 1, editDistance: editDistance } };
+            return { term: written, options: { boost: 1, editDistance: editDistance } };
           })
         );
       }
-      return a.concat(found);
+      return { clauses: clauses, stop: stop };
+    });
+    var clauses = groups.reduce(function (a, g) {
+      return a.concat(g.clauses);
     }, []);
     if (!clauses.length) {
       return [];
     }
+    // a search for several words lists every page holding any of them, so the
+    // pages holding more of them rank higher; the share of the words a page
+    // holds weighs in squared, so a page lacking some drops below the
+    // threshold, unless it matches well otherwise, like by another form of a
+    // word the stemmer doesn't take for the same; words found nowhere don't
+    // count
+    var held = Object.create(null);
+    var counted = 0;
+    groups.forEach(function (g) {
+      if (g.stop) {
+        return;
+      }
+      var found = query(g.clauses);
+      if (!found.length) {
+        return;
+      }
+      counted++;
+      found.forEach(function (r) {
+        held[r.ref] = (held[r.ref] || 0) + 1;
+      });
+    });
+    var results = query(clauses);
+    if (counted > 1) {
+      results = results
+        .map(function (result) {
+          var share = (held[result.ref] || 0) / counted;
+          return Object.assign({}, result, { score: result.score * share * share });
+        })
+        .sort(function (a, b) {
+          return b.score - a.score;
+        });
+    }
+    // pages matching hardly at all compared to the best one only bury it in a
+    // long list; a short one stays as it is, as the page describing a thing in
+    // detail may name it only once in a long text, like a variant in the list
+    // of all variants, and rank behind the short release notes naming it
+    var least = results.length ? results[0].score * 0.2 : 0;
+    results = results.filter(function (result, i) {
+      return i < 10 || result.score >= least;
+    });
     // the forms searched for; the words a typo finds give no marks, as they are
     // often short, common words, like "the" or "them" for "thme", which would
     // be marked on every page
@@ -533,9 +627,21 @@ Each array item needs the following layout:
       .map(function (c) {
         return c.term.toString();
       });
-    return query(clauses).map(function (result) {
+    var related = function (term) {
+      return forms.some(function (form) {
+        return term.indexOf(form) >= 0;
+      });
+    };
+    return results.map(function (result) {
       var page = pagesIndex[result.ref];
-      return { index: result.ref, score: result.score, matches: [term, ...Object.keys(result.matchData.metadata)], marks: marks(page, result.matchData.metadata, forms), page: page };
+      var metadata = result.matchData.metadata;
+      return {
+        index: result.ref,
+        score: result.score,
+        matches: [term, ...Object.keys(metadata)],
+        marks: marks(page, metadata, related),
+        page: page,
+      };
     });
   }
 
