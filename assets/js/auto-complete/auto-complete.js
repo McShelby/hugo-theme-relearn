@@ -21,6 +21,10 @@
             - insert the list into the closest ancestor of the input matching selectorToInsert
         McShelby/hugo-theme-relearn#1355
             - limit the height of the list to the visible part of the window below it
+        McShelby/hugo-theme-relearn#490
+            - keep the suggestions under the term they were asked for, and show them only while it is still in the box
+            - ask for a term even if one of its beginnings had no suggestions
+            - keep the suggestions of a term named like a member of an object, like "constructor"
 
     Copyright (c) 2014 Simon Steinberger / Pixabay
     GitHub: https://github.com/Pixabay/JavaScript-autoComplete
@@ -81,7 +85,8 @@ var autoComplete = (function(){
 
             that.autocompleteAttr = that.getAttribute('autocomplete');
             that.setAttribute('autocomplete', 'off');
-            that.cache = {};
+            // without a prototype, as a term may be named like one of its members
+            that.cache = Object.create(null);
             that.last_val = '';
 
             // the input and its suggestions are a combobox and its list
@@ -195,9 +200,11 @@ var autoComplete = (function(){
             };
             addEvent(that, 'blur', that.blurHandler);
 
-            var suggest = function(data){
-                var val = that.value;
+            var suggest = function(data, val){
+                // an answer belongs to the term it was asked for, which may no longer be in the box
+                if (val === undefined) val = that.value;
                 that.cache[val] = data;
+                if (val != that.value) return;
                 if (data.length && val.length >= o.minChars) {
                     var s = '';
                     for (var i=0;i<data.length;i++) s += o.renderItem(data[i], val);
@@ -276,15 +283,9 @@ var autoComplete = (function(){
                         if (val != that.last_val) {
                             that.last_val = val;
                             clearTimeout(that.timer);
-                            if (o.cache) {
-                                if (val in that.cache) { suggest(that.cache[val]); return; }
-                                // no requests if previous suggestions were empty
-                                for (var i=1; i<val.length-o.minChars; i++) {
-                                    var part = val.slice(0, val.length-i);
-                                    if (part in that.cache && !that.cache[part].length) { suggest([]); return; }
-                                }
-                            }
-                            that.timer = setTimeout(function(){ o.source(val, suggest) }, o.delay);
+                            // a longer term may find what one of its beginnings didn't, by a similar spelling
+                            if (o.cache && val in that.cache) { suggest(that.cache[val]); return; }
+                            that.timer = setTimeout(function(){ o.source(val, function(data){ suggest(data, val); }) }, o.delay);
                         }
                     } else {
                         that.last_val = val;
