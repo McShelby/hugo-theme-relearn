@@ -2,6 +2,8 @@
 categories:
 - howto
 description: Configure search and the search form
+frontmatter:
+- search.relevance
 options:
 - search.adapter.identifier
 - search.adapter.params.additionalContentLanguage

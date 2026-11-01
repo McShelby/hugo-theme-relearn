@@ -66,6 +66,9 @@
     {{- /* the scripts are joined into one bundle; the adapter adds its own files and
       settings to it */}}
     {{- $bundle := newScratch }}
+    {{- /* where the site's pages start, so the adapters can take the path of a
+      page within the site, without the base path or a folder of its language */}}
+    {{- $bundle.SetInMap "config" "home" site.Home.RelPermalink }}
     {{- $adapterres := "" }}
     {{- if not $disableSearchIndex }}
       {{- $searchIndexUrl = trim $searchIndexURL "/" }}

@@ -2,6 +2,8 @@
 categories:
 - howto
 description: Configure search and the search form
+frontmatter:
+- search.relevance
 options:
 - search.adapter.identifier
 - search.adapter.params.additionalContentLanguage
@@ -112,7 +114,7 @@ The `hugo` adapter uses the [search index Hugo builds itself](https://gohugo.io/
     identifier = 'hugo'
 {{< /multiconfig >}}
 
-The theme configures [Hugo's search options](https://gohugo.io/configuration/search/) to index your content pages split into their sections, without taxonomy and term pages, and to search Hugo's default fields together with the front matter `tags`. Like Hugo's own documentation, only the best matching sections are shown, grouped by their page, and each result jumps to its best matching section. Each of these options you set in your project configuration replaces the theme's. The theme's options for its own index, like `search.index.template` and `search.index.json`, as well as `search.adapter.params.additionalContentLanguage` and `disableSearchHiddenPages` don't apply.
+The theme configures [Hugo's search options](https://gohugo.io/configuration/search/) to index your content pages split into their sections, without taxonomy and term pages, and to search Hugo's default fields together with the front matter `tags`. Like Hugo's own documentation, only the best matching sections are shown, grouped by their page, and each result jumps to its best matching section. Each of these options you set in your project configuration replaces the theme's. The theme's options for its own index, like `search.index.template` and `search.index.json`, as well as `search.adapter.params.additionalContentLanguage`, `disableSearchHiddenPages` and the front matter `search.relevance` don't apply.
 
 > [!warning]
 > Hugo loads its search client and index in a way browsers refuse for pages opened from the file system. This adapter only works if your site is served by a web server. Hugo [may support the file system](https://github.com/gohugoio/hugo/issues/15721) in the future.
@@ -120,6 +122,20 @@ The theme configures [Hugo's search options](https://gohugo.io/configuration/sea
 ### Experimental Adapters
 
 The theme also ships with the additional experimental `orama` and `orama-esm` (not usable for headless server deployments) adapters.
+
+## Search Relevance
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `search.relevance` to let a page rank higher or lower in the search results than others. Its score is multiplied by this value: `1` is the default, `2` doubles it, `0.5` halves it. A page set to `0` doesn't show up in the search results at all.
+
+{{< multiconfig fm=true section=params >}}
+search.relevance = 0.5
+{{< /multiconfig >}}
+
+A search naming a section the page is in, by a title in its breadcrumbs or a word of its path within your site, asks for that page, so its relevance doesn't apply. If your release notes are set to a low relevance, a search for a feature finds the page describing it first, while a search for the feature together with `releasenotes` finds the release notes first.
+
+To set it for a whole section, use Hugo's [`cascade`](https://gohugo.io/content-management/front-matter/#cascade) in the front matter of the section's page. Set it for that page as well, as `cascade` only applies to the pages below it.
+
+The value works the same with every search adapter that uses the theme's search index, so not with the [`hugo` adapter](#hugo). If you use your [own template for the search index](#customizing-the-search-index-generation), it has to leave out the pages set to `0` and write the value of all others into the index as `relevance`.
 
 ## Publishing the Search Index as JSON
 

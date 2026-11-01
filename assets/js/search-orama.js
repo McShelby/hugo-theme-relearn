@@ -14,7 +14,7 @@
       },
     },
     t = {};
-  (e.r(t), e.d(t, { init: () => mn, search: () => bn }));
+  (e.r(t), e.d(t, { init: () => yn, search: () => wn }));
   const n = { arabic: 'ar', armenian: 'am', bulgarian: 'bg', danish: 'dk', dutch: 'nl', english: 'en', finnish: 'fi', french: 'fr', german: 'de', greek: 'gr', hungarian: 'hu', indian: 'in', indonesian: 'id', irish: 'ie', italian: 'it', lithuanian: 'lt', nepali: 'np', norwegian: 'no', portuguese: 'pt', romanian: 'ro', russian: 'ru', serbian: 'rs', slovenian: 'ru', spanish: 'es', swedish: 'se', tamil: 'ta', turkish: 'tr', ukrainian: 'uk', sanskrit: 'sk' },
     r = { dutch: /[^A-Za-zàèéìòóù0-9_'-]+/gim, english: /[^A-Za-zàèéìòóù0-9_'-]+/gim, french: /[^a-z0-9äâàéèëêïîöôùüûœç-]+/gim, italian: /[^A-Za-zàèéìòóù0-9_'-]+/gim, norwegian: /[^a-z0-9_æøåÆØÅäÄöÖüÜ]+/gim, portuguese: /[^a-z0-9à-úÀ-Ú]/gim, russian: /[^a-z0-9а-яА-ЯёЁ]+/gim, spanish: /[^a-z0-9A-Zá-úÁ-ÚñÑüÜ]+/gim, swedish: /[^a-z0-9_åÅäÄöÖüÜ-]+/gim, german: /[^a-z0-9A-ZäöüÄÖÜß]+/gim, finnish: /[^a-z0-9äöÄÖ]+/gim, danish: /[^a-z0-9æøåÆØÅ]+/gim, hungarian: /[^a-z0-9áéíóöőúüűÁÉÍÓÖŐÚÜŰ]+/gim, romanian: /[^a-z0-9ăâîșțĂÂÎȘȚ]+/gim, serbian: /[^a-z0-9čćžšđČĆŽŠĐ]+/gim, turkish: /[^a-z0-9çÇğĞıİöÖşŞüÜ]+/gim, lithuanian: /[^a-z0-9ąčęėįšųūžĄČĘĖĮŠŲŪŽ]+/gim, arabic: /[^a-z0-9أ-ي]+/gim, nepali: /[^a-z0-9अ-ह]+/gim, irish: /[^a-z0-9áéíóúÁÉÍÓÚ]+/gim, indian: /[^a-z0-9अ-ह]+/gim, armenian: /[^a-z0-9ա-ֆ]+/gim, greek: /[^a-z0-9α-ωά-ώ]+/gim, indonesian: /[^a-z0-9]+/gim, ukrainian: /[^a-z0-9а-яА-ЯіїєІЇЄ]+/gim, slovenian: /[^a-z0-9čžšČŽŠ]+/gim, bulgarian: /[^a-z0-9а-яА-Я]+/gim, tamil: /[^a-z0-9அ-ஹ]+/gim, sanskrit: /[^a-z0-9A-Zāīūṛḷṃṁḥśṣṭḍṇṅñḻḹṝ]+/gim },
     o = Object.keys(n);
@@ -126,11 +126,11 @@
     return Array.isArray(e) ? e.some((e) => T(e)) : 'AsyncFunction' === e?.constructor?.name;
   }
   const N = 'intersection' in new Set();
-  const A = 'union' in new Set();
-  function x(e, t) {
-    return A ? (e ? e.union(t) : t) : e ? new Set([...e, ...t]) : new Set(t);
+  const x = 'union' in new Set();
+  function A(e, t) {
+    return x ? (e ? e.union(t) : t) : e ? new Set([...e, ...t]) : new Set(t);
   }
-  function E(e) {
+  function _(e) {
     if ('undefined' != typeof SharedArrayBuffer && 'undefined' != typeof Atomics) {
       const t = new Int32Array(new SharedArrayBuffer(4));
       if (!1 === (e > 0 && e < 1 / 0)) {
@@ -147,7 +147,7 @@
       for (; t > Date.now(););
     }
   }
-  const _ = { NO_LANGUAGE_WITH_CUSTOM_TOKENIZER: 'Do not pass the language option to create when using a custom tokenizer.', LANGUAGE_NOT_SUPPORTED: `Language "%s" is not supported.\nSupported languages are:\n - ${o.join('\n - ')}`, INVALID_STEMMER_FUNCTION_TYPE: 'config.stemmer property must be a function.', MISSING_STEMMER: 'As of version 1.0.0 @orama/orama does not ship non English stemmers by default. To solve this, please explicitly import and specify the "%s" stemmer from the package @orama/stemmers. See https://docs.orama.com/open-source/text-analysis/stemming for more information.', CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY: 'Custom stop words array must only contain strings.', UNSUPPORTED_COMPONENT: 'Unsupported component "%s".', COMPONENT_MUST_BE_FUNCTION: 'The component "%s" must be a function.', COMPONENT_MUST_BE_FUNCTION_OR_ARRAY_FUNCTIONS: 'The component "%s" must be a function or an array of functions.', INVALID_SCHEMA_TYPE: 'Unsupported schema type "%s" at "%s". Expected "string", "boolean" or "number" or array of them.', DOCUMENT_ID_MUST_BE_STRING: 'Document id must be of type "string". Got "%s" instead.', DOCUMENT_ALREADY_EXISTS: 'A document with id "%s" already exists.', DOCUMENT_DOES_NOT_EXIST: 'A document with id "%s" does not exists.', MISSING_DOCUMENT_PROPERTY: 'Missing searchable property "%s".', INVALID_DOCUMENT_PROPERTY: 'Invalid document property "%s": expected "%s", got "%s"', UNKNOWN_INDEX: 'Invalid property name "%s". Expected a wildcard string ("*") or array containing one of the following properties: %s', INVALID_BOOST_VALUE: 'Boost value must be a number greater than, or less than 0.', INVALID_FILTER_OPERATION: 'You can only use one operation per filter, you requested %d.', SCHEMA_VALIDATION_FAILURE: 'Cannot insert document due schema validation failure on "%s" property.', INVALID_SORT_SCHEMA_TYPE: 'Unsupported sort schema type "%s" at "%s". Expected "string" or "number".', CANNOT_SORT_BY_ARRAY: 'Cannot configure sort for "%s" because it is an array (%s).', UNABLE_TO_SORT_ON_UNKNOWN_FIELD: 'Unable to sort on unknown field "%s". Allowed fields: %s', SORT_DISABLED: 'Sort is disabled. Please read the documentation at https://docs.oramasearch for more information.', UNKNOWN_GROUP_BY_PROPERTY: 'Unknown groupBy property "%s".', INVALID_GROUP_BY_PROPERTY: 'Invalid groupBy property "%s". Allowed types: "%s", but given "%s".', UNKNOWN_FILTER_PROPERTY: 'Unknown filter property "%s".', INVALID_VECTOR_SIZE: 'Vector size must be a number greater than 0. Got "%s" instead.', INVALID_VECTOR_VALUE: 'Vector value must be a number greater than 0. Got "%s" instead.', INVALID_INPUT_VECTOR: 'Property "%s" was declared as a %s-dimensional vector, but got a %s-dimensional vector instead.\nInput vectors must be of the size declared in the schema, as calculating similarity between vectors of different sizes can lead to unexpected results.', WRONG_SEARCH_PROPERTY_TYPE: 'Property "%s" is not searchable. Only "string" properties are searchable.', FACET_NOT_SUPPORTED: 'Facet doens\'t support the type "%s".', INVALID_DISTANCE_SUFFIX: 'Invalid distance suffix "%s". Valid suffixes are: cm, m, km, mi, yd, ft.', INVALID_SEARCH_MODE: 'Invalid search mode "%s". Valid modes are: "fulltext", "vector", "hybrid".', MISSING_VECTOR_AND_SECURE_PROXY: 'No vector was provided and no secure proxy was configured. Please provide a vector or configure an Orama Secure Proxy to perform hybrid search.', MISSING_TERM: '"term" is a required parameter when performing hybrid search. Please provide a search term.', INVALID_VECTOR_INPUT: 'Invalid "vector" property. Expected an object with "value" and "property" properties, but got "%s" instead.', PLUGIN_CRASHED: 'A plugin crashed during initialization. Please check the error message for more information:', PLUGIN_SECURE_PROXY_NOT_FOUND: "Could not find '@orama/secure-proxy-plugin' installed in your Orama instance.\nPlease install it before proceeding with creating an answer session.\nRead more at https://docs.orama.com/open-source/plugins/plugin-secure-proxy#plugin-secure-proxy\n", PLUGIN_SECURE_PROXY_MISSING_CHAT_MODEL: 'Could not find a chat model defined in the secure proxy plugin configuration.\nPlease provide a chat model before proceeding with creating an answer session.\nRead more at https://docs.orama.com/open-source/plugins/plugin-secure-proxy#plugin-secure-proxy\n', ANSWER_SESSION_LAST_MESSAGE_IS_NOT_ASSISTANT: 'The last message in the session is not an assistant message. Cannot regenerate non-assistant messages.', PLUGIN_COMPONENT_CONFLICT: 'The component "%s" is already defined. The plugin "%s" is trying to redefine it.' };
+  const E = { NO_LANGUAGE_WITH_CUSTOM_TOKENIZER: 'Do not pass the language option to create when using a custom tokenizer.', LANGUAGE_NOT_SUPPORTED: `Language "%s" is not supported.\nSupported languages are:\n - ${o.join('\n - ')}`, INVALID_STEMMER_FUNCTION_TYPE: 'config.stemmer property must be a function.', MISSING_STEMMER: 'As of version 1.0.0 @orama/orama does not ship non English stemmers by default. To solve this, please explicitly import and specify the "%s" stemmer from the package @orama/stemmers. See https://docs.orama.com/open-source/text-analysis/stemming for more information.', CUSTOM_STOP_WORDS_MUST_BE_FUNCTION_OR_ARRAY: 'Custom stop words array must only contain strings.', UNSUPPORTED_COMPONENT: 'Unsupported component "%s".', COMPONENT_MUST_BE_FUNCTION: 'The component "%s" must be a function.', COMPONENT_MUST_BE_FUNCTION_OR_ARRAY_FUNCTIONS: 'The component "%s" must be a function or an array of functions.', INVALID_SCHEMA_TYPE: 'Unsupported schema type "%s" at "%s". Expected "string", "boolean" or "number" or array of them.', DOCUMENT_ID_MUST_BE_STRING: 'Document id must be of type "string". Got "%s" instead.', DOCUMENT_ALREADY_EXISTS: 'A document with id "%s" already exists.', DOCUMENT_DOES_NOT_EXIST: 'A document with id "%s" does not exists.', MISSING_DOCUMENT_PROPERTY: 'Missing searchable property "%s".', INVALID_DOCUMENT_PROPERTY: 'Invalid document property "%s": expected "%s", got "%s"', UNKNOWN_INDEX: 'Invalid property name "%s". Expected a wildcard string ("*") or array containing one of the following properties: %s', INVALID_BOOST_VALUE: 'Boost value must be a number greater than, or less than 0.', INVALID_FILTER_OPERATION: 'You can only use one operation per filter, you requested %d.', SCHEMA_VALIDATION_FAILURE: 'Cannot insert document due schema validation failure on "%s" property.', INVALID_SORT_SCHEMA_TYPE: 'Unsupported sort schema type "%s" at "%s". Expected "string" or "number".', CANNOT_SORT_BY_ARRAY: 'Cannot configure sort for "%s" because it is an array (%s).', UNABLE_TO_SORT_ON_UNKNOWN_FIELD: 'Unable to sort on unknown field "%s". Allowed fields: %s', SORT_DISABLED: 'Sort is disabled. Please read the documentation at https://docs.oramasearch for more information.', UNKNOWN_GROUP_BY_PROPERTY: 'Unknown groupBy property "%s".', INVALID_GROUP_BY_PROPERTY: 'Invalid groupBy property "%s". Allowed types: "%s", but given "%s".', UNKNOWN_FILTER_PROPERTY: 'Unknown filter property "%s".', INVALID_VECTOR_SIZE: 'Vector size must be a number greater than 0. Got "%s" instead.', INVALID_VECTOR_VALUE: 'Vector value must be a number greater than 0. Got "%s" instead.', INVALID_INPUT_VECTOR: 'Property "%s" was declared as a %s-dimensional vector, but got a %s-dimensional vector instead.\nInput vectors must be of the size declared in the schema, as calculating similarity between vectors of different sizes can lead to unexpected results.', WRONG_SEARCH_PROPERTY_TYPE: 'Property "%s" is not searchable. Only "string" properties are searchable.', FACET_NOT_SUPPORTED: 'Facet doens\'t support the type "%s".', INVALID_DISTANCE_SUFFIX: 'Invalid distance suffix "%s". Valid suffixes are: cm, m, km, mi, yd, ft.', INVALID_SEARCH_MODE: 'Invalid search mode "%s". Valid modes are: "fulltext", "vector", "hybrid".', MISSING_VECTOR_AND_SECURE_PROXY: 'No vector was provided and no secure proxy was configured. Please provide a vector or configure an Orama Secure Proxy to perform hybrid search.', MISSING_TERM: '"term" is a required parameter when performing hybrid search. Please provide a search term.', INVALID_VECTOR_INPUT: 'Invalid "vector" property. Expected an object with "value" and "property" properties, but got "%s" instead.', PLUGIN_CRASHED: 'A plugin crashed during initialization. Please check the error message for more information:', PLUGIN_SECURE_PROXY_NOT_FOUND: "Could not find '@orama/secure-proxy-plugin' installed in your Orama instance.\nPlease install it before proceeding with creating an answer session.\nRead more at https://docs.orama.com/open-source/plugins/plugin-secure-proxy#plugin-secure-proxy\n", PLUGIN_SECURE_PROXY_MISSING_CHAT_MODEL: 'Could not find a chat model defined in the secure proxy plugin configuration.\nPlease provide a chat model before proceeding with creating an answer session.\nRead more at https://docs.orama.com/open-source/plugins/plugin-secure-proxy#plugin-secure-proxy\n', ANSWER_SESSION_LAST_MESSAGE_IS_NOT_ASSISTANT: 'The last message in the session is not an assistant message. Cannot regenerate non-assistant messages.', PLUGIN_COMPONENT_CONFLICT: 'The component "%s" is already defined. The plugin "%s" is trying to redefine it.' };
   function D(e, ...t) {
     const n = new Error(
       (function (e, ...t) {
@@ -170,7 +170,7 @@
               return i;
           }
         });
-      })(_[e] ?? `Unsupported Orama Error code: ${e}`, ...t)
+      })(E[e] ?? `Unsupported Orama Error code: ${e}`, ...t)
     );
     return ((n.code = e), 'captureStackTrace' in Error.prototype && Error.captureStackTrace(n), n);
   }
@@ -516,7 +516,7 @@
       let o = this.root;
       for (; o || r.length > 0;) {
         for (; o;) (r.push(o), (o = o.l));
-        if (((o = r.pop()), o.k >= e && o.k <= t && (n = x(n, o.v)), o.k > t)) break;
+        if (((o = r.pop()), o.k >= e && o.k <= t && (n = A(n, o.v)), o.k > t)) break;
         o = o.r;
       }
       return n;
@@ -527,7 +527,7 @@
       let o = this.root;
       for (; o || r.length > 0;) {
         for (; o;) (r.push(o), (o = o.r));
-        if (((o = r.pop()), (t && o.k >= e) || (!t && o.k > e))) n = x(n, o.v);
+        if (((o = r.pop()), (t && o.k >= e) || (!t && o.k > e))) n = A(n, o.v);
         else if (o.k <= e) break;
         o = o.l;
       }
@@ -539,7 +539,7 @@
       let o = this.root;
       for (; o || r.length > 0;) {
         for (; o;) (r.push(o), (o = o.l));
-        if (((o = r.pop()), (t && o.k <= e) || (!t && o.k < e))) n = x(n, o.v);
+        if (((o = r.pop()), (t && o.k <= e) || (!t && o.k < e))) n = A(n, o.v);
         else if (o.k > e) break;
         o = o.r;
       }
@@ -1244,7 +1244,7 @@
       h = d.length;
     for (let e = 0; e < h; e++) f(d[e]);
   }
-  function Ae(e, t, n, r, o, s, i, a, c, l) {
+  function xe(e, t, n, r, o, s, i, a, c, l) {
     if (z(i)) return (t.vectorIndexes[n].node.remove(o), !0);
     const { type: u, node: f } = t.indexes[n];
     switch (u) {
@@ -1264,15 +1264,15 @@
         return (f.removeDocByID(s, o), !1);
     }
   }
-  function xe(e, t, n, r, o, s, i, a, c, l) {
-    if (!C(i)) return Ae(e, t, n, r, o, s, i, a, c, l);
+  function Ae(e, t, n, r, o, s, i, a, c, l) {
+    if (!C(i)) return xe(e, t, n, r, o, s, i, a, c, l);
     const u = U(i),
       f = s,
       d = f.length;
-    for (let s = 0; s < d; s++) Ae(e, t, n, r, o, f[s], u, a, c, l);
+    for (let s = 0; s < d; s++) xe(e, t, n, r, o, f[s], u, a, c, l);
     return !0;
   }
-  function Ee(e, t, n, r, o, s, i, a, c, l) {
+  function _e(e, t, n, r, o, s, i, a, c, l) {
     const u = Array.from(r),
       f = e.avgFieldLength[t],
       d = e.fieldLengths[t],
@@ -1290,7 +1290,7 @@
       i.has(r) ? i.set(r, i.get(r) + m * a) : i.set(r, m * a);
     }
   }
-  function _e(e, t, n, r, o, s, i, a, c, l, u, f) {
+  function Ee(e, t, n, r, o, s, i, a, c, l, u, f) {
     const d = r.length;
     for (let h = 0; h < d; h++) {
       const d = r[h],
@@ -1299,7 +1299,7 @@
         m = g.length;
       for (let t = 0; t < m; t++) {
         const r = g[t];
-        Ee(e, n, r, p[r], l, c, i, a, u, f);
+        _e(e, n, r, p[r], l, c, i, a, u, f);
       }
     }
   }
@@ -1315,7 +1315,7 @@
       if ('Radix' !== o) throw D('WRONG_SEARCH_PROPERTY_TYPE', n);
       const f = a[n] ?? 1;
       if (f <= 0) throw D('INVALID_BOOST_VALUE', f);
-      (0 !== d.length || t || d.push(''), _e(e, r.node, n, d, s, i, g, f, c, l, u, p));
+      (0 !== d.length || t || d.push(''), Ee(e, r.node, n, d, s, i, g, f, c, l, u, p));
     }
     const m = Array.from(g.entries())
       .map(([e, t]) => [e, t])
@@ -1344,7 +1344,7 @@
       if ('Bool' === c) {
         const e = a,
           t = o ? e.true : e.false;
-        s[i] = x(s[i], t);
+        s[i] = A(s[i], t);
         continue;
       }
       if ('BKD' === c) {
@@ -1407,11 +1407,11 @@
             default:
               throw D('INVALID_FILTER_OPERATION', e);
           }
-          s[i] = x(s[i], n);
+          s[i] = A(s[i], n);
         }
       } else {
         const e = new Set(l ? a.filterArr(o) : a.filter(o));
-        s[i] = x(s[i], e);
+        s[i] = A(s[i], e);
       }
     }
     return (function (...e) {
@@ -1784,7 +1784,7 @@
     else i = dt({ language: n ?? 'english' });
     if (r.tokenizer && n) throw D('NO_LANGUAGE_WITH_CUSTOM_TOKENIZER');
     const u = { idToInternalId: new Map(), internalIdToId: [], save: j, load: W };
-    ((a ||= { create: Te, insert: Ne, remove: xe, insertDocumentScoreParameters: Se, insertTokenScoreParameters: ve, removeDocumentScoreParameters: Ie, removeTokenScoreParameters: Oe, calculateResultScores: Ee, search: De, searchByWhereClause: Pe, getSearchableProperties: ke, getSearchablePropertiesWithTypes: Re, load: Me, save: Le }), (l ||= { create: Be, insert: je, remove: Ye, save: Ze, load: Xe, sortBy: He, getSortableProperties: Ke, getSortablePropertiesWithTypes: qe }), (c ||= { create: F, get: G, getMultiple: J, getAll: Y, store: H, remove: K, count: q, load: X, save: Z }), ht(r));
+    ((a ||= { create: Te, insert: Ne, remove: Ae, insertDocumentScoreParameters: Se, insertTokenScoreParameters: ve, removeDocumentScoreParameters: Ie, removeTokenScoreParameters: Oe, calculateResultScores: _e, search: De, searchByWhereClause: Pe, getSearchableProperties: ke, getSearchablePropertiesWithTypes: Re, load: Me, save: Le }), (l ||= { create: Be, insert: je, remove: Ye, save: Ze, load: Xe, sortBy: He, getSortableProperties: Ke, getSortablePropertiesWithTypes: qe }), (c ||= { create: F, get: G, getMultiple: J, getAll: Y, store: H, remove: K, count: q, load: X, save: Z }), ht(r));
     const { getDocumentProperties: f, getDocumentIndexId: d, validateSchema: h, formatElapsedTime: p } = r,
       m = { data: {}, caches: {}, schema: e, tokenizer: i, index: a, sorter: l, documentsStore: c, internalDocumentIDStore: u, getDocumentProperties: f, getDocumentIndexId: d, validateSchema: h, beforeInsert: [], afterInsert: [], beforeRemove: [], afterRemove: [], beforeUpdate: [], afterUpdate: [], beforeSearch: [], afterSearch: [], beforeInsertMultiple: [], afterInsertMultiple: [], beforeRemoveMultiple: [], afterRemoveMultiple: [], afterUpdateMultiple: [], beforeUpdateMultiple: [], afterCreate: [], formatElapsedTime: p, id: o, plugins: s, version: '{{VERSION}}' };
     m.data = { index: m.index.create(m, u, e), docs: m.documentsStore.create(m, u), sorting: m.sorter.create(m, u, e, t) };
@@ -1921,7 +1921,7 @@
           if (((e = await a(e)), s > 0)) {
             const e = Date.now() - t,
               n = s - e;
-            n > 0 && E(n);
+            n > 0 && _(n);
           }
         }
       })(),
@@ -1951,7 +1951,7 @@
             const t = Date.now() - e;
             if (t >= s) {
               const e = s - (t % s);
-              e > 0 && E(e);
+              e > 0 && _(e);
             }
           }
         }
@@ -1961,16 +1961,16 @@
     );
   }
   const Nt = 'fulltext';
-  function At(e, t) {
+  function xt(e, t) {
     return e[1] - t[1];
   }
-  function xt(e, t) {
+  function At(e, t) {
     return t[1] - e[1];
   }
-  function Et(e = 'desc') {
-    return 'asc' === e.toLowerCase() ? At : xt;
+  function _t(e = 'desc') {
+    return 'asc' === e.toLowerCase() ? xt : At;
   }
-  function _t(e, t, n) {
+  function Et(e, t, n) {
     const r = {},
       o = t.map(([e]) => e),
       s = e.documentsStore.getMultiple(e.data.docs, o),
@@ -2028,7 +2028,7 @@
       const t = r[e];
       if (((t.count = Object.keys(t.values).length), 'string' === a[e])) {
         const r = n[e],
-          o = Et(r.sort);
+          o = _t(r.sort);
         t.values = Object.fromEntries(
           Object.entries(t.values)
             .sort(o)
@@ -2200,7 +2200,7 @@
           : Ft(e, d, a, i));
       const h = { elapsed: { formatted: '', raw: 0 }, hits: [], count: d.length };
       if ((void 0 !== f && ((h.hits = f.filter(Boolean)), l || O(h, o)), s)) {
-        const n = _t(e, d, t.facets);
+        const n = Et(e, d, t.facets);
         h.facets = n;
       }
       return (t.groupBy && (h.groups = Mt(e, d, t.groupBy)), (h.elapsed = e.formatElapsedTime(p() - r)), h);
@@ -2274,7 +2274,7 @@
         function o() {
           const o = Bt(e, t, n).sort(y);
           let s = [];
-          t.facets && Object.keys(t.facets).length > 0 && (s = _t(e, o, t.facets));
+          t.facets && Object.keys(t.facets).length > 0 && (s = Et(e, o, t.facets));
           const i = t.vector.property,
             a = t.includeVectors ?? !1,
             c = t.limit ?? 10,
@@ -2309,7 +2309,7 @@
         function o() {
           const o = jt(e, t, n);
           let s, i;
-          (t.facets && Object.keys(t.facets).length > 0 && (s = _t(e, o, t.facets)), t.groupBy && (i = Mt(e, o, t.groupBy)));
+          (t.facets && Object.keys(t.facets).length > 0 && (s = Et(e, o, t.facets)), t.groupBy && (i = Mt(e, o, t.groupBy)));
           const a = t.offset ?? 0,
             c = t.limit ?? 10,
             l = Ft(e, o, a, c).filter(Boolean),
@@ -2446,7 +2446,7 @@
                 else Yt(s, u, n, o, a, c);
               },
               remove: function (e, t, n, r, o, s, i, a, c, l) {
-                if ('string' !== i && 'string[]' !== i) return xe(e, t, n, r, o, s, i, a, c, l);
+                if ('string' !== i && 'string[]' !== i) return Ae(e, t, n, r, o, s, i, a, c, l);
                 let u = t.indexes[n].node;
                 if (Array.isArray(s)) for (let e of s) qt(e, u, n, o, c, a);
                 else qt(s, u, n, o, c, a);
@@ -2626,7 +2626,7 @@
       var s = t && t.prototype instanceof y ? t : y,
         i = Object.create(s.prototype),
         a = new D(r || []);
-      return (o(i, '_invoke', { value: A(e, n, a) }), i);
+      return (o(i, '_invoke', { value: x(e, n, a) }), i);
     }
     function f(e, t, n) {
       try {
@@ -2697,7 +2697,7 @@
         },
       });
     }
-    function A(t, n, r) {
+    function x(t, n, r) {
       var o = d;
       return function (s, i) {
         if (o === p) throw Error('Generator is already running');
@@ -2708,7 +2708,7 @@
         for (r.method = s, r.arg = i; ;) {
           var a = r.delegate;
           if (a) {
-            var c = x(a, r);
+            var c = A(a, r);
             if (c) {
               if (c === m) continue;
               return c;
@@ -2729,25 +2729,25 @@
         }
       };
     }
-    function x(t, n) {
+    function A(t, n) {
       var r = n.method,
         o = t.iterator[r];
-      if (o === e) return ((n.delegate = null), ('throw' === r && t.iterator.return && ((n.method = 'return'), (n.arg = e), x(t, n), 'throw' === n.method)) || ('return' !== r && ((n.method = 'throw'), (n.arg = new TypeError("The iterator does not provide a '" + r + "' method")))), m);
+      if (o === e) return ((n.delegate = null), ('throw' === r && t.iterator.return && ((n.method = 'return'), (n.arg = e), A(t, n), 'throw' === n.method)) || ('return' !== r && ((n.method = 'throw'), (n.arg = new TypeError("The iterator does not provide a '" + r + "' method")))), m);
       var s = f(o, t.iterator, n.arg);
       if ('throw' === s.type) return ((n.method = 'throw'), (n.arg = s.arg), (n.delegate = null), m);
       var i = s.arg;
       return i ? (i.done ? ((n[t.resultName] = i.value), (n.next = t.nextLoc), 'return' !== n.method && ((n.method = 'next'), (n.arg = e)), (n.delegate = null), m) : i) : ((n.method = 'throw'), (n.arg = new TypeError('iterator result is not an object')), (n.delegate = null), m);
     }
-    function E(e) {
+    function _(e) {
       var t = { tryLoc: e[0] };
       (1 in e && (t.catchLoc = e[1]), 2 in e && ((t.finallyLoc = e[2]), (t.afterLoc = e[3])), this.tryEntries.push(t));
     }
-    function _(e) {
+    function E(e) {
       var t = e.completion || {};
       ((t.type = 'normal'), delete t.arg, (e.completion = t));
     }
     function D(e) {
-      ((this.tryEntries = [{ tryLoc: 'root' }]), e.forEach(E, this), this.reset(!0));
+      ((this.tryEntries = [{ tryLoc: 'root' }]), e.forEach(_, this), this.reset(!0));
     }
     function P(t) {
       if (t || '' === t) {
@@ -2821,7 +2821,7 @@
       (D.prototype = {
         constructor: D,
         reset: function (t) {
-          if (((this.prev = 0), (this.next = 0), (this.sent = this._sent = e), (this.done = !1), (this.delegate = null), (this.method = 'next'), (this.arg = e), this.tryEntries.forEach(_), !t)) for (var n in this) 't' === n.charAt(0) && r.call(this, n) && !isNaN(+n.slice(1)) && (this[n] = e);
+          if (((this.prev = 0), (this.next = 0), (this.sent = this._sent = e), (this.done = !1), (this.delegate = null), (this.method = 'next'), (this.arg = e), this.tryEntries.forEach(E), !t)) for (var n in this) 't' === n.charAt(0) && r.call(this, n) && !isNaN(+n.slice(1)) && (this[n] = e);
         },
         stop: function () {
           this.done = !0;
@@ -2873,7 +2873,7 @@
         finish: function (e) {
           for (var t = this.tryEntries.length - 1; t >= 0; --t) {
             var n = this.tryEntries[t];
-            if (n.finallyLoc === e) return (this.complete(n.completion, n.afterLoc), _(n), m);
+            if (n.finallyLoc === e) return (this.complete(n.completion, n.afterLoc), E(n), m);
           }
         },
         catch: function (e) {
@@ -2883,7 +2883,7 @@
               var r = n.completion;
               if ('throw' === r.type) {
                 var o = r.arg;
-                _(n);
+                E(n);
               }
               return o;
             }
@@ -2922,13 +2922,14 @@
       });
     };
   }
-  var gn = null;
-  function mn() {
-    return yn.apply(this, arguments);
-  }
+  var gn = null,
+    mn = 99;
   function yn() {
+    return bn.apply(this, arguments);
+  }
+  function bn() {
     return (
-      (yn = pn(
+      (bn = pn(
         dn().mark(function e() {
           var t, n, r;
           return dn().wrap(function (e) {
@@ -2946,8 +2947,8 @@
                               case 2:
                                 return ((gn = e.sent), (e.next = 5), It(gn, t));
                               case 5:
-                                ((window.relearn.isSearchEngineReady = !0), window.relearn.executeInitialSearch());
-                              case 7:
+                                ((mn = Math.max(t.length, 1)), (window.relearn.isSearchEngineReady = !0), window.relearn.executeInitialSearch());
+                              case 8:
                               case 'end':
                                 return e.stop();
                             }
@@ -2975,42 +2976,65 @@
           }, e);
         })
       )),
-      yn.apply(this, arguments)
+      bn.apply(this, arguments)
     );
   }
-  function bn(e) {
-    return wn.apply(this, arguments);
+  function wn(e) {
+    return Sn.apply(this, arguments);
   }
-  function wn() {
-    return (wn = pn(
-      dn().mark(function e(t) {
-        var n;
-        return dn().wrap(function (e) {
-          for (;;)
-            switch ((e.prev = e.next)) {
-              case 0:
-                return ((e.next = 2), Vt(gn, { term: t, properties: '*', threshold: 0, limit: 99, boost: { tags: 1.8, title: 1.5, description: 1.3, breadcrumb: 1.2 } }));
-              case 2:
-                return (
-                  (n = e.sent),
-                  console.log('new term', t),
-                  n.hits.forEach(function (e) {
-                    return console.log(e.score, e.document.uri);
-                  }),
-                  e.abrupt(
-                    'return',
-                    n.hits.map(function (e) {
-                      return { score: e.score, matches: [t].concat(un(t.split(' '))), page: e.document };
-                    })
-                  )
-                );
-              case 6:
-              case 'end':
-                return e.stop();
-            }
-        }, e);
-      })
-    )).apply(this, arguments);
+  function Sn() {
+    return (
+      (Sn = pn(
+        dn().mark(function e(t) {
+          var n, r, o, s, i, a, c;
+          return dn().wrap(function (e) {
+            for (;;)
+              switch ((e.prev = e.next)) {
+                case 0:
+                  return ((e.next = 2), Vt(gn, { term: t, properties: '*', threshold: 0, limit: mn, boost: { tags: 1.8, title: 1.5, description: 1.3, breadcrumb: 1.2 } }));
+                case 2:
+                  return (
+                    (r = e.sent),
+                    console.log('new term', t),
+                    r.hits.forEach(function (e) {
+                      return console.log(e.score, e.document.uri);
+                    }),
+                    (o = /[\s/>._:,-]+/),
+                    (s = t.toLowerCase().split(o).filter(Boolean)),
+                    (i = (null === (n = window.relearn.search) || void 0 === n || null === (n = n.config) || void 0 === n ? void 0 : n.home) || '/'),
+                    (a = function (e) {
+                      var t = e.uri || '';
+                      return (0 == t.indexOf(i) ? t.slice(i.length) : t).replace(/(^|\/)index\.html$/, '');
+                    }),
+                    (c = function (e) {
+                      return ((e.breadcrumb || '') + ' ' + a(e))
+                        .toLowerCase()
+                        .split(o)
+                        .some(function (e) {
+                          return s.includes(e);
+                        });
+                    }),
+                    e.abrupt(
+                      'return',
+                      r.hits
+                        .map(function (e) {
+                          var n;
+                          return { score: e.score * (c(e.document) ? 1 : null !== (n = e.document.relevance) && void 0 !== n ? n : 1), matches: [t].concat(un(t.split(' '))), page: e.document };
+                        })
+                        .sort(function (e, t) {
+                          return t.score - e.score;
+                        })
+                    )
+                  );
+                case 11:
+                case 'end':
+                  return e.stop();
+              }
+          }, e);
+        })
+      )),
+      Sn.apply(this, arguments)
+    );
   }
   ((window.relearn = window.relearn || {}).search = window.relearn.search || {}).adapter = t;
 })();

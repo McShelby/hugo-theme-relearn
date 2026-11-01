@@ -217,6 +217,18 @@ Each array item needs the following layout:
     }, label);
   }
 
+  // the words of a page's path within the site, without the base path of the
+  // site, the folder of its language or version, and the "index.html" of a
+  // page bundle
+  function pathOf(page) {
+    var uri = page.uri || '';
+    var home = window.relearn.search.config.home || '/';
+    if (uri.indexOf(home) == 0) {
+      uri = uri.slice(home.length);
+    }
+    return uri.replace(/(^|\/)index\.html$/, '').replace(/[/._-]+/g, ' ');
+  }
+
   // the parts of a name written as one word, like "editURL", "Table.sortable"
   // or "search.adapter.params", each at its position, so a search for its
   // parts finds it
@@ -413,6 +425,21 @@ Each array item needs the following layout:
         this.field('content', {
           boost: 5,
         });
+        this.field('description', {
+          boost: 5,
+        });
+        // the sections a page is in, by the titles of its breadcrumb and by the
+        // words of its path within the site, like "releasenotes"; a search
+        // naming one of them asks for the pages in them
+        this.field('breadcrumb', {
+          boost: 10,
+        });
+        this.field('address', {
+          boost: 10,
+          extractor: function (page) {
+            return pathOf(page);
+          },
+        });
 
         // Feed Lunr with each file and let index them
         pagesIndex.forEach(function (page, idx) {
@@ -572,6 +599,7 @@ Each array item needs the following layout:
     }
     // the query is built term by term, so Lunr's query syntax has no meaning,
     // except for a hyphen that separates words
+    var typed = term;
     term = term.replace(/[*:^~+-]/g, ' ');
     // Lunr skips the search pipeline for wildcard terms, so we run the steps
     // ourselves: the word as written gets all of them but the stemming, its
@@ -601,6 +629,14 @@ Each array item needs the following layout:
       var known = found.length && query(found).length;
       return {
         written: texts,
+        // the word as written and its stems, without the words starting with it
+        exact: found
+          .filter(function (c) {
+            return !c.options.wildcard;
+          })
+          .map(function (c) {
+            return c.term.toString();
+          }),
         known: known,
         clauses: found.concat(
           written.map(function (word) {
@@ -619,17 +655,20 @@ Each array item needs the following layout:
     var isStopword = function (written) {
       return !!searchSetup.stopwords.length && !chain(searchSetup.stopwords, new lunr.Token(written, {}), 0, []);
     };
+    // a word of a language without spaces between its words, like Japanese,
+    // is the whole run, found by its parts, not by itself
+    var spaceless = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
     var groups = searchSetup.tokenizer(term).map(function (token) {
       var word = clausesOf(token);
       var stop = !!word.written.length && isStopword(word.written[0]);
-      var meant = !word.known && !stop && word.written.length && correction(word.written[0]);
+      var meant = !word.known && !stop && word.written.length && !spaceless.test(word.written[0]) && correction(word.written[0]);
       if (meant) {
         corrected = true;
-        asSearched.push({ typed: word.written[0], meant: meant });
-        return { clauses: clausesOf(new lunr.Token(meant, {})).clauses, stop: false };
+        var fixed = clausesOf(new lunr.Token(meant, {}));
+        asSearched.push({ text: token.toString(), typed: word.written[0], meant: meant });
+        return { clauses: fixed.clauses, exact: fixed.exact, stop: false };
       }
-      asSearched.push({ text: token.toString() });
-      return { clauses: word.clauses, stop: stop };
+      return { clauses: word.clauses, exact: word.exact, stop: stop };
     });
     var clauses = groups.reduce(function (a, g) {
       return a.concat(g.clauses);
@@ -645,10 +684,16 @@ Each array item needs the following layout:
     // count
     var held = Object.create(null);
     var counted = 0;
+    // the forms of the words counted, which name a section of a page only as
+    // they are, not as the start of another word, like "in" of "introduction"
+    var named = Object.create(null);
     groups.forEach(function (g) {
       if (g.stop) {
         return;
       }
+      g.exact.forEach(function (form) {
+        named[form] = true;
+      });
       var found = query(g.clauses);
       if (!found.length) {
         return;
@@ -658,24 +703,34 @@ Each array item needs the following layout:
         held[r.ref] = (held[r.ref] || 0) + 1;
       });
     });
-    var results = query(clauses);
-    if (counted > 1) {
-      results = results
-        .map(function (result) {
-          var share = (held[result.ref] || 0) / counted;
-          return Object.assign({}, result, { score: result.score * share * share });
-        })
-        .sort(function (a, b) {
-          return b.score - a.score;
+    // a page's relevance from its front matter weighs in as a factor, the same
+    // with every search adapter; a search naming a section the page is in, by
+    // a title of its breadcrumb or a word of its path, asks for it, so the page
+    // counts in full, like "changelog" for the changelog
+    var results = query(clauses)
+      .map(function (result) {
+        // a page found only by the words starting with a stopword holds none
+        // of the words counted
+        var share = counted ? (held[result.ref] || 0) / counted : 1;
+        var metadata = result.matchData.metadata;
+        var asked = Object.keys(metadata).some(function (term) {
+          return (metadata[term].breadcrumb || metadata[term].address) && named[term];
         });
-    }
+        var relevance = asked ? 1 : (pagesIndex[result.ref].relevance ?? 1);
+        return Object.assign({}, result, { score: result.score * share * share * relevance, share: share });
+      })
+      .sort(function (a, b) {
+        return b.score - a.score;
+      });
     // pages matching hardly at all compared to the best one only bury it in a
     // long list; a short one stays as it is, as the page describing a thing in
     // detail may name it only once in a long text, like a variant in the list
-    // of all variants, and rank behind the short release notes naming it
+    // of all variants, and rank behind the short release notes naming it; but
+    // only pages holding every word fill it up, not those holding some, like
+    // every page of the changelog for "tome changelog"
     var least = results.length ? results[0].score * 0.2 : 0;
     results = results.filter(function (result, i) {
-      return i < 10 || result.score >= least;
+      return (i < 10 && result.share == 1) || result.score >= least;
     });
     // the forms searched for
     var forms = clauses.map(function (c) {
@@ -711,12 +766,13 @@ Each array item needs the following layout:
       }
       return closest || part.meant;
     };
+    // the term as typed, with the corrected words in place; not built from all
+    // tokens, which also hold the parts of names and of runs without spaces
     var meant = corrected
-      ? asSearched
-          .map(function (part) {
-            return part.meant ? writtenAs(part) : part.text;
-          })
-          .join(' ')
+      ? asSearched.reduce(function (s, part) {
+          var at = s.toLowerCase().indexOf(part.text);
+          return at < 0 ? s : s.slice(0, at) + writtenAs(part) + s.slice(at + part.text.length);
+        }, typed)
       : undefined;
     return results.map(function (result) {
       var page = pagesIndex[result.ref];
