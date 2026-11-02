@@ -3004,7 +3004,7 @@
                     (i = (null === (n = window.relearn.search) || void 0 === n || null === (n = n.config) || void 0 === n ? void 0 : n.home) || '/'),
                     (a = function (e) {
                       var t = e.uri || '';
-                      return (0 == t.indexOf(i) ? t.slice(i.length) : t).replace(/(^|\/)index\.html$/, '');
+                      return (0 == t.indexOf(i) ? t.slice(i.length) : t).replace(/(^|\/)index\.html$|\.html$/, '');
                     }),
                     (c = function (e) {
                       return ((e.breadcrumb || '') + ' ' + a(e))
@@ -3018,8 +3018,8 @@
                       'return',
                       r.hits
                         .map(function (e) {
-                          var n;
-                          return { score: e.score * (c(e.document) ? 1 : null !== (n = e.document.relevance) && void 0 !== n ? n : 1), matches: [t].concat(un(t.split(' '))), page: e.document };
+                          var n, r;
+                          return { score: e.score * (c(e.document) ? Math.max(null !== (n = e.document.relevance) && void 0 !== n ? n : 1, 1) : null !== (r = e.document.relevance) && void 0 !== r ? r : 1), matches: [t].concat(un(t.split(' '))), page: e.document };
                         })
                         .sort(function (e, t) {
                           return t.score - e.score;

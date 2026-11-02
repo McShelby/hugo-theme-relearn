@@ -2595,7 +2595,11 @@ window.relearn.setSearchMarks = function (value, marks) {
         // by itself, without the words it had before
         try {
           window.sessionStorage.setItem(key, JSON.stringify(others));
-        } catch (e) {}
+        } catch (e) {
+          try {
+            window.sessionStorage.removeItem(key);
+          } catch (e) {}
+        }
         break;
       }
       terms = terms.slice(1);

@@ -226,7 +226,7 @@ Each array item needs the following layout:
     if (uri.indexOf(home) == 0) {
       uri = uri.slice(home.length);
     }
-    return uri.replace(/(^|\/)index\.html$/, '').replace(/[/._-]+/g, ' ');
+    return uri.replace(/(^|\/)index\.html$|\.html$/, '').replace(/[/._-]+/g, ' ');
   }
 
   // the parts of a name written as one word, like "editURL", "Table.sortable"
@@ -278,7 +278,7 @@ Each array item needs the following layout:
         return tokens;
       }
       var runs = tokens.slice();
-      var seen = {};
+      var seen = Object.create(null);
       tokens.forEach(function (t) {
         seen[t.toString()] = true;
       });
@@ -705,8 +705,8 @@ Each array item needs the following layout:
     });
     // a page's relevance from its front matter weighs in as a factor, the same
     // with every search adapter; a search naming a section the page is in, by
-    // a title of its breadcrumb or a word of its path, asks for it, so the page
-    // counts in full, like "changelog" for the changelog
+    // a title of its breadcrumb or a word of its path, asks for it, so a page
+    // ranked lower counts in full, like "changelog" for the changelog
     var results = query(clauses)
       .map(function (result) {
         // a page found only by the words starting with a stopword holds none
@@ -716,7 +716,10 @@ Each array item needs the following layout:
         var asked = Object.keys(metadata).some(function (term) {
           return (metadata[term].breadcrumb || metadata[term].address) && named[term];
         });
-        var relevance = asked ? 1 : (pagesIndex[result.ref].relevance ?? 1);
+        var relevance = pagesIndex[result.ref].relevance ?? 1;
+        if (asked) {
+          relevance = Math.max(relevance, 1);
+        }
         return Object.assign({}, result, { score: result.score * share * share * relevance, share: share });
       })
       .sort(function (a, b) {
