@@ -1,0 +1,140 @@
+/* turns dividers of the content into a short line with an ornament in its
+   middle and puts one under every title of the content, in place of the line
+   chapter titles have on the screen and every title has in print;
+   for the screen as well as for print */
+:root {
+  --INTERNAL-DIVIDER-ORNAMENTED-content: var(--DIVIDER-ORNAMENTED-content, '❖');
+  --R-divider-ornamented-color: var(--INTERNAL-PRIMARY-color);
+  --R-divider-ornamented-line-color: var(--INTERNAL-BOX-NEUTRAL-color);
+  /* the widths of the lines the divider is laid onto */
+  --R-divider-ornamented-rule-width: 4px;
+  --R-divider-ornamented-title-width: 0px;
+  --R-divider-ornamented-chapter-width: 4px;
+
+  /* a divider takes no room of its own; the line it replaces keeps its room
+     unseen and the divider is laid onto it, centered on it, so text stays where
+     it is with or without the divider, whatever the fonts */
+  #R-body hr {
+    border-bottom-color: transparent;
+    border-radius: 0;
+    margin-inline: auto;
+    overflow: visible;
+    position: relative;
+  }
+
+  #R-body hr::before {
+    bottom: calc(-0.75rem - var(--R-divider-ornamented-rule-width) / 2);
+    content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+    inset-inline: 0;
+    position: absolute;
+  }
+
+  #R-body #R-main > .flex-block-wrapper article.narrow h1 {
+    border-bottom-color: transparent;
+  }
+
+  /* a title only there for screen readers is already taken out of the flow */
+  #R-body #R-main h1:not(.a11y-only) {
+    position: relative;
+  }
+
+  /* the title is clipped, so its divider is drawn inside of it; it is taken out
+     of the flow, so it is no line of the title */
+  #R-body #R-main h1:not(.a11y-only)::after {
+    bottom: calc(-0.75rem - var(--R-divider-ornamented-title-width) / 2);
+    content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+    font-style: normal;
+    inset-inline: 0;
+    letter-spacing: normal;
+    margin: 0 auto;
+    position: absolute;
+  }
+
+  #R-body #R-main > .flex-block-wrapper article.narrow h1::after {
+    bottom: calc(-0.75rem - var(--R-divider-ornamented-chapter-width) / 2);
+  }
+
+  /* in print, the topbar of the first printed page and the breadcrumbs of
+     each further one divide it from what follows; on the screen they have no
+     content here and so draw nothing */
+  #R-body #R-topbar::after,
+  #R-body .article-breadcrumbs::after {
+    bottom: calc(-0.75rem - 0.5px);
+    content: var(--R-divider-ornamented-page-content, none);
+    inset-inline: 0;
+    position: absolute;
+  }
+
+  /* the line is left out around the ornament instead of being covered by it,
+     so whatever is behind the divider shows through there */
+  #R-body hr::before,
+  #R-body #R-main h1::after,
+  #R-body #R-topbar::after,
+  #R-body .article-breadcrumbs::after {
+    --R-divider-ornamented-line: linear-gradient(var(--R-divider-ornamented-line-color), var(--R-divider-ornamented-line-color));
+    background:
+      var(--R-divider-ornamented-line) left center / calc(50% - 1.25rem) 1px no-repeat,
+      var(--R-divider-ornamented-line) right center / calc(50% - 1.25rem) 1px no-repeat;
+    /* the line is a background, which browsers leave out when printing */
+    print-color-adjust: exact;
+    text-align: center;
+  }
+
+  #R-body hr,
+  #R-body #R-main h1::after {
+    max-width: 18rem;
+  }
+
+  #R-body hr::before,
+  #R-body #R-main h1::after,
+  #R-body #R-topbar::after,
+  #R-body .article-breadcrumbs::after {
+    color: var(--R-divider-ornamented-color);
+    display: block;
+    font-size: 1.25rem;
+    line-height: 1.5rem;
+  }
+
+  /* on paper the divider is text, so it takes the color of the text; it is
+     laid onto the lines under the titles, the topbar and the breadcrumbs,
+     which are thinner there */
+  &[data-r-output-format='print'] {
+    --R-divider-ornamented-color: var(--INTERNAL-MAIN-TEXT-color);
+    --R-divider-ornamented-line-color: var(--INTERNAL-MAIN-TEXT-color);
+    --R-divider-ornamented-page-content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+    --R-divider-ornamented-rule-width: 1px;
+    --R-divider-ornamented-title-width: 1px;
+    --R-divider-ornamented-chapter-width: 1px;
+
+    #R-body #R-main h1,
+    #R-body #R-topbar,
+    #R-body .article-breadcrumbs {
+      border-bottom-color: transparent;
+    }
+
+    #R-body #R-topbar,
+    #R-body .article-breadcrumbs {
+      position: relative;
+    }
+  }
+
+  @media print {
+    --R-divider-ornamented-color: var(--INTERNAL-MAIN-TEXT-color);
+    --R-divider-ornamented-line-color: var(--INTERNAL-MAIN-TEXT-color);
+    --R-divider-ornamented-page-content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+    --R-divider-ornamented-rule-width: 1px;
+    --R-divider-ornamented-title-width: 1px;
+    --R-divider-ornamented-chapter-width: 1px;
+
+    #R-body #R-main h1,
+    #R-body #R-topbar,
+    #R-body .article-breadcrumbs {
+      border-bottom-color: transparent;
+    }
+
+    #R-body #R-topbar,
+    #R-body .article-breadcrumbs {
+      position: relative;
+    }
+  }
+}
