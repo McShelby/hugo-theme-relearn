@@ -74,7 +74,7 @@ An [auto mode variant](configuration/branding/colors#adjust-to-os-settings) and 
 
 ## Effects
 
-Effects decorate a variant beyond its colors. They are shown on screen only and don't apply to print.
+Effects decorate a variant beyond its colors. Unless noted otherwise, they are shown on screen only and don't apply to print.
 
 The theme ships with the following effects
 
@@ -82,6 +82,10 @@ The theme ships with the following effects
 |------------------|-------------|
 | `text-glowing`   | Makes titles, menu entries and boxes glow. Set `--TEXT-GLOWING-color` for the color of the glow, default is the text color. Made for dark variants. |
 | `page-glowing`   | Lets a glow shine in from the edges of the screen. Set `--PAGE-GLOWING-color` for the color of the glow, default is the primary color. |
+| `divider-ornamented` | Turns the dividers of the content into a short line with an ornament in its middle and puts one under every title of the content. Set `--DIVIDER-ORNAMENTED-content` for the ornament, default is `'❖'`. Also applies to print, in the color of the text. |
+| `callout-light`  | Shows [callouts light](shortcodes/callout#showing-callouts-light), with a bar in their color at the start instead of a filled box with a frame. Also applies to print. |
+| `menu-marked`    | [Marks the displayed entry](configuration/sidebar/menus#marking-the-displayed-entry) of the menu with a rounded box and a bar in the primary color at its start. |
+| `menu-expander-start` | Shows the [expanders at the start](configuration/sidebar/menus#expanders-at-the-start) of the menu entries. |
 | `season-winter`  | Decorates the page with a winter scene of snow, trees, lights and a lantern. |
 | `backdrop-faded` | Fades the scene behind the content towards the background color, to keep the content readable on top of a scene. Set `--BACKDROP-FADED-color` for the color, default is the background color of the content. |
 | `backdrop-milky` | Lays milky glass over the scene behind the content, blurring it and fading it towards the background color. Set `--BACKDROP-MILKY-color` for the color, default is the background color of the content. |
@@ -90,7 +94,7 @@ See the effects in action with [Powder](configuration/branding/variants?variant=
 
 ### Using Effects
 
-To use an effect, create your own variant that imports a variant and the effects you want, one after the other. Effects sharing the first part of their name, like `backdrop-faded` and `backdrop-milky`, can't be combined; choose one of them.
+To use an effect, create your own variant that imports a variant and the effects you want, one after the other. Effects that are alternatives to each other, like `backdrop-faded` and `backdrop-milky`, can't be combined; choose one of them.
 
 For that, write the imports into the file of your variant
 
