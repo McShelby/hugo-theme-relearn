@@ -78,7 +78,8 @@
   #R-body hr::before,
   #R-body #R-main h1::after,
   #R-body #R-topbar::before,
-  #R-body .article-breadcrumbs::before {
+  #R-body .article-breadcrumbs::before,
+  #R-body :is(#R-main > .flex-block-wrapper, section) > article:not(.card):last-child:not(#R-main > .flex-block-wrapper section:not(:last-child) *)::after {
     --R-divider-ornamented-line: linear-gradient(var(--R-divider-ornamented-line-color), var(--R-divider-ornamented-line-color));
     background:
       var(--R-divider-ornamented-line) left center / calc(50% - 1.25rem) 1px no-repeat,
@@ -96,7 +97,8 @@
   #R-body hr::before,
   #R-body #R-main h1::after,
   #R-body #R-topbar::before,
-  #R-body .article-breadcrumbs::before {
+  #R-body .article-breadcrumbs::before,
+  #R-body :is(#R-main > .flex-block-wrapper, section) > article:not(.card):last-child:not(#R-main > .flex-block-wrapper section:not(:last-child) *)::after {
     color: var(--R-divider-ornamented-color);
     display: block;
     /* where the ornament sits depends on the font it is set in, even if that
@@ -111,9 +113,20 @@
     line-height: 1.5rem;
   }
 
+  /* in print, the last printed page ends with a divider closing the printout;
+     the line drawn there otherwise keeps its room unseen and the divider is
+     laid onto it; its ornament takes no room, as its text has no height, and is
+     centered on the line, with its lines laid onto it */
+  #R-body :is(#R-main > .flex-block-wrapper, section) > article:not(.card):last-child:not(#R-main > .flex-block-wrapper section:not(:last-child) *)::after {
+    background-origin: border-box;
+    border-top-color: transparent;
+    content: var(--R-divider-ornamented-page-content, none);
+    line-height: 0;
+  }
+
   /* on paper the divider is text, so it takes the color of the text; it is
-     laid onto the lines under the titles, the topbar and the breadcrumbs,
-     which are thinner there */
+     laid onto the lines under the titles, the topbar and the breadcrumbs and
+     at the end of the printout, which are thinner there */
   &[data-r-output-format='print'] {
     --R-divider-ornamented-color: var(--INTERNAL-MAIN-TEXT-color);
     --R-divider-ornamented-line-color: var(--INTERNAL-MAIN-TEXT-color);
