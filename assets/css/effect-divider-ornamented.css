@@ -33,16 +33,19 @@
     border-bottom-color: transparent;
   }
 
-  /* a title only there for screen readers is already taken out of the flow */
-  #R-body #R-main h1:not(.a11y-only) {
+  /* the divider of a title is laid out in relation to it, but a title the
+     theme takes out of the flow, like one only there for screen readers, has
+     to stay out of it; so this has no specificity and loses to any such rule */
+  :where(&) :where(#R-body #R-main h1) {
     position: relative;
   }
 
   /* the title is clipped, so its divider is drawn inside of it; it is taken out
-     of the flow, so it is no line of the title */
-  #R-body #R-main h1:not(.a11y-only)::after {
+     of the flow, so it is no line of the title; it is no text of the title
+     either, so screen readers leave it out of its name */
+  #R-body #R-main h1::after {
     bottom: calc(-0.75rem - var(--R-divider-ornamented-title-width) / 2);
-    content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+    content: var(--INTERNAL-DIVIDER-ORNAMENTED-content) / '';
     font-style: normal;
     inset-inline: 0;
     letter-spacing: normal;
@@ -54,11 +57,18 @@
     bottom: calc(-0.75rem - var(--R-divider-ornamented-chapter-width) / 2);
   }
 
+  /* the title of the page not found is a picture, which clips what is drawn
+     around it */
+  #R-body #R-main article.notfound h1::after {
+    content: none;
+  }
+
   /* in print, the topbar of the first printed page and the breadcrumbs of
      each further one divide it from what follows; on the screen they have no
-     content here and so draw nothing */
-  #R-body #R-topbar::after,
-  #R-body .article-breadcrumbs::after {
+     content here and so draw nothing; it is drawn before their content, as
+     other effects draw after it, like the garland of the winter season */
+  #R-body #R-topbar::before,
+  #R-body .article-breadcrumbs::before {
     bottom: calc(-0.75rem - 0.5px);
     content: var(--R-divider-ornamented-page-content, none);
     inset-inline: 0;
@@ -69,8 +79,8 @@
      so whatever is behind the divider shows through there */
   #R-body hr::before,
   #R-body #R-main h1::after,
-  #R-body #R-topbar::after,
-  #R-body .article-breadcrumbs::after {
+  #R-body #R-topbar::before,
+  #R-body .article-breadcrumbs::before {
     --R-divider-ornamented-line: linear-gradient(var(--R-divider-ornamented-line-color), var(--R-divider-ornamented-line-color));
     background:
       var(--R-divider-ornamented-line) left center / calc(50% - 1.25rem) 1px no-repeat,
@@ -87,8 +97,8 @@
 
   #R-body hr::before,
   #R-body #R-main h1::after,
-  #R-body #R-topbar::after,
-  #R-body .article-breadcrumbs::after {
+  #R-body #R-topbar::before,
+  #R-body .article-breadcrumbs::before {
     color: var(--R-divider-ornamented-color);
     display: block;
     font-size: 1.25rem;
@@ -101,7 +111,7 @@
   &[data-r-output-format='print'] {
     --R-divider-ornamented-color: var(--INTERNAL-MAIN-TEXT-color);
     --R-divider-ornamented-line-color: var(--INTERNAL-MAIN-TEXT-color);
-    --R-divider-ornamented-page-content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+    --R-divider-ornamented-page-content: var(--INTERNAL-DIVIDER-ORNAMENTED-content) / '';
     --R-divider-ornamented-rule-width: 1px;
     --R-divider-ornamented-title-width: 1px;
     --R-divider-ornamented-chapter-width: 1px;
@@ -121,7 +131,7 @@
   @media print {
     --R-divider-ornamented-color: var(--INTERNAL-MAIN-TEXT-color);
     --R-divider-ornamented-line-color: var(--INTERNAL-MAIN-TEXT-color);
-    --R-divider-ornamented-page-content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+    --R-divider-ornamented-page-content: var(--INTERNAL-DIVIDER-ORNAMENTED-content) / '';
     --R-divider-ornamented-rule-width: 1px;
     --R-divider-ornamented-title-width: 1px;
     --R-divider-ornamented-chapter-width: 1px;
