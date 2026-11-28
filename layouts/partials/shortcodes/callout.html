@@ -35,7 +35,10 @@
 {{- $classes := slice }}
 {{- $classes = $classes | append "box" }}
 {{- $classes = $classes | append "cstyle" }}
-{{- $classes = $classes | append (.class | default "callout") }}
+{{- $classes = $classes | append "callout" }}
+{{- with .class }}
+  {{- $classes = $classes | append . }}
+{{- end }}
 {{- $classes = $classes | append $style }}
 {{- if $expander }}
   {{- $classes = $classes | append "expand" }}
