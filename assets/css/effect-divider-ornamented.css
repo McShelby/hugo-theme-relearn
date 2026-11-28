@@ -46,9 +46,7 @@
   #R-body #R-main h1::after {
     bottom: calc(-0.75rem - var(--R-divider-ornamented-title-width) / 2);
     content: var(--INTERNAL-DIVIDER-ORNAMENTED-content) / '';
-    font-style: normal;
     inset-inline: 0;
-    letter-spacing: normal;
     margin: 0 auto;
     position: absolute;
   }
@@ -101,7 +99,15 @@
   #R-body .article-breadcrumbs::before {
     color: var(--R-divider-ornamented-color);
     display: block;
+    /* where the ornament sits depends on the font it is set in, even if that
+       has no glyph for it; so every divider takes the font of the text instead
+       of the one of what it belongs to, like the title */
+    font-family: var(--INTERNAL-MAIN-font);
     font-size: 1.25rem;
+    font-style: normal;
+    font-variation-settings: var(--INTERNAL-MAIN-font-variation-settings);
+    font-weight: var(--INTERNAL-MAIN-font-weight);
+    letter-spacing: normal;
     line-height: 1.5rem;
   }
 
