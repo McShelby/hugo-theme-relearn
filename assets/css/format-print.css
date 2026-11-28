@@ -467,8 +467,10 @@ pre > code > span:nth-last-child(-n + 3) {
   break-before: avoid;
 }
 /* the room below the last line and the frame stay with it, or they would take
-   a sheet of their own if the code ends right at the end of a sheet */
+   a sheet of their own if the code ends right at the end of a sheet; the last
+   line reaching into the frame would make the code scroll by that much */
 #R-body pre:not(.mermaid, td > pre):has(> code > span) {
+  overflow-y: hidden;
   padding-bottom: 0;
 }
 pre:not(td > pre) > code > span:last-child {
