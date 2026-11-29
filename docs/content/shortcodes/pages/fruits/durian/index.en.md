@@ -2,6 +2,11 @@
 date: '2022-08-15'
 description: A demo page without a flavor
 params:
+  growers:
+  - continent: Asia
+    country: Thailand
+  - continent: Asia
+    country: Malaysia
   priority: 1
   status: published
 tags:

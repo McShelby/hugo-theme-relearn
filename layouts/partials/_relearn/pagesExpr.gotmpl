@@ -50,17 +50,40 @@
 {{- end }}
 {{- if and (eq (printf "%T" $v) "time.Time") $v.IsZero }}
 	{{- $v = "" }}
-{{- else if or (reflect.IsSlice $v) (reflect.IsMap $v) }}
-	{{- /* a list or a map is no single value to group, order or compare by */}}
-	{{- $v = "" }}
 {{- end }}
 
 {{- $normalized := "" }}
 {{- $isNormalized := false }}
 {{- $last := sub (len $expr.stages) 1 }}
+{{- /* Hugo lowercases the keys of front matter maps, but not of maps inside a
+	list, so once `nth` took an element, `key` looks up keys as written */}}
+{{- $inList := false }}
 {{- range $i, $s := $expr.stages }}
 	{{- $name := $s.name }}
-	{{- if eq $name "coalesce" }}
+	{{- if and (ne $name "nth") (ne $name "key") (or (reflect.IsSlice $v) (reflect.IsMap $v)) }}
+		{{- /* a list or a map is no single value; only `nth` and `key` reach into it */}}
+		{{- $v = "" }}
+	{{- end }}
+	{{- if eq $name "nth" }}
+		{{- if and (reflect.IsSlice $v) (le $s.n (len $v)) }}
+			{{- $v = index $v (sub $s.n 1) }}
+			{{- $inList = true }}
+			{{- if eq $v nil }}
+				{{- $v = "" }}
+			{{- end }}
+		{{- else }}
+			{{- $v = "" }}
+		{{- end }}
+	{{- else if eq $name "key" }}
+		{{- if reflect.IsMap $v }}
+			{{- $v = index $v (cond $inList $s.arg (lower $s.arg)) }}
+			{{- if eq $v nil }}
+				{{- $v = "" }}
+			{{- end }}
+		{{- else }}
+			{{- $v = "" }}
+		{{- end }}
+	{{- else if eq $name "coalesce" }}
 		{{- if eq $v "" }}
 			{{- $v = $s.arg }}
 		{{- end }}
@@ -126,6 +149,10 @@
 			{{- $v = time.Format $s.arg $time }}
 		{{- end }}
 	{{- end }}
+{{- end }}
+{{- if or (reflect.IsSlice $v) (reflect.IsMap $v) }}
+	{{- /* a list or a map is no single value to group, order or compare by */}}
+	{{- $v = "" }}
 {{- end }}
 {{- if not $isNormalized }}
 	{{- $normalized = $v }}

@@ -3,6 +3,9 @@ date: '2024-01-15'
 description: A hidden demo page below a hidden section
 params:
   flavor: sweet
+  growers:
+  - continent: Asia
+    country: China
   hidden: true
   priority: 11
   status: published

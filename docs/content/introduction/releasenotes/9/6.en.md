@@ -35,3 +35,5 @@ weight: -6
 - {{% badge style="new" %}}New{{% /badge %}} The names of the [color variants](configuration/branding/colors#parameters) and [dividers](configuration/branding/colors#dividers) in the variant switcher can now be translated by giving them an `i18n` key of your translation files.
 
 - {{% badge style="new" %}}New{{% /badge %}} With the new [`forceDefaultThemeVariant` option](configuration/branding/colors#force-the-default-variant), the reader's selection is kept in the browser's session storage instead of its local storage, so every new visit starts with the first variant of `themeVariant` again, even if the reader selected another one before.
+
+- {{% badge style="new" %}}New{{% /badge %}} The expressions of the [`pages` shortcode](shortcodes/pages#functions) can now reach into lists and maps of your front matter: `nth` picks an element of a list and `key` a value of a map, so you can group, order and filter pages, for example, by the first entry of a list.
