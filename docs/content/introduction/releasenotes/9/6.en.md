@@ -32,4 +32,6 @@ weight: -6
 
 - {{% badge style="new" %}}New{{% /badge %}} A color variant can now be [chosen by a script](configuration/branding/colors#scripted-variants), for example by the current date or the time of day. The theme ships with scripts that choose a variant by the festivals and seasons of the current date, by the time of day or by chance.
 
+- {{% badge style="new" %}}New{{% /badge %}} The names of the [color variants](configuration/branding/colors#parameters) and [dividers](configuration/branding/colors#dividers) in the variant switcher can now be translated by giving them an `i18n` key of your translation files.
+
 - {{% badge style="new" %}}New{{% /badge %}} With the new [`forceDefaultThemeVariant` option](configuration/branding/colors#force-the-default-variant), the reader's selection is kept in the browser's session storage instead of its local storage, so every new visit starts with the first variant of `themeVariant` again, even if the reader selected another one before.

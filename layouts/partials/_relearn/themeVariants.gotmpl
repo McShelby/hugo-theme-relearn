@@ -46,7 +46,7 @@ Logo Layout Detection:
 {{- /*
 Unification run:
 - convert from old forms to slice of dicts
-- add default name property
+- add default name property, translated if an i18n key is given
 - move deprecated root logo property into params
 - convert auto property to slice
 - remember default variants for auto mode
@@ -58,11 +58,20 @@ Unification run:
 {{- range $tempthemevariant := $tempthemevariants }}
 	{{- $themevariant := $tempthemevariant }}
 	{{- if and (reflect.IsMap $themevariant) (eq $themevariant.type "divider") }}
-		{{- $themevariants = $themevariants | append (dict "type" "divider" "name" ($themevariant.name | default "")) }}
+		{{- $name := $themevariant.name | default "" }}
+		{{- with $themevariant.i18n }}
+			{{- $name = T . | default $name }}
+		{{- end }}
+		{{- $themevariants = $themevariants | append (dict "type" "divider" "name" $name) }}
 		{{- continue }}
 	{{- end }}
 	{{- if not (reflect.IsMap $themevariant) }}
 		{{- $themevariant = dict "identifier" $tempthemevariant }}
+	{{- end }}
+	{{- with $themevariant.i18n }}
+		{{- with T . }}
+			{{- $themevariant = collections.Merge $themevariant (dict "name" .) }}
+		{{- end }}
 	{{- end }}
 	{{- if not $themevariant.name }}
 		{{- $themevariant = collections.Merge $themevariant (dict "name" ($themevariant.identifier | humanize | strings.Title)) }}
