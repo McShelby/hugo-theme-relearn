@@ -82,11 +82,13 @@ The theme ships with the following effects
 |------------------|-------------|
 | `text-glowing`   | Makes titles, menu entries and boxes glow. Set `--TEXT-GLOWING-color` for the color of the glow, default is the text color. Made for dark variants. |
 | `page-glowing`   | Lets a glow shine in from the edges of the screen. Set `--PAGE-GLOWING-color` for the color of the glow, default is the primary color. |
+| `corner-glowing` | Lets a glow shine in from the upper end corner of the screen, over the content and the topbar, which it makes transparent. Set `--CORNER-GLOWING-color` for the color of the glow, default is the primary color. |
 | `divider-ornamented` | Turns the dividers of the content into a short line with an ornament in its middle and puts one under every title of the content. Set `--DIVIDER-ORNAMENTED-content` for the ornament, default is `'❖'`. Also applies to print, in the color of the text. |
 | `callout-light`  | Shows [callouts light](shortcodes/callout#showing-callouts-light), with a bar in their color at the start instead of a filled box with a frame. Also applies to print. |
 | `menu-marked`    | [Marks the displayed entry](configuration/sidebar/menus#marking-the-displayed-entry) of the menu with a rounded box and a bar in the primary color at its start. |
 | `menu-expander-start` | Shows the [expanders at the start](configuration/sidebar/menus#expanders-at-the-start) of the menu entries. |
 | `season-winter`  | Decorates the page with a winter scene of snow, trees, lights and a lantern. |
+| `content-decorated` | Decorates the content with a scene of up to four images of your own, mirrored for right-to-left languages. Set `--CONTENT-DECORATED-CORNER-image` for the image growing in from the upper end corner, `--CONTENT-DECORATED-GROUND-END-image` and `--CONTENT-DECORATED-GROUND-START-image` for the images standing on the bottom at the end and at the start, and `--CONTENT-DECORATED-SCATTER-image` for the image scattered over the whole content, each like `url('my-scene/corner.svg')`, default is `none`. Set them in an [effect of your own](#writing-your-own-effect) that imports `content-decorated`, as only an effect brings the files it refers to into your site. |
 | `backdrop-faded` | Fades the scene behind the content towards the background color, to keep the content readable on top of a scene. Set `--BACKDROP-FADED-color` for the color, default is the background color of the content. |
 | `backdrop-milky` | Lays milky glass over the scene behind the content, blurring it and fading it towards the background color. Set `--BACKDROP-MILKY-color` for the color, default is the background color of the content. |
 
@@ -120,7 +122,7 @@ themeVariant = [
 
 ### Writing Your Own Effect
 
-You can write your own effect as `assets/css/effect-<NAME>.css`. An effect can't import other files. Files it refers to with `url()` must be placed in your `assets` directory and given relative to the effect, like `url('../images/my-effect/snow.svg')`. Wrap its rules as shown for [screen-only rules](#screen-only-rules).
+You can write your own effect as `assets/css/effect-<NAME>.css`. An effect can import other effects with `@import`, like `@import "effect-backdrop-faded.css";`, but no variants. Files it refers to with `url()` must be placed in your `assets` directory and given relative to the effect, like `url('../images/my-effect/snow.svg')`. Wrap its rules as shown for [screen-only rules](#screen-only-rules).
 
 ## Screen-only Rules
 
