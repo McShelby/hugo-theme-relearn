@@ -3,6 +3,11 @@ date: '2020-06-18'
 description: A demo page below a hidden section, still a draft
 params:
   flavor: sour
+  growers:
+  - continent: North America
+    country: Mexico
+  - continent: Asia
+    country: India
   priority: 8
   status: draft
 tags:

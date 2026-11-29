@@ -3,6 +3,11 @@ date: '2020-11-20'
 description: A sweet demo page, published in November 2020
 params:
   flavor: sweet
+  growers:
+  - continent: Asia
+    country: India
+  - continent: Asia
+    country: China
   priority: 10
   status: published
 tags:

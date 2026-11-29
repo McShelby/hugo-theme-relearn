@@ -110,7 +110,7 @@ Everything after a function's name is its argument. An argument is either a numb
 | `path`                                        | the logical path |
 | `section`                                     | the top-level section |
 | `date`, `lastmod`, `publishdate`, `expirydate`| the respective date; a date that is not set has no value |
-| `params.<name>`                               | a value of the page's front matter `params`; use dots to reach deeper, like `params.author.name`; a list or a map has no value |
+| `params.<name>`                               | a value of the page's front matter `params`; use dots to reach deeper, like `params.author.name`; a list or a map has no value unless `nth` or `key` reaches into it |
 
 ### Functions
 
@@ -118,6 +118,8 @@ A text argument is shown with its delimiters, like `'<layout>'`, a number argume
 
 | Name                   | Result |
 |------------------------|--------|
+| `nth <n>`              | the n-th element of a list, counting from 1, like `params.locations \| nth 1` for the first location |
+| `key '<name>'`         | the value of a key in a map, like `params.locations \| nth 1 \| key 'city'` for the city of the first location; the key is matched as written in a map taken from a list by `nth`, and ignoring case otherwise |
 | `upper`                | the text in upper case |
 | `lower`                | the text in lower case |
 | `trim`                 | the text without leading and trailing whitespace |
@@ -309,6 +311,31 @@ The pages grouped by a front matter parameter, the best ones first. The demo pag
   orderby: "params.priority desc, title"
   headinglevel: "4"
   columns: "2"
+{{% /multishortcode %}}
+
+### Main Growers
+
+The pages grouped by the country growing the most of their fruit. The front matter lists the growers of each fruit, the largest first, each with its `country` and `continent`:
+
+````yaml
+params:
+  growers:
+  - continent: Asia
+    country: China
+  - continent: North America
+    country: United States
+````
+
+`nth 1` takes the first grower of the list and `key 'country'` its country. With `key 'continent'` instead, the pages would be grouped by continent.
+
+{{% multishortcode name="pages" %}}
+- pageref: "fruits"
+  levels: "999"
+  kind: "leaf"
+  flatten: "true"
+  groupby: "params.growers | nth 1 | key 'country'"
+  orderby: "linktitle"
+  headinglevel: "4"
 {{% /multishortcode %}}
 
 ### Related Pages
