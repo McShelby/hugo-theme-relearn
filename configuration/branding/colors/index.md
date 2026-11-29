@@ -87,7 +87,8 @@ themeVariant = [ 'auto', 'red' ]
 |-----------------------|-----------------|-------------|
 | identifier            | _&lt;empty&gt;_ | Must correspond to the name of a color variant either in your site's or the theme's directory in the form `assets/css/theme-<IDENTIFIER>.css`. With `imports`, the file is optional. |
 | imports               | _&lt;empty&gt;_ | The variants and effects [imported](configuration/branding/variants#imports) into this variant, as if its file started with an `@import` of each. It can't be combined with `auto` or `script`. |
-| name                  | see notes       | The name to be displayed in the variant selector. If not set, the identifier is used in a human readable form. |
+| name                  | see notes       | The name to be displayed in the variant selector. If not set, the identifier is used in a human readable form. See the parameter **i18n** if you use multiple languages in your site. |
+| i18n                  | _&lt;empty&gt;_ | If set, the name is taken from the translation files by that key. If the key has no translation, **name** is used. |
 | auto                  | _&lt;empty&gt;_ | If set, the variant is an [auto mode variant](#adjust-to-os-settings). The first entry is the color variant for light mode, the second for dark mode. |
 | script                | _&lt;empty&gt;_ | If set, the variant is [chosen by a script](#scripted-variants) of this name and needs no stylesheet of its own. It can't be combined with `auto` or `print`. |
 | params                | _&lt;empty&gt;_ | Values of the site's `params` that are overridden while this variant is active, see [below](#variant-parameters). A [scripted variant](#scripted-variants) passes them to its script instead. |
@@ -115,7 +116,7 @@ The variant's `params` may hold more, like the options of a [scripted variant](#
 
 To group the entries of the variant switcher, put an entry `{ type = 'divider' }` between them. It draws a line in the variant switcher and is no variant itself.
 
-Give the divider a `name` to label the group following it, like `{ type = 'divider', name = 'Classic' }`. A named divider may also stand first to label the first group.
+Give the divider a `name` to label the group following it, like `{ type = 'divider', name = 'Classic' }`. A named divider may also stand first to label the first group. As with variants, an `i18n` key takes the name from the translation files instead.
 
 Of consecutive dividers only the last one is kept. Trailing dividers are dropped, as are leading ones without a name.
 
