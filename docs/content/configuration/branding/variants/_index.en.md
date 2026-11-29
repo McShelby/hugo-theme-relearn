@@ -120,7 +120,7 @@ themeVariant = [
 
 ### Writing Your Own Effect
 
-You can write your own effect as `assets/css/effect-<NAME>.css`. An effect can't import other files. Files it refers to with `url()` must be placed in your `assets` directory and given relative to the effect, like `url('../images/my-effect/snow.svg')`. Wrap its rules as shown for [screen-only rules](#screen-only-rules).
+You can write your own effect as `assets/css/effect-<NAME>.css`. An effect can import other effects with `@import`, like `@import "effect-backdrop-faded.css";`, but no variants. Files it refers to with `url()` must be placed in your `assets` directory and given relative to the effect, like `url('../images/my-effect/snow.svg')`. Wrap its rules as shown for [screen-only rules](#screen-only-rules).
 
 ## Screen-only Rules
 

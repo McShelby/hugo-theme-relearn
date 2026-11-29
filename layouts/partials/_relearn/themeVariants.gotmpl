@@ -690,6 +690,9 @@ Write yet non-dynamic stuff
 		{{- $chroma = index . 1 }}
 		{{- errorf "\"theme-%s.css\": UNSUPPORTED use of @import for chroma stylesheet, instead use '--CODE-theme: %s;'; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/6/#6-0-0" $identifier $chroma }}
 	{{- end }}
+	{{- /* an imported file takes the place of its @import by replaceRE, which reads
+		a $ in the inserted text as a reference to a group of the match, so each $
+		is doubled to keep it as it is */}}
 	{{- $tempthemecontent := $themecontent }}
 	{{- range findRESubmatch `[ \t]*@import\s+[^$;]*?[('"/\s]theme-([^.]*?)\.css` $themecontent }}
 		{{- $subidentifier := index . 1 }}
@@ -698,13 +701,13 @@ Write yet non-dynamic stuff
 			{{- continue }}
 		{{- end }}
 		{{- $themevariant = partial "inline/themeVariants/get-theme-details" (dict "themevariant" $themevariant "identifier" $subidentifier "themevariants" $.themevariants "chain" $chain) }}
-		{{- $tempthemecontent = replaceRE (printf `[ \t]*@import\s+[^$;]*?[('"/\s]theme-%s\.css["']?\s*\)?\s*;?` $subidentifier) $themevariant.themecontent $tempthemecontent 1 }}
+		{{- $tempthemecontent = replaceRE (printf `[ \t]*@import\s+[^$;]*?[('"/\s]theme-%s\.css["']?\s*\)?\s*;?` $subidentifier) (replace $themevariant.themecontent "$" "$$") $tempthemecontent 1 }}
 		{{- $chroma = $themevariant.chroma }}
 		{{- $chromacontent = $themevariant.chromacontent }}
 	{{- end }}
 	{{- range findRESubmatch `[ \t]*@import\s+[^$;]*?[('"/\s]effect-([^.]*?)\.css` $themecontent }}
 		{{- $effect := index . 1 }}
-		{{- $tempthemecontent = replaceRE (printf `[ \t]*@import\s+[^$;]*?[('"/\s]effect-%s\.css["']?\s*\)?\s*;?` $effect) (partial "inline/themeVariants/get-effect" $effect) $tempthemecontent 1 }}
+		{{- $tempthemecontent = replaceRE (printf `[ \t]*@import\s+[^$;]*?[('"/\s]effect-%s\.css["']?\s*\)?\s*;?` $effect) (replace (partial "inline/themeVariants/get-effect" (dict "effect" $effect)) "$" "$$") $tempthemecontent 1 }}
 	{{- end }}
 	{{- $themecontent = replaceRE `(&\s*)+:root` "&:root" $tempthemecontent }}
 	{{- range findRESubmatch `[ \t]*--CODE-theme\s*:\s*([^;]*?)\s*;` $themecontent }}
@@ -754,16 +757,33 @@ Write yet non-dynamic stuff
 {{- end }}
 
 {{- define "partials/inline/themeVariants/get-effect" }}
+	{{- $effect := .effect }}
+	{{- /* the effects importing this one, to stop at one that comes back */}}
+	{{- $chain := (.chain | default slice) | append $effect }}
 	{{- $effectcontent := "" }}
-	{{- with resources.Get (printf "/css/effect-%s.css" .) }}
-		{{- if findRE `@import\b` .Content 1 }}
-			{{- errorf "\"effect-%s.css\": UNSUPPORTED use of @import in an effect, instead import each effect in the variant" $ }}
-		{{- end }}
+	{{- with resources.Get (printf "/css/effect-%s.css" $effect) }}
 		{{- $effectcontent = replaceRE `([ \t]*)(:root)` "${1}&${2}" .Content }}
+		{{- /* an effect can import other effects, which are taken in where they
+			are imported, like the effects of a variant */}}
+		{{- if findRE `@import\b` (replaceRE `[ \t]*@import\s+[^$;]*?[('"/\s]effect-[^.]*?\.css["']?\s*\)?\s*;?` "" $effectcontent) 1 }}
+			{{- errorf "\"effect-%s.css\": UNSUPPORTED use of @import for anything but an effect in an effect, instead import it in the variant" $effect }}
+		{{- end }}
+		{{- $tempeffectcontent := $effectcontent }}
+		{{- range findRESubmatch `[ \t]*@import\s+[^$;]*?[('"/\s]effect-([^.]*?)\.css` $effectcontent }}
+			{{- $subeffect := index . 1 }}
+			{{- $subeffectcontent := "" }}
+			{{- if in $chain $subeffect }}
+				{{- errorf "the imports of effect '%s' run in a loop '%s', instead remove one of the imports; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#writing-your-own-effect" (index $chain 0) (delimit ($chain | append $subeffect) " -> ") }}
+			{{- else }}
+				{{- $subeffectcontent = partial "inline/themeVariants/get-effect" (dict "effect" $subeffect "chain" $chain) }}
+			{{- end }}
+			{{- $tempeffectcontent = replaceRE (printf `[ \t]*@import\s+[^$;]*?[('"/\s]effect-%s\.css["']?\s*\)?\s*;?` $subeffect) (replace $subeffectcontent "$" "$$") $tempeffectcontent 1 }}
+		{{- end }}
+		{{- $effectcontent = $tempeffectcontent }}
 		{{- /* a file is only published if a configured effect asks for it */}}
-		{{- partial "inline/themeVariants/publish-css-files" (dict "file" (printf "effect-%s.css" $) "content" .Content) }}
+		{{- partial "inline/themeVariants/publish-css-files" (dict "file" (printf "effect-%s.css" $effect) "content" .Content) }}
 	{{- else }}
-		{{- errorf "\"effect-%s.css\": file not found in \"assets/css\"" . }}
+		{{- errorf "\"effect-%s.css\": file not found in \"assets/css\"" $effect }}
 	{{- end }}
 	{{- return $effectcontent }}
 {{- end }}
