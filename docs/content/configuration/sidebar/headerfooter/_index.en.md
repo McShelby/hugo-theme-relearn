@@ -18,9 +18,10 @@ See the [title & logo configuration](configuration/branding/logo#changing-the-ti
 
 By default, the theme displays a home button between search form and navigation menu. The Home button serves as an alternative to clicking the logo.
 
-![Default Home Button](home_button_defaults.png?width=18.75rem)
-
 {{% badge style="option" %}}Option{{% /badge %}} To hide the Home button on the left menu, set `disableLandingPageButton` to `true`.
+
+![The menu with the Home button](home_button_defaults.png?width=300px&classes=inline)
+![The same menu with the Home button hidden](home_button_hidden.png?width=300px&classes=inline)
 
 {{< multiconfig file=hugo section=params >}}
 disableLandingPageButton = true

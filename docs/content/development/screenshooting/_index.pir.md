@@ -1,8 +1,7 @@
 ---
 categories:
-- explanation
 - howto
-description: Recipe t' create various documentat'n scrrreenshots
+description: How t' recreate th' scrrreenshots o' th' repository an' th' docs
 title: Scrrrenshootin'
 weight: 5
 ---
