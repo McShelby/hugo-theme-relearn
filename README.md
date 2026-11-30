@@ -1,43 +1,48 @@
 # Hugo Relearn Theme
 
-A theme for [Hugo](https://gohugo.io/) designed for documentation.
-
-[★ What's new in the latest version ★](https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes)
-
 ![Image of the Relearn theme in light and dark mode on phone, tablet and desktop](https://mcshelby.github.io/hugo-theme-relearn/images/hero.png)
+
+<div align="center">
+
+**[Relearn](https://mcshelby.github.io/hugo-theme-relearn/) how much fun making websites with [Hugo](https://gohugo.io/) can be**
+
+<sub>Like it? Spread the love with a [★ on GitHub](https://github.com/McShelby/hugo-theme-relearn) and make the maintainer smile.</sub>
+
+</div>
 
 ## Overview
 
-The Relearn theme is an enhanced fork of the popular [Learn theme](https://github.com/matcornic/hugo-theme-learn). It aims to address long-standing issues and incorporate the latest Hugo features while trying to maintain compatibility with its predecessor.
+Your content deserves a home that feels good to write in and to read. Relearn works out of the box, grows with your ideas, and welcomes readers on any device, in many languages, online and offline.
+
+It carries on the spirit of the much-loved [Learn theme](https://github.com/matcornic/hugo-theme-learn) it was forked from, while keeping up with the latest Hugo features.
 
 ## Key Features
 
 - **Versatile Usage**
   - [Responsive design for mobile devices](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/width)
-  - [Looks nice on paper](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats) - if it has to
   - [Accessible by keyboard and screen reader](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/accessibility)
-  - [Usable offline with no external dependencies](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/deployment#offline-usage)
+  - [Privacy-friendly and usable offline](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/deployment#offline-usage), no third parties involved
   - [Usable from your local file system without a web server](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/deployment#file-system) via `file://` protocol
-  - [Servable with a strict Content Security Policy](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/csp)
-  - [Integration with the VSCode Front Matter CMS extension](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/frontmattercms) for on-premise CMS capabilities
+  - [Looks nice on paper](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats) - if it has to
 
 - **Customizable Appearance**
   - [Flexible brand image configuration](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/logo#changing-the-logo)
   - [Automatic light/dark mode switching based on OS settings](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors#adjust-to-os-settings)
-  - [Many pre-defined color variants](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors#shipped-variants)
-  - [User-selectable variants](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors#changing-the-variant)
+  - [Many ready-made styles for every taste and occasion](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors#shipped-variants)
+  - [Style switching at your readers' fingertips](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors#changing-the-variant)
   - [Built-in stylesheet generator](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/generator)
   - [Customizable syntax highlighting](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/modules/#change-syntax-highlighting)
 
 - **Advanced Functionality**
+  - [Configurable sidebar menus](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/menus)
+  - [Customizable topbar buttons](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/topbar)
+  - [Comprehensive taxonomy support](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/taxonomy)
+  - [Social media integration](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/meta#social-media-images)
   - [Chapter and site-wide printing capabilities](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats#print-support)
   - [Versatile search options: in-page, popup, and dedicated search page](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search)
-  - [Customizable topbar buttons](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/topbar)
-  - [Configurable sidebar menus](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/menus)
   - [Support for hidden pages](https://mcshelby.github.io/hugo-theme-relearn/configuration/content/hidden)
-  - [Comprehensive taxonomy support](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/taxonomy)
   - [Versioning support](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/versioning)
-  - [Social media integration](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/meta#social-media-images)
+  - [Servable with a strict Content Security Policy](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/csp)
   - [SBOM available](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/sbom)
 
 - **Multilingual Support**
@@ -47,10 +52,9 @@ The Relearn theme is an enhanced fork of the popular [Learn theme](https://githu
 
 - **Enhanced Markdown Features**
   - [CommonMark compliant](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown)
-  - [Support for Markdown extensions like GitHub Flavored Markdown](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown#standard-and-extensions)
-  - [Support for Obsidian callouts](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown#obsidian-callouts)
-  - [Advanced link manipulation like download and target](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/linkeffects)
-  - [Advanced image manipulation like lightbox, sizing, shadows, borders and alignment](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/imageeffects)
+  - [Support for Markdown extensions like GitHub Flavored Markdown and Obsidian](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown)
+  - [Link effects like downloads or opening in a new tab](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/linkeffects)
+  - [Image effects like lightbox and shadows](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/imageeffects)
 
 - **Rich Shortcode Library**
   - [Marker badges](https://mcshelby.github.io/hugo-theme-relearn/shortcodes/badge)
@@ -71,20 +75,20 @@ The Relearn theme is an enhanced fork of the popular [Learn theme](https://githu
 
 ## Getting Started
 
-For a comprehensive guide on the theme's capabilities, please refer to the [official documentation](https://mcshelby.github.io/hugo-theme-relearn/introduction/quickstart).
+Ready to give it a try? The [quickstart](https://mcshelby.github.io/hugo-theme-relearn/introduction/quickstart) takes you to your first site, step by step. From there, the [documentation](https://mcshelby.github.io/hugo-theme-relearn/configuration) is happy to show you around.
 
 ## Updates and Changes
 
-Visit the [What's New](https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes) page for feature highlights or the [detailed changelog](https://mcshelby.github.io/hugo-theme-relearn/introduction/changelog) for a complete list of updates.
+Curious what's new? Have a look at the [highlights of each release](https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes), or dig into the [changelog](https://mcshelby.github.io/hugo-theme-relearn/introduction/changelog) for all the gory details.
 
 ## Contributing
 
-We welcome contributions for bug fixes and new features. Please see the [contribution guidelines](https://github.com/McShelby/hugo-theme-relearn?tab=contributing-ov-file) before getting started.
+Found a bug, or have an idea? You're very welcome to join in. The [contribution guidelines](https://github.com/McShelby/hugo-theme-relearn?tab=contributing-ov-file) help you get started.
 
 ## Licensing
 
-The Relearn theme is distributed under the [MIT License](https://github.com/McShelby/hugo-theme-relearn?tab=MIT-1-ov-file).
+Relearn is yours to use, adapt and publish, thanks to the [MIT License](https://github.com/McShelby/hugo-theme-relearn?tab=MIT-1-ov-file).
 
 ## Credits
 
-This theme is built on the shoulders of [giants](https://mcshelby.github.io/hugo-theme-relearn/more/credits).
+Relearn stands on the shoulders of [giants](https://mcshelby.github.io/hugo-theme-relearn/more/credits). Thank you to each and every one of them!
