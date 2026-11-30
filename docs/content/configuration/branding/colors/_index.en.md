@@ -206,7 +206,7 @@ The `themeVariantByOccasionMappings` in the `params` of its variant list which v
 | occasion              | The ID of an occasion, a date like `2026-12-24` or a date of every year like `12-24`, which match on the local date of the reader. A list of two of them matches from the start of the first to the end of the second, like `[ 'advent', 'epiphany' ]` or `[ '11-15', 'new-year' ]`. Without it, the entry always matches, which makes it a good last entry. |
 | variant               | The identifier of the variant to show. |
 
-A festival has an ID like `christmas` or `lunar-new-year` and a season one like `season-winter-north-meteorological`, see the [available occasions](#available-occasions).
+A festival has an ID like `christmas` or `new-year-lunar` and a season one like `season-winter-north-meteorological`, see the [available occasions](#available-occasions).
 
 {{< multiconfig file=hugo section=params >}}
 themeVariant = [
@@ -242,10 +242,10 @@ See it in action with [Season Day/Night](configuration/branding/colors?variant=s
 | `halloween`           | October 31 |
 | `hanukkah`            | Eight days from the 25th of Kislev |
 | `holi`                | Holika Dahan and Holi |
-| `lunar-new-year`      | Lunar New Year to the Lantern Festival |
 | `mid-autumn`          | Mid-Autumn Festival, 15th day of the 8th Chinese month |
 | `mid-summer`          | June 19 to 27, the days the celebrations of the different countries fall on |
 | `new-year`            | December 31 to January 1 |
+| `new-year-lunar`      | Lunar New Year to the Lantern Festival |
 | `nowruz`              | Nowruz to Sizdah Bedar |
 | `pesach`              | Eight days from the 15th of Nisan |
 | `ramadan`             | The month of Ramadan |

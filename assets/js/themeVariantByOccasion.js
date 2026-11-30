@@ -358,7 +358,7 @@ var occasions = (function () {
     },
     { id: 'holi', name: 'Holi (Holika Dahan + Holi)', group: 'Hindu', approximate: true, span: holiDays },
     { id: 'vesak', name: 'Vesak', group: 'Buddhist (Theravada)', approximate: true, span: (y) => single(vesakDay(y)) },
-    { id: 'lunar-new-year', name: 'Lunar New Year (to Lantern Festival)', group: 'China, Vietnam, Korea, diaspora', lunar: { calendar: 'chinese', month: 1, day: 1, duration: 15 } },
+    { id: 'new-year-lunar', name: 'Lunar New Year (to Lantern Festival)', group: 'China, Vietnam, Korea, diaspora', lunar: { calendar: 'chinese', month: 1, day: 1, duration: 15 } },
     { id: 'mid-autumn', name: 'Mid-Autumn Festival', group: 'China, Vietnam, Korea (Chuseok)', lunar: { calendar: 'chinese', month: 8, day: 15, duration: 1 } },
     { id: 'buddhas-birthday', name: "Buddha's Birthday (East Asia)", group: 'Buddhist (Mahayana)', lunar: { calendar: 'chinese', month: 4, day: 8, duration: 1 } },
     { id: 'ramadan', name: 'Ramadan', group: 'Muslim', approximate: true, lunarMonth: { calendar: 'islamic-umalqura', month: 9 } },
