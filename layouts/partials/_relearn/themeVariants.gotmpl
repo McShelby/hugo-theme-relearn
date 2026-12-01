@@ -1,6 +1,8 @@
 {{- $plainthemevariants := slice }}
 {{- $scriptthemevariants := dict }}
-{{- $formathtmlpre := ":root:not([data-r-output-format='print']):not([data-r-theme-variant^='my-custom-'])" }}
+{{- /* this selector shares its rule with the first variant, so without `:where` its long
+	specificity would keep a custom variant from changing anything of the first one */}}
+{{- $formathtmlpre := ":root:not([data-r-output-format='print']):where(:not([data-r-theme-variant^='my-custom-'])" }}
 {{- $formathtml := "" }}
 
 {{- /*
@@ -253,12 +255,11 @@ Generator run:
 			{{- $print := partial "inline/themeVariants/get-print-variant" (dict "themevariants" $tempthemevariants "identifier" $themevariant.identifier "default" $defaultprintthemevariant) }}
 			{{- $printselectors = $printselectors | append (dict "print" $print "scheme" "" "selector" $selector) }}
 		{{- end }}
+		{{- /* a custom variant of the variant generator only holds what differs from its base */}}
 		{{- $formathtml = print $formathtml
-			"\n:root:not([data-r-output-format='print'])[data-r-theme-variant='" $themevariant.identifier "'] {"
+			"\n:root:not([data-r-output-format='print']):is([data-r-theme-variant='" $themevariant.identifier "'], [data-r-theme-variant='my-custom-" $themevariant.identifier "']) {"
 			"\n" $themevariant.themecontent
 			"\n" $themevariant.chromacontent
-			"\n}"
-			"\n:root:not([data-r-output-format='print']):is([data-r-theme-variant='" $themevariant.identifier "'], [data-r-theme-variant='my-custom-" $themevariant.identifier "']) {"
 			(partial "inline/themeVariants/get-logo-css" $themevariant.identifier)
 			"\n}"
 		}}
@@ -590,7 +591,7 @@ Print run:
 */}}
 {{- $htmlcontent = print
 	"@media screen {"
-	"\n" $formathtmlpre ","
+	"\n" $formathtmlpre "),"
 	$formathtml
 	"\n}"
 	"\n@media print {"

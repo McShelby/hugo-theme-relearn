@@ -17,7 +17,7 @@ function ready(fn) {
 var variants = {
   variants: window.relearn.themevariants,
   isstylesheetloaded: true,
-  // also known to the theme's stylesheet, which keeps its fallback colors away from such a variant
+  // also known to the theme's stylesheet, which gives such a variant the styles of its base
   customvariantprefix: 'my-custom-',
 
   getCustomVariant: function (customvariantbase) {
@@ -87,13 +87,7 @@ var variants = {
     window.relearn.changeVariant(variant);
   },
 
-  saveCustomVariant: function () {
-    var variant = window.relearn.variantStorage.getItem(window.relearn.absBaseUri + '/variant') ?? '';
-    var customvariant = variant;
-    if (!variant.startsWith(this.customvariantprefix)) {
-      customvariant = this.getCustomVariant(variant);
-    }
-
+  saveCustomVariant: function (customvariant, changes) {
     var customVariants = window.relearn.customVariants();
     customVariants[customvariant] = {
       name: customvariant.replace(/-/g, ' ').replace(/\w\S*/g, function (w) {
@@ -101,7 +95,7 @@ var variants = {
           return c.toUpperCase();
         });
       }),
-      stylesheet: ":root:not([data-r-output-format='print'])[data-r-theme-variant='" + customvariant + "']  {" + '\n&' + this.generateStylesheet(customvariant) + '\n}',
+      stylesheet: ":root:not([data-r-output-format='print'])[data-r-theme-variant='" + customvariant + "'] {" + '\n&' + this.generateRule(customvariant, changes) + '\n}',
     };
     this.storeCustomVariants(customVariants, customvariant);
   },
@@ -123,52 +117,61 @@ var variants = {
     return this.normalizeColor(getComputedStyle(document.documentElement).getPropertyValue('--INTERNAL-' + c));
   },
 
-  getColorProperty: function (c, read_style) {
-    var e = this.findColor(c);
-    var p = this.normalizeColor(read_style.getPropertyValue('--' + c)).replace('--INTERNAL-', '--');
-    return p;
+  // a variant has a block for each variant it imports and one of its own, the last one wins
+  getColorProperty: function (c, styles) {
+    var values = styles.map((style) => this.normalizeColor(style.getPropertyValue('--' + c)).replace('--INTERNAL-', '--'));
+    return values.findLast((value) => value) ?? '';
   },
 
-  findRootRule: function (rules, parentSelectors) {
+  findRootStyles: function (rules, selector) {
     for (let rule of rules ?? []) {
       if ((rule.conditionText && rule.conditionText != 'screen') || (rule.selectorText && !rule.selectorText.startsWith(':root:not'))) {
-        return null;
+        return [];
       }
-      if (parentSelectors.some((selector) => rule.selectorText === selector)) {
-        // Search nested rules for &:root
-        for (let nestedRule of rule.cssRules ?? []) {
-          if (nestedRule.selectorText === '&:root') {
-            return nestedRule.style;
-          }
-        }
-        return null;
+      // the first variant shares its rule with the fallback selector in front of it
+      if (rule.selectorText === selector || rule.selectorText?.endsWith(', ' + selector)) {
+        return Array.from(rule.cssRules)
+          .filter((nestedRule) => nestedRule.selectorText === '&:root')
+          .map((nestedRule) => nestedRule.style);
       }
-      let result = this.findRootRule(rule.cssRules, parentSelectors);
-      if (result) {
-        return result;
+      let styles = this.findRootStyles(rule.cssRules, selector);
+      if (styles.length) {
+        return styles;
       }
     }
-    return null;
+    return [];
   },
 
-  findLoadedStylesheet: function (id, parentSelectors) {
-    for (let sheet of document.styleSheets) {
-      if (sheet.ownerNode.id === id) {
-        return this.findRootRule(sheet.cssRules, parentSelectors);
-      }
-    }
-    return null;
+  // a variant that is not made of colors, like one of auto mode, has none
+  findBuiltStyles: function (variant) {
+    var selector = ':root:not([data-r-output-format="print"]):is([data-r-theme-variant="' + variant + '"], [data-r-theme-variant="' + this.getCustomVariant(variant) + '"])';
+    return this.findRootStyles(document.querySelector('#R-format-style').sheet.cssRules, selector);
   },
 
   // a custom variant has no element to be found by, its stylesheet is one of those made in script
-  findCustomStylesheet: function (customvariant) {
+  findCustomStyles: function (customvariant) {
+    var selector = ':root:not([data-r-output-format="print"])[data-r-theme-variant="' + customvariant + '"]';
     for (let sheet of document.adoptedStyleSheets) {
-      var style = this.findRootRule(sheet.cssRules, [':root:not([data-r-output-format="print"])[data-r-theme-variant="' + customvariant + '"]']);
-      if (style) {
-        return style;
+      var styles = this.findRootStyles(sheet.cssRules, selector);
+      if (styles.length) {
+        return styles;
       }
     }
-    return null;
+    return [];
+  },
+
+  // a custom variant gets the styles of its base and only holds what differs from them
+  getChanges: function (customvariant) {
+    var built_styles = this.findBuiltStyles(this.getCustomVariantBase(customvariant));
+    var custom_styles = this.findCustomStyles(customvariant);
+    var changes = {};
+    this.variantvariables.forEach((e) => {
+      var value = this.getColorProperty(e.name, custom_styles);
+      if (value && value != this.getColorProperty(e.name, built_styles)) {
+        changes[e.name] = value;
+      }
+    });
+    return changes;
   },
 
   findColor: function (name) {
@@ -178,13 +181,12 @@ var variants = {
     return f;
   },
 
-  generateColorVariable: function (e, read_style) {
-    var v = '';
-    var gen = this.getColorProperty(e.name, read_style);
-    if (gen) {
-      v += '  --' + e.name + ': ' + gen + '; /* ' + e.tooltip + ' */\n';
-    }
-    return v;
+  generateRule: function (variant, changes) {
+    var lines = this.variantvariables
+      .filter((e) => Object.hasOwn(changes, e.name))
+      .map((e) => '  --' + e.name + ': ' + changes[e.name] + '; /* ' + e.tooltip + ' */\n')
+      .join('');
+    return ':root {\n  /* ' + this.getDownloadIdentifier(variant) + ' */\n' + lines + '}\n';
   },
 
   // ------------------------------------------------------------------------
@@ -192,9 +194,10 @@ var variants = {
   // ------------------------------------------------------------------------
 
   // the prefix of a custom variant is reserved for the ones made in the browser, so
-  // the downloaded file would fail the build under its name
+  // the downloaded file would fail the build under its name; under the name of its
+  // base, it would import itself
   getDownloadIdentifier: function (variant) {
-    return variant.startsWith(this.customvariantprefix) ? 'my-' + variant.substring(this.customvariantprefix.length) : variant;
+    return 'my-' + (this.getCustomVariantBase(variant) || variant);
   },
 
   generateStylesheet: function (variant) {
@@ -202,37 +205,12 @@ var variants = {
       alert('There is nothing to be generated as a variant chosen by a script has no colors of its own. Please select the variant it shows directly.');
       return;
     }
-    var style = null;
-    if (!variant.startsWith(this.customvariantprefix)) {
-      style = this.findLoadedStylesheet('R-format-style', [':root:not([data-r-output-format="print"])[data-r-theme-variant="' + variant + '"]']);
-      if (!style) {
-        alert('There is nothing to be generated as auto mode variants will be generated by Hugo.');
-        return;
-      }
-    } else {
-      style = this.findCustomStylesheet(variant);
-      if (!style) {
-        var customvariantbase = this.getCustomVariantBase(variant);
-        style = this.findLoadedStylesheet('R-format-style', [':root:not([data-r-output-format="print"])[data-r-theme-variant="' + customvariantbase + '"]']);
-        if (!style) {
-          alert('There is nothing to be generated as auto mode variants will be generated by Hugo.');
-          return;
-        }
-      }
+    var base = this.getCustomVariantBase(variant) || variant;
+    if (!this.findBuiltStyles(base).length) {
+      alert('There is nothing to be generated as auto mode variants will be generated by Hugo.');
+      return;
     }
-
-    var style =
-      ':root {\n' +
-      '  /* ' +
-      this.getDownloadIdentifier(variant) +
-      ' */\n' +
-      this.variantvariables.reduce(
-        function (a, e) {
-          return a + this.generateColorVariable(e, style);
-        }.bind(this),
-        ''
-      ) +
-      '}\n';
+    var style = '@import "theme-' + base + '.css";\n\n' + this.generateRule(variant, this.getChanges(variant));
     return style;
   },
 
@@ -267,17 +245,20 @@ var variants = {
       customvariantbase = this.getCustomVariantBase(customvariant);
     }
 
-    var base_style = this.findLoadedStylesheet('R-format-style', [':root:not([data-r-output-format="print"])[data-r-theme-variant="' + customvariantbase + '"]']);
-    if (!base_style) {
+    var built_styles = this.findBuiltStyles(customvariantbase);
+    if (!built_styles.length) {
       alert('An auto mode variant can not be changed. Please select its light/dark variant directly to make changes.');
       return;
     }
 
-    // as long as nothing was changed, there is no custom variant and the value is the one of its base
-    var custom_style = this.findCustomStylesheet(customvariant);
-
     var e = this.findColor(c);
-    var v = this.getColorProperty(c, custom_style ?? base_style);
+    var built = this.getColorProperty(c, built_styles);
+    var changes = this.getChanges(customvariant);
+    var v = changes[c] ?? built;
+    if (v == 'initial') {
+      // the same as not being set
+      v = '';
+    }
     var t = c + '\n\n' + e.tooltip + '\n';
     if (e.fallback) {
       t += '\nInherits value "' + this.getColorValue(e.fallback) + '" from ' + e.fallback + ' if not set\n';
@@ -290,26 +271,33 @@ var variants = {
       return;
     }
 
-    if (this.normalizeColor(n).replace('--INTERNAL-', '--') == v) {
+    n = this.normalizeColor(n).replace('--INTERNAL-', '--');
+    if (n == v) {
       // a value that was only looked at leaves the variant as it is
       return;
     }
 
-    if (!custom_style) {
-      this.saveCustomVariant();
-      custom_style = this.findCustomStylesheet(customvariant);
-    }
-
     if (n) {
-      // value set to specific value
-      n = this.normalizeColor(n).replace('--INTERNAL-', '--').replace('--', '--INTERNAL-');
-      custom_style.setProperty('--' + c, n);
+      // a value the browser refuses would break the stylesheet it is written to
+      var probe = document.createElement('div').style;
+      probe.setProperty('--' + c, n);
+      if (!probe.getPropertyValue('--' + c)) {
+        return;
+      }
+    } else if (c == 'CODE-theme') {
+      // value emptied; Hugo reads this one as the name of a file
+      n = e.default;
     } else {
-      // value emptied, so delete it
-      custom_style.removeProperty('--' + c);
+      // value emptied, so the one of the base must not come through
+      n = 'initial';
     }
 
-    this.saveCustomVariant();
+    if (n == built || (n == 'initial' && !built)) {
+      delete changes[c];
+    } else {
+      changes[c] = n;
+    }
+    this.saveCustomVariant(customvariant, changes);
   },
 
   resetVariant: function () {
