@@ -51,7 +51,7 @@ It carries on the spirit of the much-loved [Learn theme](https://github.com/matc
 
 - **Enhanced Markdown Features**
   - [CommonMark compliant](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown)
-  - [Support for Markdown extensions like GitHub Flavored Markdown and Obsidian](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown)
+  - [Support for Markdown extensions like GitHub Flavored Markdown and Obsidian](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown#standard-and-extensions)
   - [Link effects like downloads or opening in a new tab](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/linkeffects)
   - [Image effects like lightbox and shadows](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/imageeffects)
 
