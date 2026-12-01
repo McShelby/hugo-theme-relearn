@@ -2,11 +2,10 @@
 
 ![Image of the Relearn theme in light and dark mode on phone, tablet and desktop](https://mcshelby.github.io/hugo-theme-relearn/images/hero.png)
 
-<div align="center">
+<div align="center" class="ignore">
 
-**[Relearn](https://mcshelby.github.io/hugo-theme-relearn/) how much fun making websites with [Hugo](https://gohugo.io/) can be**
-
-<sub>Like it? Spread the love with a [★ on GitHub](https://github.com/McShelby/hugo-theme-relearn) and make the maintainer smile.</sub>
+**[Relearn](https://mcshelby.github.io/hugo-theme-relearn/) how much fun making websites with [Hugo](https://gohugo.io/) can be**<br>
+<em><sub>Like it? Spread the love with a [★ on GitHub](https://github.com/McShelby/hugo-theme-relearn) and make the maintainer smile.</sub></em>
 
 </div>
 
