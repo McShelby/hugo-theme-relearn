@@ -258,7 +258,7 @@ Generator run:
 			"\n" $themevariant.themecontent
 			"\n" $themevariant.chromacontent
 			"\n}"
-			"\n:root:not([data-r-output-format='print'])[data-r-theme-variant$='" $themevariant.identifier "'] {"
+			"\n:root:not([data-r-output-format='print']):is([data-r-theme-variant='" $themevariant.identifier "'], [data-r-theme-variant='my-custom-" $themevariant.identifier "']) {"
 			(partial "inline/themeVariants/get-logo-css" $themevariant.identifier)
 			"\n}"
 		}}
