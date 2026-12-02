@@ -1,4 +1,4 @@
-{{- /* based on Hugo 0.125.5 twitter_cards.html */}}
+{{- /* based on Hugo 0.171.0 twitter_cards.html */}}
 {{- $images := partial "_funcs/get-page-images" . }}
 {{- with index $images 0 }}
     <meta name="twitter:card" content="summary_large_image">
@@ -15,7 +15,6 @@
     <meta name="twitter:description" content="{{ . }}">
 {{- end }}
 
-{{- $twitterSite := "" }}
 {{- with site.Params.social }}
   {{- if reflect.IsMap . }}
     {{- with .twitter }}
@@ -23,7 +22,7 @@
       {{- if not (strings.HasPrefix . "@") }}
         {{- $content = printf "@%v" . }}
       {{- end }}
-    <meta name="twitter:site" content="{{ $content }}"/>
+    <meta name="twitter:site" content="{{ $content }}">
     {{- end }}
   {{- end }}
 {{- end }}
