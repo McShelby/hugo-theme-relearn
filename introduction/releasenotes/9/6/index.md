@@ -4,17 +4,19 @@
 
 ### Change
 
-- {{% badge style="change" %}}Change{{% /badge %}} The glow around the page of the [color variants](configuration/branding/colors#shipped-variants) [`tome-light`](configuration/branding/colors?variant=tome-light#shipped-variants) and [`tome-dark`](configuration/branding/colors?variant=tome-dark#shipped-variants) is now set with `--PAGE-GLOWING-color`. If your own variant sets `--TOME-GLOW-color`, rename it.
+- {{% badge style="change" %}}Change{{% /badge %}} The expanders of [collapsible menus](configuration/sidebar/menus#expander-for-submenus) are now shown at the end of their entries. To [show them at the start](configuration/sidebar/menus#expanders-at-the-start) again, import the `effect-menu-expander-start.css` effect into your variant.
 
 - {{% badge style="change" %}}Change{{% /badge %}} The color variant [`neon`](configuration/branding/colors?variant=neon#shipped-variants) changes its look. Its sidebar gradient now spans the screen and continues into the topbar, fading out towards its end.
 
-- {{% badge style="change" %}}Change{{% /badge %}} The expanders of [collapsible menus](configuration/sidebar/menus#expander-for-submenus) are now shown at the end of their entries. To [show them at the start](configuration/sidebar/menus#expanders-at-the-start) again, import the `effect-menu-expander-start.css` effect into your variant.
+- {{% badge style="change" %}}Change{{% /badge %}} The glow around the page of the [color variants](configuration/branding/colors#shipped-variants) [`tome-light`](configuration/branding/colors?variant=tome-light#shipped-variants) and [`tome-dark`](configuration/branding/colors?variant=tome-dark#shipped-variants) is now set with `--PAGE-GLOWING-color`. If your own variant sets `--TOME-GLOW-color`, rename it.
 
 - {{% badge style="change" %}}Change{{% /badge %}} The [tag](https://github.com/McShelby/hugo-theme-relearn/tags) of the latest release is now called `latest` instead of `x`. If you pin the theme to `x`, pin it to `latest` instead, as `x` was removed.
 
 ### New
 
-- {{% badge style="new" %}}New{{% /badge %}} The new [color variants](configuration/branding/colors#shipped-variants) [`book-light`](configuration/branding/colors?variant=book-light#shipped-variants) and [`book-dark`](configuration/branding/colors?variant=book-dark#shipped-variants) bring the colors of Tome without its glow, [`unicorn-light`](configuration/branding/colors?variant=unicorn-light#shipped-variants) and [`unicorn-dark`](configuration/branding/colors?variant=unicorn-dark#shipped-variants) the colors of Neon without its glow. The new [`powder`](configuration/branding/colors?variant=powder#shipped-variants) is the light counterpart to Neon, Unicorn Light with a glow around the page.
+- {{% badge style="new" %}}New{{% /badge %}} The expressions of the [`pages` shortcode](shortcodes/pages#functions) can now reach into lists and maps of your front matter: `nth` picks an element of a list and `key` a value of a map, so you can group, order and filter pages, for example, by the first entry of a list.
+
+- {{% badge style="new" %}}New{{% /badge %}} The new [color variants](configuration/branding/colors#shipped-variants) [`book-light`](configuration/branding/colors?variant=book-light#shipped-variants) and [`book-dark`](configuration/branding/colors?variant=book-dark#shipped-variants) bring the colors of Tome without its glow, [`unicorn-light`](configuration/branding/colors?variant=unicorn-light#shipped-variants) and [`unicorn-dark`](configuration/branding/colors?variant=unicorn-dark#shipped-variants) the colors the new [`powder`](configuration/branding/colors?variant=powder#shipped-variants) and [`neon`](configuration/branding/colors?variant=neon#shipped-variants) without their glow.
 
 - {{% badge style="new" %}}New{{% /badge %}} The new [color variants](configuration/branding/colors#shipped-variants) of the Pastel family bring soft colors for the seasons and festivals of the year. The Poesie family adds a scene of the season drawn around the content, after the [Poésieland](https://poesieland.github.io/) site.
 
@@ -27,5 +29,3 @@
 - {{% badge style="new" %}}New{{% /badge %}} The names of the [color variants](configuration/branding/colors#parameters) and [dividers](configuration/branding/colors#dividers) in the variant switcher can now be translated by giving them an `i18n` key of your translation files.
 
 - {{% badge style="new" %}}New{{% /badge %}} With the new [`forceDefaultThemeVariant` option](configuration/branding/colors#force-the-default-variant), the reader's selection is kept in the browser's session storage instead of its local storage, so every new visit starts with the first variant of `themeVariant` again, even if the reader selected another one before.
-
-- {{% badge style="new" %}}New{{% /badge %}} The expressions of the [`pages` shortcode](shortcodes/pages#functions) can now reach into lists and maps of your front matter: `nth` picks an element of a list and `key` a value of a map, so you can group, order and filter pages, for example, by the first entry of a list.
