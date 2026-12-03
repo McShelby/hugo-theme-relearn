@@ -1,33 +1,20 @@
 {{- $page := .page }}
 {{- $location := .location }}
 
-{{- $adapter := "lunr" }}
-{{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.adapter) site.Params.search.adapter }}
-  {{- $adapter = .identifier | default $adapter }}
-{{- end }}
+{{- /* each part of the configuration may be left out, so a missing part reads as empty */}}
+{{- $search := cond (reflect.IsMap site.Params.search) site.Params.search dict }}
+{{- $searchAdapter := cond (reflect.IsMap $search.adapter) $search.adapter dict }}
+{{- $searchIndex := cond (reflect.IsMap $search.index) $search.index dict }}
+{{- $searchPage := cond (reflect.IsMap $search.page) $search.page dict }}
+{{- $adapter := $searchAdapter.identifier | default "lunr" }}
 {{- if eq $adapter "orama-esm" }}
   {{- warnf "DEPRECATED search adapter 'orama-esm' found, use 'orama' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
 {{- end }}
-{{- $disableSearchIndex := false }}
-{{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.index) site.Params.search.index.disable }}
-  {{- $disableSearchIndex = . }}
-{{- end }}
-{{- $searchIndexURL := "searchindex.js" }}
-{{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.index) site.Params.search.index }}
-  {{- $searchIndexURL = .URL | default $searchIndexURL }}
-{{- end }}
-{{- $searchIndexTemplate := "/_relearn_searchindex.json" }}
-{{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.index) site.Params.search.index }}
-  {{- $searchIndexTemplate = .template | default $searchIndexTemplate }}
-{{- end }}
-{{- $searchIndexJSON := false }}
-{{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.index) site.Params.search.index.json }}
-  {{- $searchIndexJSON = . }}
-{{- end }}
-{{- $disableSearchPage := false }}
-{{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.page) site.Params.search.page.disable }}
-  {{- $disableSearchPage = . }}
-{{- end }}
+{{- $disableSearchIndex := $searchIndex.disable | default false }}
+{{- $searchIndexURL := $searchIndex.URL | default "searchindex.js" }}
+{{- $searchIndexTemplate := $searchIndex.template | default "/_relearn_searchindex.json" }}
+{{- $searchIndexJSON := $searchIndex.json | default false }}
+{{- $disableSearchPage := $searchPage.disable | default false }}
 
 {{- if eq $location "default" }}
   {{- with $page }}
