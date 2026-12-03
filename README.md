@@ -4,7 +4,7 @@
 
 <div align="center" class="ignore">
 
-**[Relearn](https://mcshelby.github.io/hugo-theme-relearn/) how much fun making websites with [Hugo](https://gohugo.io/) can be**<br>
+**[Relearn](https://mcshelby.github.io/hugo-theme-relearn) how much fun making websites with [Hugo](https://gohugo.io/) can be**<br>
 <em><sub>Like it? Spread the love with a [★ on GitHub](https://github.com/McShelby/hugo-theme-relearn) and make the maintainer smile.</sub></em>
 
 </div>
@@ -19,10 +19,10 @@ It carries on the spirit of the much-loved [Learn theme](https://github.com/matc
 
 - **Versatile Usage**
   - [Responsive design for mobile devices](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/width)
-  - [Accessible by keyboard and screen reader](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/accessibility)
+  - [Accessible by screen reader](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/accessibility) and [keyboard](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/shortcuts/)
   - [Privacy-friendly and usable offline](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/deployment#offline-usage), no third parties involved
   - [Usable from your local file system without a web server](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/deployment#file-system) via `file://` protocol
-  - [Looks nice on paper](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats) - if it has to
+  - [Looks nice on paper](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats/index.print.html) - if it has to
 
 - **Customizable Appearance**
   - [Flexible brand image configuration](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/logo#changing-the-logo)
@@ -31,6 +31,17 @@ It carries on the spirit of the much-loved [Learn theme](https://github.com/matc
   - [Style switching at your readers' fingertips](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors#changing-the-variant)
   - [Built-in stylesheet generator](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/generator)
   - [Customizable syntax highlighting](https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/modules/#change-syntax-highlighting)
+
+- **Multilingual Support**
+  - [Full right-to-left (RTL) language support](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/multilingual)
+  - [Extensive list of supported languages](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/multilingual): Arabic, Chinese (Simplified and Traditional), Czech, Danish, Dutch, English, Finnish, French, German, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Persian, Polish, Portuguese (European and Brazilian), Romanian, Russian, Spanish, Swahili, Turkish, Ukrainian, Vietnamese
+  - [Multilingual content search capabilities](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search#mixed-language-support)
+
+- **Enhanced Markdown Features**
+  - [CommonMark compliant](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown)
+  - [Support for Markdown extensions like GitHub Flavored Markdown and Obsidian](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown#standard-and-extensions)
+  - [Link effects like downloads or opening in a new tab](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/linkeffects)
+  - [Image effects like lightbox and shadows](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/imageeffects)
 
 - **Advanced Functionality**
   - [Configurable sidebar menus](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/menus)
@@ -43,17 +54,6 @@ It carries on the spirit of the much-loved [Learn theme](https://github.com/matc
   - [Versioning support](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/versioning)
   - [Servable with a strict Content Security Policy](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/csp)
   - [SBOM available](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/sbom)
-
-- **Multilingual Support**
-  - [Full right-to-left (RTL) language support](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/multilingual)
-  - [Extensive list of supported languages](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/multilingual): Arabic, Chinese (Simplified and Traditional), Czech, Danish, Dutch, English, Finnish, French, German, Hindi, Hungarian, Indonesian, Italian, Japanese, Korean, Persian, Polish, Portuguese (European and Brazilian), Romanian, Russian, Spanish, Swahili, Turkish, Ukrainian, Vietnamese
-  - [Multilingual content search capabilities](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search#mixed-language-support)
-
-- **Enhanced Markdown Features**
-  - [CommonMark compliant](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown)
-  - [Support for Markdown extensions like GitHub Flavored Markdown and Obsidian](https://mcshelby.github.io/hugo-theme-relearn/authoring/markdown#standard-and-extensions)
-  - [Link effects like downloads or opening in a new tab](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/linkeffects)
-  - [Image effects like lightbox and shadows](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/imageeffects)
 
 - **Rich Shortcode Library**
   - [Marker badges](https://mcshelby.github.io/hugo-theme-relearn/shortcodes/badge)
