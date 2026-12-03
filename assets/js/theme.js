@@ -2086,10 +2086,16 @@ function initImage() {
   });
 }
 
-function initExpand() {
-  document.querySelectorAll('.expand > input').forEach(function (e) {
-    e.addEventListener('change', initMermaid.bind(null, true, null));
-  });
+function initDetails() {
+  // a graph in a closed expander is left undrawn, so it is drawn once it opens;
+  // the event does not bubble, so it is caught on its way down
+  document.addEventListener(
+    'toggle',
+    function (event) {
+      event.target.matches('details[open]') && initMermaid(true);
+    },
+    true
+  );
 }
 
 function sortableTableCells(row) {
@@ -2966,7 +2972,7 @@ ready(function () {
   initHistory();
   initSearch();
   initImage();
-  initExpand();
+  initDetails();
   initOverflowTitle();
   initScrollPositionSaver();
   initEdits();
