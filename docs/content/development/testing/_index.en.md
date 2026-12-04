@@ -144,6 +144,8 @@ Every result is checked in layers, and the one that fails tells you what kind of
 
 Layers are cumulative, and a case declares how deep to go with `layer`. It defaults to `content`, so a case opts down rather than up and always says why - the theme's own sites stop at the file set, because a content baseline over 2000 files would churn on every prose edit and be read by nobody.
 
+Vendored third-party files are stored as built, but compared without their bytes. Each keeps its place in the file set, its content counts as equal whatever it is, and the hashes Hugo derives from it count as equal too - in its file name under asset busting, and wherever another file names it, as in an `integrity` attribute. Their bytes are pinned by the [SBOM](development/maintaining#sbom) instead, so updating a vendored component fails no baseline unless it changes what the theme makes of it. The next update of the baselines brings its new bytes along.
+
 A pinned older Hugo reduces every case to the build layer, since Hugo legitimately changes what it emits between releases and a baseline holds for the version that produced it. The run says when that happened, so a build check never reads as a content check.
 
 ## Adding a Case
