@@ -125,6 +125,22 @@ npm ci
 npm run fontweight
 ```
 
+### Vendor Tool
+
+Vendors a release of a component into the files it already has, and writes
+its `version` and `purl` into `docs/data/relearn/thirdparty.toml`, whose
+header documents the keys that steer it. The `vendor-update` workflow runs the
+check weekly, opening an issue per update and a pull request for each one the
+tool can vendor.
+
+```bash
+cd ../hugo-theme-relearn-infra
+npm ci
+npm run vendor                     # what is outdated
+npm run vendor -- Mermaid          # vendor its update
+npm run sbom:update
+```
+
 ### Test Hugo Tool
 
 Builds any site with the theme in the `testing` environment and a chosen Hugo

@@ -1,0 +1,265 @@
+name: vendor-update
+
+# Announces updates of the vendored third-party components, and proposes them.
+#
+# The theme has no package manifest, so no dependency bot can see what it
+# vendors. The declaration in `docs/data/relearn/thirdparty.toml` can be seen,
+# and the `vendor` tool in hugo-theme-relearn-infra reads it: it finds each
+# component's releases and refreshes the vendored files from the one to update
+# to. This workflow runs it, once per update - a component, or the components
+# joined to it by `requires` or `extends`.
+#
+# Every update gets an issue, because the release notes are generated from
+# issues. One the tool can vendor also gets a pull request closing that issue;
+# the others are vendored by hand, and the issue says why.
+#
+# Opening that pull request with GITHUB_TOKEN needs the repository setting
+# "Allow GitHub Actions to create and approve pull requests" (Settings →
+# Actions → General → Workflow permissions); without it the issues are still
+# opened, and the pull request step fails.
+on:
+  schedule:
+    - cron: '41 5 * * 1'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Two runs at once would both open an issue for the same update.
+concurrency: vendor-update
+
+jobs:
+  check:
+    name: Check for updates
+    # Updates are proposed against the default branch only. A dispatch on
+    # another branch would branch off it while proposing against main.
+    if: github.ref_name == github.event.repository.default_branch
+    runs-on: ubuntu-latest
+    outputs:
+      updates: ${{ steps.check.outputs.updates }}
+    steps:
+      - name: Checkout theme
+        uses: actions/checkout@v7
+        with:
+          path: theme
+
+      # Infra main, as at the release: its tooling is the one to vendor with.
+      - name: Checkout infra
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}-infra
+          ref: main
+          path: infra
+
+      - name: Setup node
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: infra/.nvmrc
+
+      # The browser Puppeteer's install script fetches is not needed here.
+      - name: Install
+        shell: bash
+        working-directory: infra
+        run: npm ci --ignore-scripts
+
+      # The token lets the release links go to GitHub rather than npm.
+      - name: Check
+        id: check
+        shell: bash
+        working-directory: infra
+        env:
+          RELEARN_THEME_DIR: ${{ github.workspace }}/theme
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          {
+            echo '```'
+            npm run vendor --silent
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
+          # Assigned first, so a failing check fails the step.
+          UPDATES=$(npm run vendor --silent -- --outdated)
+          echo "updates=$UPDATES" >> "$GITHUB_OUTPUT"
+
+  update:
+    name: ${{ matrix.update.title }}
+    needs: check
+    if: needs.check.outputs.updates != '[]'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      # To start test-execution, see the step that does.
+      actions: write
+    strategy:
+      fail-fast: false
+      matrix:
+        update: ${{ fromJSON(needs.check.outputs.updates) }}
+    env:
+      GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      KEY: ${{ matrix.update.key }}
+      TITLE: ${{ matrix.update.title }}
+      PREFIX: ${{ matrix.update.prefix }}
+      MESSAGE: ${{ matrix.update.message }}
+      INTRO: ${{ matrix.update.intro }}
+      LINKS: ${{ toJSON(matrix.update.links) }}
+      BRANCH: ${{ matrix.update.branch }}
+      BRANCH_PREFIX: ${{ matrix.update.branchPrefix }}
+    steps:
+      # A closed issue of exactly this title was declined, and this release is
+      # left alone; a newer one is announced again. An open issue announcing an
+      # older release is renamed, and the links it does not hold yet are
+      # appended - its body is never rewritten, so what was added by hand
+      # stays. Titles are matched as the tool writes them.
+      - name: Announce in an issue
+        id: issue
+        shell: bash
+        env:
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          jq -r '.[]' <<< "$LINKS" > "$RUNNER_TEMP/links.md"
+          ISSUES=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --label task --limit 100 \
+            --search "in:title \"$PREFIX\"" --json number,title,state,body)
+          if jq -e '.[] | select(.state == "CLOSED" and .title == env.TITLE)' <<< "$ISSUES" > /dev/null; then
+            echo "declined=true" >> "$GITHUB_OUTPUT"
+            echo "Declined before: $TITLE"
+            exit 0
+          fi
+          OPEN=$(jq -c '[.[] | select(.state == "OPEN" and (.title | startswith(env.PREFIX)))] | first // empty' <<< "$ISSUES")
+          if [ -z "$OPEN" ]; then
+            { echo "$INTRO"; echo; cat "$RUNNER_TEMP/links.md"; } > "$RUNNER_TEMP/body.md"
+            URL=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md" \
+              --label task --assignee "$OWNER")
+            NUMBER="${URL##*/}"
+            echo "Opened #$NUMBER"
+          else
+            NUMBER=$(jq -r '.number' <<< "$OPEN")
+            jq -r '.body' <<< "$OPEN" | tr -d '\r' > "$RUNNER_TEMP/body.md"
+            NEW=$(grep -vxF -f "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/links.md" || true)
+            if [ -n "$NEW" ]; then
+              printf '%s\n' "$NEW" >> "$RUNNER_TEMP/body.md"
+            fi
+            if [ -n "$NEW" ] || [ "$(jq -r '.title' <<< "$OPEN")" != "$TITLE" ]; then
+              gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md"
+              echo "Updated #$NUMBER"
+            fi
+          fi
+          echo "number=$NUMBER" >> "$GITHUB_OUTPUT"
+
+      # An open pull request on this release's branch already proposes it.
+      # Those on the branches of older releases are closed once the new one is
+      # open, at the end.
+      - name: Look for pull requests
+        id: pulls
+        if: matrix.update.vendor && steps.issue.outputs.declined != 'true'
+        shell: bash
+        run: |
+          PULLS=$(gh pr list --repo "$GITHUB_REPOSITORY" --state open --limit 100 --json number,headRefName)
+          CURRENT=$(jq -r '.[] | select(.headRefName == env.BRANCH) | .number' <<< "$PULLS")
+          OLD=$(jq -r '[.[] | select((.headRefName | startswith(env.BRANCH_PREFIX)) and .headRefName != env.BRANCH) | .number] | join(" ")' <<< "$PULLS")
+          echo "old=$OLD" >> "$GITHUB_OUTPUT"
+          if [ -n "$CURRENT" ]; then
+            echo "Already proposed in #$CURRENT"
+          else
+            echo "propose=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Checkout theme
+        if: steps.pulls.outputs.propose == 'true'
+        uses: actions/checkout@v7
+
+      - name: Checkout infra
+        if: steps.pulls.outputs.propose == 'true'
+        uses: actions/checkout@v7
+        with:
+          repository: ${{ github.repository }}-infra
+          ref: main
+          path: infra
+
+      # The commit step collects what to commit from `git status`, which would
+      # otherwise list the infra checkout nested in the theme's.
+      - name: Hide infra from git
+        if: steps.pulls.outputs.propose == 'true'
+        shell: bash
+        run: echo '/infra/' >> .git/info/exclude
+
+      - name: Setup node
+        if: steps.pulls.outputs.propose == 'true'
+        uses: actions/setup-node@v7
+        with:
+          node-version-file: infra/.nvmrc
+
+      - name: Install
+        if: steps.pulls.outputs.propose == 'true'
+        shell: bash
+        working-directory: infra
+        run: npm ci --ignore-scripts
+
+      - name: Vendor
+        if: steps.pulls.outputs.propose == 'true'
+        shell: bash
+        working-directory: infra
+        env:
+          RELEARN_THEME_DIR: ${{ github.workspace }}
+        run: |
+          npm run vendor --silent -- "$KEY"
+          npm run sbom:update --silent
+
+      # A branch left over from a run that failed later on is reused.
+      - name: Create branch
+        if: steps.pulls.outputs.propose == 'true'
+        shell: bash
+        run: |
+          if ! gh api --silent --method POST "repos/$GITHUB_REPOSITORY/git/refs" -f "ref=refs/heads/$BRANCH" -f "sha=$GITHUB_SHA" 2> /dev/null; then
+            gh api --silent --method PATCH "repos/$GITHUB_REPOSITORY/git/refs/heads/$BRANCH" -f "sha=$GITHUB_SHA" -F force=true
+          fi
+
+      # Through the API rather than `git push`, so GitHub signs the commit.
+      - name: Commit
+        if: steps.pulls.outputs.propose == 'true'
+        uses: planetscale/ghcommit-action@v0.2.22
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        with:
+          # Quoted: unquoted, YAML would read ` #` as the start of a comment.
+          commit_message: '${{ matrix.update.message }} #${{ steps.issue.outputs.number }}'
+          repo: ${{ github.repository }}
+          branch: ${{ matrix.update.branch }}
+          file_pattern: '*'
+
+      # Titled as the commit, so a squash merge keeps the message whichever
+      # default the repository sets for it.
+      - name: Open pull request
+        id: pull
+        if: steps.pulls.outputs.propose == 'true'
+        shell: bash
+        env:
+          NUMBER: ${{ steps.issue.outputs.number }}
+        run: |
+          URL=$(gh pr create --repo "$GITHUB_REPOSITORY" --base "$GITHUB_REF_NAME" --head "$BRANCH" \
+            --title "$MESSAGE #$NUMBER" --body "Closes #$NUMBER")
+          echo "number=${URL##*/}" >> "$GITHUB_OUTPUT"
+
+      # A push made with GITHUB_TOKEN starts no workflow, so test-execution
+      # would never see this branch. A dispatch is the exception GitHub makes,
+      # and its result shows on the pull request because the check is attached
+      # to the commit.
+      - name: Run the test suite
+        if: steps.pulls.outputs.propose == 'true'
+        shell: bash
+        run: gh workflow run test-execution.yaml --repo "$GITHUB_REPOSITORY" --ref "$BRANCH"
+
+      # Closing an unmerged pull request leaves the issue open, which the new
+      # one closes instead. The branch goes; the closed pull request keeps its
+      # commits.
+      - name: Close superseded pull requests
+        if: steps.pulls.outputs.propose == 'true' && steps.pulls.outputs.old != ''
+        shell: bash
+        env:
+          OLD: ${{ steps.pulls.outputs.old }}
+          NEW: ${{ steps.pull.outputs.number }}
+        run: |
+          for n in $OLD; do
+            gh pr edit "$n" --repo "$GITHUB_REPOSITORY" --add-label wontchange
+            gh pr close "$n" --repo "$GITHUB_REPOSITORY" --comment "Superseded by #$NEW." --delete-branch
+          done
