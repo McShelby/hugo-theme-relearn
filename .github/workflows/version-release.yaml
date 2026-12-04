@@ -30,6 +30,8 @@ jobs:
     permissions:
       contents: write
       issues: write
+      # To start vendor-update, see the step that does.
+      actions: write
     # `success` when the release steps ran through, `skipped` on every branch
     # but main, `failure` if they broke off part way. It gates `asset` and
     # `attest` below, and is the outcome of the release step rather than of
@@ -98,6 +100,18 @@ jobs:
         uses: ./.github/actions/deploy-site
         with:
           github_token: ${{ secrets.GITHUB_TOKEN }}
+
+      # The release commit moves the SBOM, leaving every open update proposal
+      # in conflict. Pushed with GITHUB_TOKEN it starts no workflow, so the
+      # proposals are rebuilt by a dispatch, the exception GitHub makes. Also
+      # after a release that broke off, which may have committed already; for
+      # one that did not, the dispatch does no harm.
+      - name: Rebuild update proposals
+        if: ${{ !cancelled() && steps.check.outputs.outcome == 'success' }}
+        shell: bash
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run vendor-update.yaml --repo "$GITHUB_REPOSITORY" --ref "$GITHUB_REF_NAME"
 
   # The SBOM rides along as a release asset so it can be fetched by version
   # without cloning - `releases/latest/download/sbom.cdx.json` above all, which
