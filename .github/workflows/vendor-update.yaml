@@ -123,15 +123,20 @@ jobs:
       # older release is renamed, and the links it does not hold yet are
       # appended - its body is never rewritten, so what was added by hand
       # stays. Titles are matched as the tool writes them.
+      #
+      # The issue, and the pull request below, go to the next release: the open
+      # milestone of the lowest version. One that has a milestone keeps it.
       - name: Announce in an issue
         id: issue
         shell: bash
         env:
           OWNER: ${{ github.repository_owner }}
         run: |
+          MILESTONE=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=open&per_page=100" --jq '.[].title' | sort -V | head -n 1)
+          echo "milestone=$MILESTONE" >> "$GITHUB_OUTPUT"
           jq -r '.[]' <<< "$LINKS" > "$RUNNER_TEMP/links.md"
           ISSUES=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --label task --limit 100 \
-            --search "in:title \"$PREFIX\"" --json number,title,state,body)
+            --search "in:title \"$PREFIX\"" --json number,title,state,body,milestone)
           if jq -e '.[] | select(.state == "CLOSED" and .title == env.TITLE)' <<< "$ISSUES" > /dev/null; then
             echo "declined=true" >> "$GITHUB_OUTPUT"
             echo "Declined before: $TITLE"
@@ -141,11 +146,14 @@ jobs:
           if [ -z "$OPEN" ]; then
             { echo "$INTRO"; echo; cat "$RUNNER_TEMP/links.md"; } > "$RUNNER_TEMP/body.md"
             URL=$(gh issue create --repo "$GITHUB_REPOSITORY" --title "$TITLE" --body-file "$RUNNER_TEMP/body.md" \
-              --label task --assignee "$OWNER")
+              --label task --assignee "$OWNER" ${MILESTONE:+--milestone "$MILESTONE"})
             NUMBER="${URL##*/}"
             echo "Opened #$NUMBER"
           else
             NUMBER=$(jq -r '.number' <<< "$OPEN")
+            if [ -n "$MILESTONE" ] && [ "$(jq -r '.milestone.title // empty' <<< "$OPEN")" = "" ]; then
+              gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --milestone "$MILESTONE"
+            fi
             jq -r '.body' <<< "$OPEN" | tr -d '\r' > "$RUNNER_TEMP/body.md"
             NEW=$(grep -vxF -f "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/links.md" || true)
             if [ -n "$NEW" ]; then
@@ -320,9 +328,12 @@ jobs:
         shell: bash
         env:
           NUMBER: ${{ steps.issue.outputs.number }}
+          MILESTONE: ${{ steps.issue.outputs.milestone }}
+          OWNER: ${{ github.repository_owner }}
         run: |
           URL=$(gh pr create --repo "$GITHUB_REPOSITORY" --base "$GITHUB_REF_NAME" --head "$BRANCH" \
-            --title "$MESSAGE #$NUMBER" --body "Closes #$NUMBER")
+            --title "$MESSAGE #$NUMBER" --body "Closes #$NUMBER" \
+            --label task --assignee "$OWNER" ${MILESTONE:+--milestone "$MILESTONE"})
           echo "number=${URL##*/}" >> "$GITHUB_OUTPUT"
 
       # A push made with GITHUB_TOKEN starts no workflow, so test-execution
