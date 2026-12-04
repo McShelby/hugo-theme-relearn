@@ -584,6 +584,12 @@ function drawMermaid() {
   });
 }
 
+// YAML of graphs and specs is read by the rules of YAML 1.2, plus the merge keys
+// of YAML 1.1 that authors use to share parts of a document
+function loadYaml(text) {
+  return jsyaml.load(text, { schema: jsyaml.CORE_SCHEMA.withTags(jsyaml.mergeTag) });
+}
+
 function initMermaid(update, attrs) {
   if (!window.relearn.themeUseMermaid) {
     return;
@@ -617,7 +623,7 @@ function initMermaid(update, attrs) {
     var dir = {};
     var content = graph;
     if (m && m.length == 4) {
-      yaml = m[YAML] ? jsyaml.load(m[YAML]) : yaml;
+      yaml = m[YAML] ? loadYaml(m[YAML]) : yaml;
       dir = m[INIT] ? JSON.parse('{ "init": ' + m[INIT]).init : dir;
       content = m[GRAPH] ? m[GRAPH] : content;
     }
@@ -958,7 +964,7 @@ function initOpenapi(update, attrs) {
             Object.assign(options, { spec: JSON.parse(oc.dataset.openapiSpec) });
           } catch (err) {
             try {
-              Object.assign(options, { spec: jsyaml.load(oc.dataset.openapiSpec) });
+              Object.assign(options, { spec: loadYaml(oc.dataset.openapiSpec) });
             } catch (err) {
               console.error('OpenAPI: file "' + oc.dataset.openapiUrl + '" could not be parsed as JSON or YAML');
             }
