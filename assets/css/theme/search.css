@@ -1,0 +1,244 @@
+#R-header-wrapper > search {
+  color: var(--INTERNAL-MENU-SEARCH-color);
+  display: block;
+  margin-block: 0.5rem;
+}
+
+#R-logo.R-default:has(> .logo-title) + search,
+#R-header-wrapper > search:not(:only-child) {
+  margin-bottom: 1rem;
+}
+
+#R-header-wrapper > search > form {
+  /* room for the focus outline of the box, which is cut off otherwise */
+  margin: -0.3rem;
+  overflow: hidden;
+  padding: 0.3rem;
+}
+
+.searchbox {
+  background-color: var(--INTERNAL-MENU-SEARCH-BG-color);
+  border-color: var(--INTERNAL-MENU-SEARCH-BORDER-color);
+  border-radius: 4px;
+  border-style: solid;
+  border-width: 1px;
+  position: relative;
+}
+
+/* the box is what looks like the input, so it shows the focus for it */
+.searchbox:has(input:focus-visible) {
+  outline: auto;
+}
+
+.searchbox > :first-child {
+  inset-inline-start: 0.333rem;
+  position: absolute;
+}
+
+.searchbox > button {
+  appearance: none;
+  align-items: center;
+  background-color: transparent;
+  border: 0;
+  /* a square in the vertical center of the box, with the icon in its center */
+  bottom: 0;
+  display: flex;
+  height: 1.5rem;
+  justify-content: center;
+  margin: auto 0;
+  top: 0;
+  width: 1.5rem;
+}
+/* the square is wider than its icon, which is to stay where it is */
+.searchbox > button:first-child {
+  inset-inline-start: calc(0.333rem - (1.5rem - 1.25em) / 2);
+}
+.searchbox > button:last-child {
+  inset-inline-end: calc(0.333rem - (1.5rem - 1.25em) / 2);
+}
+
+.searchbox > i {
+  top: 0.45rem;
+}
+
+.searchbox > :last-child {
+  inset-inline-end: 0.333rem;
+  position: absolute;
+}
+
+#R-sidebar .searchbox > button {
+  opacity: 0.75;
+}
+
+#R-sidebar .searchbox button:hover {
+  color: var(--INTERNAL-MENU-SEARCH-HOVER-color);
+  opacity: 1;
+}
+
+.searchbox input {
+  width: 100%;
+  height: 1.875rem;
+  background: transparent;
+  border: 0;
+  padding-bottom: 0;
+  padding-inline-end: 1.6rem;
+  padding-inline-start: 1.8rem;
+  padding-top: 0;
+  /* the box shows the focus instead */
+  outline: none;
+}
+
+.searchbox input::placeholder {
+  color: var(--INTERNAL-MENU-SEARCH-color);
+  opacity: 0.45;
+}
+
+/* Chrome and Safari give a search input a look of their own unless it is a plain text field */
+input[type='search'] {
+  appearance: textfield;
+}
+
+/* clears the 'X' from Chrome's search input */
+input[type='search']::-webkit-search-decoration,
+input[type='search']::-webkit-search-cancel-button,
+input[type='search']::-webkit-search-results-button,
+input[type='search']::-webkit-search-results-decoration {
+  display: none;
+}
+
+.searchform {
+  display: flex;
+}
+
+.searchform input {
+  flex: 1 0 60%;
+  border-radius: 4px;
+  border: 2px solid color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 30%, transparent);
+  background: color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 30%, transparent);
+  margin-inline-end: 0.5rem;
+  /* an input does not shrink below its natural width otherwise, so it would
+     reach out of a narrow form */
+  min-width: 0;
+  padding: 0.425rem;
+}
+
+.searchform input:focus-visible {
+  outline: auto;
+}
+
+.searchform input::placeholder {
+  color: oklch(from var(--INTERNAL-BOX-GREY-color) calc(l * 0.94) c h);
+  opacity: 0.666;
+}
+
+.searchform .btn {
+  display: inline-flex;
+}
+
+.searchhint {
+  margin-top: 1rem;
+  min-height: 1.5rem;
+}
+
+#R-sidebar .autocomplete-suggestions {
+  background-color: var(--INTERNAL-MAIN-BG-color);
+  border: 0 solid color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 40%, transparent);
+  /* it hangs from the search box, so only its lower corners are free */
+  border-radius: 0 0 var(--block-radius) var(--block-radius);
+  box-shadow: 1px 2px 5px 1px oklch(from var(--INTERNAL-BOX-GREY-color) calc(l * 0.94) c h / 0.333);
+}
+
+#R-sidebar .autocomplete-suggestion {
+  /* restore autocomplete default value for sidebar, because it is affected
+  by coarse element styling */
+  display: block;
+}
+
+#R-sidebar .autocomplete-suggestions > .autocomplete-suggestion > .breadcrumbs {
+  /* don't show breadcrumbs in sidebar search */
+  display: none;
+}
+
+.autocomplete-suggestion.autocomplete-more {
+  /* the way to all results is no result of its own */
+  border-top: 1px solid color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 40%, transparent);
+  font-style: italic;
+}
+
+.autocomplete-suggestion.autocomplete-meant {
+  /* another term to search for is no result of its own */
+  border-bottom: 1px solid color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 40%, transparent);
+  font-style: italic;
+}
+
+#R-searchresults .autocomplete-suggestion {
+  /* a result stands in the content like a box, so its highlight takes the
+     corners of one; the suggestions of the search box fill their overlay
+     edge to edge and stay square */
+  border-radius: var(--block-radius);
+  display: block;
+  font-size: 1.3rem;
+  font-variation-settings: var(--INTERNAL-MAIN-MEDIUM-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-MEDIUM-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-MEDIUM-letter-spacing);
+  line-height: 1.5rem;
+  padding: 1rem;
+  text-decoration: none;
+}
+#R-searchresults .autocomplete-suggestion:after {
+  height: 0;
+}
+
+#R-searchresults .autocomplete-suggestion > .breadcrumbs {
+  font-size: 0.9rem;
+  font-variation-settings: var(--INTERNAL-MAIN-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-letter-spacing);
+  margin-top: 0.167em;
+  padding-left: 0.2em;
+  padding-right: 0.2em;
+}
+
+#R-searchresults .autocomplete-suggestion > .context {
+  font-size: 1rem;
+  font-variation-settings: var(--INTERNAL-MAIN-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-letter-spacing);
+  margin-top: 0.66em;
+  padding-left: 0.1em;
+  padding-right: 0.1em;
+}
+
+#R-html .autocomplete-suggestion {
+  color: var(--VARIABLE-LINK-color);
+}
+#R-html .autocomplete-suggestion.selected,
+#R-html .autocomplete-suggestion:focus {
+  color: var(--VARIABLE-LINK-HOVER-color);
+  background-color: color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 32%, transparent);
+}
+#R-html .autocomplete-suggestion:hover {
+  color: var(--VARIABLE-LINK-HOVER-color);
+  background-color: color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 48%, transparent);
+}
+#R-html .autocomplete-suggestion .link,
+#R-html .autocomplete-suggestion .title > span {
+  color: inherit;
+}
+#R-html .autocomplete-suggestion:is(.selected, :focus, :hover) .link {
+  color: inherit;
+  text-decoration: underline;
+}
+#R-html .autocomplete-suggestion > .breadcrumbs {
+  background-color: transparent;
+  color: var(--INTERNAL-PRIMARY-color);
+}
+#R-html .autocomplete-suggestion > .context {
+  background-color: transparent;
+  color: var(--INTERNAL-MAIN-TEXT-color);
+}
+/* a named element is a stacking context; the suggestions are a child of the
+   search and would end up below the menu, so it is the box that is named */
+#R-header-wrapper > search > :is(form, .searchbox) {
+  view-transition-name: R-search;
+}

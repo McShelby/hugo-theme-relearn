@@ -1,0 +1,34 @@
+span.math:has(math[display='block'], .katex-display) {
+  display: block;
+}
+
+/* a formula without an alignment of its own inherits the one of an enclosing formula */
+.math.align-left {
+  --VARIABLE-MATH-align: left;
+  --VARIABLE-MATH-MARGIN-left: 0;
+  --VARIABLE-MATH-MARGIN-right: auto;
+}
+
+.math.align-center {
+  --VARIABLE-MATH-align: center;
+  --VARIABLE-MATH-MARGIN-left: auto;
+  --VARIABLE-MATH-MARGIN-right: auto;
+}
+
+.math.align-right {
+  --VARIABLE-MATH-align: right;
+  --VARIABLE-MATH-MARGIN-left: auto;
+  --VARIABLE-MATH-MARGIN-right: 0;
+}
+
+/* MathML output */
+.math > .katex > math[display='block'] {
+  margin-left: var(--VARIABLE-MATH-MARGIN-left, auto);
+  margin-right: var(--VARIABLE-MATH-MARGIN-right, auto);
+  width: fit-content;
+}
+
+/* HTML output */
+.math > .katex-display > .katex {
+  text-align: var(--VARIABLE-MATH-align, center);
+}

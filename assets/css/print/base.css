@@ -1,0 +1,66 @@
+:root {
+  --print-divider-color: color-mix(in srgb, var(--INTERNAL-MAIN-TEXT-color) 60%, var(--INTERNAL-MAIN-BG-color));
+}
+
+#R-skiplink,
+#R-sidebar {
+  display: none;
+}
+#R-body {
+  margin-left: 0 !important;
+  margin-right: 0 !important;
+  min-width: 100% !important;
+  max-width: 100% !important;
+  width: 100% !important;
+}
+@media screen {
+  /* on paper the page fills whatever the reader chose; on screen it is shown
+     as wide as a portrait A4 sheet without the browser's print margins */
+  #R-body {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    max-width: 190mm !important;
+    min-width: 0 !important;
+  }
+}
+#R-body #navigation {
+  display: none;
+}
+html {
+  font-size: 8.763pt;
+}
+
+code.copy-to-clipboard-code:has(+ .inline-copy-to-clipboard-button):after,
+.inline-copy-to-clipboard-button.btn {
+  display: none;
+}
+
+#R-body .actionbar {
+  display: none;
+}
+
+#toast-container {
+  display: none;
+}
+#R-body .anchor {
+  display: none;
+}
+
+#R-body #R-main {
+  overflow: visible; /* turn off scrolling, so the whole content is printed */
+  /* reset paddings for chapters in screen */
+  padding: 0 3.25rem 4rem 3.25rem;
+}
+@media print {
+  /* the sheet ends the page anyway; room below a full one would take a blank
+     sheet of its own */
+  #R-body #R-main {
+    padding-bottom: 0;
+  }
+  #R-main > .flex-block-wrapper article:not(.card):last-of-type {
+    margin-bottom: 0;
+  }
+}
+article .R-taxonomy {
+  display: none;
+}

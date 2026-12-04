@@ -1,0 +1,139 @@
+#R-header-wrapper > * {
+  padding-inline: 1rem;
+}
+
+/* common logo */
+
+/* only recolor parts of an inlined SVG that are black or don't define a color
+   of their own; a part that inherits its color from an ancestor - like a
+   `fill="none"` on the root element - has to keep it, otherwise the theme
+   would paint areas the logo wants to leave blank */
+
+body #R-logo svg,
+body #R-logo svg :is([color='black'], [color='#000'], [color='#000000']) {
+  color: var(--INTERNAL-LOGO-IMAGE-color);
+}
+
+body #R-logo:hover svg,
+body #R-logo:hover svg :is([color='black'], [color='#000'], [color='#000000']) {
+  color: var(--INTERNAL-LOGO-IMAGE-HOVER-color);
+}
+
+body #R-logo svg :not([fill]):not([fill] *),
+body #R-logo svg:is([fill='black'], [fill='#000'], [fill='#000000']),
+body #R-logo svg :is([fill='black'], [fill='#000'], [fill='#000000']) {
+  fill: var(--INTERNAL-LOGO-IMAGE-color);
+}
+
+body #R-logo:hover svg :not([fill]):not([fill] *),
+body #R-logo:hover svg:is([fill='black'], [fill='#000'], [fill='#000000']),
+body #R-logo:hover svg :is([fill='black'], [fill='#000'], [fill='#000000']) {
+  fill: var(--INTERNAL-LOGO-IMAGE-HOVER-color);
+}
+
+/* the initial value of `stroke` is `none` and not black, so unlike for `fill`
+   there must be no blanket rule for parts without a `stroke` - that would draw
+   an outline around every filled logo */
+
+body #R-logo svg:is([stroke='black'], [stroke='#000'], [stroke='#000000']),
+body #R-logo svg :is([stroke='black'], [stroke='#000'], [stroke='#000000']) {
+  stroke: var(--INTERNAL-LOGO-IMAGE-color);
+}
+
+body #R-logo:hover svg:is([stroke='black'], [stroke='#000'], [stroke='#000000']),
+body #R-logo:hover svg :is([stroke='black'], [stroke='#000'], [stroke='#000000']) {
+  stroke: var(--INTERNAL-LOGO-IMAGE-HOVER-color);
+}
+
+/* the link color must not reach into an inlined SVG, otherwise it would win
+   over the rules above and `--LOGO-IMAGE-color` could not color the parts
+   drawn with `currentColor` */
+
+body a#R-logo,
+body a#R-logo *:not(svg, svg *) {
+  color: var(--INTERNAL-LOGO-LINK-color);
+}
+
+body a#R-logo:hover,
+body a#R-logo:hover *:not(svg, svg *) {
+  color: var(--INTERNAL-LOGO-LINK-HOVER-color);
+}
+
+/* default logo */
+
+#R-logo.R-default {
+  align-items: center;
+  column-gap: 0.4em;
+  display: flex;
+  flex-direction: row;
+  font-family: var(--INTERNAL-LOGO-font);
+  font-size: var(--INTERNAL-LOGO-font-size);
+  font-variation-settings: var(--INTERNAL-LOGO-font-variation-settings);
+  font-weight: var(--INTERNAL-LOGO-font-weight);
+  justify-content: center;
+  letter-spacing: var(--INTERNAL-LOGO-letter-spacing);
+  /* must not be smaller than the glyph box of the used font, otherwise
+  ascenders and descenders reach out of the line box and the title looks
+  cramped for scripts with stacked diacritics (eg. Turkish İ, Ğ) */
+  line-height: 1.25;
+  /* clip an overlong title horizontally but never vertically, as glyphs may
+  still exceed the line box for scripts we don't know about */
+  overflow-x: clip;
+  overflow-y: visible;
+  margin-block: 0.5rem 0.625rem;
+  row-gap: 0.1em;
+  width: 100%;
+}
+#R-logo.R-default.layout-sidebar-column {
+  flex-direction: column;
+}
+:where(.menu-s-width, .menu-m-width) #R-logo.R-default {
+  font-size: calc(var(--INTERNAL-LOGO-font-size) * 0.8);
+  margin-block: 0.9rem;
+}
+
+#R-logo.R-default .logo-image {
+  display: none;
+  flex-shrink: 0;
+  height: auto;
+  width: var(--INTERNAL-LOGO-IMAGE-width);
+}
+
+#R-logo.R-default .logo-image > * {
+  /* don't let the image sit on the text baseline, as it would add the
+  descender of the line box below the image */
+  display: block;
+  max-width: var(--INTERNAL-LOGO-IMAGE-width);
+}
+
+#R-logo.R-default .logo-title {
+  font-size: 2em;
+  flex-shrink: 1;
+  min-width: 0;
+  /* centered next to the image by its capitals, not by the room its font
+     keeps above and below them, which a script font with its swashes makes
+     lopsided; what is trimmed of that room is given back evenly, so the title
+     keeps the full height of its lines, whatever their number */
+  padding-block: calc((1lh - 1cap) / 2);
+  text-box: trim-both cap alphabetic;
+  text-align: start;
+  text-wrap: auto;
+  word-break: break-word;
+}
+#R-logo.R-default.layout-sidebar-column .logo-title {
+  text-align: center;
+}
+#R-logo.R-default.manual-wrap .logo-title {
+  white-space: pre;
+}
+
+/* a variant may come with a logo and a title font of its own, so switching it
+   may move the logo and what follows it. the page fades from one variant to
+   the other; what is named here is led from its old place and size to its new
+   one instead of fading out there and in here */
+#R-logo.R-default > .logo-image {
+  view-transition-name: R-logo-image;
+}
+#R-logo.R-default > .logo-title {
+  view-transition-name: R-logo-title;
+}

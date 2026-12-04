@@ -1,0 +1,957 @@
+#R-sidebar {
+  background: var(--INTERNAL-MENU-SECTIONS-BG-color);
+  display: flex;
+  flex-basis: auto;
+  flex-direction: column;
+  flex-grow: 0;
+  flex-shrink: 0;
+  font-size: 0.953125rem;
+  height: 100%;
+  inset-inline-start: 0;
+  min-height: 100%;
+  /* clip instead of hidden: this must not become a scroll container itself, as
+     a focused menu entry would scroll us instead of the menu */
+  overflow: clip;
+  position: fixed;
+  min-width: var(--INTERNAL-MENU-L-width);
+  max-width: var(--INTERNAL-MENU-L-width);
+  width: var(--INTERNAL-MENU-L-width);
+}
+
+#R-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  flex: 1; /* fill rest of vertical space */
+  /* the menu fades out where it scrolls under the menu header, if the variant
+     asks for it; the stripe at the end spares the border of the sidebar and the
+     scrollbar, at the widest the scrollbar of the classic scrollbar quirks gets */
+  mask-image: linear-gradient(transparent, #000 var(--INTERNAL-MENU-HEADER-FADE-height)), linear-gradient(#000, #000);
+  mask-position:
+    0 0,
+    right 0;
+  mask-repeat: no-repeat;
+  mask-size:
+    100% 100%,
+    15px 100%;
+  overflow-x: hidden;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  /* the menu can hold custom content; without us as their containing block,
+     absolutely positioned elements would resolve against the fixed sidebar and
+     stay put while the menu scrolls */
+  position: relative;
+  /* our colors for the scrollbar the browser draws on top of us; on a device with
+     a mouse the rules below hide it again until the menu is hovered */
+  scrollbar-color: var(--VARIABLE-SCROLLBAR-THUMB-color) var(--VARIABLE-SCROLLBAR-TRACK-color);
+  transition: scrollbar-color 0.2s linear;
+  z-index: 100;
+  --VARIABLE-SCROLLBAR-THUMB-color: var(--INTERNAL-MENU-SCROLLBAR-THUMB-color);
+  --VARIABLE-SCROLLBAR-THUMB-HOVER-color: var(--INTERNAL-MENU-SCROLLBAR-THUMB-HOVER-color);
+  --VARIABLE-SCROLLBAR-TRACK-color: var(--INTERNAL-MENU-SCROLLBAR-TRACK-color);
+  --VARIABLE-SCROLLBAR-TRACK-HOVER-color: var(--INTERNAL-MENU-SCROLLBAR-TRACK-HOVER-color);
+}
+
+@media (hover: hover) {
+  #R-content-wrapper {
+    /* the browsers overlay scrollbar shows up on every scroll, even when the
+       active entry is scrolled into view on load; we only want it on hover */
+    scrollbar-color: transparent transparent;
+  }
+
+  #R-sidebar:hover #R-content-wrapper,
+  #R-content-wrapper:focus-within {
+    /* the rail we draw ourselves knows three states, a scrollbar of the browser
+       only ever gets two: there is no selector for it being hovered - the mouse
+       over it is inside of the menu like the mouse over an entry is - so we take
+       the hovered colors here, as they are the ones that make us stand out.
+       the focus makes us show up for the keyboard, which never hovers us but
+       scrolls us with the cursor keys once it is inside of the menu */
+    scrollbar-color: var(--VARIABLE-SCROLLBAR-THUMB-HOVER-color) var(--VARIABLE-SCROLLBAR-TRACK-HOVER-color);
+  }
+}
+
+/* === classic scrollbar quirks ============================================ */
+/* everything down to the end marker only exists for browsers without overlay
+   scrollbars: a classic scrollbar takes away space and would clip the menu
+   border at the sidebars edge and the active entry bleeding into the content
+   area, so we hide the browsers scrollbar and draw our own rail instead.
+
+   one thing has to be true before we take over: our header script must have
+   measured a scrollbar that takes space - it sets `classic-scrollbars` for that.
+   whether the browser can hide its own we do not ask; every engine that gets
+   this far understands one of the two ways below, as the `:has()` and
+   `color-mix()` we use elsewhere ask for far newer versions than those do.
+
+   this block, the `#R-scrollbar` markup in menu.html and `initMenuThumb()` in
+   theme.js are the whole of it and can be dropped together once no supported
+   browser reports a space taking scrollbar anymore; as overlay scrollbars are a
+   user setting on every platform, that needs more than Chromium defaulting to
+   them - https://issues.chromium.org/issues/40280779 */
+
+.scrollbar-measure {
+  /* the probe our header script measures to decide `classic-scrollbars`, so it
+     can not be scoped to that class itself */
+  /* https://davidwalsh.name/detect-scrollbar-width */
+  height: 100px;
+  overflow: scroll;
+  position: absolute;
+  width: 100px;
+  top: -9999px;
+}
+
+#R-scrollbar {
+  /* unscoped as well: without the class we must never be seen */
+  display: none;
+}
+
+/* taking over means making the browsers own scrollbar go away, or we end up with
+   two of them; it understands either the standard property or the pseudo element,
+   and declaring both is harmless as each is ignored where it is not */
+.classic-scrollbars #R-content-wrapper {
+  scrollbar-width: none;
+}
+
+.classic-scrollbars #R-content-wrapper::-webkit-scrollbar {
+  display: none;
+}
+
+.classic-scrollbars #R-scrollbar.scrollable {
+  display: block;
+}
+
+.classic-scrollbars #R-scrollbar {
+  /* we live inside of the menu, so the browser still scrolls it if the mouse is
+     over us, but stay in place and take no space of our own */
+  align-self: flex-end;
+  /* we are the track of the menu, the thumb below has colors of its own */
+  background-color: var(--VARIABLE-SCROLLBAR-TRACK-color);
+  flex-shrink: 0;
+  margin-bottom: calc(-1 * var(--INTERNAL-SCROLLBAR-height, 0px));
+  position: sticky;
+  top: 0;
+  height: var(--INTERNAL-SCROLLBAR-height, 0);
+  opacity: 0;
+  transition:
+    background-color 0.2s linear,
+    opacity 0.2s linear,
+    width 0.2s ease-in-out;
+  /* narrow until the mouse reaches us; we are no flex item of any row, so growing
+     us moves none of the menu entries; whatever our width is, we take the mouse
+     over all of it, so a click next to the thumb scrolls by a page instead of
+     hitting the menu entry below us */
+  width: 8px;
+  z-index: 100;
+}
+
+@media (hover: none) {
+  .classic-scrollbars #R-scrollbar {
+    /* we can not be seen until a scroll happens, so a tap has to reach the menu
+       entry underneath us instead of us; scrolling is done by swiping the menu */
+    pointer-events: none;
+  }
+
+  .classic-scrollbars #R-scrollbar.scrolling {
+    /* show up while scrolling, as we can not be hovered here */
+    opacity: 1;
+  }
+}
+
+@media (hover: hover) {
+  .classic-scrollbars #R-sidebar:hover #R-scrollbar,
+  .classic-scrollbars #R-content-wrapper:focus-within > #R-scrollbar {
+    /* hovering the menu only lets us show up; our own colors and width wait for
+       the mouse to reach us. the focus does the same for the keyboard, which
+       scrolls us with the cursor keys once it is inside of the menu */
+    opacity: 1;
+  }
+}
+
+.classic-scrollbars #R-scrollbar:hover {
+  /* we tint and widen once the mouse reaches us, the thumb inside grows with us */
+  background-color: var(--VARIABLE-SCROLLBAR-TRACK-HOVER-color);
+  width: 15px;
+}
+
+.classic-scrollbars #R-scrollbar-thumb {
+  background-color: var(--VARIABLE-SCROLLBAR-THUMB-color);
+  border-radius: 6px;
+  height: calc(var(--INTERNAL-SCROLLBAR-THUMB-size, 0) * 100%);
+  inset-inline-end: 2px;
+  position: absolute;
+  top: calc(var(--INTERNAL-SCROLLBAR-THUMB-position, 0) * 100%);
+  transition:
+    background-color 0.2s linear,
+    width 0.2s ease-in-out;
+  width: 6px;
+}
+
+.classic-scrollbars #R-scrollbar:hover > #R-scrollbar-thumb,
+.classic-scrollbars #R-scrollbar-thumb.dragging {
+  /* gain contrast once the mouse is over us */
+  background-color: var(--VARIABLE-SCROLLBAR-THUMB-HOVER-color);
+  width: 11px;
+}
+
+@media (forced-colors: active) {
+  /* our translucent grays are overridden in forced colors, so we have to name
+     system colors to stay visible; a browsers scrollbar does this for us */
+  .classic-scrollbars #R-scrollbar,
+  .classic-scrollbars #R-scrollbar:hover {
+    background-color: Canvas;
+  }
+
+  .classic-scrollbars #R-scrollbar-thumb,
+  .classic-scrollbars #R-scrollbar:hover > #R-scrollbar-thumb,
+  .classic-scrollbars #R-scrollbar-thumb.dragging {
+    background-color: CanvasText;
+  }
+}
+/* === end of classic scrollbar quirks ===================================== */
+
+#R-sidebar .padding {
+  padding: 0 1rem;
+}
+
+#R-sidebar .R-sidebarmenu > ul {
+  margin-top: 1rem;
+}
+
+#R-sidebar ul {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+}
+
+#R-sidebar ul li .read-icon {
+  display: none;
+  font-size: 0.8125rem;
+  inset-inline-end: 1rem;
+  margin: 0.25rem 0 0 0;
+  min-width: 1rem;
+  position: absolute;
+}
+
+#R-sidebar ul li > a .read-icon {
+  color: var(--INTERNAL-MENU-VISITED-color);
+}
+#R-sidebar ul li.visited > a .read-icon {
+  display: inline;
+}
+
+#R-sidebar .nav-title {
+  color: var(--INTERNAL-MENU-SECTIONS-LINK-color);
+  font-size: 2rem;
+  font-variation-settings: var(--INTERNAL-MAIN-TITLES-H1-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-TITLES-H1-font-weight);
+  font-family: var(--INTERNAL-MAIN-TITLES-H1-font);
+  letter-spacing: var(--INTERNAL-MAIN-TITLES-H1-letter-spacing);
+  line-height: 110%;
+  margin: 1.25rem 0 -0.25rem 0;
+  padding-inline-start: 1rem;
+  text-rendering: optimizeLegibility;
+}
+
+#R-sidebar hr {
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  margin: 1rem 1rem 0 1rem;
+}
+
+#R-homelinks hr {
+  border-color: var(--INTERNAL-MENU-HOME-SEPARATOR-color);
+}
+#R-homelinks .R-menu-divider:first-child hr {
+  border-color: var(--INTERNAL-MENU-HOME-TOP-SEPARATOR-color);
+  margin-top: 0;
+}
+#R-homelinks .R-menu-divider:last-child hr {
+  border-color: var(--INTERNAL-MENU-HOME-BOTTOM-SEPARATOR-color);
+  margin-bottom: 3px;
+  margin-top: 0;
+}
+
+/* visibility for sidebarheader is tricky; first and last divider may have different colors
+than the ones in between, so they need to have privileged visibility; order is:
+- last
+- first
+- in between
+*/
+#R-sidebar .R-sidebarmenu:not(:has(> ul > *)) {
+  /* hide all empty menus */
+  display: none;
+}
+#R-sidebar .R-menu-divider:not(:has(+ .R-sidebarmenu > ul > *)) hr {
+  /* hide all upper hrs if the following menu has no entries,
+  this is common for all menu regardless of header, body or footer */
+  display: none;
+}
+#R-homelinks .R-menu-divider:first-child:not(:has(+ .R-sidebarmenu > ul > *)):has(~ .R-sidebarmenu > ul > *) hr {
+  /* in case if the first menu is empty and we have some other menus to follow, we have
+  to show the first divider because of different coloring */
+  display: revert;
+}
+#R-homelinks .R-menu-divider:first-child + .R-sidebarmenu:not(:has(> ul > *)) ~ .R-menu-divider:has(+ .R-sidebarmenu > ul > *) hr {
+  /* in case if the first menu is empty and we have some other menus to follow, we have
+  to hide the first following menus divider because of different coloring;
+  this selector selects all following menus, so we have to write a follow up
+  rule to remove that effect on all but the first */
+  display: none;
+}
+#R-sidebar #R-homelinks .R-menu-divider:has(+ .R-sidebarmenu > ul > *) ~ .R-menu-divider:has(+ .R-sidebarmenu > ul > *) hr {
+  /* the mentioned follow up rule from above */
+  display: revert;
+}
+#R-sidebar #R-homelinks .R-menu-divider:last-child hr {
+  display: revert;
+}
+
+#R-content-wrapper hr {
+  border-color: var(--INTERNAL-MENU-SECTION-SEPARATOR-color);
+}
+
+#R-footer-margin {
+  flex-grow: 1;
+}
+
+#R-footer-margin + .R-menu-divider hr {
+  margin-top: 1.25rem;
+}
+
+#R-footer {
+  color: var(--INTERNAL-MENU-SECTIONS-LINK-color);
+  font-size: 0.8125rem;
+  padding-bottom: 1.25rem;
+  padding-top: 2rem;
+  text-align: center;
+}
+#R-footer:empty {
+  padding-bottom: 0.625rem;
+  padding-top: 0.625rem;
+}
+
+#R-footer > * {
+  margin: 0 auto;
+}
+
+#R-footer > hr:first-child {
+  margin-bottom: 1.25rem;
+  margin-top: -0.5rem;
+}
+
+#R-footer > hr {
+  margin-left: 0;
+  margin-right: 0;
+}
+
+@media screen {
+  :where(.menu-s-width, .menu-m-width) #R-sidebar {
+    min-width: var(--INTERNAL-MENU-M-width);
+    max-width: var(--INTERNAL-MENU-M-width);
+    width: var(--INTERNAL-MENU-M-width);
+  }
+  :where(.menu-s-width, .menu-m-width) #R-body {
+    margin-inline-start: var(--INTERNAL-MENU-M-width);
+    min-width: calc(100% - var(--INTERNAL-MENU-M-width));
+    max-width: calc(100% - var(--INTERNAL-MENU-M-width));
+    width: calc(100% - var(--INTERNAL-MENU-M-width));
+  }
+  /* we don't support sidebar flyout in mobile */
+  :where(.menu-s-width) .mobile-support #R-sidebar {
+    inset-inline-start: calc(-1 * var(--INTERNAL-MENU-S-width));
+    min-width: var(--INTERNAL-MENU-S-width);
+    max-width: var(--INTERNAL-MENU-S-width);
+    /* out of reach for the keyboard and screen readers as long as it is out of
+       sight; so only once it has left and as soon as it enters */
+    transition:
+      all 0.35s ease,
+      visibility 0s 0.35s;
+    visibility: hidden;
+    width: var(--INTERNAL-MENU-S-width);
+  }
+  :where(.menu-s-width) .mobile-support #R-sidebar .default-animation {
+    /* visibility is inherited; animating it here as well would leave the
+       contents out of reach at the moment the sidebar enters */
+    transition:
+      all 0.35s ease,
+      visibility 0s;
+  }
+  :where(.menu-s-width) .mobile-support #R-body {
+    margin-inline-start: 0;
+    min-width: 100%;
+    max-width: 100%;
+    width: 100%;
+  }
+  :where(.menu-s-width) .mobile-support.sidebar-flyout {
+    overflow: hidden;
+  }
+  :where(.menu-s-width) .mobile-support.sidebar-flyout #R-sidebar {
+    inset-inline-start: 0;
+    transition:
+      all 0.35s ease,
+      visibility 0s;
+    visibility: visible;
+    z-index: 90;
+  }
+  :where(.menu-s-width) .mobile-support.sidebar-flyout #R-body {
+    margin-inline-start: var(--INTERNAL-MENU-S-width);
+    overflow: hidden;
+  }
+  :where(.menu-s-width) .mobile-support.sidebar-flyout #R-body-overlay {
+    background-color: oklch(from var(--INTERNAL-BOX-GREY-color) calc(l * 0.94) c h / 0.5);
+    bottom: 0;
+    cursor: pointer;
+    height: 100vh;
+    left: 0;
+    position: absolute;
+    right: 0;
+    top: 0;
+    z-index: 190;
+  }
+}
+
+.menu-control .control-style {
+  cursor: pointer;
+  display: flow-root;
+  height: 1.574em;
+  overflow-x: visible;
+  overflow-y: clip;
+}
+
+.menu-control i {
+  padding-top: 0.25em;
+}
+
+/* the control reaches below the icon, so a click on the icon has to fall
+   through to it */
+.menu-control i,
+.menu-control span {
+  float: left;
+  pointer-events: none;
+}
+html[dir='rtl'] .menu-control i,
+html[dir='rtl'] .menu-control span {
+  float: right;
+}
+
+.menu-control select,
+.menu-control button {
+  appearance: none;
+  cursor: pointer;
+  display: block;
+  height: 1.33rem;
+  /* shifting the box by what it is padded with keeps the text in place; the
+     list of a select opens as wide as that box, so it reaches out to both
+     sides to be as far from one edge of the menu as from the other */
+  margin-inline: -2em -0.5em;
+  outline: none;
+  padding-inline: 2em 0.5em;
+  width: calc(100% + 2.5em);
+}
+/* the control is cut off by its wrapper and so would be its focus outline;
+   the row shows it instead, same as the entries of the menu do */
+.menu-control:has(:is(button, select):focus-visible) {
+  outline: auto;
+}
+
+.menu-control select {
+  /* the background of the select is only painted underneath its text, where
+     the text covers it; see below for why it has one at all */
+  background-clip: text;
+  background-color: transparent;
+  background-image: none;
+  border: none;
+  /* a select whose list we style ourselves lays out its content in a way of
+     its own; these are the values of the one the browser draws, so both look
+     the same */
+  min-block-size: 0;
+  overflow: clip;
+  padding-block: 0;
+  white-space: pre;
+  /* the opened list pops up over the page like the search suggestions do, so
+     it takes their colors, which are the ones of the content */
+  --VARIABLE-SCROLLBAR-THUMB-color: var(--INTERNAL-MAIN-SCROLLBAR-THUMB-color);
+  --VARIABLE-SCROLLBAR-THUMB-HOVER-color: var(--INTERNAL-MAIN-SCROLLBAR-THUMB-HOVER-color);
+  --VARIABLE-SCROLLBAR-TRACK-color: var(--INTERNAL-MAIN-SCROLLBAR-TRACK-color);
+  --VARIABLE-SCROLLBAR-TRACK-HOVER-color: var(--INTERNAL-MAIN-SCROLLBAR-TRACK-HOVER-color);
+}
+
+/* a browser that draws the list on its own frames the entries in the
+   background of the select, and falls back to its own one if that is
+   transparent; it reads it once the select is open, so that is when we hand it
+   the one of the list. while closed, the background underneath the text would
+   lighten the edges of the letters and make them look bolder than the ones of
+   the menu next to it */
+.menu-control select:open {
+  background-color: var(--INTERNAL-MAIN-BG-color);
+}
+
+/* where the browser lets us, we style the opened list ourselves; it is then
+   part of the page and takes all of our scrollbar styling. a browser that
+   draws the list on its own does not know how to name it and drops every rule
+   naming it, so it keeps showing its own list */
+.menu-control select,
+.menu-control select::picker(select) {
+  appearance: base-select;
+}
+
+.menu-control select::picker-icon {
+  /* the select the browser draws has no arrow either */
+  display: none;
+}
+
+.menu-control select::picker(select) {
+  background-color: var(--INTERNAL-MAIN-BG-color);
+  border: 1px solid var(--overlay-border-color);
+  border-radius: var(--block-radius);
+  box-shadow: var(--overlay-box-shadow);
+  color: var(--INTERNAL-MAIN-TEXT-color);
+  padding: 0.25rem 0.5rem;
+  /* the menu names colors for its own scrollbar, which we inherit and which
+     would make the pseudo elements of ours be ignored */
+  scrollbar-color: auto;
+}
+
+/* the browsers disagree on the background of the opened list, so each entry
+   brings its own */
+.menu-control optgroup,
+.menu-control option {
+  background-color: var(--INTERNAL-MAIN-BG-color);
+  padding: 0;
+}
+
+.menu-control optgroup {
+  color: var(--INTERNAL-MAIN-TEXT-color);
+}
+
+/* the entries are the links of the list, like the search suggestions; the
+   chosen one is where we already are, so it is no link */
+.menu-control option {
+  /* the highlighted entry is a small element inside the list, like inline code
+     or a badge is inside the text, so it takes their corners */
+  border-radius: 3px;
+  color: var(--INTERNAL-MAIN-LINK-color);
+  /* the entries of a group would inherit the font settings of its bold title */
+  font-variation-settings: var(--INTERNAL-MAIN-MEDIUM-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-MEDIUM-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-MEDIUM-letter-spacing);
+}
+
+/* opening the list focuses the chosen entry, so it is marked from the start */
+.menu-control option:focus {
+  color: var(--INTERNAL-MAIN-LINK-HOVER-color);
+  background-color: color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 32%, transparent);
+}
+
+.menu-control option:hover {
+  color: var(--INTERNAL-MAIN-LINK-HOVER-color);
+  background-color: color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 48%, transparent);
+  text-decoration: underline;
+}
+
+.menu-control option:checked {
+  color: var(--INTERNAL-MAIN-TEXT-color);
+  font-variation-settings: var(--INTERNAL-MAIN-BOLD-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-BOLD-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-BOLD-letter-spacing);
+  text-decoration: none;
+}
+
+.menu-control option::checkmark {
+  /* the tick of a task list, without its box */
+  box-shadow: inset 1em 1em var(--INTERNAL-MAIN-TEXT-color);
+  clip-path: var(--tick-clip-path);
+  content: '';
+  height: 0.65em;
+  /* the browser keeps a gap of 0.5em between the tick and the text; the tick
+     moves into the middle of its slot while the text stays in place */
+  margin-inline: 0.25em -0.25em;
+  width: 0.65em;
+  /* Windows High Contrast Mode fallback must be last */
+  background-color: CanvasText;
+}
+
+.menu-control button {
+  background-color: transparent;
+  border: none;
+  overflow: hidden;
+  text-align: start;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+/* basic menu list styles (non-collapsible) */
+
+#R-sidebar .collapsible-menu label,
+#R-sidebar .menu-control,
+/* a badge or a button brings colors of its own */
+#R-sidebar :is(a, span):where(:not(.badge, .badge *, .btn, .btn *)) {
+  color: var(--INTERNAL-MENU-SECTIONS-LINK-color);
+}
+
+#R-sidebar .collapsible-menu li:not(.active) > label:hover,
+#R-sidebar .menu-control:hover,
+#R-sidebar a:hover:where(:not(.badge, .btn *)) {
+  color: var(--INTERNAL-MENU-SECTIONS-LINK-HOVER-color);
+}
+
+#R-sidebar li.active > label,
+#R-sidebar li.active > a {
+  color: var(--INTERNAL-MENU-SECTION-ACTIVE-CATEGORY-color);
+}
+
+#R-sidebar li.active > a {
+  background-color: var(--INTERNAL-MENU-SECTION-ACTIVE-CATEGORY-BG-color);
+  /* only on the side of the menu; the other one merges into the content */
+  border-end-start-radius: 4px;
+  border-start-start-radius: 4px;
+}
+
+#R-sidebar ul > li > :is(a, span) {
+  display: block;
+  position: relative;
+}
+
+#R-sidebar ul.space li > * {
+  padding-bottom: 0.125rem;
+  padding-top: 0.125rem;
+}
+#R-sidebar ul.space > li > ul {
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+#R-sidebar ul.morespace li > * {
+  padding-bottom: 0.25rem;
+  padding-top: 0.25rem;
+}
+#R-sidebar ul.morespace li > ul {
+  padding-bottom: 0;
+  padding-top: 0;
+}
+
+#R-sidebar ul.enlarge > li.parent,
+#R-sidebar ul.enlarge > li.active {
+  background-color: var(--INTERNAL-MENU-SECTIONS-ACTIVE-BG-color);
+}
+
+#R-sidebar ul.enlarge > li > :is(a, span) {
+  font-size: 1.1rem;
+  line-height: 2rem;
+}
+#R-sidebar ul.enlarge > li > a > .read-icon {
+  margin-top: 0.5rem;
+}
+#R-sidebar ul.enlarge > li > ul > li:last-child {
+  padding-bottom: 1rem;
+}
+
+#R-sidebar ul ul {
+  padding-inline-start: 1rem;
+}
+
+/* collapsible menu style overrides */
+
+#R-sidebar ul.collapsible-menu > li {
+  position: relative;
+}
+
+#R-sidebar ul.collapsible-menu > li > label > input {
+  appearance: none;
+  cursor: pointer;
+  /* nothing to see but the focus outline: a square around the chevron, in the
+     middle of the height of the entry; the box is as large as a target for a
+     finger has to be, the outline is pulled into it to stay close around the
+     chevron */
+  height: 1.5rem;
+  inset-inline-start: 0;
+  margin-inline-start: -0.05rem;
+  margin-top: 0;
+  outline-offset: -0.125rem;
+  position: absolute;
+  top: 0;
+  width: 1.5rem;
+  z-index: 1;
+}
+#R-sidebar ul.space.collapsible-menu li > label > input {
+  margin-top: 0.125rem;
+}
+#R-sidebar ul.morespace.collapsible-menu li > label > input {
+  margin-top: 0.25rem;
+}
+#R-sidebar ul.collapsible-menu.enlarge > li > label > input {
+  margin-top: 0.5rem;
+}
+
+/* the label is the area to click, wide enough to be a target of its own and
+   as high as the entry; it sits at the end of the entry, the same on every
+   level, so the expanders line up */
+#R-sidebar ul.collapsible-menu > li > label {
+  cursor: pointer;
+  inset-inline-end: 0.5rem;
+  padding-inline-end: 0.5rem;
+  padding-inline-start: 0.4rem;
+  position: absolute;
+  width: 1.5rem;
+  z-index: 2;
+}
+#R-sidebar ul.collapsible-menu.enlarge > li > label {
+  line-height: 2rem;
+}
+
+#R-sidebar ul.collapsible-menu > li > label:after {
+  content: '';
+  display: block;
+  height: 1px;
+  transition: width 0.5s ease;
+  width: 0%;
+}
+
+#R-sidebar ul.collapsible-menu > li > label:hover:after {
+  width: 100%;
+}
+
+#R-sidebar ul.collapsible-menu > li > label > .fas {
+  font-size: 0.8rem;
+  width: 0.6rem;
+}
+
+#R-sidebar ul.collapsible-menu > li > :is(a, span) {
+  display: inline-block;
+  width: 100%;
+}
+
+/* the read icon makes room for the expander at the end of its entry */
+#R-sidebar ul.collapsible-menu > li:has(> label > input) > a .read-icon {
+  inset-inline-end: 2.25rem;
+}
+
+/* menu states for not(.collapsible-menu) */
+
+#R-sidebar ul ul {
+  display: none;
+}
+
+#R-sidebar ul > li:is(.parent, .active, .alwaysopen) > ul {
+  display: block;
+}
+
+/* the submenu is the second row of its entry and rolls out from below the
+   entry as that row grows; it hangs on the lower edge of the row, so it moves
+   along with the entries it pushes down */
+
+#R-sidebar ul.collapsible-menu > li:has(> label > input) {
+  /* while it grows, the row of the submenu is shorter than the room the entry
+     has for it; what is left must neither stretch the row of the entry itself
+     nor end up below the submenu */
+  align-content: space-between;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-rows: auto 0fr;
+  transition: grid-template-rows 0.175s ease;
+}
+
+#R-sidebar ul.collapsible-menu > li > label:has(> input) ~ ul {
+  align-self: end;
+  display: block;
+  min-height: 0;
+}
+
+#R-sidebar ul.collapsible-menu .default-animation {
+  /* visibility is inherited; animating it here as well would leave the
+     contents in reach after the submenu has closed */
+  transition:
+    all 0.35s ease,
+    visibility 0s;
+}
+
+/* closed menu */
+
+#R-sidebar ul.collapsible-menu > li > label:has(> input:not(:checked)) ~ ul {
+  /* the submenu reaches out of the row at the top, so it is cut off from there
+     by as much as the row is short of it; never to the sides, where the active
+     entry leaves the submenu */
+  clip-path: inset(100% -100vw -1rem);
+  /* the row can only collapse completely if nothing of the submenu is left */
+  margin-bottom: 0;
+  margin-top: 0;
+  padding-bottom: 0;
+  padding-top: 0;
+  /* out of reach for the keyboard and screen readers as long as it is out of
+     sight; so only once it is rolled in and as soon as it rolls out */
+  transition:
+    clip-path 0.175s ease,
+    margin 0.175s ease,
+    padding 0.175s ease,
+    visibility 0s 0.175s;
+  visibility: hidden;
+}
+#R-sidebar #R-homelinks ul.collapsible-menu > li > label:has(> input:not(:checked)) ~ ul {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+/* the closed chevron keeps a bit of distance to the border of the browser; in
+   RTL it is the mirroring that takes it to the other side of its box */
+#R-sidebar ul.collapsible-menu > li > label:has(> input) > .fa-chevron-right {
+  display: inline-block;
+  text-align: right;
+  transition: transform 0.175s ease;
+}
+
+/* open menu  */
+
+#R-sidebar ul.collapsible-menu > li:has(> label > input:checked) {
+  grid-template-rows: auto 1fr;
+}
+
+#R-sidebar ul.collapsible-menu > li > label:has(> input:checked) ~ ul {
+  /* there is room for the focus outline of the entries at its edges, just a
+     bit at the top, as that much shows above the row while rolling out; its
+     visibility stays inherited, as it may sit in a closed menu */
+  clip-path: inset(-0.25rem -100vw -1rem);
+  transition:
+    clip-path 0.175s ease,
+    margin 0.175s ease,
+    padding 0.175s ease,
+    visibility 0s;
+}
+
+/* the chevron is not in the middle of the box we rotate, so it is taken down
+   by the rotation and we bring it back up */
+#R-sidebar ul.collapsible-menu > li > label:has(> input:checked) > .fa-chevron-right {
+  transform: translateY(-0.125em) rotate(90deg);
+}
+
+/* adjust menu for RTL reading direction; the mirroring stays in the open state
+   as well, so the chevron turns instead of flipping over; pointing down, it
+   looks the same mirrored or not */
+
+html[dir='rtl'] #R-sidebar ul.collapsible-menu > li > label:has(> input) > i.fa-chevron-right {
+  transform: scaleX(-1) translateY(0) rotate(0deg);
+}
+html[dir='rtl'] #R-sidebar ul.collapsible-menu > li > label:has(> input:checked) > i.fa-chevron-right {
+  transform: scaleX(-1) translateY(-0.125em) rotate(90deg);
+}
+
+/* bordering the menu and topbar */
+
+#R-topbar {
+  border-bottom-color: var(--INTERNAL-MAIN-TOPBAR-BORDER-color);
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+}
+
+#R-header-wrapper {
+  background-color: var(--INTERNAL-MENU-HEADER-BG-color);
+  color: var(--INTERNAL-MENU-HEADER-color);
+  text-align: center;
+}
+
+#R-header-wrapper :is(a, span) {
+  color: var(--INTERNAL-MENU-HEADER-color);
+}
+
+/* the sidebar's parts in front of the menu, whatever they are; told apart by
+   their place instead of by a :has(), which the browser would try on every element
+   of the page, and wrapped in :where() to weigh no more than a single id */
+:where(#R-sidebar) > :not(#R-content-wrapper, #R-content-wrapper ~ *),
+#R-content-wrapper > *:not(#R-scrollbar) {
+  border-inline-end-color: var(--INTERNAL-MENU-BORDER-color);
+  border-inline-end-style: solid;
+  border-inline-end-width: 1px;
+}
+
+#R-header-topbar {
+  border-bottom-color: transparent;
+  border-bottom-style: solid;
+  border-bottom-width: 1px;
+  border-inline-end-color: var(--INTERNAL-MENU-TOPBAR-BORDER-color);
+  border-inline-end-style: solid;
+  border-inline-end-width: 1px;
+  height: 3rem;
+  pointer-events: none;
+  position: absolute;
+  top: 0;
+  width: 100%;
+  z-index: 1;
+}
+@media screen {
+  :where(.menu-s-width) .mobile-support #R-header-topbar {
+    border-inline-end-color: var(--INTERNAL-MENU-BORDER-color);
+  }
+}
+
+#R-sidebar ul.collapsible-menu li.active > a {
+  border-bottom-color: var(--INTERNAL-MENU-BORDER-color);
+  border-top-color: var(--INTERNAL-MENU-BORDER-color);
+  border-inline-start-color: var(--INTERNAL-MENU-BORDER-color);
+  border-inline-end-color: var(--INTERNAL-MENU-SECTION-ACTIVE-CATEGORY-BORDER-color);
+  border-style: solid;
+  border-width: 1px;
+  /* the box starts a bit after the start of the entry, the text stays where it is */
+  margin-inline-start: 0.5rem;
+  padding-inline-end: calc(1rem - var(--bpx1) * 1px);
+  padding-inline-start: calc(0.5rem - var(--bpx1) * 1px);
+  width: calc(100% - 0.5rem + var(--bpx1) * 1px);
+}
+#R-sidebar ul.morespace.collapsible-menu li.active > a {
+  padding-bottom: calc(0.25rem - var(--bpx1) * 1px);
+  padding-top: calc(0.25rem - var(--bpx1) * 1px);
+}
+#R-sidebar ul.space.collapsible-menu li.active > a {
+  padding-bottom: calc(0.125rem - var(--bpx1) * 1px);
+  padding-top: calc(0.125rem - var(--bpx1) * 1px);
+}
+
+/* basic menu header styles */
+
+#R-homelinks {
+  background-color: var(--INTERNAL-MENU-HEADER-BORDER-color);
+  color: var(--INTERNAL-MENU-HOME-LINK-color);
+  overflow: hidden;
+}
+
+#R-sidebar #R-homelinks ul {
+  margin: 0.75rem 0;
+}
+#R-sidebar #R-homelinks ul.space {
+  margin: 0.625rem 0;
+}
+#R-sidebar #R-homelinks ul.morespace {
+  margin: 0.5rem 0;
+}
+
+#R-homelinks .nav-title {
+  color: var(--INTERNAL-MENU-HOME-LINK-color);
+}
+
+/* override for the menu header */
+
+#R-homelinks .collapsible-menu label,
+#R-homelinks .menu-control,
+#R-homelinks :is(a, span) {
+  color: var(--INTERNAL-MENU-HOME-LINK-color);
+}
+
+#R-homelinks ul.collapsible-menu li.active > a {
+  border-bottom-color: transparent;
+  border-top-color: transparent;
+  border-inline-start-color: transparent;
+  border-inline-end-color: transparent;
+}
+
+#R-homelinks :is(.collapsible-menu, :not(.collapsible-menu)) li:not(.active) > label:hover,
+#R-homelinks .menu-control:hover,
+#R-homelinks :is(.collapsible-menu, :not(.collapsible-menu)) a:hover {
+  color: var(--INTERNAL-MENU-HOME-LINK-HOVER-color);
+}
+
+#R-homelinks li.active > label,
+#R-homelinks li.active > a {
+  color: var(--INTERNAL-MENU-HOME-LINK-color);
+}
+
+#R-homelinks li.active > a {
+  background-color: transparent;
+}

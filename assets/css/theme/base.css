@@ -1,0 +1,314 @@
+/* until browsers don't let us set length values based on dppx, we
+need a way to calculate them ourself */
+:root {
+  --dpr: 1;
+  --bpx: 1;
+  --bpx1: 1;
+}
+/* the corners of the blocks standing out of the text, like tables, boxes,
+code and images */
+:root {
+  --block-radius: 6px;
+}
+/* the frame of what pops up over the page, like the overlays of the topbar */
+:root {
+  --overlay-border-color: color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 40%, transparent);
+  --overlay-box-shadow: 1px 2px 5px 1px oklch(from var(--INTERNAL-BOX-GREY-color) calc(l * 0.94) c h / 0.2);
+}
+/* the shape of a tick, like the one of a checked task */
+:root {
+  --tick-clip-path: polygon(14% 44%, 0 65%, 50% 100%, 100% 16%, 80% 0%, 43% 62%);
+}
+/* the scrollbars we draw ourselves: their thickness and the inset of their thumb,
+   which is smaller once the thumb is hovered, so it grows */
+:root {
+  --scrollbar-size: 15px;
+  --scrollbar-thumb-inset: 4px;
+  --scrollbar-thumb-hover-inset: 2px;
+  --scrollbar-thumb-radius: 8px;
+}
+@media (min-resolution: 105dpi) {
+  :root {
+    --dpr: 1.1;
+    --bpx: 1.1;
+    --bpx1: calc(1 / 1.1);
+  }
+}
+@media (min-resolution: 115dpi) {
+  :root {
+    --dpr: 1.2;
+    --bpx: 1.2;
+    --bpx1: calc(1 / 1.2);
+  }
+}
+@media (min-resolution: 120dpi) {
+  :root {
+    --dpr: 1.25;
+    --bpx: 1.25;
+    --bpx1: calc(1 / 1.25);
+  }
+}
+@media (min-resolution: 128dpi) {
+  :root {
+    --dpr: 1.333;
+    --bpx: 1.333;
+    --bpx1: calc(1 / 1.333);
+  }
+}
+@media (min-resolution: 144dpi) {
+  :root {
+    --dpr: 1.5;
+    --bpx: 1.5;
+    --bpx1: calc(1 / 1.5);
+  }
+}
+@media (min-resolution: 160dpi) {
+  :root {
+    --dpr: 1.666;
+    --bpx: 1.666;
+    --bpx1: calc(1 / 1.666);
+  }
+}
+@media (min-resolution: 168dpi) {
+  :root {
+    --dpr: 1.75;
+    --bpx: 1.75;
+    --bpx1: calc(1 / 1.75);
+  }
+}
+@media (min-resolution: 192dpi) {
+  :root {
+    --dpr: 2;
+    --bpx: 1;
+    --bpx1: 1;
+  }
+}
+@media (min-resolution: 240dpi) {
+  :root {
+    --dpr: 2.5;
+    --bpx: 1.25;
+    --bpx1: calc(1 / 1.25);
+  }
+}
+@media (min-resolution: 288dpi) {
+  :root {
+    --dpr: 3;
+    --bpx: 1;
+    --bpx1: 1;
+  }
+}
+@media (min-resolution: 384dpi) {
+  :root {
+    --dpr: 4;
+    --bpx: 1;
+    --bpx1: 1;
+  }
+}
+@media (min-resolution: 480dpi) {
+  :root {
+    --dpr: 5;
+    --bpx: 1.25;
+    --bpx1: calc(1 / 1.25);
+  }
+}
+@media (min-resolution: 576dpi) {
+  :root {
+    --dpr: 6;
+    --bpx: 1.5;
+    --bpx1: calc(1 / 1.5);
+  }
+}
+@media (min-resolution: 768dpi) {
+  :root {
+    --dpr: 8;
+    --bpx: 1;
+    --bpx1: 1;
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  color-scheme: only var(--INTERNAL-BROWSER-theme);
+  height: 100%;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  --VARIABLE-LINK-color: var(--INTERNAL-MAIN-LINK-color);
+  --VARIABLE-LINK-HOVER-color: var(--INTERNAL-MAIN-LINK-HOVER-color);
+  --VARIABLE-SCROLLBAR-THUMB-color: var(--INTERNAL-MAIN-SCROLLBAR-THUMB-color);
+  --VARIABLE-SCROLLBAR-THUMB-HOVER-color: var(--INTERNAL-MAIN-SCROLLBAR-THUMB-HOVER-color);
+  --VARIABLE-SCROLLBAR-TRACK-color: var(--INTERNAL-MAIN-SCROLLBAR-TRACK-color);
+  --VARIABLE-SCROLLBAR-TRACK-HOVER-color: var(--INTERNAL-MAIN-SCROLLBAR-TRACK-HOVER-color);
+}
+
+body {
+  background-color: var(--INTERNAL-MAIN-BG-color);
+  color: var(--INTERNAL-MAIN-TEXT-color);
+  display: flex;
+  font-size: 1.015625rem;
+  font-variation-settings: var(--INTERNAL-MAIN-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-font-weight);
+  font-family: var(--INTERNAL-MAIN-font);
+  height: 100%;
+  letter-spacing: var(--INTERNAL-MAIN-letter-spacing);
+  line-height: 1.574;
+  margin: 0;
+}
+
+b,
+strong,
+label,
+th,
+blockquote cite {
+  font-variation-settings: var(--INTERNAL-MAIN-BOLD-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-BOLD-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-BOLD-letter-spacing);
+}
+
+iframe {
+  border: 0;
+}
+
+small {
+  font-size: 0.925em;
+}
+
+/* sub- and superscripts must not stretch the line they sit in */
+sub,
+sup {
+  font-size: 0.8em;
+  line-height: 0;
+  position: relative;
+  vertical-align: baseline;
+}
+sup {
+  top: -0.5em;
+}
+sub {
+  bottom: -0.25em;
+}
+
+/* form controls take the text of the page instead of the one of the browser */
+button,
+input,
+optgroup,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+  /* the font shorthand leaves the letter spacing to the browser */
+  letter-spacing: inherit;
+  margin: 0;
+}
+
+input {
+  line-height: normal;
+}
+
+input:is([type='checkbox'], [type='radio']) {
+  margin-inline-end: 0.425rem;
+}
+
+/* the font taken from the page is never bold, but a group title should be */
+optgroup {
+  font-variation-settings: var(--INTERNAL-MAIN-BOLD-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-BOLD-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-BOLD-letter-spacing);
+}
+
+button {
+  cursor: pointer;
+  padding: 0;
+}
+button:disabled {
+  cursor: default;
+}
+button::-moz-focus-inner {
+  border: 0;
+  padding: 0;
+}
+
+.default-animation {
+  transition: all 0.35s ease;
+}
+@keyframes R-icons-fade-in {
+  from {
+    opacity: 0;
+  }
+}
+
+/* readers asking for less motion get none: what changes, changes at once */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+  /* the fade between two states of the page is none of the above; it stands for itself
+     as a browser not knowing it drops the whole rule */
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
+
+/* the first stop for keyboard users, out of sight until it has the focus */
+#R-skiplink {
+  background-color: var(--INTERNAL-MAIN-BG-color);
+  border: 0.15rem solid var(--INTERNAL-MAIN-LINK-color);
+  border-radius: var(--block-radius);
+  color: var(--INTERNAL-MAIN-LINK-color);
+  inset-inline-start: 0.5rem;
+  padding: 0.5rem 1rem;
+  position: fixed;
+  top: 0.5rem;
+  transform: translateY(calc(-100% - 1rem));
+  z-index: 5000;
+}
+#R-skiplink:focus {
+  transform: none;
+}
+
+option {
+  color: initial;
+}
+
+.clear {
+  clear: both;
+}
+/* a variant may bring images of its own; they take their time to fade in or out */
+::view-transition-group(*),
+::view-transition-old(*),
+::view-transition-new(*) {
+  animation-duration: 1s;
+}
+
+/* color style definitions */
+
+.cstyle {
+  --VARIABLE-BOX-color: var(--INTERNAL-BOX-NEUTRAL-color);
+  --VARIABLE-BOX-TEXT-color: var(--INTERNAL-BOX-NEUTRAL-TEXT-color);
+  --VARIABLE-BOX-CAPTION-color: var(--INTERNAL-BOX-NEUTRAL-CAPTION-color);
+  --VARIABLE-BOX-BG-color: var(--INTERNAL-BOX-BG-color);
+  print-color-adjust: exact;
+}
+
+.cstyle.link {
+  --VARIABLE-BOX-color: transparent;
+  --VARIABLE-BOX-TEXT-color: var(--VARIABLE-LINK-HOVER-color);
+  --VARIABLE-BOX-CAPTION-color: var(--VARIABLE-LINK-color);
+  --VARIABLE-BOX-BG-color: color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 50%, transparent);
+}
+
+.cstyle.action {
+  --VARIABLE-BOX-color: color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 50%, transparent);
+  --VARIABLE-BOX-TEXT-color: var(--INTERNAL-MAIN-BG-color);
+  --VARIABLE-BOX-CAPTION-color: var(--VARIABLE-LINK-color);
+  --VARIABLE-BOX-BG-color: var(--VARIABLE-LINK-color);
+}

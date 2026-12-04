@@ -1,0 +1,20 @@
+#R-topbar a:is(:hover, :active, :focus):empty,
+#R-topbar :is(a, button):is(:hover, :active, :focus) :not(i),
+#R-topbar .title:is(:hover, :active, :focus),
+.topbar-content a:is(:hover, :active, :focus),
+article a:is(:hover, :active, :focus),
+article a:is(:hover, :active, :focus) .copy-to-clipboard {
+  text-decoration: underline;
+}
+/* no outline for the pointer; who uses the keyboard keeps the one of the
+   browser to see where the focus is */
+.topbar-content a:focus:not(:focus-visible),
+article a:focus:not(:focus-visible),
+article a:focus:not(:focus-visible) .copy-to-clipboard,
+article a.lightbox-close:is(:hover, :active, :focus) > :is(svg, img):only-child:empty,
+article .btn > button:focus:not(:focus-visible),
+/* these show the focus on what they hold or on what holds them */
+article a:focus:has(> :is(img, svg):only-child:empty),
+.card-container .card-title > :is(a, button):focus {
+  outline: none;
+}

@@ -1,0 +1,129 @@
+/* the browser draws the scrollbars of the content, of topbar popover areas, of
+   the search suggestions, of the opened list of a select in the menu and of code
+   boxes, and we take whichever styling it offers us: the standard property knows
+   two colors but no state of its own, the webkit pseudo elements give us a hover
+   of the scrollbar itself; they are mutually exclusive, as naming a scrollbar-color
+   makes the pseudo elements be ignored. the colors are the ones of the area we
+   are in, see the `--VARIABLE-SCROLLBAR-*` properties; the search suggestions sit
+   on the background of the content, so they keep its colors */
+@supports not selector(::-webkit-scrollbar) {
+  :is(#R-main, .topbar-content-wrapper, #R-sidebar .autocomplete-suggestions, .menu-control select, pre:not(.mermaid), div.highlight > div:not(.actionbar) table) {
+    scrollbar-color: var(--VARIABLE-SCROLLBAR-THUMB-color) var(--VARIABLE-SCROLLBAR-TRACK-color);
+    transition: scrollbar-color 0.2s linear;
+
+    @media (hover: hover) {
+      &:hover {
+        /* the best we get here: the thumb reacts to us being hovered, not to itself */
+        scrollbar-color: var(--VARIABLE-SCROLLBAR-THUMB-HOVER-color) var(--VARIABLE-SCROLLBAR-TRACK-HOVER-color);
+      }
+    }
+  }
+}
+
+/* the list of a select we style ourselves is a part of the select, not an
+   element; a browser that draws the list on its own does not know how to name
+   it and drops every rule that does, so each rule naming it comes on its own,
+   right after the one it follows */
+@supports selector(::-webkit-scrollbar) {
+  :is(#R-main, .topbar-content-wrapper, #R-sidebar .autocomplete-suggestions, .menu-control select, pre:not(.mermaid), div.highlight > div:not(.actionbar) table) {
+    .classic-scrollbars &::-webkit-scrollbar {
+      /* the rules below stay dead until this one is here: only styling the scrollbar
+         itself makes Chrome draw its own instead of the platforms, and it then takes
+         its thickness from us; where the browser has an overlay scrollbar it keeps
+         drawing it and we let it, so this is the same width the classic one has */
+      height: var(--scrollbar-size);
+      width: var(--scrollbar-size);
+    }
+    .classic-scrollbars &::picker(select)::-webkit-scrollbar {
+      height: var(--scrollbar-size);
+      width: var(--scrollbar-size);
+    }
+
+    &::-webkit-scrollbar-button,
+    &::-webkit-scrollbar-corner {
+      /* drawing our own scrollbar also gets us the steppers of the platform, which
+         none of the browsers overlay scrollbars has */
+      display: none;
+    }
+    &::picker(select)::-webkit-scrollbar-button,
+    &::picker(select)::-webkit-scrollbar-corner {
+      display: none;
+    }
+
+    &::-webkit-scrollbar-track {
+      background-color: var(--VARIABLE-SCROLLBAR-TRACK-color);
+    }
+    &::picker(select)::-webkit-scrollbar-track {
+      background-color: var(--VARIABLE-SCROLLBAR-TRACK-color);
+    }
+
+    &::-webkit-scrollbar-thumb {
+      /* the thumb of a drawn scrollbar fills its full width with square corners, so
+         we have to give it a slim, rounded and inset shape ourselves, like the one
+         our menu rail gives its thumb; the transparent border does the insetting,
+         the background must not reach into it */
+      background-clip: padding-box;
+      background-color: var(--VARIABLE-SCROLLBAR-THUMB-color);
+      border: var(--scrollbar-thumb-inset) solid transparent;
+      border-radius: var(--scrollbar-thumb-radius);
+    }
+    &::picker(select)::-webkit-scrollbar-thumb {
+      background-clip: padding-box;
+      background-color: var(--VARIABLE-SCROLLBAR-THUMB-color);
+      border: var(--scrollbar-thumb-inset) solid transparent;
+      border-radius: var(--scrollbar-thumb-radius);
+    }
+
+    @media (hover: hover) {
+      &::-webkit-scrollbar-track:hover {
+        /* tints once the mouse reaches us, like the menu rail does */
+        background-color: var(--VARIABLE-SCROLLBAR-TRACK-HOVER-color);
+      }
+      &::picker(select)::-webkit-scrollbar-track:hover {
+        background-color: var(--VARIABLE-SCROLLBAR-TRACK-HOVER-color);
+      }
+
+      &::-webkit-scrollbar-thumb:hover {
+        /* grows like the menu thumb does */
+        background-color: var(--VARIABLE-SCROLLBAR-THUMB-HOVER-color);
+        border-width: var(--scrollbar-thumb-hover-inset);
+      }
+      &::picker(select)::-webkit-scrollbar-thumb:hover {
+        background-color: var(--VARIABLE-SCROLLBAR-THUMB-HOVER-color);
+        border-width: var(--scrollbar-thumb-hover-inset);
+      }
+
+      &:hover {
+        /* Safari does not recompute the rules above once we are hovered unless a
+           custom property makes it; its value is never read */
+        --fix: ;
+      }
+    }
+
+    @media (forced-colors: active) {
+      /* our translucent grays are overridden in forced colors and would leave the
+         thumb in the color of its track, so we name system colors like the menu
+         rail does; the transparent border insetting the thumb is given a color of
+         its own here, so it has to become the one of the track */
+      &::-webkit-scrollbar-track,
+      &::-webkit-scrollbar-track:hover {
+        background-color: Canvas;
+      }
+      &::picker(select)::-webkit-scrollbar-track,
+      &::picker(select)::-webkit-scrollbar-track:hover {
+        background-color: Canvas;
+      }
+
+      &::-webkit-scrollbar-thumb,
+      &::-webkit-scrollbar-thumb:hover {
+        background-color: CanvasText;
+        border-color: Canvas;
+      }
+      &::picker(select)::-webkit-scrollbar-thumb,
+      &::picker(select)::-webkit-scrollbar-thumb:hover {
+        background-color: CanvasText;
+        border-color: Canvas;
+      }
+    }
+  }
+}

@@ -1,0 +1,148 @@
+/* colored boxes */
+
+.box {
+  background-color: var(--VARIABLE-BOX-color);
+  border-color: var(--VARIABLE-BOX-color);
+  border-radius: var(--block-radius);
+  border-style: solid;
+  border-width: 1px;
+  margin: 1.5rem 0;
+  outline: none;
+}
+
+.box > .box-label {
+  color: var(--VARIABLE-BOX-CAPTION-color);
+  /* the label fills the box up to its border, so its focus outline follows the inner edge of the box's corners */
+  border-radius: calc(var(--block-radius) - 1px) calc(var(--block-radius) - 1px) 0 0;
+  font-variation-settings: var(--INTERNAL-MAIN-MEDIUM-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-MEDIUM-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-MEDIUM-letter-spacing);
+  padding: 0.2rem 0.6rem;
+}
+/* Safari draws its marker even for a summary that is no list item */
+.box > .box-label::-webkit-details-marker {
+  display: none;
+}
+
+.box > .box-content {
+  background-color: var(--VARIABLE-BOX-BG-color);
+  /* the content fills the box up to its border, so it follows the inner edge of the box's corners */
+  border-radius: 0 0 calc(var(--block-radius) - 1px) calc(var(--block-radius) - 1px);
+  color: var(--VARIABLE-BOX-TEXT-color);
+  padding-top: 1rem;
+  padding-bottom: 1rem;
+  padding-left: 1rem;
+  padding-right: 1rem;
+}
+/* without a visible label, the content reaches the top of the box as well */
+.box > .box-label.a11y-only + .box-content {
+  border-radius: calc(var(--block-radius) - 1px);
+}
+/* remove margin if only a single code block is contained in the tab */
+#R-body .box-content:not(:has(> p)):has(> div[class*='highlight']:only-of-type),
+#R-body .box-content:has(> p:empty):has(> div[class*='highlight']:only-of-type) {
+  padding: 0;
+}
+/* remove border from a code block if single  */
+#R-body .box-content:not(:has(> p)) > div[class*='highlight']:only-of-type > pre,
+#R-body .box-content:has(> p:empty) > div[class*='highlight']:only-of-type > pre {
+  border: 0;
+}
+/* such a code block fills the content, so it takes over its corners */
+#R-body .box-content:not(:has(> p)) > div[class*='highlight']:only-of-type,
+#R-body .box-content:has(> p:empty) > div[class*='highlight']:only-of-type,
+#R-body .box-content:not(:has(> p)) > div[class*='highlight']:only-of-type > pre,
+#R-body .box-content:has(> p:empty) > div[class*='highlight']:only-of-type > pre {
+  border-radius: inherit;
+}
+
+.expand {
+  position: relative;
+}
+
+/* a summary is a list item, whose marker would stand next to our own icon */
+.expand > .box-label {
+  cursor: pointer;
+  display: block;
+}
+/* without its content, the label reaches the bottom of the box as well */
+.expand:not([open]) > .box-label {
+  border-radius: calc(var(--block-radius) - 1px);
+}
+.expand > .box-label:is(:hover, :active, :focus) {
+  text-decoration: underline;
+}
+
+.expand > .box-label > .expander-icon {
+  font-size: 0.8rem;
+  /* as wide as it is high, so the chevron has the room to turn in it */
+  /* the icon itself stays in place and holds what turns in it, so the focus
+     outline of the label has nothing to follow */
+  overflow: clip;
+  width: 0.8rem;
+}
+.expand > .box-label > i.expander-icon::before {
+  display: inline-block;
+  transition: transform 0.175s ease;
+}
+.expand[open] > .box-label > i.expander-icon::before {
+  transform: rotate(90deg);
+}
+/* the mirroring stays in the open state as well, so the chevron turns instead
+   of flipping over; pointing down, it looks the same mirrored or not */
+html[dir='rtl'] .expand > .box-label > i.expander-icon::before {
+  transform: scaleX(-1) rotate(0deg);
+}
+html[dir='rtl'] .expand[open] > .box-label > i.expander-icon::before {
+  transform: scaleX(-1) rotate(90deg);
+}
+
+/* the content is the only row of what the box discloses and rolls out from
+   below the label as that row grows; it hangs on the lower edge of the row, so
+   it moves along with what it pushes down */
+@supports selector(::details-content) {
+  .expand::details-content {
+    /* while it grows, the row is shorter than the room there is for it; what
+       is left must not end up below the content */
+    align-content: end;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: 0fr;
+    /* cut off at the height of the row but not to the sides */
+    overflow-y: clip;
+    /* the content stays to be seen until it is rolled in */
+    transition:
+      content-visibility 0.175s allow-discrete,
+      grid-template-rows 0.175s ease;
+  }
+  .expand[open]::details-content {
+    grid-template-rows: 1fr;
+  }
+  .expand > .box-content {
+    align-self: end;
+    min-height: 0;
+    transition: padding 0.175s ease;
+  }
+  /* the row can only collapse completely if nothing of the content is left */
+  #R-body .expand:not([open]) > .box-content {
+    padding-bottom: 0;
+    padding-top: 0;
+  }
+}
+
+/* transparent boxes have different margins and - apperantly - different coloring */
+
+.box.cstyle.transparent > .box-label {
+  padding: 0;
+}
+.box.expand.cstyle.transparent > .box-label {
+  color: var(--VARIABLE-LINK-color);
+}
+.box.expand.cstyle.transparent > .box-label:is(:hover, :active, :focus) {
+  color: var(--VARIABLE-LINK-HOVER-color);
+}
+
+.box.cstyle.transparent > .box-content {
+  margin-top: 0;
+  padding-bottom: 0;
+}

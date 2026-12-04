@@ -477,7 +477,7 @@ Print run:
 {{- end }}
 {{- $printcontent := "" }}
 {{- with resources.Get "/css/theme-print/index.css" }}
-	{{- $printcontent = .Content }}
+	{{- $printcontent = partial "inline/themeVariants/get-imports" (dict "file" "theme-print/index.css" "content" .Content) }}
 {{- end }}
 {{- with resources.Get "/css/format-print.css" }}
 	{{- warnf "DEPRECATED stylesheet 'assets/css/format-print.css' found, move its rules into 'assets/css/custom.css' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
@@ -524,6 +524,7 @@ Print run:
 - Write theme.css
 */}}
 {{- with resources.Get "/css/theme.css" }}
+	{{- $basecontent := partial "inline/themeVariants/get-imports" (dict "file" "theme.css" "content" .Content) }}
 	{{- $boxcontent := "" }}
 	{{- /* replicate theme.css */}}
 	{{- range $styles }}
@@ -550,7 +551,7 @@ Print run:
 			{{- $customcontent = .Content }}
 		{{- end }}
 	{{- end }}
-	{{- $fontusage := print $variablescontent .Content $formathtml $formatprint $htmlcontent $printcontent $customcontent }}
+	{{- $fontusage := print $variablescontent $basecontent $formathtml $formatprint $htmlcontent $printcontent $customcontent }}
 	{{- $usedfontscontent := "" }}
 	{{- range findRE `(?s)@font-face\s*\{.*?\}` (replaceRE `(?s)/\*.*?\*/` "" $fontscontent) }}
 		{{- $fontface := . }}
@@ -563,7 +564,7 @@ Print run:
 	{{- end }}
 	{{- $themecontent := print
 		$variablescontent
-		"\n\n" .Content
+		"\n\n" $basecontent
 		$boxcontent
 		$usedfontscontent
 		"\n"
@@ -792,6 +793,23 @@ Write yet non-dynamic stuff
 		{{- errorf "\"effect-%s.css\": file not found in \"assets/css\"" $effect }}
 	{{- end }}
 	{{- return $effectcontent }}
+{{- end }}
+
+{{- /* a stylesheet of the theme is put together from the files it imports, each
+	taking the place of its @import; an imported file imports nothing itself */}}
+{{- define "_partials/inline/themeVariants/get-imports" }}
+	{{- $file := .file }}
+	{{- $content := .content }}
+	{{- range findRESubmatch `(?m)^[ \t]*@import\s+['"](?:\./)?([^'"]+)['"]\s*;[ \t]*\n?` $content }}
+		{{- $statement := index . 0 }}
+		{{- $path := index . 1 }}
+		{{- with resources.Get (path.Join "css" $path) }}
+			{{- $content = replace $content $statement .Content 1 }}
+		{{- else }}
+			{{- errorf "\"%s\": file of @import '%s' not found relative to \"assets/css\"" $file $path }}
+		{{- end }}
+	{{- end }}
+	{{- return $content }}
 {{- end }}
 
 {{- define "_partials/inline/themeVariants/get-chroma" }}

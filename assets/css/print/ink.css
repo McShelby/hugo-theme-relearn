@@ -1,0 +1,71 @@
+blockquote::before,
+figure.quote::before {
+  background-color: var(--print-divider-color);
+}
+blockquote p,
+blockquote cite,
+#R-body figure.quote > figcaption {
+  /* nothing is toned down, as that costs contrast */
+  color: var(--INTERNAL-MAIN-TEXT-color);
+  opacity: 1;
+}
+
+/* a light grey line gets lost on paper, so every frame is drawn in the color
+   of the text; this includes the styles without a color of their own, which
+   fall back to the light grey of the neutral boxes, but not the grey and
+   neutral styles, whose color is the author's choice */
+kbd,
+#R-body :is(svg, img):not(.lightbox-image).border,
+.card-container .card,
+.box.cstyle:is(.default, .initial, .action),
+.btn.cstyle:is(.default, .initial, .transparent, .action) > * {
+  border-color: var(--INTERNAL-MAIN-TEXT-color);
+}
+/* what a tab fills, its background covers, so its color only shows as its
+   frame */
+#R-body .tab-panel-style.cstyle:is(.default, .initial, .transparent, .code),
+#R-body .tab-panel-style.cstyle.code.tab-nav-button:not(.active) {
+  --VARIABLE-BOX-color: var(--INTERNAL-MAIN-TEXT-color);
+}
+i.cstyle:is(.default, .initial, .action) {
+  color: var(--INTERNAL-MAIN-TEXT-color);
+}
+kbd {
+  box-shadow: 0 0.0625rem 0 0.0625rem var(--INTERNAL-MAIN-TEXT-color);
+}
+/* a line that only divides would weigh the page down in black, and it can't be
+   drawn thinner, as browsers round it up to a whole pixel; a dark grey still
+   prints dense enough not to get lost */
+#R-body #R-topbar,
+hr,
+th,
+thead td,
+td {
+  border-bottom-color: var(--print-divider-color);
+}
+th,
+thead td,
+td {
+  border-inline-end-color: var(--print-divider-color);
+}
+hr {
+  margin: 1.5rem 0;
+}
+#R-body hr {
+  border-bottom-width: 1px;
+  /* rounded, a line is smoothed instead of drawn on whole pixels, and so
+     comes out lighter than the other dividers of the same color */
+  border-radius: 0;
+}
+#R-body pre:not(.mermaid) {
+  /* the variant's colors of block code win over the ones of its syntax highlighting style */
+  background-color: var(--INTERNAL-CODE-BLOCK-BG-color);
+  color: var(--INTERNAL-CODE-BLOCK-color);
+}
+mark.search {
+  background: inherit;
+  color: inherit;
+}
+.mermaid.zoom:hover {
+  border-color: transparent;
+}

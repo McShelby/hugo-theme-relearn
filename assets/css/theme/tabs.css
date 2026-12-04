@@ -1,0 +1,146 @@
+#R-body .tab-panel {
+  margin-bottom: 1.5rem;
+  margin-top: 1.5rem;
+}
+
+#R-body .tab-nav {
+  display: flex;
+  flex-wrap: wrap;
+}
+
+/* the tabs are laid out as if they were written directly into the nav */
+#R-body .tab-nav-list {
+  display: contents;
+}
+
+#R-body .tab-nav-title {
+  font-size: 0.9rem;
+  font-variation-settings: var(--INTERNAL-MAIN-MEDIUM-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-MEDIUM-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-MEDIUM-letter-spacing);
+  line-height: 1.42857143;
+  padding: 0.2rem 0;
+  margin-inline-start: 0.6rem;
+}
+
+#R-body .tab-nav-button {
+  appearance: none;
+  background-color: transparent;
+  border: 1px solid transparent;
+  color: var(--VARIABLE-LINK-color);
+  font-size: 0.9rem;
+  font-variation-settings: var(--INTERNAL-MAIN-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-letter-spacing);
+  line-height: 1.42857143;
+  margin-inline-start: 0.6rem;
+  -webkit-user-select: none;
+  user-select: none;
+  white-space: nowrap;
+}
+
+#R-body .tab-nav-button.active {
+  background-color: var(--VARIABLE-BOX-color);
+  border-bottom-color: var(--VARIABLE-BOX-BG-color);
+  border-radius: 4px 4px 0 0;
+  color: var(--VARIABLE-BOX-TEXT-color);
+  cursor: default;
+}
+#R-body .tab-nav-button:not(.active):is(:hover, :active, :focus) {
+  color: var(--VARIABLE-LINK-HOVER-color);
+}
+
+#R-body .tab-nav-button > .tab-nav-text {
+  border-bottom-color: var(--VARIABLE-BOX-color);
+  border-bottom-style: solid;
+  border-bottom-width: 0.15rem;
+  display: block;
+  padding: 0.2rem 0.6rem 0 0.6rem;
+}
+/* https://stackoverflow.com/a/46452396 */
+#R-body .tab-nav-button.active > .tab-nav-text {
+  background-color: var(--VARIABLE-BOX-BG-color);
+  border-bottom-color: transparent;
+  border-radius: 3px 3px 0 0;
+  text-shadow:
+    -0.06ex 0 0 currentColor,
+    0.06ex 0 0 currentColor;
+  -webkit-text-stroke-width: 0.07ex;
+}
+#R-body .tab-nav-button:not(.active):is(:hover, :active, :focus) > .tab-nav-text {
+  border-bottom-color: var(--VARIABLE-LINK-HOVER-color);
+}
+
+/* a hidden content is only emptied, so its frame is drawn by its text, which
+  goes along with it */
+#R-body .tab-content {
+  z-index: 10;
+}
+
+/* the shift sits on the container, as a tab panel nested first into a box would
+  reset the margin of its first tab content */
+#R-body .tab-content-container {
+  /* if setting a border to 1px, a browser instead sets it to 1dppx which is not
+    usable as a unit yet, so we have to calculate it ourself */
+  margin-top: calc(var(--bpx1) * -1px);
+}
+
+/* the background is translucent and tints the color of the frame, which lies
+  beneath it on the same element */
+#R-body .tab-content-text {
+  background-color: var(--VARIABLE-BOX-color);
+  background-image: linear-gradient(var(--VARIABLE-BOX-BG-color), var(--VARIABLE-BOX-BG-color));
+  border-color: var(--VARIABLE-BOX-color);
+  border-radius: var(--block-radius);
+  border-style: solid;
+  border-width: 1px;
+  color: var(--VARIABLE-BOX-TEXT-color);
+  padding: 1rem;
+}
+
+/* remove margin if only a single code block is contained in the tab (FF without :has using .codify style) */
+#R-body .tab-content.codify > .tab-content-text {
+  padding: 0;
+}
+#R-body .tab-content-text:has(> div.highlight:only-child) {
+  padding: 0;
+}
+
+/* remove border from code block if single in tab */
+#R-body .tab-content-text > div.highlight:only-child > div,
+#R-body .tab-content-text > div.highlight:only-child pre:not(.mermaid),
+#R-body .tab-content-text > pre:not(.mermaid).pre-code:only-child {
+  border-width: 0;
+}
+/* such a code block fills the tab, so it takes over the inner corners of its frame */
+#R-body .tab-content-text > div.highlight:only-child,
+#R-body .tab-content-text > div.highlight:only-child > div:not(.actionbar),
+#R-body .tab-content-text > div.highlight:only-child > pre:not(.mermaid),
+#R-body .tab-content-text > pre:not(.mermaid).pre-code:only-child {
+  border-radius: calc(var(--block-radius) - 1px);
+}
+
+.tab-panel-style.cstyle.initial,
+.tab-panel-style.cstyle.default {
+  --VARIABLE-BOX-BG-color: var(--INTERNAL-MAIN-BG-color);
+}
+
+.tab-panel-style.cstyle.transparent {
+  --VARIABLE-BOX-color: var(--INTERNAL-BOX-NEUTRAL-color);
+  --VARIABLE-BOX-BG-color: transparent;
+}
+
+#R-body .tab-panel-style.cstyle:is(.initial, .default, .transparent).tab-nav-button.active {
+  background-color: var(--VARIABLE-BOX-BG-color);
+  border-left-color: var(--VARIABLE-BOX-color);
+  border-right-color: var(--VARIABLE-BOX-color);
+  border-top-color: var(--VARIABLE-BOX-color);
+}
+
+#R-body .tab-panel-style.cstyle:is(.initial, .default, .transparent).tab-content > .tab-content-text {
+  background-color: var(--VARIABLE-BOX-BG-color);
+}
+
+#R-body .tab-panel-style.cstyle.code.tab-nav-button:not(.active) {
+  --VARIABLE-BOX-color: var(--INTERNAL-BOX-NEUTRAL-color);
+}

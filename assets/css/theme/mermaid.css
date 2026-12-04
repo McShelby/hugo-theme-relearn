@@ -1,0 +1,124 @@
+.mermaid-container {
+  margin-bottom: 1.7rem;
+  margin-top: 1.7rem;
+}
+
+.mermaid {
+  display: inline-block;
+  border: 1px solid transparent;
+  border-radius: var(--block-radius);
+  padding: 0.25rem 0.25rem 0 0.25rem;
+  position: relative;
+  /* don't use display: none, as this will cause no renderinge by Mermaid */
+  visibility: hidden;
+  width: 100%;
+}
+/* a graph not drawn yet still holds its source, whose long lines must not widen the page */
+.mermaid:not([data-processed]) {
+  overflow: hidden;
+}
+.mermaid-container.zoomable > .mermaid:hover {
+  border-color: var(--INTERNAL-BOX-NEUTRAL-color);
+}
+.mermaid.mermaid-render {
+  visibility: visible;
+}
+
+.mermaid > svg {
+  /* remove inline height from generated diagram */
+  height: initial !important;
+}
+.mermaid-container.zoomable > .mermaid > svg {
+  cursor: grab;
+}
+/* the graph shows its focus on the box that holds it */
+.mermaid-container.zoomable > .mermaid > svg:focus {
+  outline: none;
+}
+.mermaid-container.zoomable > .mermaid:has(> svg:focus-visible) {
+  outline: auto;
+}
+
+.svg-reset-button.btn {
+  display: none;
+}
+
+.svg-reset-button.btn.zoomed {
+  display: inline-block;
+}
+
+/* the graph itself is enlarged instead of a copy of it, so it keeps its pan and zoom */
+.mermaid.lightbox {
+  border-width: 0;
+  inset: 2.5%;
+  padding: 0;
+  position: fixed;
+  width: auto;
+  z-index: 1999;
+}
+.mermaid.lightbox::before {
+  background: rgba(0, 0, 0, 0.8);
+  content: '';
+  inset: 0;
+  position: fixed;
+  z-index: -1;
+}
+.mermaid.lightbox > svg {
+  background-color: var(--INTERNAL-MAIN-BG-color);
+  box-sizing: border-box;
+  height: 100% !important;
+  /* the graph limits itself to its natural size */
+  max-height: none !important;
+  max-width: none !important;
+  padding: min(2vh, 2vw);
+  width: 100%;
+}
+.mermaid.lightbox > .actionbar {
+  opacity: 1;
+}
+
+.mermaid-code {
+  display: none;
+}
+
+/* filament style for making action visible on focus - not adapted yet
+.a11y-only:focus {
+    position: fixed;
+    height: auto;
+    overflow: visible;
+    clip: auto;
+    white-space: normal;
+    margin: 0 0 0 -100px;
+    top: -.3em;
+    left: 50%;
+    text-align: center;
+    width: 200px;
+    background: rgba(255, 255, 255, 1);
+    color: rgba(54, 133, 18, 1);
+    padding: .8em 0 .7em;
+    font-size: 16px;
+    z-index: 5000;
+    text-decoration: none;
+    border-bottom-right-radius: 8px;
+    border-bottom-left-radius: 8px;
+    outline: 0;
+    transform: translateY(0%);
+}
+*/
+
+.mermaid-container.align-right {
+  text-align: right;
+}
+
+.mermaid-container.align-center {
+  text-align: center;
+}
+
+.mermaid-container.align-left {
+  text-align: left;
+}
+
+/* #1021 avoid mermaid tooltip layout shift */
+.mermaidTooltip {
+  position: absolute;
+}

@@ -1,0 +1,80 @@
+#R-body #R-main h1 {
+  border-bottom: 1px solid var(--print-divider-color);
+  font-size: 3.25rem;
+  margin-bottom: 2rem;
+  /* each font places its letters elsewhere in the line, so the heading only
+     keeps its capitals to its baseline and sits centered between its dividers
+     by equal room above and below, whatever the font */
+  margin-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  padding-top: 0;
+  text-box: trim-both cap alphabetic;
+}
+#R-body h1 + hr {
+  margin-top: -1rem;
+}
+
+/* Pages shortcode */
+:is(.pages-tree, .pages-sections) li > p + p,
+.pages-list li > p {
+  font-size: 1rem;
+}
+
+.footline {
+  margin-top: 1.5rem;
+}
+
+/* the dividers of the printed pages sit between them, so the last one adds a
+   divider of its own to close the printout; the pages of a section follow its
+   own page, nested into one section each, so the last is the article that is
+   the last one on each of these levels */
+:is(#R-main > .flex-block-wrapper, section) > article:not(.card):last-child:not(#R-main > .flex-block-wrapper section:not(:last-child) *)::after {
+  border-top: 1px solid var(--print-divider-color);
+  content: '';
+  display: block;
+  margin-top: 0.75rem;
+}
+
+h1 + .footline {
+  /* if we have no content in the page we remove the footer as it is of no real value in print */
+  display: none;
+}
+
+#R-body #R-main .headline a,
+#R-body #R-main .footline a,
+#R-body #R-main .btn a,
+#R-body #R-main a.badge {
+  text-decoration: none;
+}
+#R-body #R-main a {
+  /* in print we want to distinguish links in our content from
+    normal text even if printed black/white;
+    don't use a.highlight in selector to also get links that are
+    put as HTML into markdown */
+  text-decoration-line: underline;
+}
+/* paper can't follow a link, so the content tells where it leads; a heading or
+   a card has no room for it, and what surrounds the content is not marked */
+a.print-url:not(:is(h1, h2, h3, h4, h5, h6, .headline, .footline, .card) *)::after {
+  content: ' (' attr(href) ')';
+  overflow-wrap: anywhere;
+}
+
+#R-body #R-main .flex-block-wrapper {
+  /* the paper sets the width, so the content fills it in portrait and
+     landscape alike */
+  max-width: none;
+  width: 100%;
+}
+
+#R-body #R-main > .flex-block-wrapper article.narrow > p {
+  font-size: 1.015625rem;
+  text-align: start;
+}
+
+#R-body #R-main > .flex-block-wrapper article.narrow > .article-subheading {
+  /* leads the heading, so it takes the room above it, the same way */
+  margin-top: 2.25rem;
+  padding-top: 0;
+  text-box: trim-both cap alphabetic;
+}

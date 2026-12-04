@@ -1,0 +1,25 @@
+.actionbar {
+  display: flex;
+  gap: 4px;
+  inset-inline-end: 4px;
+  /* out of sight but not hidden, to keep it a stop for the tab key */
+  opacity: 0;
+  position: absolute;
+  top: 4px;
+}
+
+.disableHoverBlockCopyToClipBoard .actionbar {
+  opacity: 1;
+}
+
+.actionbar-wrapper:is(:hover, :focus-within) .actionbar,
+.actionbar:is(:hover, :active, :focus-within) {
+  opacity: 1;
+}
+
+@media (any-hover: none) {
+  /* if at least one input device does not support hover, force actionbar to be visible */
+  .actionbar {
+    opacity: 1;
+  }
+}

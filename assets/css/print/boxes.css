@@ -1,0 +1,21 @@
+/* paper can't be clicked, so what is collapsed on screen is shown; nothing rolls
+   out, as the browser would print it halfway */
+.expand::details-content {
+  content-visibility: visible;
+  grid-template-rows: 1fr;
+  transition: none;
+}
+.expand > .box-content {
+  transition: none;
+}
+/* the same room as if it was opened; a transparent box has none below */
+#R-body .expand:not([open]) > .box-content {
+  padding-top: 1rem;
+}
+#R-body .expand:not([open], .transparent) > .box-content {
+  padding-bottom: 1rem;
+}
+#R-body .expand > .box-label > i.expander-icon::before {
+  transform: rotate(90deg);
+  transition: none;
+}

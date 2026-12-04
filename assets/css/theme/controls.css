@@ -1,0 +1,289 @@
+/* while their font is on its way after the first paint, the icons wait out of
+   sight, so they can fade in once it is there */
+:root[data-r-icons='loading'] [class*='fa-'] {
+  opacity: 0;
+}
+:root[data-r-icons='fading'] [class*='fa-'] {
+  animation: R-icons-fade-in 0.3s ease-out;
+}
+
+/* the stylesheet of Font Awesome arrives after the first paint, so until then
+   an icon is an empty inline without any size; we reserve its box up front
+   with the very values of that stylesheet, so nothing moves once it is there;
+   `:where()` keeps this without specificity, so every other rule wins over it */
+
+:where(.fa, .fa-brands, .fa-classic, .fa-regular, .fa-solid, .fab, .far, .fas) {
+  display: var(--fa-display, inline-block);
+  line-height: 1;
+  width: var(--fa-width, 1.25em);
+}
+/* the box only gains its height from a line, which needs content to exist */
+:where(.fa, .fa-brands, .fa-classic, .fa-regular, .fa-solid, .fab, .far, .fas)::before {
+  content: '\200b';
+}
+:where(.fa-1x) {
+  font-size: 1em;
+}
+:where(.fa-2x) {
+  font-size: 2em;
+}
+:where(.fa-3x) {
+  font-size: 3em;
+}
+:where(.fa-4x) {
+  font-size: 4em;
+}
+:where(.fa-5x) {
+  font-size: 5em;
+}
+:where(.fa-6x) {
+  font-size: 6em;
+}
+:where(.fa-7x) {
+  font-size: 7em;
+}
+:where(.fa-8x) {
+  font-size: 8em;
+}
+:where(.fa-9x) {
+  font-size: 9em;
+}
+:where(.fa-10x) {
+  font-size: 10em;
+}
+:where(.fa-2xs) {
+  font-size: 0.625em;
+  line-height: 0.1em;
+  vertical-align: 0.225em;
+}
+:where(.fa-xs) {
+  font-size: 0.75em;
+  line-height: 0.08333em;
+  vertical-align: 0.125em;
+}
+:where(.fa-sm) {
+  font-size: 0.875em;
+  line-height: 0.07143em;
+  vertical-align: 0.05357em;
+}
+:where(.fa-lg) {
+  font-size: 1.25em;
+  line-height: 0.05em;
+  vertical-align: -0.075em;
+}
+:where(.fa-xl) {
+  font-size: 1.5em;
+  line-height: 0.04167em;
+  vertical-align: -0.125em;
+}
+:where(.fa-2xl) {
+  font-size: 2em;
+  line-height: 0.03125em;
+  vertical-align: -0.1875em;
+}
+:where(.fa-width-auto) {
+  --fa-width: auto;
+}
+
+/* icons with style attribute */
+
+i.cstyle {
+  color: var(--VARIABLE-BOX-color);
+}
+
+.btn {
+  background-color: var(--VARIABLE-BOX-color);
+  border-radius: 4px;
+  display: inline-block;
+  font-size: 0.9em;
+  font-variation-settings: var(--INTERNAL-MAIN-MEDIUM-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-MEDIUM-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-MEDIUM-letter-spacing);
+  line-height: 1.1;
+  margin-bottom: 0;
+  touch-action: manipulation;
+  -webkit-user-select: none;
+  user-select: none;
+}
+
+.btn.cstyle {
+  --VARIABLE-LINK-color: var(--INTERNAL-MAIN-BUTTON-color);
+  --VARIABLE-LINK-HOVER-color: var(--INTERNAL-MAIN-BUTTON-HOVER-color);
+}
+
+.btn.interactive {
+  cursor: pointer;
+}
+
+.btn > span,
+.btn > a {
+  display: block;
+}
+
+.btn > :where(button) {
+  appearance: none;
+}
+
+.btn > * {
+  background-color: transparent;
+  border-color: var(--VARIABLE-BOX-color);
+  border-radius: 4px;
+  border-style: solid;
+  border-width: 1px;
+  color: var(--VARIABLE-BOX-CAPTION-color);
+  padding: 0.4em 0.5em;
+  text-align: center;
+  touch-action: manipulation;
+  white-space: nowrap;
+}
+
+.btn > *:has(> i.fa-fw.fa-lg) {
+  padding: 0.2em;
+}
+
+.btn > * > i.fa-fw {
+  /* fa-fw makes rectangles instead of squares, so we adjust back to the height of the button's line, hopefully no icon exceeds that area; the icon fills that line instead of sitting on the text's baseline, and centers its glyph as a box without leading, as browsers round leading to the pixel, always off to the top */
+  align-items: center;
+  align-self: center;
+  display: inline-flex;
+  height: 1.1em;
+  justify-content: center;
+  line-height: normal;
+  vertical-align: top;
+  width: 1.1em;
+}
+
+.btn > * > i.fa-fw.fa-lg {
+  /* fa-lg makes rectangles instead of squares, so we adjust back, hopefully no icon exceeds that area */
+  height: 1.375em;
+  width: 1.375em;
+}
+
+.btn > * > i + .title {
+  padding-inline-start: 0.2em;
+}
+.btn > * > .title:has(+ i) {
+  padding-inline-end: 0.2em;
+}
+
+.btn.noborder > * {
+  border-color: transparent !important;
+}
+.btn.notitle > * {
+  padding: 0.4em;
+}
+
+.btn.notitle.noicon > *:after {
+  /* avoid breakage if no content is given */
+  content: '\200b';
+  display: block;
+  min-height: 1.1em;
+  min-width: 1.1em;
+}
+
+#R-body #R-main .btn > *.highlight:after {
+  background-color: transparent;
+}
+
+.btn.interactive > :is(:hover, :active, :focus) {
+  background-color: var(--VARIABLE-BOX-BG-color);
+  color: var(--VARIABLE-BOX-TEXT-color);
+  text-decoration: none;
+}
+
+.btn.cstyle.transparent {
+  --VARIABLE-BOX-BG-color: color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 50%, transparent);
+}
+
+.btn.cstyle.transparent > * {
+  --VARIABLE-BOX-color: var(--INTERNAL-BOX-NEUTRAL-color);
+  --VARIABLE-BOX-TEXT-color: var(--VARIABLE-BOX-CAPTION-color);
+}
+
+.btn.cstyle.link > button[disabled],
+.btn.cstyle.link:not(.interactive) > * {
+  --VARIABLE-BOX-color: transparent;
+  --VARIABLE-BOX-BG-color: transparent;
+}
+
+.badge {
+  border-radius: 3px;
+  display: inline-block;
+  font-size: 0.8rem;
+  font-variation-settings: var(--INTERNAL-MAIN-MEDIUM-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-MEDIUM-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-MEDIUM-letter-spacing);
+  vertical-align: middle;
+}
+
+.badge > * {
+  border-color: var(--VARIABLE-BOX-TEXT-color);
+  border-radius: 3px;
+  border-style: solid;
+  border-width: 1px;
+  display: inline-block;
+  padding: 0 0.25rem;
+}
+
+.badge > .badge-title {
+  /* a dark grey on either background, darker than the page on a dark one; like
+     every fill taken from the color of the neutral boxes and its text from the one
+     of the grey boxes, so both carry the tint of the variant; on a light page the
+     text takes the color of the page, as no grey is white */
+  background-color: light-dark(oklch(from var(--INTERNAL-BOX-NEUTRAL-color) 0.37 c h), oklch(from var(--INTERNAL-BOX-NEUTRAL-color) 0.14 c h));
+  color: light-dark(var(--INTERNAL-MAIN-BG-color), oklch(from var(--INTERNAL-BOX-GREY-color) 0.84 c h));
+}
+/* without content the title is all there is of the badge */
+.badge > .badge-title:not(:last-child) {
+  border-inline-end: 0;
+  border-start-end-radius: 0;
+  border-end-end-radius: 0;
+}
+
+.badge i {
+  /* an icon sits on the baseline, which leaves it above the middle of the badge; an offset moves it without changing the height of the line */
+  position: relative;
+  top: 0.056em;
+}
+
+.badge.badge-with-title > .badge-content {
+  border-start-start-radius: 0;
+  border-end-start-radius: 0;
+}
+
+.badge > .badge-content {
+  background-color: var(--VARIABLE-BOX-color);
+  color: var(--VARIABLE-BOX-CAPTION-color);
+}
+.badge-content:after {
+  /* avoid breakage if no content is given */
+  content: '\200b';
+}
+
+/* a badge that links or acts looks no different from one that does not, also
+   under the pointer; who uses the keyboard sees the outline of the browser */
+button.badge {
+  background: none;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+  font-family: inherit;
+  line-height: inherit;
+  padding: 0;
+}
+:is(a, button).badge,
+article a.badge:is(:hover, :active, :focus),
+.link-underline article a.badge {
+  text-decoration: none;
+}
+:is(a, button).badge:focus:not(:focus-visible) {
+  outline: none;
+}
+
+.btn.cstyle.action {
+  /* the resting square takes the color of the neutral boxes, but never lighter
+     than a dark grey on a dark page nor darker than a light grey on a light one,
+     as some variants accent their neutral boxes for contrast, which would leave
+     the icon too little of it */
+  --VARIABLE-BOX-color: light-dark(oklch(from var(--INTERNAL-BOX-NEUTRAL-color) max(l, 0.75) c h / 0.5), oklch(from var(--INTERNAL-BOX-NEUTRAL-color) min(l, 0.4) c h / 0.5));
+}

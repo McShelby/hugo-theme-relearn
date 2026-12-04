@@ -1,0 +1,185 @@
+/* cards */
+
+.card-container {
+  --card-gap: 1.5rem;
+  align-items: start;
+  display: grid;
+  gap: var(--card-gap);
+  grid-template-columns: repeat(1, 1fr);
+  list-style: none;
+  margin: 1.5rem 0;
+  padding: 0;
+}
+
+/* Prevent nested containers from breaking grid */
+.card-container .card-container {
+  display: block;
+  grid-template-columns: none;
+}
+
+.card-container .card {
+  background: var(--INTERNAL-BOX-BG-color);
+  border: 1px solid var(--INTERNAL-BOX-NEUTRAL-color);
+  border-radius: 12px;
+  color: var(--INTERNAL-MAIN-TEXT-color);
+  display: flex;
+  flex-direction: column;
+  height: fit-content;
+  max-height: 600px;
+  min-height: 300px;
+  overflow: hidden;
+  overflow-wrap: break-word;
+  position: relative;
+  /* the card is lifted by its position, as a transform would confine a
+     lightbox opened from it to the card */
+  top: 0;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    box-shadow 0.3s ease,
+    top 0.3s ease;
+  word-break: break-word;
+}
+
+.card-container .card:focus-within:has(.card-title > a:focus, .card-title > button:focus) {
+  outline: auto;
+}
+
+.card-container .card.card-popout:hover {
+  background-color: color-mix(in srgb, var(--VARIABLE-LINK-color) 10%, var(--INTERNAL-BOX-BG-color));
+  border-color: var(--VARIABLE-LINK-color);
+  /* a grey shadow does not show on a dark background, one in the color of the
+     text shows on any */
+  box-shadow: 0 2px 8px color-mix(in srgb, var(--INTERNAL-MAIN-TEXT-color) 33%, transparent);
+  top: -2px;
+}
+
+.card-container .card.card-popout:hover .card-title {
+  color: var(--VARIABLE-LINK-HOVER-color);
+}
+
+.card-container .card-image {
+  height: 300px;
+  order: -1;
+  overflow: hidden;
+}
+
+.card-container .card-content + .card-image {
+  min-height: 160px;
+  height: 160px;
+}
+
+.card-container .card-image button {
+  display: block;
+  height: 100%;
+  width: 100%;
+}
+
+.card-container .card-image img {
+  height: 100%;
+  object-fit: cover;
+  width: 100%;
+}
+
+.card-container .card-content {
+  display: flex;
+  flex: 1 1 auto;
+  flex-direction: column;
+  margin: 1.25rem 1rem;
+  min-height: 0;
+  overflow: hidden;
+}
+
+.card-container .card-title {
+  color: var(--INTERNAL-MAIN-TITLES-TEXT-color);
+  flex: 0 0 auto;
+  font-size: 1.2rem;
+  font-variation-settings: var(--INTERNAL-MAIN-BOLD-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-BOLD-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-BOLD-letter-spacing);
+  line-height: 1.3;
+  margin-top: 0;
+}
+
+.card-container .card-title a,
+.card-container .card-title button {
+  color: inherit;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+/* a card running code is a button, which is dressed like the link of any other card */
+.card-container .card-title button,
+.card-container .card-image button {
+  appearance: none;
+  background: none;
+  border: 0;
+  text-align: inherit;
+}
+
+.card-container .card-title a:before,
+.card-container .card-title button:before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+/* the link or button of a card covers all of it, so what can be used on its
+   own is lifted above, where the mouse reaches it; only what is used is lifted
+   and never what holds other content, as a lightbox opened from inside would
+   be confined to it; whatever positions itself, like a graph enlarged into a
+   lightbox, keeps its own position */
+:where(.card-container .card-popout :is(.actionbar-wrapper, .card-content-text :is(a, audio, button, embed, iframe, input, label, select, summary, textarea, video))) {
+  position: relative;
+  z-index: 2;
+}
+
+.card-container .card-content-text {
+  flex: 1 1 auto;
+  font-size: 0.9rem;
+  line-height: 1.5;
+  overflow: hidden;
+}
+
+/* card-columnize column count */
+
+@media screen {
+  :where(.menu-s-width) .card-container.card-columnize {
+    --card-gap: 1.25rem;
+  }
+
+  :where(.menu-s-width) .card-container .card-content {
+    padding: 1rem;
+  }
+
+  :where(.menu-s-width) .card-container .card-content + .card-image {
+    height: 140px;
+  }
+}
+
+.card-columnize {
+  /* the requested count is the most we show, as a column is never narrower
+     than 12rem - unless we are narrower ourselves */
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, max(12rem, (100% - (var(--card-columns) - 1) * var(--card-gap)) / var(--card-columns))), 1fr));
+}
+
+.card-columnize-1 {
+  --card-columns: 1;
+}
+
+.card-columnize-2 {
+  --card-columns: 2;
+}
+
+.card-columnize-3 {
+  --card-columns: 3;
+}
+
+.card-columnize-4 {
+  --card-columns: 4;
+}
+
+.card-columnize-5 {
+  --card-columns: 5;
+}

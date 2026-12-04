@@ -1,0 +1,200 @@
+code,
+kbd,
+pre:not(.mermaid),
+samp {
+  font-size: 0.934375em;
+  font-variation-settings: var(--INTERNAL-CODE-font-variation-settings);
+  font-weight: var(--INTERNAL-CODE-font-weight);
+  font-family: var(--INTERNAL-CODE-font);
+  letter-spacing: var(--INTERNAL-CODE-letter-spacing);
+}
+
+code {
+  background-color: var(--INTERNAL-CODE-INLINE-BG-color);
+  border-color: var(--INTERNAL-CODE-INLINE-BORDER-color);
+  border-radius: 3px;
+  border-style: solid;
+  border-width: 1px;
+  color: var(--INTERNAL-CODE-INLINE-color);
+  padding-left: 0.125em;
+  padding-right: 0.125em;
+  print-color-adjust: economy;
+}
+
+/* inline code in a link is a link first, so it is told apart from other
+   inline code the same way a link is told apart from the text around it; what
+   looks like a control of its own stays as it is */
+article :not(.btn, .card-title) > a:not(.term-link, .autocomplete-suggestion, .lightbox-link, .lightbox-close) code {
+  color: inherit;
+}
+
+pre:not(.mermaid) {
+  background-color: var(--INTERNAL-CODE-BLOCK-BG-color);
+  border-color: var(--INTERNAL-CODE-BLOCK-BORDER-color);
+  border-radius: var(--block-radius);
+  border-style: solid;
+  border-width: 1px;
+  color: var(--INTERNAL-CODE-BLOCK-color);
+  line-height: 1.15;
+  margin: 1.5rem 0;
+  overflow: auto;
+  padding: 1rem;
+  position: relative;
+  print-color-adjust: economy;
+}
+
+pre:not(.mermaid) code {
+  background-color: inherit;
+  border: 0;
+  color: inherit;
+  font-size: 0.9375rem;
+  padding: 0;
+}
+
+div.highlight {
+  position: relative;
+}
+/* we may have special treatment if highlight shortcode was used in table lineno mode */
+div.highlight > div:not(.actionbar) {
+  background-color: var(--INTERNAL-CODE-BLOCK-BG-color);
+  border-color: var(--INTERNAL-CODE-BLOCK-BORDER-color);
+  border-radius: var(--block-radius);
+  border-style: solid;
+  border-width: 1px;
+  /* the cells bring their own background, which must not cover our corners */
+  overflow: clip;
+}
+/* remove default style for usual markdown tables */
+div.highlight > div:not(.actionbar) table {
+  background-color: transparent;
+  border-radius: 0;
+  border-width: 0;
+  margin: 0;
+}
+div.highlight > div:not(.actionbar) table::after {
+  content: none;
+}
+div.highlight > div:not(.actionbar) td {
+  border-width: 0;
+}
+#R-body div.highlight > div:not(.actionbar) a {
+  line-height: inherit;
+}
+#R-body div.highlight > div:not(.actionbar) a:after {
+  display: none;
+}
+/* disable selection for lineno cells */
+div.highlight > div:not(.actionbar) td:first-child:not(:last-child),
+div.highlight > span[id] {
+  -webkit-user-select: none;
+  user-select: none;
+}
+/* increase code column to full width if highlight shortcode was used in table lineno mode  */
+div.highlight > div:not(.actionbar) td:not(:first-child):last-child {
+  width: 100%;
+}
+/* add scrollbars if highlight shortcode was used in table lineno mode */
+div.highlight > div:not(.actionbar) table {
+  display: block;
+  overflow: auto;
+}
+pre:not(.mermaid),
+div.highlight > div:not(.actionbar) table {
+  --VARIABLE-SCROLLBAR-THUMB-color: var(--INTERNAL-CODE-BLOCK-SCROLLBAR-THUMB-color);
+  --VARIABLE-SCROLLBAR-THUMB-HOVER-color: var(--INTERNAL-CODE-BLOCK-SCROLLBAR-THUMB-HOVER-color);
+  --VARIABLE-SCROLLBAR-TRACK-color: var(--INTERNAL-CODE-BLOCK-SCROLLBAR-TRACK-color);
+  --VARIABLE-SCROLLBAR-TRACK-HOVER-color: var(--INTERNAL-CODE-BLOCK-SCROLLBAR-TRACK-HOVER-color);
+}
+div.highlight:not(.wrap-code) pre:not(.mermaid) code {
+  white-space: pre;
+}
+div.highlight.wrap-code pre:not(.mermaid) code {
+  white-space: pre-wrap;
+}
+/* remove border from row cells if highlight shortcode was used in table lineno mode */
+div.highlight > div:not(.actionbar) td > pre:not(.mermaid) {
+  border-radius: 0;
+  border-width: 0;
+}
+/* in case of table lineno mode we want to move each row closer together - besides the edges
+this usually applies only to wrapfix tables but it doesn't hurt for non-wrapfix tables too */
+div.highlight > div:not(.actionbar) tr:not(:first-child) pre:not(.mermaid) {
+  padding-top: 0;
+}
+div.highlight > div:not(.actionbar) tr:not(:last-child) pre:not(.mermaid) {
+  padding-bottom: 0;
+}
+/* in case of table lineno mode we want to move each columns closer together on the inside */
+div.highlight > div:not(.actionbar) td:first-child:not(:last-child) pre:not(.mermaid) {
+  padding-right: 0;
+}
+div.highlight > div:not(.actionbar) td:not(:first-child):last-child pre:not(.mermaid) {
+  padding-left: 0;
+}
+
+#R-main pre:not(.mermaid) {
+  white-space: pre-wrap;
+}
+
+span.copy-to-clipboard {
+  position: relative;
+}
+
+code.copy-to-clipboard-code:has(+ .inline-copy-to-clipboard-button):after {
+  display: inline-block;
+  width: calc(1.375em - var(--bpx1) * 0.125em);
+  content: '';
+}
+
+.inline-copy-to-clipboard-button.btn.cstyle {
+  /* the font of the code gives the button the very line of the code, so both boxes share their top and bottom edges */
+  font: initial;
+  font-family: var(--INTERNAL-CODE-font);
+  font-size: 0.934375em;
+  font-variation-settings: var(--INTERNAL-CODE-font-variation-settings);
+  font-weight: var(--INTERNAL-CODE-font-weight);
+  letter-spacing: var(--INTERNAL-CODE-letter-spacing);
+  margin-inline-start: calc(-1 * (1.375em - var(--bpx1) * 0.125em));
+  position: relative;
+  z-index: 10;
+}
+
+.inline-copy-to-clipboard-button.btn.cstyle > * {
+  border-start-start-radius: 0;
+  border-start-end-radius: 3px;
+  border-end-start-radius: 0;
+  border-end-end-radius: 3px;
+  border-color: var(--INTERNAL-CODE-INLINE-BORDER-color);
+  padding: 0;
+}
+
+.inline-copy-to-clipboard-button.btn.cstyle > * > i {
+  font-size: 0.859625em;
+  /* the icon is smaller than the code, so it sits on the baseline of the code instead of filling the line of the button */
+  height: auto;
+  /* the icon must not stretch the line of the button */
+  line-height: 1;
+  vertical-align: baseline;
+  width: 1.375em;
+}
+
+.copy-to-clipboard-fake {
+  /* the element needs to be selectable and focusable to copy from it, so it
+  can only be moved out of the viewport horizontally; its vertical position
+  is set to the current scroll offset by JS to not scroll on focus */
+  border: 0;
+  /* prevent zooming on iOS */
+  font-size: 12pt;
+  inset-inline-start: -9999px;
+  padding: 0;
+  position: absolute;
+}
+
+div.highlight .btn.cstyle.action {
+  /* a code block may be dark on a light page or the other way round, so its
+     buttons take the lightness of their square from its own text color laid
+     faintly over it, like its scrollbar; hue and chroma come from the neutral
+     boxes laid over it as a hovered topbar button does, so the square carries
+     the same tint */
+  --VARIABLE-BOX-color: color-mix(in oklch, oklch(from color-mix(in srgb, var(--INTERNAL-CODE-BLOCK-color) 9%, var(--INTERNAL-CODE-BLOCK-BG-color)) l none none), oklch(from color-mix(in srgb, var(--INTERNAL-BOX-NEUTRAL-color) 50%, var(--INTERNAL-CODE-BLOCK-BG-color)) none c h));
+}

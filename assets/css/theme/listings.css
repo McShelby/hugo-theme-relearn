@@ -1,0 +1,151 @@
+/* Pages shortcode */
+.columnize li > p + p {
+  /* a narrow column has no room for more than a line of description */
+  overflow: hidden;
+  text-overflow: ellipsis;
+  text-wrap-mode: nowrap;
+}
+:is(.pages-tree, .pages-sections) li > p + p,
+.pages-list li > p {
+  font-size: 0.859625rem;
+  font-style: italic;
+}
+
+:is(.pages-tree, .pages-sections, .pages-list, .pages-headings) p {
+  margin-bottom: 0;
+  margin-top: 0;
+}
+
+:is(.pages-tree, .pages-sections, .pages-list, .pages-headings) p + p {
+  margin-top: 0.125em;
+}
+
+.pages-list,
+.pages-headings {
+  list-style: none;
+  padding-inline-start: 0;
+}
+
+.pages-headings :is(h1, h2, h3, h4, h5, h6) {
+  margin-bottom: 0;
+  margin-top: 1rem;
+}
+.pages-headings h1 {
+  /* only a title of a page needs the room for a divider below it */
+  padding-bottom: 1.4rem;
+}
+
+#TableOfContents,
+.TableOfContents {
+  font-size: 0.8125rem;
+}
+#TableOfContents ul,
+.TableOfContents ul {
+  list-style: none;
+  margin: 0;
+  padding: 0 1rem;
+}
+
+#TableOfContents > ul,
+.TableOfContents > ul {
+  padding: 0;
+}
+
+#TableOfContents li,
+.TableOfContents li {
+  white-space: nowrap;
+}
+
+#TableOfContents > ul > li > a,
+.TableOfContents > ul > li > a {
+  font-variation-settings: var(--INTERNAL-MAIN-MEDIUM-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-MEDIUM-font-weight);
+  letter-spacing: var(--INTERNAL-MAIN-MEDIUM-letter-spacing);
+}
+
+/* tree shortcode */
+
+.list-tree ul {
+  list-style-type: none;
+  padding: 0;
+  position: relative;
+  overflow: hidden;
+}
+
+.list-tree > ul {
+  padding-inline-start: 1rem;
+}
+
+.list-tree li {
+  color: var(--INTERNAL-MAIN-TEXT-color);
+  margin-inline-start: 0.5rem;
+  padding-inline-end: 0.75rem;
+  padding-inline-start: 1rem;
+  position: relative;
+}
+.list-tree > ul > li {
+  margin-inline-start: calc(-0.5rem);
+}
+
+.list-tree li::before,
+.list-tree li::after {
+  content: '';
+  position: absolute;
+  inset-inline-start: 0;
+}
+
+/* horizontal line on inner list items */
+
+.list-tree li::before {
+  border-top: 2px solid var(--INTERNAL-MAIN-TEXT-color);
+  top: 0.75rem;
+  width: 0.75rem;
+}
+
+/* vertical line on list items */
+
+.list-tree li:after {
+  border-left: 2px solid var(--INTERNAL-MAIN-TEXT-color);
+  height: 100%;
+  top: -0.5rem;
+}
+
+.list-tree ul:last-child li:last-child:after {
+  height: 1.25rem;
+}
+
+.list-tree i {
+  color: var(--INTERNAL-PRIMARY-color);
+  margin-inline-end: 0.25rem;
+}
+
+/* columnize content */
+
+.columnize {
+  /* the requested count is the most we show, as a column is never narrower */
+  column-width: 12rem;
+}
+
+.columnize > * {
+  break-inside: avoid-column;
+}
+
+.columnize-1 {
+  column-count: 1;
+}
+
+.columnize-2 {
+  column-count: 2;
+}
+
+.columnize-3 {
+  column-count: 3;
+}
+
+.columnize-4 {
+  column-count: 4;
+}
+
+.columnize-5 {
+  column-count: 5;
+}

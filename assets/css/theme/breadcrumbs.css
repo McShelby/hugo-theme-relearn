@@ -1,0 +1,39 @@
+.topbar-breadcrumbs {
+  padding: 0 calc(0.9em - 2px);
+}
+@media screen {
+  :where(.menu-s-width) .topbar-breadcrumbs {
+    text-align: center;
+  }
+  :where(.menu-s-width) .topbar-breadcrumbs li:has(> a) {
+    /* same as .a11y-only */
+    /* idea taken from https://www.filamentgroup.com/lab/a11y-form-labels.html */
+    clip-path: polygon(0 0, 1px 0, 1px 1px, 0 1px);
+    overflow: hidden;
+    position: absolute;
+    height: 1px;
+    transform: translateY(-100%);
+    transition: transform 0.5s cubic-bezier(0.18, 0.89, 0.32, 1.28);
+    -webkit-user-select: none;
+    user-select: none;
+    white-space: nowrap;
+    width: 1px;
+  }
+}
+.breadcrumbs {
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  width: 100%;
+  white-space: nowrap;
+}
+
+.breadcrumbs > ol {
+  display: inline;
+  margin: 0;
+  padding: 0;
+}
+
+.breadcrumbs li {
+  display: inline-block;
+}
