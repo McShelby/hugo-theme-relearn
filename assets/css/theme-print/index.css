@@ -29,6 +29,41 @@
 html {
   font-size: 8.763pt;
 }
+
+code.copy-to-clipboard-code:has(+ .inline-copy-to-clipboard-button):after,
+.inline-copy-to-clipboard-button.btn {
+  display: none;
+}
+
+#R-body .actionbar {
+  display: none;
+}
+
+#toast-container {
+  display: none;
+}
+#R-body .anchor {
+  display: none;
+}
+
+#R-body #R-main {
+  overflow: visible; /* turn off scrolling, so the whole content is printed */
+  /* reset paddings for chapters in screen */
+  padding: 0 3.25rem 4rem 3.25rem;
+}
+@media print {
+  /* the sheet ends the page anyway; room below a full one would take a blank
+     sheet of its own */
+  #R-body #R-main {
+    padding-bottom: 0;
+  }
+  #R-main > .flex-block-wrapper article:not(.card):last-of-type {
+    margin-bottom: 0;
+  }
+}
+article .R-taxonomy {
+  display: none;
+}
 #R-body #R-topbar {
   /* the logo leads the topbar outside of its wrapper, so it is the topbar
      itself that carries the background */
@@ -127,17 +162,198 @@ html {
   display: none !important;
 }
 
-code.copy-to-clipboard-code:has(+ .inline-copy-to-clipboard-button):after,
-.inline-copy-to-clipboard-button.btn {
+/* each printed page starts with the breadcrumbs leading to it above a divider */
+.article-breadcrumbs {
+  border-bottom: 1px solid var(--print-divider-color);
+  padding-bottom: 0.75rem;
+  /* at the end, like the ones in the topbar for the first printed page */
+  text-align: end;
+}
+#R-main > .flex-block-wrapper > article:not(.card):first-of-type > .article-breadcrumbs {
+  /* the topbar shows them for the first printed page, next to the logo */
+  display: none;
+}
+#R-topbar {
+  /* the header is sticky which is not suitable for print; */
+  position: initial;
+}
+#R-body .topbar-sidebar-divider {
+  /* there is no menu to divide from; what is left of its pixel compensation
+     would widen the spacing between the logo and the breadcrumbs */
   display: none;
 }
 
-#R-body .actionbar {
+#R-body #R-main h1 {
+  border-bottom: 1px solid var(--print-divider-color);
+  font-size: 3.25rem;
+  margin-bottom: 2rem;
+  /* each font places its letters elsewhere in the line, so the heading only
+     keeps its capitals to its baseline and sits centered between its dividers
+     by equal room above and below, whatever the font */
+  margin-top: 2.25rem;
+  padding-bottom: 2.25rem;
+  padding-top: 0;
+  text-box: trim-both cap alphabetic;
+}
+#R-body h1 + hr {
+  margin-top: -1rem;
+}
+
+/* Pages shortcode */
+:is(.pages-tree, .pages-sections) li > p + p,
+.pages-list li > p {
+  font-size: 1rem;
+}
+
+.footline {
+  margin-top: 1.5rem;
+}
+
+/* the dividers of the printed pages sit between them, so the last one adds a
+   divider of its own to close the printout; the pages of a section follow its
+   own page, nested into one section each, so the last is the article that is
+   the last one on each of these levels */
+:is(#R-main > .flex-block-wrapper, section) > article:not(.card):last-child:not(#R-main > .flex-block-wrapper section:not(:last-child) *)::after {
+  border-top: 1px solid var(--print-divider-color);
+  content: '';
+  display: block;
+  margin-top: 0.75rem;
+}
+
+h1 + .footline {
+  /* if we have no content in the page we remove the footer as it is of no real value in print */
   display: none;
 }
 
-#toast-container {
-  display: none;
+#R-body #R-main .headline a,
+#R-body #R-main .footline a,
+#R-body #R-main .btn a,
+#R-body #R-main a.badge {
+  text-decoration: none;
+}
+#R-body #R-main a {
+  /* in print we want to distinguish links in our content from
+    normal text even if printed black/white;
+    don't use a.highlight in selector to also get links that are
+    put as HTML into markdown */
+  text-decoration-line: underline;
+}
+/* paper can't follow a link, so the content tells where it leads; a heading or
+   a card has no room for it, and what surrounds the content is not marked */
+a.print-url:not(:is(h1, h2, h3, h4, h5, h6, .headline, .footline, .card) *)::after {
+  content: ' (' attr(href) ')';
+  overflow-wrap: anywhere;
+}
+
+#R-body #R-main .flex-block-wrapper {
+  /* the paper sets the width, so the content fills it in portrait and
+     landscape alike */
+  max-width: none;
+  width: 100%;
+}
+
+#R-body #R-main > .flex-block-wrapper article.narrow > p {
+  font-size: 1.015625rem;
+  text-align: start;
+}
+
+#R-body #R-main > .flex-block-wrapper article.narrow > .article-subheading {
+  /* leads the heading, so it takes the room above it, the same way */
+  margin-top: 2.25rem;
+  padding-top: 0;
+  text-box: trim-both cap alphabetic;
+}
+
+/* paper can't be clicked, so what is collapsed on screen is shown; nothing rolls
+   out, as the browser would print it halfway */
+.expand::details-content {
+  content-visibility: visible;
+  grid-template-rows: 1fr;
+  transition: none;
+}
+.expand > .box-content {
+  transition: none;
+}
+/* the same room as if it was opened; a transparent box has none below */
+#R-body .expand:not([open]) > .box-content {
+  padding-top: 1rem;
+}
+#R-body .expand:not([open], .transparent) > .box-content {
+  padding-bottom: 1rem;
+}
+#R-body .expand > .box-label > i.expander-icon::before {
+  transform: rotate(90deg);
+  transition: none;
+}
+
+/* the frame of a table spans the sheet up to its end, even if the next row moved
+   on to the next one; so each row draws its part of it, which ends with the row */
+table:not(div.highlight *)::after {
+  content: none;
+}
+#R-body table:not(div.highlight *) tr {
+  position: relative;
+  /* it doesn't stick on paper, so its offset would only shift it */
+  top: auto;
+}
+table:not(div.highlight *) tr::after {
+  border-inline: 1px solid var(--INTERNAL-MAIN-TEXT-color);
+  content: '';
+  inset: 0;
+  pointer-events: none;
+  position: absolute;
+  z-index: 111;
+}
+table:not(div.highlight *) > thead > tr:first-child::after,
+table:not(div.highlight *, :has(> thead)) > tbody:first-of-type > tr:first-child::after {
+  border-start-end-radius: var(--block-radius);
+  border-start-start-radius: var(--block-radius);
+  border-top: 1px solid var(--INTERNAL-MAIN-TEXT-color);
+}
+table:not(div.highlight *) > :is(thead, tbody):last-child > tr:last-child::after {
+  border-bottom: 1px solid var(--INTERNAL-MAIN-TEXT-color);
+  border-end-end-radius: var(--block-radius);
+  border-end-start-radius: var(--block-radius);
+}
+/* the header is repeated on each sheet, where the table doesn't round it */
+table:not(div.highlight *) > thead > tr:first-child > :first-child {
+  border-start-start-radius: var(--block-radius);
+}
+table:not(div.highlight *) > thead > tr:first-child > :last-child {
+  border-start-end-radius: var(--block-radius);
+}
+#R-body .tab-nav-button.active > .tab-nav-text {
+  /* a line covered exactly still shines through at its edge on paper, so the cover reaches beyond it */
+  margin-bottom: -2px;
+  padding-bottom: 2px;
+}
+
+/* a card is as tall as the tallest one of its row, and never cut off, as paper
+   can't scroll it */
+.card-container {
+  align-items: stretch;
+}
+.card-container .card {
+  break-inside: avoid;
+  height: 100%;
+  max-height: none;
+  min-height: 0;
+}
+@media print and (width >= 220mm) {
+  /* portrait A4 is about as wide as the content of a screen, which the number
+     of columns is set for; wider paper, in whatever orientation, shows half as
+     many columns again; the width leaves room for portrait sheets without
+     margins below it and landscape sheets with wide margins above it */
+  .card-columnize-1 {
+    --card-columns: 2;
+  }
+  .card-columnize-2 {
+    --card-columns: 3;
+  }
+  .card-columnize-3,
+  .card-columnize-4 {
+    --card-columns: 5;
+  }
 }
 
 blockquote::before,
@@ -150,9 +366,6 @@ blockquote cite,
   /* nothing is toned down, as that costs contrast */
   color: var(--INTERNAL-MAIN-TEXT-color);
   opacity: 1;
-}
-#R-body .anchor {
-  display: none;
 }
 
 /* a light grey line gets lost on paper, so every frame is drawn in the color
@@ -207,169 +420,12 @@ hr {
   background-color: var(--INTERNAL-CODE-BLOCK-BG-color);
   color: var(--INTERNAL-CODE-BLOCK-color);
 }
-
-#R-body #R-main {
-  overflow: visible; /* turn off scrolling, so the whole content is printed */
-  /* reset paddings for chapters in screen */
-  padding: 0 3.25rem 4rem 3.25rem;
-}
-@media print {
-  /* the sheet ends the page anyway; room below a full one would take a blank
-     sheet of its own */
-  #R-body #R-main {
-    padding-bottom: 0;
-  }
-  #R-main > .flex-block-wrapper article:not(.card):last-of-type {
-    margin-bottom: 0;
-  }
-}
-
-#R-body #R-main h1 {
-  border-bottom: 1px solid var(--print-divider-color);
-  font-size: 3.25rem;
-  margin-bottom: 2rem;
-  /* each font places its letters elsewhere in the line, so the heading only
-     keeps its capitals to its baseline and sits centered between its dividers
-     by equal room above and below, whatever the font */
-  margin-top: 2.25rem;
-  padding-bottom: 2.25rem;
-  padding-top: 0;
-  text-box: trim-both cap alphabetic;
-}
-#R-body h1 + hr {
-  margin-top: -1rem;
-}
-
-/* Pages shortcode */
-:is(.pages-tree, .pages-sections) li > p + p,
-.pages-list li > p {
-  font-size: 1rem;
-}
-
-/* each printed page starts with the breadcrumbs leading to it above a divider */
-.article-breadcrumbs {
-  border-bottom: 1px solid var(--print-divider-color);
-  padding-bottom: 0.75rem;
-  /* at the end, like the ones in the topbar for the first printed page */
-  text-align: end;
-}
-#R-main > .flex-block-wrapper > article:not(.card):first-of-type > .article-breadcrumbs {
-  /* the topbar shows them for the first printed page, next to the logo */
-  display: none;
-}
-
-.footline {
-  margin-top: 1.5rem;
-}
-
-/* the dividers of the printed pages sit between them, so the last one adds a
-   divider of its own to close the printout; the pages of a section follow its
-   own page, nested into one section each, so the last is the article that is
-   the last one on each of these levels */
-:is(#R-main > .flex-block-wrapper, section) > article:not(.card):last-child:not(#R-main > .flex-block-wrapper section:not(:last-child) *)::after {
-  border-top: 1px solid var(--print-divider-color);
-  content: '';
-  display: block;
-  margin-top: 0.75rem;
-}
-
-h1 + .footline {
-  /* if we have no content in the page we remove the footer as it is of no real value in print */
-  display: none;
-}
-
-#R-body #R-main .headline a,
-#R-body #R-main .footline a,
-#R-body #R-main .btn a,
-#R-body #R-main a.badge {
-  text-decoration: none;
-}
-#R-body #R-main a {
-  /* in print we want to distinguish links in our content from
-    normal text even if printed black/white;
-    don't use a.highlight in selector to also get links that are
-    put as HTML into markdown */
-  text-decoration-line: underline;
-}
-/* paper can't follow a link, so the content tells where it leads; a heading or
-   a card has no room for it, and what surrounds the content is not marked */
-a.print-url:not(:is(h1, h2, h3, h4, h5, h6, .headline, .footline, .card) *)::after {
-  content: ' (' attr(href) ')';
-  overflow-wrap: anywhere;
-}
-#R-topbar {
-  /* the header is sticky which is not suitable for print; */
-  position: initial;
-}
-#R-body .topbar-sidebar-divider {
-  /* there is no menu to divide from; what is left of its pixel compensation
-     would widen the spacing between the logo and the breadcrumbs */
-  display: none;
-}
-article .R-taxonomy {
-  display: none;
-}
 mark.search {
   background: inherit;
   color: inherit;
 }
 .mermaid.zoom:hover {
   border-color: transparent;
-}
-#R-body .tab-nav-button.active > .tab-nav-text {
-  /* a line covered exactly still shines through at its edge on paper, so the cover reaches beyond it */
-  margin-bottom: -2px;
-  padding-bottom: 2px;
-}
-
-/* a card is as tall as the tallest one of its row, and never cut off, as paper
-   can't scroll it */
-.card-container {
-  align-items: stretch;
-}
-.card-container .card {
-  break-inside: avoid;
-  height: 100%;
-  max-height: none;
-  min-height: 0;
-}
-@media print and (width >= 220mm) {
-  /* portrait A4 is about as wide as the content of a screen, which the number
-     of columns is set for; wider paper, in whatever orientation, shows half as
-     many columns again; the width leaves room for portrait sheets without
-     margins below it and landscape sheets with wide margins above it */
-  .card-columnize-1 {
-    --card-columns: 2;
-  }
-  .card-columnize-2 {
-    --card-columns: 3;
-  }
-  .card-columnize-3,
-  .card-columnize-4 {
-    --card-columns: 5;
-  }
-}
-
-/* paper can't be clicked, so what is collapsed on screen is shown; nothing rolls
-   out, as the browser would print it halfway */
-.expand::details-content {
-  content-visibility: visible;
-  grid-template-rows: 1fr;
-  transition: none;
-}
-.expand > .box-content {
-  transition: none;
-}
-/* the same room as if it was opened; a transparent box has none below */
-#R-body .expand:not([open]) > .box-content {
-  padding-top: 1rem;
-}
-#R-body .expand:not([open], .transparent) > .box-content {
-  padding-bottom: 1rem;
-}
-#R-body .expand > .box-label > i.expander-icon::before {
-  transform: rotate(90deg);
-  transition: none;
 }
 
 /* what belongs together stays on one sheet as long as it fits on one; what is
@@ -500,43 +556,6 @@ figure.quote > figcaption {
   break-inside: auto;
 }
 
-/* the frame of a table spans the sheet up to its end, even if the next row moved
-   on to the next one; so each row draws its part of it, which ends with the row */
-table:not(div.highlight *)::after {
-  content: none;
-}
-#R-body table:not(div.highlight *) tr {
-  position: relative;
-  /* it doesn't stick on paper, so its offset would only shift it */
-  top: auto;
-}
-table:not(div.highlight *) tr::after {
-  border-inline: 1px solid var(--INTERNAL-MAIN-TEXT-color);
-  content: '';
-  inset: 0;
-  pointer-events: none;
-  position: absolute;
-  z-index: 111;
-}
-table:not(div.highlight *) > thead > tr:first-child::after,
-table:not(div.highlight *, :has(> thead)) > tbody:first-of-type > tr:first-child::after {
-  border-start-end-radius: var(--block-radius);
-  border-start-start-radius: var(--block-radius);
-  border-top: 1px solid var(--INTERNAL-MAIN-TEXT-color);
-}
-table:not(div.highlight *) > :is(thead, tbody):last-child > tr:last-child::after {
-  border-bottom: 1px solid var(--INTERNAL-MAIN-TEXT-color);
-  border-end-end-radius: var(--block-radius);
-  border-end-start-radius: var(--block-radius);
-}
-/* the header is repeated on each sheet, where the table doesn't round it */
-table:not(div.highlight *) > thead > tr:first-child > :first-child {
-  border-start-start-radius: var(--block-radius);
-}
-table:not(div.highlight *) > thead > tr:first-child > :last-child {
-  border-start-end-radius: var(--block-radius);
-}
-
 article:not(.card) {
   break-before: page;
   /* sets the next printed page apart where no paper does; at the end of a
@@ -546,23 +565,4 @@ article:not(.card) {
 #R-main > .flex-block-wrapper > article:not(.card):first-of-type {
   /* keep the printed page on the same paper as the topbar */
   break-before: avoid;
-}
-
-#R-body #R-main .flex-block-wrapper {
-  /* the paper sets the width, so the content fills it in portrait and
-     landscape alike */
-  max-width: none;
-  width: 100%;
-}
-
-#R-body #R-main > .flex-block-wrapper article.narrow > p {
-  font-size: 1.015625rem;
-  text-align: start;
-}
-
-#R-body #R-main > .flex-block-wrapper article.narrow > .article-subheading {
-  /* leads the heading, so it takes the room above it, the same way */
-  margin-top: 2.25rem;
-  padding-top: 0;
-  text-box: trim-both cap alphabetic;
 }
