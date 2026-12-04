@@ -1,12 +1,12 @@
 {{- $page := .page }}
-{{- $scope := .scope }}
+{{- $usage := .usage }}
 
 {{- $filepath := "[virtual file]" }}
 {{- with and $page $page.File $page.File.Filename }}
   {{- $filepath = . }}
 {{- end }}
 
-{{- /* One cause, one message: an absent scope leaves `$components` empty too,
+{{- /* One cause, one message: an absent usage leaves `$components` empty too,
   and reporting that as well would send the reader to the declaration when the
   mistake is in the page. Everything below is gated on `$sound`, so neither
   case goes on to render a list.
@@ -21,18 +21,18 @@
   which page nor which file to go and look at. */}}
 {{- $sound := true }}
 {{- $components := slice }}
-{{- if not $scope }}
-  {{- errorf "%q: the thirdparty shortcode was called without a scope" $filepath }}
+{{- if not $usage }}
+  {{- errorf "%q: the thirdparty shortcode was called without a usage" $filepath }}
   {{- $sound = false }}
 {{- else }}
   {{- with index hugo.Data "relearn" "thirdparty" "components" }}
-    {{- $components = where . "scope" $scope }}
+    {{- $components = where . "usage" $usage }}
   {{- else }}
     {{- errorf "%q: docs/data/relearn/thirdparty.toml is missing, could not be read or declares no components" $filepath }}
     {{- $sound = false }}
   {{- end }}
   {{- if and $sound (not $components) }}
-    {{- errorf "%q: no components declared for scope %q in docs/data/relearn/thirdparty.toml" $filepath $scope }}
+    {{- errorf "%q: no components declared for usage %q in docs/data/relearn/thirdparty.toml" $filepath $usage }}
     {{- $sound = false }}
   {{- end }}
 {{- end }}
@@ -48,7 +48,7 @@
   gave up, burying the message that had already said what was wrong.
 
   The infra repository's loader checks the same things and reports them better,
-  seeing every scope at once and naming a cycle edge by edge. It is repeated
+  seeing every usage at once and naming a cycle edge by edge. It is repeated
   here not for want of trust but for want of timing: it runs under `npm test`,
   and the declaration is edited under `hugo server`. */}}
 
@@ -63,33 +63,33 @@
 {{- $names := slice }}
 {{- range $components }}
   {{- if not .name }}
-    {{- errorf "%q: a component in scope %q in docs/data/relearn/thirdparty.toml has no name" $filepath $scope }}
+    {{- errorf "%q: a component with usage %q in docs/data/relearn/thirdparty.toml has no name" $filepath $usage }}
     {{- $sound = false }}
   {{- else if in $names .name }}
-    {{- errorf "%q: %q is declared more than once in scope %q in docs/data/relearn/thirdparty.toml" $filepath .name $scope }}
+    {{- errorf "%q: %q is declared more than once with usage %q in docs/data/relearn/thirdparty.toml" $filepath .name $usage }}
     {{- $sound = false }}
   {{- else }}
     {{- $names = $names | append .name }}
   {{- end }}
 {{- end }}
 
-{{- /* A name matching nothing in this scope would render nothing, dropping the
+{{- /* A name matching nothing with this usage would render nothing, dropping the
   edge without a word and leaving the component standing on its own as if the
-  declaration had said so. A name in another scope is the same mistake here,
-  the scope being all this page can see. An `extends` naming nothing is worse
+  declaration had said so. A name of another usage is the same mistake here,
+  the usage being all this page can see. An `extends` naming nothing is worse
   still: the extension would stand neither on its own nor beneath anything,
   and vanish. */}}
 {{- range $components }}
   {{- $owner := .name }}
   {{- range .requires }}
     {{- if not (where $components "name" .) }}
-      {{- errorf "%q: %q requires %q, which is not declared in scope %q in docs/data/relearn/thirdparty.toml" $filepath $owner . $scope }}
+      {{- errorf "%q: %q requires %q, which is not declared with usage %q in docs/data/relearn/thirdparty.toml" $filepath $owner . $usage }}
       {{- $sound = false }}
     {{- end }}
   {{- end }}
   {{- with .extends }}
     {{- if not (where $components "name" .) }}
-      {{- errorf "%q: %q extends %q, which is not declared in scope %q in docs/data/relearn/thirdparty.toml" $filepath $owner . $scope }}
+      {{- errorf "%q: %q extends %q, which is not declared with usage %q in docs/data/relearn/thirdparty.toml" $filepath $owner . $usage }}
       {{- $sound = false }}
     {{- end }}
   {{- end }}
@@ -135,7 +135,7 @@
     {{- end }}
   {{- end }}
   {{- with $stuck }}
-    {{- errorf "%q: circular `requires` or `extends` in scope %q in docs/data/relearn/thirdparty.toml, involving %s" $filepath $scope (delimit . ", ") }}
+    {{- errorf "%q: circular `requires` or `extends` with usage %q in docs/data/relearn/thirdparty.toml, involving %s" $filepath $usage (delimit . ", ") }}
     {{- $sound = false }}
   {{- end }}
 {{- end }}
