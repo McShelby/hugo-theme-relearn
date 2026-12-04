@@ -20,22 +20,22 @@ Resources published with your site.
 
 The same list is available machine-readable as an [SBOM](configuration/publishing/sbom).
 
-{{% thirdparty scope="theme" %}}
+{{% thirdparty usage="theme" %}}
 
 ## Docs Dependencies
 
 Additional resources published with the theme documentation.
 
-{{% thirdparty scope="docs" %}}
+{{% thirdparty usage="docs" %}}
 
 ## Dev Dependencies
 
 Resources used during development to write code and documentation, run tests, etc.
 
-{{% thirdparty scope="dev" %}}
+{{% thirdparty usage="dev" %}}
 
 ## Build Dependencies
 
 Resources used for deployment of releases and documentation on GitHub.
 
-{{% thirdparty scope="build" %}}
+{{% thirdparty usage="build" %}}
