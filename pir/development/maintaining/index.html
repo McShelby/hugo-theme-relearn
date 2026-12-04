@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta name="generator" content="Hugo 0.171.0">
-    <meta name="generator" content="Relearn 9.5.2+588d4fd75cd673aed28ced91a2974d2b47dcf99d">
+    <meta name="generator" content="Relearn 9.5.2+dfc2653c14f0079354b0aad1e21b26f40d0c5b69">
     <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
     <meta name="description" content="What to know as a maintainer">
     <meta name="author" content="Sören Weber">
@@ -21,7 +21,7 @@
     <meta property="og:image" content="https://mcshelby.github.io/hugo-theme-relearn/images/hero.png">
     <meta itemprop="name" content="Maintaining :: Cap&#39;n Hugo Relearrrn Theme">
     <meta itemprop="description" content="What to know as a maintainer">
-    <meta itemprop="wordCount" content="1571">
+    <meta itemprop="wordCount" content="1603">
     <meta itemprop="image" content="https://mcshelby.github.io/hugo-theme-relearn/images/hero.png">
     <meta itemprop="keywords" content="Explanation,Howto">
     <title>Maintaining :: Cap&#39;n Hugo Relearrrn Theme</title>
@@ -36,7 +36,7 @@
     <link href="/hugo-theme-relearn/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
     <script src="/hugo-theme-relearn/js/search.pir.510fdc7652ce2740728c9337cb531495d59c0a061cc5734f2b6e4b765c8f3b75.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.pir.min.2e7703776ab0a6b6400fae435830cbb71c0eaafbef75cf76b4db7d7433178cf2.js"
+      "indexFile": "searchindex.pir.min.6d96d7732ca92d6bc8a1e89243dc58c573a44d4d3f282dfe623eea6948f20cac.js"
     }</script>
     <link href="/hugo-theme-relearn/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet" media="print" class="R-async-style"><noscript><link href="/hugo-theme-relearn/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet"></noscript>
     <link href="/hugo-theme-relearn/css/theme.min.6fb367e9b20466429880249dbc0ef05aa162d8b19087d6003b934298963befa5.css" rel="stylesheet">
@@ -324,7 +324,7 @@
           </ul>
         </div>
 <div id="R-footer" class="default-animation"><span class="github-buttons"></span>
-<p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn/commit/588d4fd75cd673aed28ced91a2974d2b47dcf99d" title="Relearn 9.5.2&#43;588d4fd75cd673aed28ced91a2974d2b47dcf99d"><i class="fas fa-fw fa-heart"></i></a> by <a href="https://gohugo.io/" title="Hugo 0.171.0">Hugo</a></p>
+<p>Built with <a href="https://github.com/McShelby/hugo-theme-relearn/commit/dfc2653c14f0079354b0aad1e21b26f40d0c5b69" title="Relearn 9.5.2&#43;dfc2653c14f0079354b0aad1e21b26f40d0c5b69"><i class="fas fa-fw fa-heart"></i></a> by <a href="https://gohugo.io/" title="Hugo 0.171.0">Hugo</a></p>
 <script src="/hugo-theme-relearn/js/github-buttons-init.min.46d9f4ac9c492d6e152b83b335c9e5d127ec0f0b5fc282e1c3f588a4e42dd422.js"></script>
 <script async src="/hugo-theme-relearn/js/github-buttons/github-buttons.min.396875a4c3b16f1f090a5324972f068ebeee9dc3902a275b352dd4a74e99b648.js"></script></div>
       </nav>
@@ -593,7 +593,7 @@
 <h2 id="sbom">SBOM<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link t' clipboard" aria-label="Copy link t' clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>Every third-party resource th' project uses be declared 'n <code>docs/data/relearn/thirdparty.toml</code>. That file be th' single source o' truth behind th' <a href="/hugo-theme-relearn/pir/more/credits/index.html">credits</a> plank, th' <a href="/hugo-theme-relearn/pir/configuration/publishing/sbom/index.html">SBOM</a> at <code>sbom.cdx.json</code>, an' several checks 'n th' test suite.</p>
 <p><strong>When ye vendor an update, change its <code>version</code> 'n th' same commit that changes th' files.</strong> A version be know'ble at th' moment o' vendor'n an' at no other time. Some o' these bundles carry no version str'n at all, an' th' ones that do disagree about whar' t' put it. Noth'n can check it, which be why every component carries a digest o' its files as well: a component that changed on disk without chang'n its <code>version</code> still shows up 'n th' diff o' <code>sbom.cdx.json</code>.</p>
-<p>A component wit' a <code>purl</code> can be vendored by <code>npm run vendor -- &lt;name&gt;</code> 'n th' infra repository, which writes th' files an' th' <code>version</code> together; th' keys steer'n it be documented at th' top o' th' declarat'n. Th' <code>vendor-update</code> workflow runs its check weekly. Every update gets an issue list'n th' releases since th' vendored one, an' one th' tool can vendor gets a pull request clos'n that issue. Th' others - a patched component without a <code>postprocess</code>, say - be vendored by hand.</p>
+<p>A component wit' a <code>purl</code> can be vendored by <code>npm run vendor -- &lt;name&gt;</code> 'n th' infra repository, which writes th' files an' th' <code>version</code> together; th' keys steer'n it be documented at th' top o' th' declarat'n. Th' <code>vendor-update</code> workflow runs its check weekly an' after every change o' th' SBOM. Every update gets an issue list'n th' releases since th' vendored one, an' one th' tool can vendor gets a pull request clos'n that issue. Th' others - a patched component without a <code>postprocess</code>, say - be vendored by hand. Once <code>main</code> moves on, an open pull request be rebuilt on it at th' workflow&rsquo;s next run, unless commits were added t' it by hand.</p>
 <p>A font be th' except'n that can be asked. It declares its own version inside th' file, whar' subsett'n an' conversion both leave it, so <code>npm run fontversion</code> 'n th' infra repository reads it back out o' what ye vendored rather than out o' th' plank ye downloaded from.</p>
 <p>Roboto Flex be vendored wit' its weight axis shifted, so th' theme can ask fer th' common weights while th' font keeps its light look. Aft updat'n its files, run <code>npm run fontweight</code> 'n th' infra repository before committ'n them.</p>
 <p>Th' test suite fails when th' declarat'n an' th' vendored tree disagree, 'n either direct'n: a directory hold'n files that no component claims, or a component claim'n paths that no longer exist. Add a new dependency t' th' declarat'n or th' build stays red.</p>

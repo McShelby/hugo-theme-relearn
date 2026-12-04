@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta name="generator" content="Hugo 0.171.0">
-    <meta name="generator" content="Relearn 9.5.2+588d4fd75cd673aed28ced91a2974d2b47dcf99d">
+    <meta name="generator" content="Relearn 9.5.2+dfc2653c14f0079354b0aad1e21b26f40d0c5b69">
     <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
     <meta name="description" content="What to know as a maintainer">
     <meta name="author" content="Sören Weber">
@@ -21,7 +21,7 @@
     <meta property="og:image" content="https://mcshelby.github.io/hugo-theme-relearn/images/hero.png">
     <meta itemprop="name" content="Maintaining :: Hugo Relearn Theme">
     <meta itemprop="description" content="What to know as a maintainer">
-    <meta itemprop="wordCount" content="1569">
+    <meta itemprop="wordCount" content="1601">
     <meta itemprop="image" content="https://mcshelby.github.io/hugo-theme-relearn/images/hero.png">
     <meta itemprop="keywords" content="Explanation,Howto">
     <title>Maintaining :: Hugo Relearn Theme</title>
@@ -36,7 +36,7 @@
     <link href="/hugo-theme-relearn/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
     <script src="/hugo-theme-relearn/js/search.en.59a00d815c4b8482b720f386df03f0f3f848e06c31b89d0f8ca2adecdd176b80.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.ddb96cae8696ebec9b39f3e68197e4c831df8f425884368263c0da130b99d1f3.js"
+      "indexFile": "searchindex.en.min.34ad448a8af42b5412ffaed9e5f9527dede750aef68565f6da36d61b5dfe4057.js"
     }</script>
     <link href="/hugo-theme-relearn/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet" media="print" class="R-async-style"><noscript><link href="/hugo-theme-relearn/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet"></noscript>
     <link href="/hugo-theme-relearn/css/theme.min.6fb367e9b20466429880249dbc0ef05aa162d8b19087d6003b934298963befa5.css" rel="stylesheet">
@@ -336,7 +336,7 @@
 <h2 id="sbom">SBOM<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
 <p>Every third-party resource the project uses is declared in <code>docs/data/relearn/thirdparty.toml</code>. That file is the single source of truth behind the <a href="/hugo-theme-relearn/more/credits/index.html">credits</a> page, the <a href="/hugo-theme-relearn/configuration/publishing/sbom/index.html">SBOM</a> at <code>sbom.cdx.json</code>, and several checks in the test suite.</p>
 <p><strong>When you vendor an update, change its <code>version</code> in the same commit that changes the files.</strong> A version is knowable at the moment of vendoring and at no other time. Some of these bundles carry no version string at all, and the ones that do disagree about where to put it. Nothing can check it, which is why every component carries a digest of its files as well: a component that changed on disk without changing its <code>version</code> still shows up in the diff of <code>sbom.cdx.json</code>.</p>
-<p>A component with a <code>purl</code> can be vendored by <code>npm run vendor -- &lt;name&gt;</code> in the infra repository, which writes the files and the <code>version</code> together; the keys steering it are documented at the top of the declaration. The <code>vendor-update</code> workflow runs its check weekly. Every update gets an issue listing the releases since the vendored one, and one the tool can vendor gets a pull request closing that issue. The others - a patched component without a <code>postprocess</code>, say - are vendored by hand.</p>
+<p>A component with a <code>purl</code> can be vendored by <code>npm run vendor -- &lt;name&gt;</code> in the infra repository, which writes the files and the <code>version</code> together; the keys steering it are documented at the top of the declaration. The <code>vendor-update</code> workflow runs its check weekly and after every change of the SBOM. Every update gets an issue listing the releases since the vendored one, and one the tool can vendor gets a pull request closing that issue. The others - a patched component without a <code>postprocess</code>, say - are vendored by hand. Once <code>main</code> moves on, an open pull request is rebuilt on it at the workflow&rsquo;s next run, unless commits were added to it by hand.</p>
 <p>A font is the exception that can be asked. It declares its own version inside the file, where subsetting and conversion both leave it, so <code>npm run fontversion</code> in the infra repository reads it back out of what you vendored rather than out of the page you downloaded from.</p>
 <p>Roboto Flex is vendored with its weight axis shifted, so the theme can ask for the common weights while the font keeps its light look. After updating its files, run <code>npm run fontweight</code> in the infra repository before committing them.</p>
 <p>The test suite fails when the declaration and the vendored tree disagree, in either direction: a directory holding files that no component claims, or a component claiming paths that no longer exist. Add a new dependency to the declaration or the build stays red.</p>
