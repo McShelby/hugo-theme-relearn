@@ -36,25 +36,55 @@
 # When you vendor an update, change `version` in the same commit that changes
 # the files. Nothing can re-derive it afterwards: a version is knowable at the
 # moment of vendoring and at no other time.
+#
+# `npm run vendor` in the infra repository keeps the components carrying a
+# `purl` up to date, and the `vendor-update` workflow runs it on a schedule.
+# Components joined by `requires` or `extends` are updated together, and a
+# vendored file takes the one file of the release whose path ends the same
+# way. These keys steer it:
+#
+# `scope` is the part of the theme a component serves, as a commit scope -
+# `mermaid`, `openapi`, `search`. An update is announced and committed under
+# it. Not to be confused with `usage`, which says where the component ends up.
+#
+# `range` holds the releases an update may move to, written as in a
+# `package.json`: '3.0.8' keeps the component at that release, '^4' lets it
+# take minor releases. Without one, the newest release is the target.
+#
+# `follows` names the component whose release decides this one's, where that
+# component embeds its own copy: the KaTeX stylesheet has to match the KaTeX
+# that Hugo renders with. The infra tool knows where each such component pins
+# the version.
+#
+# `source` names where the files come from when it is not what the `purl`
+# names: 'google-fonts' for the unicode-range subsets the Google Fonts CSS API
+# serves.
+#
+# `postprocess` names the infra npm script that turns the files as downloaded
+# into the files vendored. A `patched` component is vendored automatically only
+# when it has one; otherwise its update is announced and vendored by hand.
 
 # ------------------------------------------------------------------
 
 [[components]]
   usage = 'theme'
   name = 'autoComplete'
+  scope = 'search'
   version = '1.0.4'
   license = 'MIT'
   copyright = 'Copyright (c) 2014 Simon Steinberger / Pixabay'
   description = 'A lightweight and powerful vanilla JavaScript completion suggester'
   homepage = 'https://github.com/Pixabay/JavaScript-autoComplete'
   vcs = 'https://github.com/Pixabay/JavaScript-autoComplete'
+  purl = 'pkg:github/pixabay/javascript-autocomplete@1.0.4'
   paths = ['assets/js/auto-complete', 'assets/css/auto-complete']
   patched = true
-  notes = 'Upstream is unmaintained. Carries fixes for theme issues #155, #387, #452, #1258 and #1304, listed in the file header. No registry coordinate, so no purl.'
+  notes = 'Upstream is unmaintained. Carries fixes for theme issues #155, #387, #452, #1258 and #1304, listed in the file header. Upstream publishes no npm package - the two under its name are a fork and a republish by others - so the purl names its GitHub tag.'
 
 [[components]]
   usage = 'theme'
   name = 'd3-color'
+  scope = 'mermaid'
   version = '3.1.0'
   license = 'ISC'
   copyright = 'Copyright 2010-2022 Mike Bostock'
@@ -67,6 +97,7 @@
 [[components]]
   usage = 'theme'
   name = 'd3-dispatch'
+  scope = 'mermaid'
   version = '3.0.1'
   license = 'ISC'
   copyright = 'Copyright 2010-2021 Mike Bostock'
@@ -79,6 +110,7 @@
 [[components]]
   usage = 'theme'
   name = 'd3-drag'
+  scope = 'mermaid'
   version = '3.0.0'
   license = 'ISC'
   copyright = 'Copyright 2010-2021 Mike Bostock'
@@ -95,6 +127,7 @@
 [[components]]
   usage = 'theme'
   name = 'd3-ease'
+  scope = 'mermaid'
   version = '3.0.1'
   license = 'ISC'
   copyright = 'Copyright 2010-2021 Mike Bostock, 2001 Robert Penner'
@@ -107,6 +140,7 @@
 [[components]]
   usage = 'theme'
   name = 'd3-interpolate'
+  scope = 'mermaid'
   version = '3.0.1'
   license = 'ISC'
   copyright = 'Copyright 2010-2021 Mike Bostock'
@@ -122,6 +156,7 @@
 [[components]]
   usage = 'theme'
   name = 'd3-selection'
+  scope = 'mermaid'
   version = '3.0.0'
   license = 'ISC'
   copyright = 'Copyright 2010-2021 Mike Bostock'
@@ -134,6 +169,7 @@
 [[components]]
   usage = 'theme'
   name = 'd3-timer'
+  scope = 'mermaid'
   version = '3.0.1'
   license = 'ISC'
   copyright = 'Copyright 2010-2021 Mike Bostock'
@@ -146,6 +182,7 @@
 [[components]]
   usage = 'theme'
   name = 'd3-transition'
+  scope = 'mermaid'
   version = '3.0.1'
   license = 'ISC'
   copyright = 'Copyright 2010-2021 Mike Bostock'
@@ -166,6 +203,7 @@
 [[components]]
   usage = 'theme'
   name = 'd3-zoom'
+  scope = 'mermaid'
   version = '3.0.0'
   license = 'ISC'
   copyright = 'Copyright 2010-2021 Mike Bostock'
@@ -186,6 +224,7 @@
 [[components]]
   usage = 'theme'
   name = 'Font Awesome Free'
+  scope = 'fontawesome'
   version = '7.3.1'
   license = 'MIT AND CC-BY-4.0 AND OFL-1.1'
   copyright = 'Copyright Fonticons, Inc.'
@@ -199,18 +238,22 @@
 [[components]]
   usage = 'theme'
   name = 'Great Vibes'
+  scope = 'variant'
   version = '1.103'
   license = 'OFL-1.1'
   copyright = 'Copyright 2010 The Great Vibes Pro Project Authors'
   description = 'A beautifully flowing script with casual uppercase forms'
   homepage = 'https://fonts.google.com/specimen/Great+Vibes'
   vcs = 'https://github.com/googlefonts/great-vibes'
+  purl = 'pkg:github/googlefonts/great-vibes@v1.103'
+  source = 'google-fonts'
   paths = ['assets/fonts/greatvibes']
   notes = 'Unicode-range subsets from Google Fonts, used by the tome variants. Every file carries the same version in its `head` and `name` tables, which is where `version` comes from.'
 
 [[components]]
   usage = 'theme'
   name = 'js-yaml'
+  scope = 'theme'
   version = '4.1.1'
   license = 'MIT'
   copyright = 'Copyright (C) 2011-2015 by Vitaly Puzrin'
@@ -223,6 +266,7 @@
 [[components]]
   usage = 'theme'
   name = 'KaTeX'
+  scope = 'math'
   version = '0.18.4'
   license = 'MIT'
   copyright = 'Copyright (c) 2013-2020 Khan Academy and other contributors'
@@ -230,12 +274,14 @@
   homepage = 'https://katex.org'
   vcs = 'https://github.com/KaTeX/KaTeX'
   purl = 'pkg:npm/katex@0.18.4'
+  follows = 'Hugo'
   paths = ['assets/fonts/katex']
   notes = 'Only the stylesheet and its woff2 fonts; the formulae are rendered by the KaTeX that Hugo embeds for `transform.ToMath`, and the version follows that one. The stylesheet also names woff and ttf fonts, which a browser never asks for while it reads woff2.'
 
 [[components]]
   usage = 'theme'
   name = 'Lunr'
+  scope = 'search'
   version = '2.3.9'
   license = 'MIT'
   copyright = 'Copyright (C) 2020 Oliver Nightingale'
@@ -248,6 +294,7 @@
 [[components]]
   usage = 'theme'
   name = 'Lunr Languages'
+  scope = 'search'
   version = '1.21.0'
   license = 'MPL-1.1 AND BSD-3-Clause AND LGPL-3.0-only AND MIT AND ISC'
   copyright = 'Copyright (C) 2014 Mihai Valentin'
@@ -262,6 +309,7 @@
 [[components]]
   usage = 'theme'
   name = 'Mermaid'
+  scope = 'mermaid'
   version = '12.2.0'
   license = 'MIT'
   copyright = 'Copyright (c) 2014 - 2024 Knut Sveidqvist'
@@ -276,6 +324,7 @@
 [[components]]
   usage = 'theme'
   name = 'Orama'
+  scope = 'search'
   version = '3.0.8'
   license = 'Apache-2.0'
   copyright = 'Copyright (c) 2023-present Michele Riva'
@@ -283,6 +332,7 @@
   homepage = 'https://orama.com'
   vcs = 'https://github.com/oramasearch/orama'
   purl = 'pkg:npm/%40orama/orama@3.0.8'
+  range = '3.0.8'
   paths = ['assets/js/orama']
   patched = true
   notes = 'The jsDelivr ESM build, with import specifiers rewritten for local hosting. The rewrites are listed in the header of orama.js. A vulnerability match against the upstream coordinate should account for the copy not being pristine.'
@@ -290,12 +340,14 @@
 [[components]]
   usage = 'theme'
   name = 'Orama Plugin PT15'
+  scope = 'search'
   version = '3.0.8'
   license = 'Apache-2.0'
   copyright = 'Copyright 2024 OramaSearch Inc'
   homepage = 'https://docs.orama.com/docs/orama-js/plugins/plugin-pt15'
   vcs = 'https://github.com/oramasearch/orama'
   purl = 'pkg:npm/%40orama/plugin-pt15@3.0.8'
+  range = '3.0.8'
   paths = ['assets/js/orama/plugin-pt15.js']
   extends = 'Orama'
   patched = true
@@ -304,12 +356,14 @@
 [[components]]
   usage = 'theme'
   name = 'Orama Plugin QPS'
+  scope = 'search'
   version = '3.0.8'
   license = 'Apache-2.0'
   copyright = 'Copyright 2024 OramaSearch Inc'
   homepage = 'https://docs.orama.com/docs/orama-js/plugins/plugin-qps'
   vcs = 'https://github.com/oramasearch/orama'
   purl = 'pkg:npm/%40orama/plugin-qps@3.0.8'
+  range = '3.0.8'
   paths = ['assets/js/orama/plugin-qps.js']
   extends = 'Orama'
   patched = true
@@ -330,6 +384,7 @@
 [[components]]
   usage = 'theme'
   name = 'Roboto Flex'
+  scope = 'theme'
   version = '3.200'
   license = 'OFL-1.1'
   copyright = 'Copyright 2017 The Roboto Flex Project Authors'
@@ -337,6 +392,8 @@
   homepage = 'https://github.com/googlefonts/roboto-flex'
   vcs = 'https://github.com/googlefonts/roboto-flex'
   purl = 'pkg:github/googlefonts/roboto-flex@3.200'
+  source = 'google-fonts'
+  postprocess = 'fontweight'
   paths = ['assets/fonts/robotoflex']
   patched = true
   notes = 'Unicode-range subsets from Google Fonts, beside the full variable font converted from the upstream TTF. Every file carries the same version in its `name` table, which is where `version` comes from - the serial in the Google Fonts download path numbers their packaging rather than the font. The weight axis is shifted by `npm run fontweight` in the infra repository, so a requested 400 draws as 300; outlines are untouched.'
@@ -344,6 +401,7 @@
 [[components]]
   usage = 'theme'
   name = 'SwaggerUI'
+  scope = 'openapi'
   version = '5.35.0'
   license = 'Apache-2.0'
   copyright = 'Copyright 2020 SmartBear Software Inc.'
@@ -362,6 +420,7 @@
 [[components]]
   usage = 'docs'
   name = 'github-buttons'
+  scope = 'docs'
   version = '2.27.0'
   license = 'BSD-2-Clause'
   copyright = 'Copyright (c) 2023 なつき'
@@ -430,6 +489,12 @@
   name = 'Python'
   description = 'The Python programming language'
   homepage = 'https://github.com/python/cpython'
+
+[[components]]
+  usage = 'dev'
+  name = 'semver'
+  description = 'The semantic versioner for npm'
+  homepage = 'https://github.com/npm/node-semver'
 
 [[components]]
   usage = 'dev'
