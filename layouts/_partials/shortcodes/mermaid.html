@@ -3,9 +3,6 @@
 {{- $align := .align | default "center" }}
 {{- $zoom := false }}
 {{- range slice $page.Site.Params $page.Params }}
-  {{- if isset . "mermaidzoom" }}
-    {{- $zoom = index . "mermaidzoom" }}
-  {{- end }}
   {{- with index . "mermaid" }}
     {{- if and (reflect.IsMap .) (isset . "zoom") }}
       {{- $zoom = index . "zoom" }}
