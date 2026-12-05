@@ -125,18 +125,22 @@ jobs:
       # stays. Titles are matched as the tool writes them.
       #
       # The issue, and the pull request below, go to the next release: the open
-      # milestone of the lowest version. One that has a milestone keeps it.
+      # milestone of the lowest version. One that is already in an open
+      # milestone stays there; one whose milestone was released without it
+      # moves on to the next. Both are assigned as well, where they are not.
       - name: Announce in an issue
         id: issue
         shell: bash
         env:
           OWNER: ${{ github.repository_owner }}
         run: |
-          MILESTONE=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=open&per_page=100" --jq '.[].title' | sort -V | head -n 1)
+          MILESTONES=$(gh api "repos/$GITHUB_REPOSITORY/milestones?state=open&per_page=100" --jq '[.[].title]')
+          MILESTONE=$(jq -r '.[]' <<< "$MILESTONES" | sort -V | head -n 1)
           echo "milestone=$MILESTONE" >> "$GITHUB_OUTPUT"
+          echo "milestones=$(jq -c . <<< "$MILESTONES")" >> "$GITHUB_OUTPUT"
           jq -r '.[]' <<< "$LINKS" > "$RUNNER_TEMP/links.md"
           ISSUES=$(gh issue list --repo "$GITHUB_REPOSITORY" --state all --label task --limit 100 \
-            --search "in:title \"$PREFIX\"" --json number,title,state,body,milestone)
+            --search "in:title \"$PREFIX\"" --json number,title,state,body,milestone,assignees)
           if jq -e '.[] | select(.state == "CLOSED" and .title == env.TITLE)' <<< "$ISSUES" > /dev/null; then
             echo "declined=true" >> "$GITHUB_OUTPUT"
             echo "Declined before: $TITLE"
@@ -151,8 +155,16 @@ jobs:
             echo "Opened #$NUMBER"
           else
             NUMBER=$(jq -r '.number' <<< "$OPEN")
-            if [ -n "$MILESTONE" ] && [ "$(jq -r '.milestone.title // empty' <<< "$OPEN")" = "" ]; then
-              gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" --milestone "$MILESTONE"
+            FILE=()
+            if jq -e '.assignees == []' <<< "$OPEN" > /dev/null; then
+              FILE+=(--add-assignee "$OWNER")
+            fi
+            if [ -n "$MILESTONE" ] && ! jq -e --argjson open "$MILESTONES" '.milestone.title as $t | $open | any(. == $t)' <<< "$OPEN" > /dev/null; then
+              FILE+=(--milestone "$MILESTONE")
+            fi
+            if [ ${#FILE[@]} -gt 0 ]; then
+              gh issue edit "$NUMBER" --repo "$GITHUB_REPOSITORY" "${FILE[@]}"
+              echo "Filed #$NUMBER"
             fi
             jq -r '.body' <<< "$OPEN" | tr -d '\r' > "$RUNNER_TEMP/body.md"
             NEW=$(grep -vxF -f "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/links.md" || true)
@@ -183,6 +195,7 @@ jobs:
           HEAD=$(jq -r '.[] | select(.headRefName == env.BRANCH) | .headRefOid' <<< "$PULLS")
           OLD=$(jq -r '[.[] | select((.headRefName | startswith(env.BRANCH_PREFIX)) and .headRefName != env.BRANCH) | .number] | join(" ")' <<< "$PULLS")
           echo "old=$OLD" >> "$GITHUB_OUTPUT"
+          echo "existing=$CURRENT" >> "$GITHUB_OUTPUT"
           if [ -z "$CURRENT" ]; then
             echo "propose=true" >> "$GITHUB_OUTPUT"
             echo "build=true" >> "$GITHUB_OUTPUT"
@@ -208,6 +221,32 @@ jobs:
             echo "current=$CURRENT" >> "$GITHUB_OUTPUT"
             echo "head=$HEAD" >> "$GITHUB_OUTPUT"
             echo "build=true" >> "$GITHUB_OUTPUT"
+          fi
+
+      # Filed like its issue, whether it is rebuilt or not.
+      - name: File the pull request
+        if: steps.pulls.outputs.existing != ''
+        shell: bash
+        env:
+          EXISTING: ${{ steps.pulls.outputs.existing }}
+          MILESTONE: ${{ steps.issue.outputs.milestone }}
+          MILESTONES: ${{ steps.issue.outputs.milestones }}
+          OWNER: ${{ github.repository_owner }}
+        run: |
+          PULL=$(gh pr view "$EXISTING" --repo "$GITHUB_REPOSITORY" --json assignees,labels,milestone)
+          FILE=()
+          if jq -e '.assignees == []' <<< "$PULL" > /dev/null; then
+            FILE+=(--add-assignee "$OWNER")
+          fi
+          if ! jq -e 'any(.labels[]; .name == "task")' <<< "$PULL" > /dev/null; then
+            FILE+=(--add-label task)
+          fi
+          if [ -n "$MILESTONE" ] && ! jq -e --argjson open "$MILESTONES" '.milestone.title as $t | $open | any(. == $t)' <<< "$PULL" > /dev/null; then
+            FILE+=(--milestone "$MILESTONE")
+          fi
+          if [ ${#FILE[@]} -gt 0 ]; then
+            gh pr edit "$EXISTING" --repo "$GITHUB_REPOSITORY" "${FILE[@]}"
+            echo "Filed #$EXISTING"
           fi
 
       - name: Checkout theme
