@@ -13,7 +13,7 @@ params:
 title: Hugo Relearn Theme
 type: home
 ---
-{{% replaceRE `\[Relearn\]\(\)` "Relearn" %}}
+{{% replaceRE `\[Relearn\]\(\)` "[Relearn](https://github.com/McShelby/hugo-theme-relearn/)" %}}
 {{< replaceRE "https://mcshelby.github.io/hugo-theme-relearn" "" >}}
 {{< replaceRE `/index\.print\.html` "/?format=print" >}}
 {{< include "README.md" "true" >}}
