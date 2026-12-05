@@ -3446,13 +3446,14 @@ article ul > li > :is(label, span) > input[type='checkbox']:checked::before {
 
 #R-sidebar .collapsible-menu label,
 #R-sidebar .menu-control,
-#R-sidebar :is(a, span) {
+/* a badge or a button brings colors of its own */
+#R-sidebar :is(a, span):where(:not(.badge, .badge *, .btn, .btn *)) {
   color: var(--INTERNAL-MENU-SECTIONS-LINK-color);
 }
 
 #R-sidebar .collapsible-menu li:not(.active) > label:hover,
 #R-sidebar .menu-control:hover,
-#R-sidebar a:hover {
+#R-sidebar a:hover:where(:not(.badge, .btn *)) {
   color: var(--INTERNAL-MENU-SECTIONS-LINK-HOVER-color);
 }
 
