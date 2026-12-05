@@ -11,8 +11,20 @@
 {{- $u := urls.Parse .url }}
 {{- if $u.IsAbs }}
 	{{- $attributes = merge $attributes (dict "rel" "external") }}
+	{{- $hasTarget := false }}
+	{{- $target := "" }}
 	{{- if isset .page.Site.Params "externallinktarget" }}
-		{{- $target := trim .page.Site.Params.externallinktarget "\n\r\t " }}
+		{{- $hasTarget = true }}
+		{{- $target = .page.Site.Params.externallinktarget }}
+	{{- end }}
+	{{- with .page.Site.Params.link }}
+		{{- if and (reflect.IsMap .) (isset . "externaltarget") }}
+			{{- $hasTarget = true }}
+			{{- $target = .externaltarget }}
+		{{- end }}
+	{{- end }}
+	{{- if $hasTarget }}
+		{{- $target = trim $target "\n\r\t " }}
 		{{- if in (slice "") $target }}
 			{{- $target = false }}
 		{{- else if in (slice "false" false 0) $target }}
@@ -31,8 +43,20 @@
 
 {{- /* 3.1 special case to stack target effect of pages frontmatter */}}
 {{- if $u.IsAbs }}
+	{{- $hasTarget := false }}
+	{{- $target := "" }}
 	{{- if isset .page.Params "externallinktarget" }}
-		{{- $target := trim .page.Params.externallinktarget "\n\r\t " }}
+		{{- $hasTarget = true }}
+		{{- $target = .page.Params.externallinktarget }}
+	{{- end }}
+	{{- with .page.Params.link }}
+		{{- if and (reflect.IsMap .) (isset . "externaltarget") }}
+			{{- $hasTarget = true }}
+			{{- $target = .externaltarget }}
+		{{- end }}
+	{{- end }}
+	{{- if $hasTarget }}
+		{{- $target = trim $target "\n\r\t " }}
 		{{- if in (slice "") $target }}
 			{{- $target = false }}
 		{{- else if in (slice "false" false 0) $target }}

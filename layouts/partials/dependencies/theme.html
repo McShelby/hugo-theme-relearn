@@ -4,6 +4,13 @@
 {{- if eq $location "default" }}
   {{- with $page }}
     {{- .Store.Set "needsTheme" true }}
+    {{- $filepath := "[virtual file]" }}{{ with and .File .File.Filename }}{{ $filepath = . }}{{ end }}
+    {{- if isset .Params "externallinktarget" }}
+      {{- warnf "%q: DEPRECATED front matter 'externalLinkTarget' found, use 'link.externalTarget' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-6-0" $filepath }}
+    {{- end }}
+    {{- if and .IsHome (isset .Site.Params "externallinktarget") }}
+      {{- warnf "DEPRECATED option 'externalLinkTarget' found, use 'link.externalTarget' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-6-0" }}
+    {{- end }}
   {{- end }}
 {{- else if eq $location "header" }}
   {{- with $page }}
