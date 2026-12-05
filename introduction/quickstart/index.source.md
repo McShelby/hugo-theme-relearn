@@ -83,6 +83,14 @@ Then add this **at the bottom** of your project configuration
     path = 'github.com/McShelby/hugo-theme-relearn'
 {{< /multiconfig >}}
 
+## Configure Hugo
+
+Some features of the theme rely on Hugo's own settings. Add these to your project configuration. The [options reference](configuration/reference#annotated-hugo-configuration) explains what each one is for.
+
+{{< multiconfig file=hugo >}}
+{{% include "content/configuration/reference/recommended.yaml" %}}
+{{< /multiconfig >}}
+
 ## Create Content
 
 ### Your Home Page

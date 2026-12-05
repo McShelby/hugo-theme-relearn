@@ -1,5 +1,14 @@
 # Taxonomy / Term Pages
 
+## Configuration
+
+Taxonomy and term pages are displayed using the [`pages` shortcode](shortcodes/pages) and have the [same requirements](shortcodes/pages#configuration). You need to enable block attributes in your project configuration.
+
+{{< multiconfig file=hugo >}}
+[markup.goldmark.parser.attribute]
+  block = true
+{{< /multiconfig >}}
+
 ## Taxonomy Parameter
 
 {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} The list of taxonomies is displayed using the [`pages` shortcode](shortcodes/pages). By default the output is grouped by the first letter of each term and shown in columns but you can set any parameter of the `pages` shortcode in the `pages` front matter. As soon as you set one, the grouping and the columns are gone, unless you ask for them with `groupby` and `columns`.
