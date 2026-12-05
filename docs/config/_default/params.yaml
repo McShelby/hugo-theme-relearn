@@ -500,19 +500,19 @@
   # Search
   # These options modify various aspects of the search functionality.
 
-  # Disable the search.
-  # Default: false
-  # If the search is disabled, no search box will be displayed in the menu,
-  # nor in-page search, search popup or dedicated search page will be available.
-  # This will also cause the keyboard shortcut to be disabled.
   search:
+    # Disable the search.
+    # Default: false
+    # If the search is disabled, no search box will be displayed in the menu,
+    # nor in-page search, search popup or dedicated search page will be available.
+    # This will also cause the keyboard shortcut to be disabled.
     disable: ''
 
-    # Disable the search index generation.
-    # Default: false
-    # If the search index is disabled, no search popup or dedicated search
-    # page will be available.
     index:
+      # Disable the search index generation.
+      # Default: false
+      # If the search index is disabled, no search popup or dedicated search
+      # page will be available.
       disable: ''
 
       # URL of the search index file relative to the language home.
@@ -538,11 +538,11 @@
       # with the extension `.json`, for example `searchindex.en.json`.
       json: true
 
-    # Disable the dedicated search page.
-    # Default: false
-    # Search and search index must be enabled to let the
-    # generation of the dedicated search page to be affected by this option.
     page:
+      # Disable the dedicated search page.
+      # Default: false
+      # Search and search index must be enabled to let the
+      # generation of the dedicated search page to be affected by this option.
       disable: ''
 
       # URL of the dedicated search page relative to the language home.
@@ -569,29 +569,29 @@
       # search results, or to `[ 'html', 'print' ]` to always offer it.
       outputs: ''
 
-    # Adapter for the search engine.
-    # Default: 'lunr'
-    # The theme can use different search engines. To glue both together, a
-    # search adapter needs to be written for each engine. If not set, defaults
-    # to `lunr`. The theme ships with an additional `orama` adapter with no
-    # usage limitations and an experimental `orama-esm' adapater not usable
-    # for headless server deployments but identical in functionality to the
-    # `orama` adapter.
-    # Each adapter may have futher specific paramters to that adapter in
-    # search.adapter.params.
     adapter:
+      # Adapter for the search engine.
+      # Default: 'lunr'
+      # The theme can use different search engines. To glue both together, a
+      # search adapter needs to be written for each engine. If not set, defaults
+      # to `lunr`. The theme ships with an additional `orama` adapter with no
+      # usage limitations and an experimental `orama-esm' adapater not usable
+      # for headless server deployments but identical in functionality to the
+      # `orama` adapter.
+      # Each adapter may have futher specific paramters to that adapter in
+      # search.adapter.params.
       identifier: ''
 
-      # Multilanguage content for Lunr.
-      # Default: not set
-      # Specific to the Lunr search adapter.
-      # If the search index is enabled and your pages contain further languages
-      # besides the main one used, add all those auxiliary languages here. This
-      # will create a search index with support for all used languages of your
-      # site.
-      # This is handy for example if you are writing in Spanish but have lots of
-      # source code on your page which typically uses English terminology.
       params:
+        # Multilanguage content for Lunr.
+        # Default: not set
+        # Specific to the Lunr search adapter.
+        # If the search index is enabled and your pages contain further languages
+        # besides the main one used, add all those auxiliary languages here. This
+        # will create a search index with support for all used languages of your
+        # site.
+        # This is handy for example if you are writing in Spanish but have lots of
+        # source code on your page which typically uses English terminology.
         additionalContentLanguage:
           - en
 
@@ -904,31 +904,31 @@
   # Include
   # These options configure how the include shortcode works.
 
-  # What to do when path is not resolved.
-  # Default: ''
-  # You can control what should happen if a path can not be resolved to as a
-  # resource or via the file system. If not set, no output will be written for the
-  # unresolved path. If set to `warning` the same happens and an additional
-  # warning is printed. If set to `error` an error message is printed and the
-  # build is aborted.
-  # This can be overridden in the page's frontmatter.
   include:
+    # What to do when path is not resolved.
+    # Default: ''
+    # You can control what should happen if a path can not be resolved to as a
+    # resource or via the file system. If not set, no output will be written for the
+    # unresolved path. If set to `warning` the same happens and an additional
+    # warning is printed. If set to `error` an error message is printed and the
+    # build is aborted.
+    # This can be overridden in the page's frontmatter.
     errorlevel: warning
 
   #++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++++
   # Images
   # These options configure how images are displayed.
 
-  # What to do when local image link is not resolved.
-  # Default: ''
-  # You can control what should happen if a local image can not be resolved to as
-  # a resource. If not set, the unresolved link is written as given into the
-  # resulting output. If set to `warning` the same happens and an additional
-  # warning is printed. If set to `error` an error message is printed and the
-  # build is aborted.
-  # Please note that this can not resolve files inside of your `static` directory.
-  # This can be overridden in the page's frontmatter.
   image:
+    # What to do when local image link is not resolved.
+    # Default: ''
+    # You can control what should happen if a local image can not be resolved to as
+    # a resource. If not set, the unresolved link is written as given into the
+    # resulting output. If set to `warning` the same happens and an additional
+    # warning is printed. If set to `error` an error message is printed and the
+    # build is aborted.
+    # Please note that this can not resolve files inside of your `static` directory.
+    # This can be overridden in the page's frontmatter.
     errorlevel: warning
 
   # Image effects.
@@ -936,9 +936,8 @@
   # the list.
   # All effects can be overridden in the page's frontmatter or through URL
   # parameter given to the image. See the documentation for details.
-
-  # Default: false
   imageEffects:
+    # Default: false
     border: true
     # Default: false
     dataurl: false
@@ -982,17 +981,17 @@
   # not be servable from the file system.
   disableExplicitIndexURLs: false
 
-  # How to open external links.
-  # Default: ''
-  # For external links you can define how they are opened in your browser. All
-  # values for the HTML `target` attribute of the `a` element are allowed. The
-  # default value will not add any target attribute opens external links in
-  # the same browser tab.
-  # If you want to explicitly open those links in the same
-  # tab, use '_self'.
-  # If you want to set the default behavior for all links, use link effects.
-  # This can be overridden in the page's frontmatter.
   link:
+    # How to open external links.
+    # Default: ''
+    # For external links you can define how they are opened in your browser. All
+    # values for the HTML `target` attribute of the `a` element are allowed. The
+    # default value will not add any target attribute opens external links in
+    # the same browser tab.
+    # If you want to explicitly open those links in the same
+    # tab, use '_self'.
+    # If you want to set the default behavior for all links, use link effects.
+    # This can be overridden in the page's frontmatter.
     externalTarget: _self
 
     # What to do when local page link is not resolved.
@@ -1019,9 +1018,8 @@
   # the list.
   # All effects can be overridden in the page's frontmatter or through URL
   # parameter given to the link. See the documentation for details.
-
-  # Default: false
   linkEffects:
+    # Default: false
     download: false
     # Default: false
     target: false
@@ -1030,17 +1028,17 @@
   # Math
   # These options configure how math formulae are displayed.
 
-  # Output of the rendered formulae.
-  # Default: 'mathml'
-  # `mathml` is styled by the browser alone. `html` and `htmlAndMathml` look the
-  # same in every browser but need the KaTeX stylesheet and fonts, which are
-  # linked to pages containing math.
-  # Any other option of Hugo's `transform.ToMath` function can be set in
-  # `toMath` besides `output`, like `macros`, `throwOnError` or `strict`. Give
-  # `macros` as a list of name and definition pairs, as Hugo lowercases the
-  # names of a map.
-  # This can be overridden in the page's frontmatter.
   math:
+    # Output of the rendered formulae.
+    # Default: 'mathml'
+    # `mathml` is styled by the browser alone. `html` and `htmlAndMathml` look the
+    # same in every browser but need the KaTeX stylesheet and fonts, which are
+    # linked to pages containing math.
+    # Any other option of Hugo's `transform.ToMath` function can be set in
+    # `toMath` besides `output`, like `macros`, `throwOnError` or `strict`. Give
+    # `macros` as a list of name and definition pairs, as Hugo lowercases the
+    # names of a map.
+    # This can be overridden in the page's frontmatter.
     toMath:
       output: mathml
 
@@ -1059,13 +1057,13 @@
   # Mermaid
   # These options configure how Mermaid graphs are displayed.
 
-  # Make graphs panable and zoomable
-  # Default: false
-  # For huge graphs it can be helpful to make them zoomable. Zoomable graphs come
-  # with a reset button for the zoom.
-  # This can be overridden in the page's frontmatter or given as a parameter to
-  # individual graphs.
   mermaid:
+    # Make graphs panable and zoomable
+    # Default: false
+    # For huge graphs it can be helpful to make them zoomable. Zoomable graphs come
+    # with a reset button for the zoom.
+    # This can be overridden in the page's frontmatter or given as a parameter to
+    # individual graphs.
     zoom: true
 
     # Initialization options for Mermaid.
@@ -1088,15 +1086,15 @@
   # OpenApi
   # These options configure how OpenAPI specifications are displayed.
 
-  # Force load OpenAPI on every page.
-  # Default: false
-  # If a OpenAPI shortcode or codefence is found, the option will be ignored and
-  # OpenAPI will be loaded regardlessly. This option is useful in case you
-  # are using scripting to render your spec. In this case no shortcode or
-  # codefence is involved and the library is not loaded by default so you can
-  # force loading it by setting `openapi.force` to `true`.
-  # This can be overridden in the page's frontmatter.
   openapi:
+    # Force load OpenAPI on every page.
+    # Default: false
+    # If a OpenAPI shortcode or codefence is found, the option will be ignored and
+    # OpenAPI will be loaded regardlessly. This option is useful in case you
+    # are using scripting to render your spec. In this case no shortcode or
+    # codefence is involved and the library is not loaded by default so you can
+    # force loading it by setting `openapi.force` to `true`.
+    # This can be overridden in the page's frontmatter.
     force: false
 
     # What to do when a local OpenAPI spec link is not resolved.
@@ -1115,11 +1113,11 @@
   # Tables
   # These options configure how tables are displayed.
 
-  # Make tables sortable.
-  # Default: false
-  # If set to true, readers can sort tables by their columns. A single table
-  # can be excluded by the class `nosortable` or included by the class
-  # `sortable`.
-  # This can be overridden in the page's frontmatter.
   table:
+    # Make tables sortable.
+    # Default: false
+    # If set to true, readers can sort tables by their columns. A single table
+    # can be excluded by the class `nosortable` or included by the class
+    # `sortable`.
+    # This can be overridden in the page's frontmatter.
     sortable: false
