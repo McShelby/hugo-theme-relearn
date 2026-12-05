@@ -22,6 +22,8 @@ weight: -6
 
 ### New
 
+- {{% badge style="new" %}}New{{% /badge %}} The [`badge` shortcode](shortcodes/badge#parameters) now takes `href`, `action` and `hint` like the [`button` shortcode](shortcodes/button#parameters), so a badge can link to a page or run an action.
+
 - {{% badge style="new" %}}New{{% /badge %}} The expressions of the [`pages` shortcode](shortcodes/pages#functions) can now reach into lists and maps of your front matter: `nth` picks an element of a list and `key` a value of a map, so you can group, order and filter pages, for example, by the first entry of a list.
 
 - {{% badge style="new" %}}New{{% /badge %}} The new [color variants](configuration/branding/colors#shipped-variants) [`book-light`](configuration/branding/colors?variant=book-light#shipped-variants) and [`book-dark`](configuration/branding/colors?variant=book-dark#shipped-variants) bring the colors of Tome without its glow, [`unicorn-light`](configuration/branding/colors?variant=unicorn-light#shipped-variants) and [`unicorn-dark`](configuration/branding/colors?variant=unicorn-dark#shipped-variants) the colors the new [`powder`](configuration/branding/colors?variant=powder#shipped-variants) and [`neon`](configuration/branding/colors?variant=neon#shipped-variants) without their glow.

@@ -44,6 +44,9 @@ The `badge` shortcode displays colorful markers in your text with optional icons
 
 | Name                  | Default         | Notes       |
 |-----------------------|-----------------|-------------|
+| **href**              | _&lt;empty&gt;_ | Either the destination URL for the badge or JavaScript code to be executed on click. If this parameter is not set, the badge is not clickable.<br><br>- if starting with `javascript:` all following text will be executed in your browser<br>- every other string will be interpreted as URL, you can use [link effects](authoring/markdown#link-effects) as well. |
+| **action**            | _&lt;empty&gt;_ | Name of an action executed by your own script on click, without inline JavaScript. Use this instead of a JavaScript **href** if your site uses a strict [Content Security Policy](https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP). It works like the [action of a button](shortcodes/button#button-with-own-action). |
+| **hint**              | _&lt;empty&gt;_ | Tooltip for the badge. |
 | **style**             | `default`       | The style scheme used for the badge.<br><br>- by severity: `caution`, `important`, `info`, `note`, `tip`, `warning`<br>- by brand color: `primary`, `secondary`, `accent`<br>- by color: `blue`, `cyan`, `green`, `grey`, `magenta`, `orange`, `purple`, `red`, `yellow`<br>- by special color: `default`, `transparent`, `code`, `link`, `action`, `inline`<br><br>You can also [define your own styles](shortcodes/callout#defining-own-styles). |
 | **color**             | see notes       | The [CSS color value](https://developer.mozilla.org/en-US/docs/Web/CSS/color_value) to be used. If not set, the chosen color depends on the **style**. Any given value will overwrite the default.<br><br>- for severity styles: a nice matching color for the severity<br>- for all other styles: the corresponding color |
 | **title**             | see notes       | Arbitrary text for the badge title. Depending on the **style** there may be a default title. Any given value will overwrite the default.<br><br>- for severity styles: the matching title for the severity<br>- for all other styles: _&lt;empty&gt;_<br><br>If you want no title for a severity style, you have to set this parameter to `" "` (a non empty string filled with spaces) |
@@ -238,7 +241,18 @@ You can combine the badge with the [`icon` shortcode](shortcodes/icon) to create
 
 In this case you need to declare `{{</* badge */>}}` instead of `{{%/* badge */%}}`. Note, that in this case it is not possible to put markdown in the content.
 
-{{% multishortcode name="badge" format="%s  \n%s  \n%s  \n%s  \n%s  \n%s  " %}}
+{{% multishortcode name="badge" format="%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  " %}}
+- multishortcode:
+    name: "icon"
+    content:
+      icon: "skull-crossbones"
+  style: "primary"
+- multishortcode:
+    name: "icon"
+    format: "%s Pirate"
+    content:
+      icon: "skull-crossbones"
+  style: "primary"
 - multishortcode:
     name: "icon"
     content:
@@ -252,6 +266,8 @@ In this case you need to declare `{{</* badge */>}}` instead of `{{%/* badge */%
       icon: "skull-crossbones"
   style: "primary"
   icon: "angle-double-up"
+- style: "primary"
+  icon: "angle-double-up"
 - multishortcode:
     name: "icon"
     content:
@@ -264,6 +280,8 @@ In this case you need to declare `{{</* badge */>}}` instead of `{{%/* badge */%
     content:
       icon: "skull-crossbones"
   style: "primary"
+  title: "Rank"
+- style: "primary"
   title: "Rank"
 - multishortcode:
     name: "icon"
@@ -280,6 +298,21 @@ In this case you need to declare `{{</* badge */>}}` instead of `{{%/* badge */%
   style: "primary"
   icon: "angle-double-up"
   title: "Rank"
+- style: "primary"
+  icon: "angle-double-up"
+  title: "Rank"
+{{% /multishortcode %}}
+
+#### Linking to a Page
+
+A linked badge looks like any other badge. A tooltip tells your readers where it leads.
+
+{{% multishortcode name="badge" format="%s" %}}
+- content: "9.6.0"
+  style: "primary"
+  title: "Version"
+  href: "introduction/releasenotes/9/6"
+  hint: "What's new in this version"
 {{% /multishortcode %}}
 
 #### Inside of Text
