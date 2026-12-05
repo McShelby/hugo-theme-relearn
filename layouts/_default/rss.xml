@@ -10,13 +10,26 @@
 
 {{- $authorName := partialCached "_relearn/authorName.gotmpl" site.Home }}
 
-{{- $pages := .Pages }}
+{{- $page := . }}
+{{- $pages := slice }}
+{{- range .Pages }}
+  {{- $visible := true }}
+  {{- if hasPrefix .Path "/_relearn" }}
+    {{- $visible = false }}
+  {{- else if or (eq .Kind "taxonomy") (eq .Kind "term") }}
+    {{- $visible = and .Title .Permalink (or (ne site.Params.disableTagHiddenPages true) (not (partialCached "_relearn/pageIsHidden.gotmpl" . .Path) ) ) }}
+  {{- else }}
+    {{- $visible = and .Title .Permalink (or (ne site.Params.disableSeoHiddenPages true) (not (partialCached "_relearn/pageIsHiddenSelfOrAncestor.gotmpl" (dict "page" . "to" $page) .Path $page.Path) ) ) }}
+  {{- end }}
+  {{- if $visible }}
+    {{- $pages = $pages | append . }}
+  {{- end }}
+{{- end }}
 {{- $limit := site.Config.Services.RSS.Limit }}
 {{- if ge $limit 1 }}
   {{- $pages = $pages | first $limit }}
 {{- end }}
 
-{{- $page := . }}
 {{- printf "<?xml version=\"1.0\" encoding=\"utf-8\" standalone=\"yes\"?>" | safeHTML }}
 <rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
   <channel>
@@ -27,21 +40,12 @@
     <language>{{ site.Language.Locale }}</language>{{ with $authorEmail }}
     <managingEditor>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</managingEditor>{{ end }}{{ with $authorEmail }}
     <webMaster>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</webMaster>{{ end }}{{ with site.Copyright }}
-    <copyright>{{ . }}</copyright>{{ end }}{{ if not .Date.IsZero }}
-    <lastBuildDate>{{ (index $pages.ByLastmod.Reverse 0).Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}
+    <copyright>{{ . }}</copyright>{{ end }}{{ if not .Date.IsZero }}{{ with index (sort $pages "Lastmod" "desc") 0 }}
+    <lastBuildDate>{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}{{ end }}
     {{- with .OutputFormats.Get "rss" }}
     {{ printf "<atom:link href=%q rel=\"self\" type=%q />" ( partial "permalink.gotmpl" (dict "to" . "abs" true)) .MediaType | safeHTML }}
     {{- end }}
     {{- range $pages }}
-      {{- $visible := true }}
-      {{- if hasPrefix .Path "/_relearn" }}
-        {{- $visible = false }}
-      {{- else if or (eq .Kind "taxonomy") (eq .Kind "term") }}
-        {{- $visible = and .Title .Permalink (or (ne site.Params.disableTagHiddenPages true) (not (partialCached "_relearn/pageIsHidden.gotmpl" . .Path) ) ) }}
-      {{- else }}
-        {{- $visible = and .Title .Permalink (or (ne site.Params.disableSeoHiddenPages true) (not (partialCached "_relearn/pageIsHiddenSelfOrAncestor.gotmpl" (dict "page" . "to" $page) .Path $page.Path) ) ) }}
-      {{- end }}
-      {{- if $visible }}
     <item>
       <title>{{ partial "title.gotmpl" (dict "page" .) }}</title>
       <link>{{ partial "permalink.gotmpl" (dict "to" . "abs" true) }}</link>
@@ -50,7 +54,6 @@
       <guid>{{ partial "permalink.gotmpl" (dict "to" . "abs" true) }}</guid>
       <description>{{ trim (or .Description .Summary | plainify | htmlUnescape | replaceRE `\r` " ") "\n\r\t " | transform.XMLEscape | safeHTML }}</description>
     </item>
-      {{- end }}
     {{- end }}
   </channel>
 </rss>
