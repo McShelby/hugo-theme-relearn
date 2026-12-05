@@ -585,9 +585,14 @@ function drawMermaid() {
 }
 
 // YAML of graphs and specs is read by the rules of YAML 1.2, plus the merge keys
-// of YAML 1.1 that authors use to share parts of a document
+// of YAML 1.1 that authors use to share parts of a document; text of nothing but
+// comments holds no document, which reads as an empty one
 function loadYaml(text) {
-  return jsyaml.load(text, { schema: jsyaml.CORE_SCHEMA.withTags(jsyaml.mergeTag) });
+  var docs = jsyaml.loadAll(text, { schema: jsyaml.CORE_SCHEMA.withTags(jsyaml.mergeTag) });
+  if (docs.length > 1) {
+    throw new jsyaml.YAMLException('expected a single document in the stream, but found more');
+  }
+  return docs[0] ?? {};
 }
 
 function initMermaid(update, attrs) {
