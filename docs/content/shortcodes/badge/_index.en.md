@@ -241,7 +241,18 @@ You can combine the badge with the [`icon` shortcode](shortcodes/icon) to create
 
 In this case you need to declare `{{</* badge */>}}` instead of `{{%/* badge */%}}`. Note, that in this case it is not possible to put markdown in the content.
 
-{{% multishortcode name="badge" format="%s  \n%s  \n%s  \n%s  \n%s  \n%s  " %}}
+{{% multishortcode name="badge" format="%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  \n%s  " %}}
+- multishortcode:
+    name: "icon"
+    content:
+      icon: "skull-crossbones"
+  style: "primary"
+- multishortcode:
+    name: "icon"
+    format: "%s Pirate"
+    content:
+      icon: "skull-crossbones"
+  style: "primary"
 - multishortcode:
     name: "icon"
     content:
@@ -254,6 +265,8 @@ In this case you need to declare `{{</* badge */>}}` instead of `{{%/* badge */%
     content:
       icon: "skull-crossbones"
   style: "primary"
+  icon: "angle-double-up"
+- style: "primary"
   icon: "angle-double-up"
 - multishortcode:
     name: "icon"
@@ -268,6 +281,8 @@ In this case you need to declare `{{</* badge */>}}` instead of `{{%/* badge */%
       icon: "skull-crossbones"
   style: "primary"
   title: "Rank"
+- style: "primary"
+  title: "Rank"
 - multishortcode:
     name: "icon"
     content:
@@ -281,6 +296,9 @@ In this case you need to declare `{{</* badge */>}}` instead of `{{%/* badge */%
     content:
       icon: "skull-crossbones"
   style: "primary"
+  icon: "angle-double-up"
+  title: "Rank"
+- style: "primary"
   icon: "angle-double-up"
   title: "Rank"
 {{% /multishortcode %}}

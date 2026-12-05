@@ -35,6 +35,9 @@
 {{- $icon = $boxStyle.icon }}
 {{- $title = $boxStyle.title }}
 
+{{- /* a badge without content shows nothing but its title, if it has one */}}
+{{- $hasContent := or (trim (print ($content | default "")) " \t\n\r") (not (or $icon $title)) }}
+
 {{- with $page -}}
 {{ if eq $element "a" }}<a{{ else if eq $element "button" }}<button{{ else }}<span{{ end }} class="badge{{ with $style }} cstyle {{ . }}{{ end }}{{ if or $icon $title }} badge-with-title{{ end }}"
   {{- range $k, $v := $attributes }}
@@ -43,5 +46,5 @@
       {{- else }} {{ $k | safeHTMLAttr }}="{{ $v }}"
       {{- end }}
     {{- end }}
-  {{- end }}{{ if ne $code false }} onclick="{{ $code | safeJS }}"{{ end }}>{{ if or $icon $title }}<span class="badge-title">{{ if $icon }}<i class="{{ $icon }}" aria-hidden="true"></i>{{ end }}{{ if and $icon $title }} {{ end }}{{ if $title }}{{ $title | .RenderString }}{{ end }}</span>{{ end }}<span class="badge-content"{{ with $color }} style="background-color: {{ . | safeCSS }};"{{ end }}>{{ $content | safeHTML }}</span>{{ if eq $element "a" }}</a>{{ else if eq $element "button" }}</button>{{ else }}</span>{{ end }}
+  {{- end }}{{ if ne $code false }} onclick="{{ $code | safeJS }}"{{ end }}>{{ if or $icon $title }}<span class="badge-title">{{ if $icon }}<i class="{{ $icon }}" aria-hidden="true"></i>{{ end }}{{ if and $icon $title }} {{ end }}{{ if $title }}{{ $title | .RenderString }}{{ end }}</span>{{ end }}{{ if $hasContent }}<span class="badge-content"{{ with $color }} style="background-color: {{ . | safeCSS }};"{{ end }}>{{ $content | safeHTML }}</span>{{ end }}{{ if eq $element "a" }}</a>{{ else if eq $element "button" }}</button>{{ else }}</span>{{ end }}
 {{- end }}
