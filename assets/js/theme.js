@@ -60,9 +60,15 @@ window.relearn.showToast = showToast;
 function initToast() {
   // in the top layer the toasts show above an enlarged graph or image too; the
   // container is shown for good, as a live region only tells of what changes
-  // once it is in the page
+  // once it is in the page. showing it waits for the first frame to be drawn, as
+  // until then it would force the layout of the whole page
   var container = document.querySelector('#toast-container');
-  container && container.showPopover();
+  container &&
+    requestAnimationFrame(function () {
+      setTimeout(function () {
+        container.showPopover();
+      });
+    });
 }
 
 // the latest hold is the one that keeps its element in place
@@ -1285,11 +1291,6 @@ function initCodeClipboard() {
 }
 
 function initArrowVerticalNav() {
-  var topMain = 0;
-  if (!isPrint) {
-    topMain = document.querySelector('main').getClientRects()[0].top;
-  }
-
   document.addEventListener('keydown', function (event) {
     if (event.shiftKey || event.ctrlKey || !event.altKey || event.metaKey || (event.key != 'ArrowUp' && event.key != 'ArrowDown')) {
       return;
@@ -1300,6 +1301,8 @@ function initArrowVerticalNav() {
     }
     // the jump is all that should happen; some browsers scroll on top of it
     event.preventDefault();
+    // measured on demand, as reading geometry while the page loads forces a layout
+    var topMain = isPrint ? 0 : elc.getBoundingClientRect().top;
     var elems = Array.from(
       document.querySelectorAll(`main :not(.include.hide-first-heading) > :where(
                 .article-subheading,
