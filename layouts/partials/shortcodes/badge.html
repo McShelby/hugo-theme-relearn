@@ -5,6 +5,25 @@
   {{- warnf "%q: DEPRECATED parameter 'context' for shortcode 'badge' found, use 'page' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/5/#5-18-0" $filepath }}
 {{- end }}
 {{- $content := .content }}
+{{- $hint := .hint | default "" }}
+
+{{- /* like a button, a badge runs an action, or the code of a script URL, or
+  links to its destination */}}
+{{- $attributes := dict }}
+{{- $element := "span" }}
+{{- $action := trim (.action | default "") " " }}
+{{- $href := trim (.href | default "") " " }}
+{{- $code := partial "_relearn/urlScriptCode.gotmpl" $href }}
+{{- if or $action (ne $code false) }}
+  {{- $element = "button" }}
+  {{- $attributes = dict "type" "button" "data-button-action" $action "title" $hint }}
+{{- else if $href }}
+  {{- $element = "a" }}
+  {{- $href = (partial "_relearn/urlResolve.gotmpl" (dict "url" $href "page" $page "param" "link")).href }}
+  {{- $attributes = partial "_relearn/linkAttributes.gotmpl" (dict "url" $href "page" $page "attributes" (dict "title" $hint)) }}
+{{- else }}
+  {{- $attributes = dict "title" $hint }}
+{{- end }}
 
 {{- $style := .style | default "" }}
 {{- $color := .color | default "" }}
@@ -17,5 +36,12 @@
 {{- $title = $boxStyle.title }}
 
 {{- with $page -}}
-<span class="badge{{ with $style }} cstyle {{ . }}{{ end }}{{ if or $icon $title }} badge-with-title{{ end }}">{{ if or $icon $title }}<span class="badge-title">{{ if $icon }}<i class="{{ $icon }}" aria-hidden="true"></i>{{ end }}{{ if and $icon $title }} {{ end }}{{ if $title }}{{ $title | .RenderString }}{{ end }}</span>{{ end }}<span class="badge-content"{{ with $color }} style="background-color: {{ . | safeCSS }};"{{ end }}>{{ $content | safeHTML }}</span></span>
+{{ if eq $element "a" }}<a{{ else if eq $element "button" }}<button{{ else }}<span{{ end }} class="badge{{ with $style }} cstyle {{ . }}{{ end }}{{ if or $icon $title }} badge-with-title{{ end }}"
+  {{- range $k, $v := $attributes }}
+    {{- if $v }}
+      {{- if eq (printf "%T" $v) "bool" }} {{ $k | safeHTMLAttr }}
+      {{- else }} {{ $k | safeHTMLAttr }}="{{ $v }}"
+      {{- end }}
+    {{- end }}
+  {{- end }}{{ if ne $code false }} onclick="{{ $code | safeJS }}"{{ end }}>{{ if or $icon $title }}<span class="badge-title">{{ if $icon }}<i class="{{ $icon }}" aria-hidden="true"></i>{{ end }}{{ if and $icon $title }} {{ end }}{{ if $title }}{{ $title | .RenderString }}{{ end }}</span>{{ end }}<span class="badge-content"{{ with $color }} style="background-color: {{ . | safeCSS }};"{{ end }}>{{ $content | safeHTML }}</span>{{ if eq $element "a" }}</a>{{ else if eq $element "button" }}</button>{{ else }}</span>{{ end }}
 {{- end }}
