@@ -1,0 +1,2 @@
+# Option :: Search.adapter.identifier
+
