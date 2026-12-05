@@ -2,7 +2,7 @@
 {{- /* the plain text still holds the backslashes escaping punctuation in Markdown */}}
 {{- $alt := .PlainText | replaceRE "\\\\([!-/:-@\\[-`{-~])" "$1" }}
 {{- partial "shortcodes/image.html" (dict
-  "page" .Page
+  "page" .PageInner
   "url" .Destination
   "title" .Title
   "alt" $alt

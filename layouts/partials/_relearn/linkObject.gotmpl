@@ -12,6 +12,14 @@
 {{- $searchResource := .searchResource | default true }}
 {{- $site := .page.Site }}
 {{- $page := .page }}
+{{- /* a Markdown file in a leaf bundle is a page of its own without resources;
+  what it names is looked up from the bundle holding it */}}
+{{- $bundle := $page }}
+{{- with and $page $page.IsPage $page.Parent }}
+	{{- if eq .BundleType "leaf" }}
+		{{- $bundle = . }}
+	{{- end }}
+{{- end }}
 {{- $transSite := "" }}
 {{- $transPage := "" }}
 {{- $lang := $u.Query.Get "lang" }}
@@ -30,7 +38,7 @@
 				{{- warnf "%q: DEPRECATED link '%s' with a language prefix found, use '%s?lang=%s' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-2-0" $filepath $path $suffix $lang }}
 				{{- $path = $suffix }}
 				{{- $transSite = . }}
-				{{- $transPage = $transSite.GetPage $page.Path }}
+				{{- $transPage = $transSite.GetPage $bundle.Path }}
 				{{- break }}
 			{{- end }}
 		{{- end }}
@@ -38,21 +46,21 @@
 	{{- if not $transSite }}
 		{{- $lang = $site.Language.Name }}
 		{{- $transSite = $site }}
-		{{- $transPage = $page }}
+		{{- $transPage = $bundle }}
 	{{- end }}
 {{- else if $lang }}
 	{{- /* the same site in another language of Hugo's sites matrix */}}
 	{{- range $site.Home.Rotate "language" }}
 		{{- if eq .Site.Language.Name $lang }}
 			{{- $transSite = .Site }}
-			{{- $transPage = $transSite.GetPage $page.Path }}
+			{{- $transPage = $transSite.GetPage $bundle.Path }}
 			{{- break }}
 		{{- end }}
 	{{- end }}
 {{- else }}
 	{{- $lang = $site.Language.Name }}
 	{{- $transSite = $site }}
-	{{- $transPage = $page }}
+	{{- $transPage = $bundle }}
 {{- end }}
 {{- $version := $u.Query.Get "version" }}
 {{- if and $version $transSite }}
@@ -63,7 +71,7 @@
 	{{- range $homes }}
 		{{- if eq .Site.Version.Name $version }}
 			{{- $transSite = .Site }}
-			{{- $transPage = $transSite.GetPage $page.Path }}
+			{{- $transPage = $transSite.GetPage $bundle.Path }}
 			{{- break }}
 		{{- end }}
 	{{- end }}

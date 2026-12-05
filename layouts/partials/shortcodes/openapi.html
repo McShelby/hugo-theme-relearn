@@ -24,11 +24,7 @@
 {{- if $u.IsAbs }}
   {{- partialCached "_relearn/urlExists.gotmpl" (dict "url" $url "page" $page "type" "OpenAPI spec link") $u.String }}
 {{- else }}
-  {{- $path := strings.TrimPrefix "./" $u.Path }}
-  {{- with or
-    ($page.Resources.Get $path)
-    (resources.Get $path)
-  }}
+  {{- with partial "_relearn/linkObject.gotmpl" (dict "url" $url "page" $page "searchPage" false) }}
     {{- $src = "" }}
     {{- $spec = .Content }}
   {{- else }}

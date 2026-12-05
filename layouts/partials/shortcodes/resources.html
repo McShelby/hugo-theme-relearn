@@ -6,15 +6,16 @@
 {{- end }}
 {{- /* warnings keep naming the file the shortcode was called in */}}
 {{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-{{- with .pageref }}
-  {{- /* a reference into another part of the site replaces the calling page as the bundle to list */}}
-  {{- $target := partial "_relearn/linkObject.gotmpl" (dict "url" . "page" $page "searchResource" false) }}
-  {{- if and $target (eq $target.ResourceType "page") }}
-    {{- $page = $target }}
-  {{- else if partial "_relearn/urlValid.gotmpl" (dict "url" . "page" $page) }}
-    {{- /* a value that does not parse is reported for that alone */}}
-    {{- errorf "%q: parameter 'pageref' %q for shortcode 'resources' is not a page" $filepath . }}
-  {{- end }}
+{{- /* a reference into another part of the site replaces the calling page as
+  the bundle to list; without one, the empty URL names the calling page, or
+  the bundle holding it if it is a Markdown file of a leaf bundle */}}
+{{- $pageref := .pageref | default "" }}
+{{- $target := partial "_relearn/linkObject.gotmpl" (dict "url" $pageref "page" $page "searchResource" false) }}
+{{- if and $target (eq $target.ResourceType "page") }}
+  {{- $page = $target }}
+{{- else if and $pageref (partial "_relearn/urlValid.gotmpl" (dict "url" $pageref "page" $page)) }}
+  {{- /* a value that does not parse is reported for that alone */}}
+  {{- errorf "%q: parameter 'pageref' %q for shortcode 'resources' is not a page" $filepath $pageref }}
 {{- end }}
 
 {{- $style := .style | default "" }}

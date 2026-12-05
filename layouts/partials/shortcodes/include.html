@@ -10,6 +10,16 @@
   (partial "_relearn/linkObject.gotmpl" (dict "url" .file "page" $page "searchPage" false)) }}
 {{- if $linkObject }}
   {{- $content = $linkObject.Content }}
+  {{- if eq $linkObject.ResourceType "page" }}
+    {{- /* a page renders its own content, so the dependencies it found belong
+      to it; they are needed by the including page as well */}}
+    {{- range site.Params.relearn.dependencies }}
+      {{- $has := printf "has%s" .name }}
+      {{- if $linkObject.Store.Get $has }}
+        {{- $page.Store.Set $has true }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
 {{- else if (fileExists .file) }}
   {{- $content = .file | readFile }}
 {{- else if partial "_relearn/urlValid.gotmpl" (dict "url" .file "page" $page) }}
