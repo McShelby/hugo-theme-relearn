@@ -5,12 +5,12 @@ categories:
 description: Generrrat'n o' diagrrram an' flowcharrrt frrrom text
 frontmatter:
 - mermaid.force
-- mermaidInitialize
-- mermaidZoom
+- mermaid.initialize
+- mermaid.zoom
 options:
 - mermaid.force
-- mermaidInitialize
-- mermaidZoom
+- mermaid.initialize
+- mermaid.zoom
 title: Merrrmaid
 ---
 {{< piratify true >}}

@@ -20,6 +20,10 @@ weight: -6
 
 - {{% badge style="change" %}}Change{{% /badge %}} The [tag](https://github.com/McShelby/hugo-theme-relearn/tags) of the latest release is now called `latest` instead of `x`. If you pin the theme to `x`, pin it to `latest` instead, as `x` was removed.
 
+- {{% badge style="change" %}}Change{{% /badge %}} The options and front matter `mermaidZoom` and `mermaidInitialize` of the [`mermaid` shortcode](shortcodes/mermaid) moved to [`mermaid.zoom`](shortcodes/mermaid#configuring-pan-and-zoom) and [`mermaid.initialize`](shortcodes/mermaid#providing-initialization-options-for-the-mermaid-library), next to `mermaid.force`. The old names still work but issue a deprecation warning.
+
+- {{% badge style="change" %}}Change{{% /badge %}} The option and front matter `externalLinkTarget` moved to [`link.externalTarget`](authoring/frontmatter/linking#opening-links), next to `link.errorlevel`. The old name still works but issues a deprecation warning.
+
 ### New
 
 - {{% badge style="new" %}}New{{% /badge %}} The [`badge` shortcode](shortcodes/badge#parameters) now takes `href`, `action` and `hint` like the [`button` shortcode](shortcodes/button#parameters), so a badge can link to a page or run an action.

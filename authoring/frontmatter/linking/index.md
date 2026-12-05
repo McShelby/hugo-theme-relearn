@@ -2,14 +2,14 @@
 
 ## Opening Links
 
-{{% badge style="option" %}}Option{{% /badge %}} {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} By default, external links open in the same browser tab. To change this, use the `externalLinkTarget` setting with a proper [link target](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target).
+{{% badge style="option" %}}Option{{% /badge %}} {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} By default, external links open in the same browser tab. To change this, use the `link.externalTarget` setting with a proper [link target](https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target).
 
 To set default values for all links, use [link effects](authoring/linking/linkeffects).
 
 For example, this will open all external links in a new tab
 
 {{< multiconfig section=params >}}
-externalLinkTarget = '_blank'
+link.externalTarget = '_blank'
 {{< /multiconfig >}}
 
 ## Enabling Link and Image Link Warnings

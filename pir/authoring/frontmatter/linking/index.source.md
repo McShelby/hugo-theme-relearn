@@ -4,13 +4,13 @@ categories:
 description: What options are available for links and images
 frontmatter:
 - urlIgnoreCheck
-- externalLinkTarget
+- link.externalTarget
 - image.errorlevel
 - link.errorlevel
 - urlExternalCheck
 options:
 - urlIgnoreCheck
-- externalLinkTarget
+- link.externalTarget
 - image.errorlevel
 - link.errorlevel
 - urlExternalCheck
