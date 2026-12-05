@@ -13,10 +13,6 @@
 	{{- $attributes = merge $attributes (dict "rel" "external") }}
 	{{- $hasTarget := false }}
 	{{- $target := "" }}
-	{{- if isset .page.Site.Params "externallinktarget" }}
-		{{- $hasTarget = true }}
-		{{- $target = .page.Site.Params.externallinktarget }}
-	{{- end }}
 	{{- with .page.Site.Params.link }}
 		{{- if and (reflect.IsMap .) (isset . "externaltarget") }}
 			{{- $hasTarget = true }}
@@ -45,10 +41,6 @@
 {{- if $u.IsAbs }}
 	{{- $hasTarget := false }}
 	{{- $target := "" }}
-	{{- if isset .page.Params "externallinktarget" }}
-		{{- $hasTarget = true }}
-		{{- $target = .page.Params.externallinktarget }}
-	{{- end }}
 	{{- with .page.Params.link }}
 		{{- if and (reflect.IsMap .) (isset . "externaltarget") }}
 			{{- $hasTarget = true }}
