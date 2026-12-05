@@ -22,15 +22,29 @@ math = true
 
 {{% taxonomy "options" "3" %}}
 
-## All Configuration Options
+## Hugo Configuration
 
-Here's a list of all available options with example values. Default values are described in the [annotated example](#annotated-configuration-options) below in each option's documentation.
+Some features of the theme rely on Hugo's own settings. Add these to your project configuration. What each one is for is described in the [annotated example](#annotated-hugo-configuration) below.
+
+{{< multiconfig file=hugo >}}
+{{% include "content/configuration/reference/recommended.yaml" %}}
+{{< /multiconfig >}}
+
+## Theme Configuration
+
+Here's a list of all available options with example values. Default values are described in the [annotated example](#annotated-theme-configuration) below in each option's documentation.
 
 {{< multiconfig file=hugo section=params >}}
 {{% include "config/_default/params.yaml" %}}
 {{< /multiconfig >}}
 
-## Annotated Configuration Options
+## Annotated Hugo Configuration
+
+````yaml {title="hugo.yaml"}
+{{% include "content/configuration/reference/recommended.yaml" %}}
+````
+
+## Annotated Theme Configuration
 
 ````yaml {title="hugo.yaml"}
 params:
