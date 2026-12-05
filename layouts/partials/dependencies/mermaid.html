@@ -9,6 +9,18 @@
     {{- if and .IsHome (isset .Site.Params "custommermaidurl") .Site.Params.customMermaidURL }}
       {{- warnf "DEPRECATED option 'customMermaidURL' found, replace the shipped library with your own 'assets/js/mermaid/mermaid.min.js' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-2-0" }}
     {{- end }}
+    {{- if isset .Params "mermaidzoom" }}
+      {{- warnf "%q: DEPRECATED front matter 'mermaidZoom' found, use 'mermaid.zoom' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-6-0" $filepath }}
+    {{- end }}
+    {{- if and .IsHome (isset .Site.Params "mermaidzoom") }}
+      {{- warnf "DEPRECATED option 'mermaidZoom' found, use 'mermaid.zoom' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-6-0" }}
+    {{- end }}
+    {{- if isset .Params "mermaidinitialize" }}
+      {{- warnf "%q: DEPRECATED front matter 'mermaidInitialize' found, use 'mermaid.initialize' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-6-0" $filepath }}
+    {{- end }}
+    {{- if and .IsHome (isset .Site.Params "mermaidinitialize") }}
+      {{- warnf "DEPRECATED option 'mermaidInitialize' found, use 'mermaid.initialize' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-6-0" }}
+    {{- end }}
   {{- end }}
 {{- else if eq $location "footer" }}
   {{- with $page }}
@@ -52,10 +64,15 @@
       {{- end }}
     {{- end }}
     {{- $init := "{}" }}
-    {{- if isset .Params "mermaidinitialize" }}
-      {{- $init = .Params.mermaidInitialize }}
-    {{- else if isset .Site.Params "mermaidinitialize" }}
-      {{- $init = .Site.Params.mermaidInitialize }}
+    {{- range slice .Site.Params .Params }}
+      {{- if isset . "mermaidinitialize" }}
+        {{- $init = index . "mermaidinitialize" }}
+      {{- end }}
+      {{- with index . "mermaid" }}
+        {{- if and (reflect.IsMap .) (isset . "initialize") }}
+          {{- $init = index . "initialize" }}
+        {{- end }}
+      {{- end }}
     {{- end }}
     {{- $jsonOptions := dict
       "indent" "  "

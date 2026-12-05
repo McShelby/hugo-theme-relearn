@@ -6,12 +6,19 @@
 {{- end }}
 {{- $content := .content }}
 {{- $align := .align | default "center" }}
-{{- $zoom := $page.Site.Params.mermaidZoom | default false }}
-{{- with $page.Params.mermaidZoom }}
-  {{- $zoom = . }}
-  {{- if eq (printf "%T" .) "string" }}
-    {{- $zoom = (eq . "true") }}
+{{- $zoom := false }}
+{{- range slice $page.Site.Params $page.Params }}
+  {{- if isset . "mermaidzoom" }}
+    {{- $zoom = index . "mermaidzoom" }}
   {{- end }}
+  {{- with index . "mermaid" }}
+    {{- if and (reflect.IsMap .) (isset . "zoom") }}
+      {{- $zoom = index . "zoom" }}
+    {{- end }}
+  {{- end }}
+{{- end }}
+{{- if eq (printf "%T" $zoom) "string" }}
+  {{- $zoom = (eq $zoom "true") }}
 {{- end }}
 {{- with .zoom }}
   {{- $zoom = . }}
