@@ -120,9 +120,10 @@ jobs:
     steps:
       # A closed issue of exactly this title was declined, and this release is
       # left alone; a newer one is announced again. An open issue announcing an
-      # older release is renamed, and the links it does not hold yet are
-      # appended - its body is never rewritten, so what was added by hand
-      # stays. Titles are matched as the tool writes them.
+      # older release is renamed, and the links of releases it does not name
+      # yet are appended - its body is never rewritten, so what was added by
+      # hand stays, and a release keeps the link it was announced with. Titles
+      # and links are matched as the tool writes them.
       #
       # The issue, and the pull request below, go to the next release: the open
       # milestone of the lowest version. One that is already in an open
@@ -167,7 +168,9 @@ jobs:
               echo "Filed #$NUMBER"
             fi
             jq -r '.body' <<< "$OPEN" | tr -d '\r' > "$RUNNER_TEMP/body.md"
-            NEW=$(grep -vxF -f "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/links.md" || true)
+            NEW=$(awk 'match($0, /^- \[[^]]*\]/) { name = substr($0, RSTART, RLENGTH) }
+              NR == FNR { if (RSTART) named[name]; next }
+              RSTART && !(name in named)' "$RUNNER_TEMP/body.md" "$RUNNER_TEMP/links.md")
             if [ -n "$NEW" ]; then
               printf '%s\n' "$NEW" >> "$RUNNER_TEMP/body.md"
             fi
