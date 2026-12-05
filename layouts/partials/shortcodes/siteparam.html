@@ -8,8 +8,10 @@
 {{- with $page }}
 {{- $params := .Site.Params }}
 {{- range $paramName := $paramNames }}
-    {{- with $params }}
-        {{- $params = index . (lower $paramName) }}
+    {{- if reflect.IsMap $params }}
+        {{- $params = index $params (lower $paramName) }}
+    {{- else }}
+        {{- $params = "" }}
     {{- end }}
 {{- end }}
 {{- with $params }}
