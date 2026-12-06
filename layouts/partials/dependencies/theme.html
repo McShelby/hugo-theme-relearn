@@ -11,6 +11,9 @@
     {{- if and .IsHome (isset .Site.Params "externallinktarget") }}
       {{- warnf "DEPRECATED option 'externalLinkTarget' found, use 'link.externalTarget' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-6-0" }}
     {{- end }}
+    {{- if and .IsHome .Site.Params.link.underline }}
+      {{- warnf "DEPRECATED option 'link.underline' found, import 'effect-link-underlined.css' into your variant instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-6-0" }}
+    {{- end }}
   {{- end }}
 {{- else if eq $location "header" }}
   {{- with $page }}
