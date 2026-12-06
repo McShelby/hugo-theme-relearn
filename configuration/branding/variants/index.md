@@ -77,6 +77,7 @@ The theme ships with the following effects
 | `corner-glowing` | Lets a glow shine in from the upper end corner of the screen, over the content and the topbar, which it makes transparent. Set `--CORNER-GLOWING-color` for the color of the glow, default is the primary color. |
 | `divider-ornamented` | Turns the dividers of the content into a short line with an ornament in its middle and puts one under every title of the content. Set `--DIVIDER-ORNAMENTED-content` for the ornament, default is `'❖'`. Also applies to print, in the color of the text. |
 | `callout-light`  | Shows [callouts light](shortcodes/callout#showing-callouts-light), with a bar in their color at the start instead of a filled box with a frame. Also applies to print. |
+| `link-underlined` | [Underlines the links](configuration/publishing/accessibility#underlined-links) of the content, but not what looks like a control of its own, like buttons or cards. Also applies to print. |
 | `menu-marked`    | [Marks the displayed entry](configuration/sidebar/menus#marking-the-displayed-entry) of the menu with a rounded box and a bar in the primary color at its start. |
 | `menu-expander-start` | Shows the [expanders at the start](configuration/sidebar/menus#expanders-at-the-start) of the menu entries. |
 | `season-winter`  | Decorates the page with a winter scene of snow, trees, lights and a lantern. |

@@ -16,6 +16,8 @@
 
 - {{% badge style="change" %}}Change{{% /badge %}} The option and front matter `externalLinkTarget` moved to [`link.externalTarget`](authoring/frontmatter/linking#opening-links), next to `link.errorlevel`. The old name still works but issues a deprecation warning.
 
+- {{% badge style="change" %}}Change{{% /badge %}} The option `link.underline` is replaced by the [`link-underlined` effect](configuration/publishing/accessibility#underlined-links). Import it into your variant to underline the links in your content. The [color variants](configuration/branding/colors#shipped-variants) [`contrast-light`](configuration/branding/colors?variant=contrast-light#shipped-variants) and [`contrast-dark`](configuration/branding/colors?variant=contrast-dark#shipped-variants) now come with it. The old option still works but issues a deprecation warning.
+
 ### New
 
 - {{% badge style="new" %}}New{{% /badge %}} The [`badge` shortcode](shortcodes/badge#parameters) now takes `href`, `action` and `hint` like the [`button` shortcode](shortcodes/button#parameters), so a badge can link to a page or run an action.
