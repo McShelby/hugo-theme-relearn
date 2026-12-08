@@ -104,26 +104,38 @@
     {{- with partial "asset.gotmpl" (dict "res" ($parts | resources.Concat (printf "js/search.%s.js" $searchSite)) "minify" false) }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
     {{- end }}
-    {{- if $searchIndexUrl }}
-      {{- $indexDir := path.Dir $searchIndexUrl }}
-      {{- $indexDir = cond (eq $indexDir ".") "" (printf "%s/" $indexDir) }}
-      {{- /* the index can only be generated once all pages are rendered, so the element is
-        deferred; it is the same for every page and therefore generated once for all of
-        them */}}
-      {{- with (templates.Defer (dict "key" (printf "R-searchindex-%s" $searchIndexUrl) "data" (dict "url" $searchIndexUrl "template" $searchIndexTemplate "json" $searchIndexJSON "dir" $indexDir))) }}
-        {{- $dir := .dir }}
-        {{- with partial "_relearn/searchIndex.gotmpl" . }}
-          {{- $config := dict
-            "indexFile" (print $dir (path.Base .RelPermalink))
-          }}
-          {{- with partial "_relearn/integrity.gotmpl" . }}
-            {{- $config = merge $config (dict "indexIntegrity" .) }}
-          {{- end }}
-          {{- $jsonOptions := dict
-            "indent" "  "
-            "prefix" "    "
-          }}
+    {{- with $bundle.Get "indexFile" }}
+      {{- /* an adapter bringing its own index tells where it starts */}}
+      {{- $config := dict
+        "indexFile" .
+      }}
+      {{- $jsonOptions := dict
+        "indent" "  "
+        "prefix" "    "
+      }}
     <script type="application/json" id="R-search-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
+    {{- else }}
+      {{- if $searchIndexUrl }}
+        {{- $indexDir := path.Dir $searchIndexUrl }}
+        {{- $indexDir = cond (eq $indexDir ".") "" (printf "%s/" $indexDir) }}
+        {{- /* the index can only be generated once all pages are rendered, so the element is
+          deferred; it is the same for every page and therefore generated once for all of
+          them */}}
+        {{- with (templates.Defer (dict "key" (printf "R-searchindex-%s" $searchIndexUrl) "data" (dict "url" $searchIndexUrl "template" $searchIndexTemplate "json" $searchIndexJSON "dir" $indexDir))) }}
+          {{- $dir := .dir }}
+          {{- with partial "_relearn/searchIndex.gotmpl" . }}
+            {{- $config := dict
+              "indexFile" (print $dir (path.Base .RelPermalink))
+            }}
+            {{- with partial "_relearn/integrity.gotmpl" . }}
+              {{- $config = merge $config (dict "indexIntegrity" .) }}
+            {{- end }}
+            {{- $jsonOptions := dict
+              "indent" "  "
+              "prefix" "    "
+            }}
+    <script type="application/json" id="R-search-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
+          {{- end }}
         {{- end }}
       {{- end }}
     {{- end }}

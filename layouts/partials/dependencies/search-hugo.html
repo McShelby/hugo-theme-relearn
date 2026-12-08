@@ -1,0 +1,23 @@
+{{- $page := .page }}
+{{- $location := .location }}
+{{- $bundle := .bundle }}
+
+{{- if eq $location "header" }}
+  {{- with $page }}
+    {{- if lt hugo.Version "0.172.0" }}
+      {{- warnf "UNSUPPORTED search adapter 'hugo' found with Hugo %s, it needs Hugo 0.172.0 or later; see https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search#hugo" hugo.Version }}
+    {{- else }}
+      {{- with site.SearchClient }}
+        {{- /* the client is an ES module that knows where its site's index is; like
+          the theme's own index, it is given from the site's root */}}
+        {{- with partial "asset.gotmpl" (dict "res" .) }}
+          {{- $subdir := strings.TrimSuffix (relLangURL "/") (relLangURL "") }}
+          {{- $bundle.Set "indexFile" (strings.TrimPrefix "/" (strings.TrimPrefix $subdir .RelPermalink)) }}
+        {{- end }}
+        {{- $bundle.SetInMap "config" "explicitIndexURLs" (ne site.Params.disableExplicitIndexURLs true) }}
+      {{- else }}
+        {{- warnf "UNSUPPORTED search adapter 'hugo' found without Hugo's search enabled, set 'search.enable' to 'true' in your project configuration; see https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search#hugo" }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+{{- end }}

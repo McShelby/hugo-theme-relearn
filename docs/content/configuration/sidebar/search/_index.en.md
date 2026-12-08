@@ -97,6 +97,23 @@ You can add multiple languages to this array.
 > [!note]
 > Use the base language code. For example, if your page is using `zh-CN`, add `zh` to this parameter.
 
+### Hugo
+
+The `hugo` adapter uses the [search index Hugo builds itself](https://gohugo.io/configuration/search/), available with Hugo {{% badge style="hugo" %}}0.172.0{{% /badge %}} or higher. Enable it in your project configuration in addition to selecting the adapter.
+
+{{< multiconfig file=hugo >}}
+[search]
+  enable = true
+[params]
+  [params.search.adapter]
+    identifier = 'hugo'
+{{< /multiconfig >}}
+
+The theme configures [Hugo's search options](https://gohugo.io/configuration/search/) to index your content pages split into their sections, without taxonomy and term pages, and to search Hugo's default fields together with the front matter `tags`. Like Hugo's own documentation, only the best matching sections are shown, grouped by their page, and each result jumps to its best matching section. Each of these options you set in your project configuration replaces the theme's. The theme's options for its own index, like `search.index.template` and `search.index.json`, as well as `search.adapter.params.additionalContentLanguage` and `disableSearchHiddenPages` don't apply.
+
+> [!warning]
+> Hugo loads its search client and index in a way browsers refuse for pages opened from the file system. This adapter only works if your site is served by a web server. Hugo [may support the file system](https://github.com/gohugoio/hugo/issues/15721) in the future.
+
 ### Experimental Adapters
 
 The theme also ships with the additional experimental `orama` and `orama-esm` (not usable for headless server deployments) adapters.

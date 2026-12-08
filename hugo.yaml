@@ -42,6 +42,27 @@ outputFormats:
     permalinkable: false
     noUgly: true
 
+# Hugo's own search index, used by the `hugo` search adapter. It is
+# only built if your project configuration sets `search.enable` to `true`, and
+# it needs Hugo 0.172.0 or later
+search:
+  # Hugo's default fields with the tags the `lunr` adapter searches as well;
+  # setting any field replaces all of Hugo's defaults, so they are repeated
+  fields:
+    title: 5
+    headings: 3
+    keywords: 3
+    tags: 3
+    description: 2
+    summary: 2
+    content: 1
+  # like Hugo's own docs, split pages into their sections, so the client can
+  # point to the section that matches
+  fragments: true
+  # the theme's own pages, like the dedicated search page
+  excludes:
+    - path: '/_relearn**'
+
 params:
   relearn:
     dependencies:
