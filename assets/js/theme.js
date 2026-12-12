@@ -2377,6 +2377,20 @@ function scrollToPositions() {
     return;
   }
 
+  // a link to a section, for example from a search result, is more precise than
+  // the first occurrence of a searched term
+  if (window.location.hash && window.location.hash.length > 1) {
+    window.setTimeout(function () {
+      try {
+        var e = document.querySelector(window.location.hash);
+        if (e && e.scrollIntoView) {
+          e.scrollIntoView();
+        }
+      } catch (e) {}
+    }, 10);
+    return;
+  }
+
   var search = window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value');
   var words = (search ?? '').split(' ').filter((word) => word.trim() != '');
   if (words && words.length) {
@@ -2389,18 +2403,6 @@ function scrollToPositions() {
         window.scroll(0, scrolledY - 125);
       }
     }
-    return;
-  }
-
-  if (window.location.hash && window.location.hash.length > 1) {
-    window.setTimeout(function () {
-      try {
-        var e = document.querySelector(window.location.hash);
-        if (e && e.scrollIntoView) {
-          e.scrollIntoView();
-        }
-      } catch (e) {}
-    }, 10);
     return;
   }
 }
