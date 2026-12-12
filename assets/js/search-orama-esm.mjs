@@ -97,8 +97,6 @@ async function search(term) {
     //		exact: true, // not for PT15
     //		tolerance: 1, // not for PT15
   });
-  console.log('new term', term);
-  searchResponse.hits.forEach((hit) => console.log(hit.score, hit.document.uri));
   // a page's relevance from its front matter weighs in as a factor, the same
   // with every search adapter; a search naming a section the page is in, by
   // a title of its breadcrumb or a word of its path within the site, asks for

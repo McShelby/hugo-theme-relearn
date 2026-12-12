@@ -2995,10 +2995,6 @@
                 case 2:
                   return (
                     (r = e.sent),
-                    console.log('new term', t),
-                    r.hits.forEach(function (e) {
-                      return console.log(e.score, e.document.uri);
-                    }),
                     (o = /[\s/>._:,-]+/),
                     (s = t.toLowerCase().split(o).filter(Boolean)),
                     (i = (null === (n = window.relearn.search) || void 0 === n || null === (n = n.config) || void 0 === n ? void 0 : n.home) || '/'),
@@ -3026,7 +3022,7 @@
                         })
                     )
                   );
-                case 11:
+                case 9:
                 case 'end':
                   return e.stop();
               }
