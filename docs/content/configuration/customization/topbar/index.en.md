@@ -132,8 +132,10 @@ Directory structure:
 ````tree
 - content | folder
   - log | folder
-    - first-day.md | fa-fw fab fa-markdown | secondary
-    - second-day.md | fa-fw fab fa-markdown | secondary
+    - first-day | folder
+      - _index.md | fa-fw fab fa-markdown | secondary
+    - second-day | folder
+      - index.md | fa-fw fab fa-markdown | secondary
     - third-day.md | fa-fw fab fa-markdown | secondary
     - _index.md | fa-fw fab fa-markdown | secondary
   - _index.md | fa-fw fab fa-markdown | secondary
