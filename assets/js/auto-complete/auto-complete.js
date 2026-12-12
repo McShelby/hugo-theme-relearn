@@ -26,6 +26,9 @@
             - ask for a term even if one of its beginnings had no suggestions
             - keep the suggestions of a term named like a member of an object, like "constructor"
             - ask for suggestions on input as well, for text coming without a key let go of
+            - leave a click with another button or a modifier key to the browser, eg. to open a suggestion in a new tab
+            - keep the term in the box if the chosen suggestion brings no value of its own
+            - don't show suggestions coming in after the box was left
 
     Copyright (c) 2014 Simon Steinberger / Pixabay
     GitHub: https://github.com/Pixabay/JavaScript-autoComplete
@@ -183,9 +186,10 @@ var autoComplete = (function(){
             }, that.sc);
 
             live('autocomplete-suggestion', 'mousedown', function(e){
+                if (e.button || e.ctrlKey || e.metaKey || e.shiftKey) return;
                 if (hasClass(this, 'autocomplete-suggestion')) { // else outside click
                     var v = this.getAttribute('data-val');
-                    that.value = v;
+                    if (v !== null) that.value = v;
                     o.onSelect(e, v, this);
                     hide();
                 }
@@ -205,7 +209,7 @@ var autoComplete = (function(){
                 // an answer belongs to the term it was asked for, which may no longer be in the box
                 if (val === undefined) val = that.value;
                 that.cache[val] = data;
-                if (val != that.value) return;
+                if (val != that.value || that !== document.activeElement) return;
                 if (data.length && val.length >= o.minChars) {
                     var s = '';
                     for (var i=0;i<data.length;i++) s += o.renderItem(data[i], val);
