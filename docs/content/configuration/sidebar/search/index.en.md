@@ -78,6 +78,10 @@ search.adapter.identifier = 'lunr'
 
 It finds other forms of a word, so "installing" finds "install", if the [language support of Lunr](https://github.com/MihaiValentin/lunr-languages) has a stemmer for your page's language. Common words, like "the" or "and", are left out of the search index. In French, Hungarian, Italian, Polish, Portuguese, Romanian, Spanish and Turkish, words are also found if typed without their accents.
 
+A word found on none of your pages is searched for as the word it was most likely meant as, so "mermiad" finds "mermaid". The search page and the popup tell your readers about the correction. Words of less than four letters are not corrected, and neither are words with a typo in their first letter, unless it was swapped with the second.
+
+Pages that match far worse than the best one are left out of a long result list.
+
 #### Supported Languages
 
 Lunr doesn't support all languages of the theme. Content of an unsupported language is dropped from the search index, so searching it will not return any results. The theme warns you about this during your Hugo build. Currently unsupported are
@@ -122,6 +126,8 @@ The theme configures [Hugo's search options](https://gohugo.io/configuration/sea
 ### Experimental Adapters
 
 The theme also ships with the additional experimental `orama` and `orama-esm` (not usable for headless server deployments) adapters.
+
+In contrast to Lunr, they list every page found, no matter how well it matches, mark words only as typed, not their other forms, and don't tell your readers about a typo. `search.adapter.params.additionalContentLanguage` doesn't apply.
 
 ## Search Relevance
 
