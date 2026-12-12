@@ -2378,7 +2378,7 @@ function scrollToPositions() {
   if (window.location.hash && window.location.hash.length > 1) {
     window.setTimeout(function () {
       try {
-        var e = document.querySelector(window.location.hash);
+        var e = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
         if (e && e.scrollIntoView) {
           e.scrollIntoView();
         }
