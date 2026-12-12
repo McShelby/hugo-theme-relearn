@@ -562,9 +562,11 @@ Each array item needs the following layout:
   // typo for a word of four letters, two from eight on; starting with the same
   // letter, as a typo there is rare and more likely another word; the fewest
   // typos, and of those the word on the most pages; one word only, as the
-  // reader meant one, and all words close to it bury the pages holding it
+  // reader meant one, and all words close to it bury the pages holding it; no
+  // word is as long as an address or a key pasted, for which looking up all
+  // spellings takes seconds
   function correction(word) {
-    var allowed = word.length >= 8 ? 2 : word.length >= 4 ? 1 : 0;
+    var allowed = word.length > 30 ? 0 : word.length >= 8 ? 2 : word.length >= 4 ? 1 : 0;
     if (!allowed) {
       return null;
     }
@@ -625,9 +627,12 @@ Each array item needs the following layout:
             return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.TRAILING } };
           })
         );
-      // words ending with it, the costliest to look up, don't decide whether
-      // the word is found at all
-      var known = found.length && query(found).length;
+      var ending = written.map(function (word) {
+        return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.LEADING } };
+      });
+      // words ending with it, like "workflow" for "flow", are the costliest to
+      // look up, so only if there is nothing else
+      var known = found.length && (query(found).length || query(ending).length);
       return {
         written: texts,
         // the word as written and its stems, without the words starting with it
@@ -639,11 +644,7 @@ Each array item needs the following layout:
             return c.term.toString();
           }),
         known: known,
-        clauses: found.concat(
-          written.map(function (word) {
-            return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.LEADING } };
-          })
-        ),
+        clauses: found.concat(ending),
       };
     };
     // a word found nowhere is searched for as the word it was most likely
