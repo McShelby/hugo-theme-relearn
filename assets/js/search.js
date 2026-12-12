@@ -206,44 +206,61 @@
     return best;
   }
 
-  // the content around the words found
+  // splits a text into its words, also in languages without spaces between them
+  var segmenter = new Intl.Segmenter(undefined, { granularity: 'word' });
+
+  // the content around the words found, or nothing if none of them is in there
   function excerpt(item, content) {
-    var context = [];
-    var numContextWords = 2;
-    // the content around one of the words, each as a word of its own; \b only
-    // knows the letters of English, so the letters of all scripts are looked
-    // at instead
-    var around = function (words, bordered) {
-      var pattern = longestFirst(words).map(escapeRegex).join('|');
+    var matches = item.matches || [];
+    var marks = item.marks || [];
+    var find = function (words, bordered) {
+      words = words.filter(Boolean);
+      if (!words.length) {
+        return null;
+      }
+      var pattern = '(?:' + longestFirst(words).map(escapeRegex).join('|') + ')';
       if (bordered) {
-        pattern = '(?<![\\p{L}\\p{M}\\p{N}])(?:' + pattern + ')(?![\\p{L}\\p{M}\\p{N}])';
+        // each as a word of its own; \b only knows the letters of English, so the
+        // letters of all scripts are looked at instead
+        pattern = '(?<![\\p{L}\\p{M}\\p{N}])' + pattern + '(?![\\p{L}\\p{M}\\p{N}])';
       }
-      // without a border, the text around is a run without spaces, so only a
-      // part of it
-      var run = bordered ? '\\S*' : '\\S{0,20}';
-      return content.match(new RegExp('(?:\\S+ +){0,' + numContextWords + '}' + run + '(?:' + pattern + ')' + run + '(?: +\\S+){0,' + numContextWords + '}', 'iu'));
+      return content.match(new RegExp(pattern, 'iu'));
     };
-    var marks = item.marks && item.marks.length ? item.marks : null;
-    if (marks) {
-      // the term as typed first, so a term of several words is shown where
-      // they stand together, then the words as they are written in the content
-      context = (item.matches && item.matches.length && around(item.matches.slice(0, 1), true)) || around(marks, true);
+    // the term as typed first, so a term of several words is shown where they
+    // stand together, then the words as they are written in the content; languages
+    // without spaces between their words have no border to a word; the further
+    // matches come last, as they may be forms of a word only the engine knows, or
+    // a whole paragraph without spaces
+    var typed = matches.slice(0, 1);
+    var match = find(typed, true) || find(marks, true) || find(marks, false) || find(matches.slice(1), true) || find(typed, false);
+    if (!match) {
+      return '';
     }
-    // marks found only in the title leave the content to the terms
-    if (!(context && context.length) && item.matches && item.matches.length) {
-      var contextPattern = '(?:\\S+ +){0,' + numContextWords + '}\\S*\\b(?:' + escapeRegex(item.matches[0]) + ')\\b\\S*(?: +\\S+){0,' + numContextWords + '}';
-      context = content.match(new RegExp(contextPattern, 'i'));
-      if (!context && item.matches.length > 1) {
-        // the suggestions render a result they kept once more, so it stays as it is
-        var contextPattern = '(?:\\S+ +){0,' + numContextWords + '}\\S*\\b(?:' + item.matches.slice(1).map(escapeRegex).join('|') + ')\\b\\S*(?: +\\S+){0,' + numContextWords + '}';
-        context = content.match(new RegExp(contextPattern, 'i'));
-      }
-    }
-    // languages without spaces between their words have no border to a word
-    if (!(context && context.length) && marks) {
-      context = around(marks, false);
-    }
-    return context;
+    // two words to each side of it; only the text nearby is split into words
+    var numContextWords = 2;
+    var reach = 100;
+    var start = match.index;
+    var end = start + match[0].length;
+    var from = Math.max(start - reach, 0);
+    Array.from(segmenter.segment(content.slice(from, start)))
+      .filter(function (segment) {
+        return segment.isWordLike;
+      })
+      .slice(-numContextWords)
+      .slice(0, 1)
+      .forEach(function (segment) {
+        start = from + segment.index;
+      });
+    Array.from(segmenter.segment(content.slice(end, end + reach)))
+      .filter(function (segment) {
+        return segment.isWordLike;
+      })
+      .slice(0, numContextWords)
+      .slice(-1)
+      .forEach(function (segment) {
+        end += segment.index + segment.segment.length;
+      });
+    return content.slice(start, end).replace(/\s+/g, ' ');
   }
 
   function renderItem(item) {
@@ -252,8 +269,8 @@
     // the excerpt is taken from where the result leads to, if the words are there
     var contents = section ? [section.text, page.content] : [page.content];
     var context = contents.reduce(function (context, content) {
-      return context && context.length ? context : excerpt(item, content);
-    }, null);
+      return context || excerpt(item, content);
+    }, '');
     var divsuggestion = document.createElement('a');
     divsuggestion.className = 'autocomplete-suggestion';
     divsuggestion.setAttribute('href', window.relearn.relBaseUri + page.uri + (section && section.id ? '#' + section.id : ''));
@@ -276,7 +293,7 @@
     if (context) {
       var divcontext = document.createElement('div');
       divcontext.className = 'context';
-      divcontext.innerText = context || '';
+      divcontext.innerText = context;
       divsuggestion.appendChild(divcontext);
     }
     return divsuggestion;
@@ -330,7 +347,11 @@
     return status;
   }
 
+  // how many searches were started on the search page
+  var searches = 0;
+
   function executeSearch(value) {
+    var current = ++searches;
     var input = getSearchinput();
 
     var results = document.querySelector('#R-searchresults');
@@ -351,6 +372,10 @@
       requestSearchEngine();
       await searchEngineReady;
       var a = await window.relearn.search.adapter.search(value);
+      if (current != searches) {
+        // a newer search lists its own results
+        return;
+      }
       if (a.length) {
         hint.innerText = resultHint(value, a);
         a.forEach(function (item) {
