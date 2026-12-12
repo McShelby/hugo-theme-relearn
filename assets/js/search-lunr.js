@@ -52,7 +52,8 @@ Each array item needs the following layout:
         title: string,
         uri: string,
         content: string,
-        tags: string[]
+        tags: string[],
+        sections: { id: string, title: string, start: number }[] // optional, the headings of the page and where they start in the content, counted in characters; used to lead to the best matching one
     }
 }
 ````

@@ -21,14 +21,44 @@
       {{- $tags = $tags | append (partialCached "title.gotmpl" (dict "page" .Page "linkTitle" true) .Page.Path "linkTitle" | plainify) }}
     {{- end }}
     {{- $parentPath := "" }}{{ with .Parent }}{{ $parentPath = .Path }}{{ end }}
+    {{- /* where the sections of the page start, so a result can lead to the one
+      that matches; private use characters mark the headings while the HTML is
+      removed around them: start, end of the id, end of the title; each a pair,
+      as a page may use a single one for an icon */}}
+    {{- $content := "" }}
+    {{- $sections := slice }}
+    {{- $marked := .Content | replaceRE `(?s)(<h[1-6]\s(?:[^>]*\s)?id="([^"]+)"[^>]*>)(.*?)(</h[1-6]>)` "${1}\uE000\uE001${2}\uE001\uE002${3}\uE002\uE000${4}" }}
+    {{- if in $marked "\uE000\uE001" }}
+      {{- $marked = trim ($marked | plainify | htmlUnescape | replaceRE `\r` " ") "\n\r\t " }}
+      {{- $start := 0 }}
+      {{- range $i, $part := split $marked "\uE000\uE001" }}
+        {{- if $i }}
+          {{- $head := split $part "\uE001\uE002" }}
+          {{- $part = index $head 1 }}
+          {{- $sections = $sections | append (dict
+            "id" (index $head 0)
+            "title" (trim (index (split $part "\uE002\uE000") 0) "\n\r\t ")
+            "start" $start
+          ) }}
+          {{- $part = replace $part "\uE002\uE000" "" }}
+        {{- end }}
+        {{- $start = add $start (strings.RuneCount $part) }}
+      {{- end }}
+      {{- $content = replaceRE `(?s)\x{E000}\x{E001}.*?\x{E001}\x{E002}|\x{E002}\x{E000}` "" $marked }}
+    {{- else }}
+      {{- $content = trim (.Plain | htmlUnescape | replaceRE `\r` " ") "\n\r\t " }}
+    {{- end }}
     {{- $entry := dict
       "uri" (partial "permalink.gotmpl" (dict "to" .))
       "title" (partial "title.gotmpl" (dict "page" .) | plainify)
       "tags" $tags
       "breadcrumb" (partialCached "_relearn/pageBreadcrumb.gotmpl" . $parentPath)
       "description" (trim (or .Description .Summary | plainify | htmlUnescape | replaceRE `\r` " ") "\n\r\t " )
-      "content" (trim (.Plain | htmlUnescape | replaceRE `\r` " ") "\n\r\t ")
+      "content" $content
     }}
+    {{- with $sections }}
+      {{- $entry = merge $entry (dict "sections" .) }}
+    {{- end }}
     {{- /* only where it differs, so the index of a site not using it stays as it was */}}
     {{- if ne (float $relevance) 1.0 }}
       {{- $entry = merge $entry (dict "relevance" (float $relevance)) }}

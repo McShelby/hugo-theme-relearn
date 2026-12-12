@@ -161,6 +161,8 @@ For example, if you set `search.index.template` to `/custom_searchindex.json`, y
 
 The template must return the index as JSON. The theme uses it for the search popup as well as for the [JSON file](#publishing-the-search-index-as-json), so all search adapters get the same data.
 
+For results that jump to the best matching section of a page, the template has to write the `sections` of each page into the index, each with the `id` and `title` of its heading and its `start`, the number of characters in front of it in `content`. Without them, results lead to the top of the page.
+
 This advanced option is useful if you need to modify how content is indexed or change the structure of the search index to work with custom search implementations.
 
 ## Customizing the Search Page Layout

@@ -151,8 +151,63 @@
     }
   }
 
-  function renderItem(item) {
+  // the section of a page that matches best, as `id` and `text`; without an
+  // `id`, it is the page itself, with the content before its first section
+  function bestSection(item) {
     var page = item.page;
+    var content = page.content || '';
+    var words = ((item.matches || [])[0] || '').split(/\s+/).filter(Boolean);
+    if (!page.sections || !page.sections.length || !words.length) {
+      return null;
+    }
+    var starting = function (words) {
+      return new RegExp('(?<![\\p{L}\\p{M}\\p{N}])(?:' + longestFirst(words).map(escapeRegex).join('|') + ')', 'giu');
+    };
+    // one regex per word typed; the ones the page doesn't hold as typed were
+    // found by another form, so the words found stand in for them
+    var missing = false;
+    var res = words.reduce(function (res, word) {
+      var re = starting([word]);
+      var held = (page.title + ' ' + content).search(re) >= 0;
+      missing = missing || !held;
+      return held ? res.concat(re) : res;
+    }, []);
+    if (missing && item.marks && item.marks.length) {
+      res.push(starting(item.marks));
+    }
+    if (!res.length) {
+      return null;
+    }
+    // the index counts characters, a string of JavaScript counts those beyond
+    // the basic plane, like emojis, twice
+    var chars = /[\uD800-\uDFFF]/.test(content) ? Array.from(content) : null;
+    var text = function (start, end) {
+      return chars ? chars.slice(start, end).join('') : content.slice(start, end);
+    };
+    var count = function (re, s) {
+      return (s.match(re) || []).length;
+    };
+    var best = null;
+    [{ title: page.title, start: 0 }].concat(page.sections).forEach(function (section, i, all) {
+      var body = text(section.start, i + 1 < all.length ? all[i + 1].start : undefined);
+      var inTitle = 0;
+      var score = res.reduce(function (score, re) {
+        var titled = count(re, section.title);
+        inTitle += titled;
+        // a section doesn't need to repeat what the title of its page says
+        return score + (titled ? 10 : count(re, page.title) ? 8 : 0) + Math.min(count(re, body), 5) / 2;
+      }, 0);
+      // a title of nothing but the words is what was asked for
+      score += (5 * Math.min(inTitle, res.length)) / Math.max(section.title.split(/\s+/).length, res.length);
+      if (!best || score > best.score) {
+        best = { id: section.id, text: body, score: score };
+      }
+    });
+    return best;
+  }
+
+  // the content around the words found
+  function excerpt(item, content) {
     var context = [];
     var numContextWords = 2;
     // the content around one of the words, each as a word of its own; \b only
@@ -166,7 +221,7 @@
       // without a border, the text around is a run without spaces, so only a
       // part of it
       var run = bordered ? '\\S*' : '\\S{0,20}';
-      return page.content.match(new RegExp('(?:\\S+ +){0,' + numContextWords + '}' + run + '(?:' + pattern + ')' + run + '(?: +\\S+){0,' + numContextWords + '}', 'iu'));
+      return content.match(new RegExp('(?:\\S+ +){0,' + numContextWords + '}' + run + '(?:' + pattern + ')' + run + '(?: +\\S+){0,' + numContextWords + '}', 'iu'));
     };
     var marks = item.marks && item.marks.length ? item.marks : null;
     if (marks) {
@@ -177,20 +232,31 @@
     // marks found only in the title leave the content to the terms
     if (!(context && context.length) && item.matches && item.matches.length) {
       var contextPattern = '(?:\\S+ +){0,' + numContextWords + '}\\S*\\b(?:' + escapeRegex(item.matches[0]) + ')\\b\\S*(?: +\\S+){0,' + numContextWords + '}';
-      context = page.content.match(new RegExp(contextPattern, 'i'));
+      context = content.match(new RegExp(contextPattern, 'i'));
       if (!context && item.matches.length > 1) {
         // the suggestions render a result they kept once more, so it stays as it is
         var contextPattern = '(?:\\S+ +){0,' + numContextWords + '}\\S*\\b(?:' + item.matches.slice(1).map(escapeRegex).join('|') + ')\\b\\S*(?: +\\S+){0,' + numContextWords + '}';
-        context = page.content.match(new RegExp(contextPattern, 'i'));
+        context = content.match(new RegExp(contextPattern, 'i'));
       }
     }
     // languages without spaces between their words have no border to a word
     if (!(context && context.length) && marks) {
       context = around(marks, false);
     }
+    return context;
+  }
+
+  function renderItem(item) {
+    var page = item.page;
+    var section = bestSection(item);
+    // the excerpt is taken from where the result leads to, if the words are there
+    var contents = section ? [section.text, page.content] : [page.content];
+    var context = contents.reduce(function (context, content) {
+      return context && context.length ? context : excerpt(item, content);
+    }, null);
     var divsuggestion = document.createElement('a');
     divsuggestion.className = 'autocomplete-suggestion';
-    divsuggestion.setAttribute('href', window.relearn.relBaseUri + page.uri);
+    divsuggestion.setAttribute('href', window.relearn.relBaseUri + page.uri + (section && section.id ? '#' + section.id : ''));
     var divlink = document.createElement('span');
     divlink.className = 'link';
     divlink.innerText = page.title;
