@@ -82,7 +82,6 @@ Lunr doesn't support all languages of the theme. Content of an unsupported langu
 
 - Czech
 - Indonesian
-- Persian
 - Swahili
 - Ukrainian
 
