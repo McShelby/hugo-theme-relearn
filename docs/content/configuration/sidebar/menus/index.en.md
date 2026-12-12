@@ -542,6 +542,6 @@ Sometimes you want to hide pages from the page menu but instead want to show the
 
     The child page can be any type of content.
 
-    {{< multiconfig fm=true file="content/more/credits/_index.en.md" >}}
+    {{< multiconfig fm=true file="content/more/credits/index.en.md" >}}
     title = 'Credits'
     {{< /multiconfig >}}

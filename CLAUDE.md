@@ -329,7 +329,7 @@ weight: 10  # Ordering in sidebar
 The automated suite lives in the infra repo; run `npm test` from there. It runs
 its parts cheapest first and stops at the first failure. What those parts are,
 along with cases, layers, axes and sequences, is documented in
-`docs/content/development/testing/_index.en.md`.
+`docs/content/development/testing/index.en.md`.
 
 What matters when changing the theme:
 
