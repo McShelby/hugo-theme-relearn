@@ -103,7 +103,6 @@
       return;
     }
     var value = input.value;
-    executeSearch(value);
 
     // add a new entry to the history after the user
     // changed the term; this does not reload the page
@@ -114,16 +113,21 @@
       var state = window.history.state || {};
       state = Object.assign({}, typeof state === 'object' ? state : {});
       url.searchParams.set('search-by', value);
-      state.search = url.toString();
       // with normal pages, this is handled by the 'pagehide' event, but this
       // doesn't fire in case of pushState, so we have to do the same thing
       // here, too; we only need a simplified version of transferScrollToHistory
-      // as the scroll position can be directly taken from the content element
+      // as the scroll position can be directly taken from the content element;
+      // it belongs to the entry we leave, not to the new one
       state.contentScrollTop = +elc.scrollTop;
+      window.history.replaceState(state, '');
+      delete state.contentScrollTop;
+      state.search = url.toString();
       var scrollPositionKey = window.relearn.absBaseUri + '/scroll-position/' + document.querySelector('body').dataset.origin;
       window.history.pushState(state, '', url);
       window.sessionStorage.removeItem(scrollPositionKey);
     }
+
+    executeSearch(value);
   };
 
   function executeHistorySearch(event) {
@@ -133,20 +137,19 @@
       state = Object.assign({}, typeof state === 'object' ? state : {});
       if (state.search) {
         var url = new URL(state.search);
-        if (url.searchParams.has('search-by')) {
-          var search = url.searchParams.get('search-by');
+        // the search page may have been opened without a term
+        var search = url.searchParams.get('search-by') || '';
 
-          // we have to insert the old search term into the inputs
-          var inputs = document.querySelectorAll('input.search-by');
-          inputs.forEach(function (e) {
-            e.value = search;
-            e.dispatchEvent(new Event('input'));
-          });
+        // we have to insert the old search term into the inputs
+        var inputs = document.querySelectorAll('input.search-by');
+        inputs.forEach(function (e) {
+          e.value = search;
+          e.dispatchEvent(new Event('input'));
+        });
 
-          // recreate the last search results and eventually
-          // restore the previous scrolling position
-          executeSearch(search);
-        }
+        // recreate the last search results and eventually
+        // restore the previous scrolling position
+        executeSearch(search);
       }
     }
   }
@@ -211,6 +214,8 @@
 
   // the content around the words found, or nothing if none of them is in there
   function excerpt(item, content) {
+    // the index template of a site may leave it out
+    content = content || '';
     var matches = item.matches || [];
     var marks = item.marks || [];
     var find = function (words, bordered) {
@@ -338,6 +343,15 @@
     return more;
   }
 
+  // a line above the suggestions; screen readers are told by the status instead
+  function renderHint(item) {
+    var hint = document.createElement('div');
+    hint.className = 'autocomplete-hint';
+    hint.setAttribute('aria-hidden', 'true');
+    hint.innerText = item.text;
+    return hint;
+  }
+
   // how many suggestions there are is told without having to look at them
   function initStatus(list) {
     var status = document.createElement('div');
@@ -388,7 +402,12 @@
       } else if (value.length) {
         hint.innerText = resolvePlaceholders(window.T_No_results_found, [value]);
       }
-      input.focus();
+      // the index may take a while, and the reader may be typing elsewhere by
+      // now, like in the search box of the menu
+      var active = document.activeElement;
+      if (!active || active.form == input.form || !active.matches('input, textarea, select')) {
+        input.focus();
+      }
 
       // if we are initiating search because of a browser history
       // operation, we have to restore the scrolling postion the
@@ -426,6 +445,10 @@
       // has its head start while the term is still typed
       box.addEventListener('focus', requestSearchEngine, { once: true });
       var status = null;
+      // what was found for each term, as the box keeps the suggestions of a term
+      // typed before; without a prototype, as a term may be named like one of
+      // its members
+      var hints = Object.create(null);
       // the search page the box leads to, if there is one
       var page = box.form && box.form.getAttribute('action') ? box.form.action : null;
       new autoComplete({
@@ -442,22 +465,29 @@
           requestSearchEngine();
           await searchEngineReady;
           let a = await window.relearn.search.adapter.search(term);
+          hints[term] = resultHint(term, a);
+          var corrected = a.length && a[0].corrected;
           var shown = a;
           if (page && a.length > maxSuggestions) {
             var url = new URL(page);
             url.searchParams.set('search-by', term);
-            shown = a.slice(0, maxSuggestions).concat({ more: true, href: url.toString(), text: resultHint(term, a) });
+            shown = a.slice(0, maxSuggestions).concat({ more: true, href: url.toString(), text: resolvePlaceholders(window.T_N_results_found, [corrected || term, a.length]) });
+          }
+          if (corrected) {
+            shown = [{ hint: true, text: hints[term] }].concat(shown);
           }
           response(shown);
           rememberMarks(term, a);
-          // the answer to an earlier term, coming in late, isn't told
-          if (status && box.value == term) {
-            status.innerText = resultHint(term, a);
+        },
+        /* onUpdate callback fires when the suggestions of the term in the box are shown, or there are none */
+        onUpdate: function (term) {
+          if (status) {
+            status.innerText = hints[term] || '';
           }
         },
         /* renderItem displays individual search results */
         renderItem: function (item, _term) {
-          return (item.more ? renderMore(item) : renderItem(item)).outerHTML;
+          return (item.hint ? renderHint(item) : item.more ? renderMore(item) : renderItem(item)).outerHTML;
         },
         /* onSelect callback fires when a search suggestion is chosen */
         onSelect: function (e, term, item) {

@@ -21,7 +21,7 @@ weight: 3
 ---
 
 > [!note]
-> The search term will be [stored in the reader's browser](configuration/publishing/storedinformation) as long as it is present.
+> The search term and the words found for it will be [stored in the reader's browser](configuration/publishing/storedinformation).
 
 ## Configure Search
 

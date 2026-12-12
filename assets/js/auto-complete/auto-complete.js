@@ -29,6 +29,9 @@
             - leave a click with another button or a modifier key to the browser, eg. to open a suggestion in a new tab
             - keep the term in the box if the chosen suggestion brings no value of its own
             - don't show suggestions coming in after the box was left
+            - forget the suggestions shown once there are none for the term in the box, so UP and DOWN don't bring them back
+            - add onUpdate, telling that the suggestions shown changed
+            - skip lines of the list that are no suggestions on UP
 
     Copyright (c) 2014 Simon Steinberger / Pixabay
     GitHub: https://github.com/Pixabay/JavaScript-autoComplete
@@ -74,7 +77,8 @@ var autoComplete = (function(){
                 var re = new RegExp("(" + search.split(' ').join('|') + ")", "gi");
                 return '<div class="autocomplete-suggestion" data-val="' + item + '">' + item.replace(re, "<b>$1</b>") + '</div>';
             },
-            onSelect: function(e, term, item){}
+            onSelect: function(e, term, item){},
+            onUpdate: function(term){}
         };
         for (var k in options) { if (options.hasOwnProperty(k)) o[k] = options[k]; }
 
@@ -106,6 +110,10 @@ var autoComplete = (function(){
                 that.sc.style.display = 'none';
                 that.setAttribute('aria-expanded', 'false');
                 that.removeAttribute('aria-activedescendant');
+            };
+            var clear = function(){
+                that.sc.innerHTML = '';
+                hide();
             };
             var select = function(el){
                 el.className += ' selected';
@@ -224,7 +232,8 @@ var autoComplete = (function(){
                     that.updateSC(0);
                 }
                 else
-                    hide();
+                    clear();
+                o.onUpdate(val);
             }
 
             that.keydownHandler = function(e){
@@ -239,7 +248,7 @@ var autoComplete = (function(){
                         if (next.getAttribute('data-val')) that.value = next.getAttribute('data-val');
                     } else {
                         next = (key == 40) ? sel.nextSibling : sel.previousSibling;
-                        if (next) {
+                        if (next && hasClass(next, 'autocomplete-suggestion')) {
                             deselect(sel);
                             select(next);
                             if (next.getAttribute('data-val')) that.value = next.getAttribute('data-val');
@@ -270,6 +279,8 @@ var autoComplete = (function(){
                         // if no overlay is open, we want to remove the search term and also
                         // want other listeners to recognize it
                         that.value = '';
+                        clear();
+                        o.onUpdate('');
                     }
                 }
                 // enter
@@ -294,14 +305,16 @@ var autoComplete = (function(){
                         }
                     } else {
                         that.last_val = val;
-                        hide();
+                        clear();
+                        o.onUpdate(val);
                     }
                 }
             };
             addEvent(that, 'keyup', that.keyupHandler);
             // text can come without a key let go of: committed by an input method, pasted by mouse or dictated;
-            // only what the reader does, not a value a script sets, like the term of the last search on page load
-            that.inputHandler = function(e){ if (e.isTrusted) that.keyupHandler(e); };
+            // only what the reader does, not a value a script sets, like the term of the last search on page load;
+            // a box emptied by a script has no suggestions anymore, though
+            that.inputHandler = function(e){ if (e.isTrusted || !that.value) that.keyupHandler(e); };
             addEvent(that, 'input', that.inputHandler);
 
             that.focusHandler = function(e){
