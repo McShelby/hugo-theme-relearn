@@ -10,6 +10,8 @@ options:
 - ordersectionsby
 params:
   alwaysopen: false
+  search:
+    exclude: false
 title: Pages
 ---
 

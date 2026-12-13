@@ -16,7 +16,7 @@ The theme stores the following information in localstorage or sessionstorage. If
 
   This cannot be turned off.
 
-- Currently applicable search term to carry over to the following presented pages. This will be used to mark the search term in the page's text.
+- Currently applicable search term to carry over to the following presented pages. This will be used to mark the search term in the page's text. For the last search terms, the words the search found are stored as well, to mark them too.
 
   This can be turned off by [disabling search](configuration/sidebar/search#configure-search).
 

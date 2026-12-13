@@ -125,7 +125,7 @@ hugo new log/second-day/index.md
 hugo new log/third-day.md
 ````
 
-Hugo treats these files differently based on their file names. Learn more in [Hugo's guide](https://gohugo.io/content-management/).
+Hugo treats these files differently based on their file names. See [Hugo's guide for page bundles](https://gohugo.io/content-management/page-bundles/) to learn when to use which.
 
 Feel free to edit these files. Change the `title`, add a `weight` if you want, and write your content.
 

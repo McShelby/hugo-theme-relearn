@@ -419,14 +419,19 @@ Directory structure:
 ````tree
 - content | folder
   - log | folder
-    - first-day.md | fa-fw fab fa-markdown | secondary
-    - second-day.md | fa-fw fab fa-markdown | secondary
+    - first-day | folder
+      - _index.md | fa-fw fab fa-markdown | secondary
+    - second-day | folder
+      - index.md | fa-fw fab fa-markdown | secondary
     - third-day.md | fa-fw fab fa-markdown | secondary
     - _index.md | fa-fw fab fa-markdown | secondary
   - ship | folder
-    - cargo.md | fa-fw fab fa-markdown | secondary
-    - midst.md | fa-fw fab fa-markdown | secondary
-    - upper.md | fa-fw fab fa-markdown | secondary
+    - cargo | folder
+      - index.md | fa-fw fab fa-markdown | secondary
+    - midst | folder
+      - _index.md | fa-fw fab fa-markdown | secondary
+    - upper | folder
+      - _index.md | fa-fw fab fa-markdown | secondary
     - _index.md | fa-fw fab fa-markdown | secondary
   - _index.md | fa-fw fab fa-markdown | secondary
 ````
@@ -464,8 +469,10 @@ Assume the following structure
 ````tree
 - content | folder
   - log | folder
-    - first-day.md | fa-fw fab fa-markdown | secondary
-    - second-day.md | fa-fw fab fa-markdown | secondary
+    - first-day | folder
+      - _index.md | fa-fw fab fa-markdown | secondary
+    - second-day | folder
+      - index.md | fa-fw fab fa-markdown | secondary
     - third-day.md | fa-fw fab fa-markdown | secondary
     - _index.md | fa-fw fab fa-markdown | secondary
   - burning-sail-incident.md | fa-fw fab fa-markdown | secondary
@@ -516,6 +523,6 @@ Sometimes you want to hide pages from the page menu but instead want to show the
 
     The child page can be any type of content.
 
-    {{< multiconfig fm=true file="content/more/credits/_index.en.md" >}}
+    {{< multiconfig fm=true file="content/more/credits/index.en.md" >}}
     title = 'Credits'
     {{< /multiconfig >}}

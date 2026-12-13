@@ -31,6 +31,8 @@ The parts run cheapest first and stop at the first failure, so a stale declarati
 
 The checks are `tests/checks.js` and cover what the build layer cannot see: the runner's own configuration handling, the [dependency declaration](development/maintaining#sbom) - that it matches the vendored tree, and that every shipped component carries a license - and the properties the [SBOM](configuration/publishing/sbom) promises its readers, that it renders identically twice and that its serial number is recomputable from the document and moves with the contents. The SBOM comparison is `npm run sbom`, a narrower question: whether the committed `sbom.cdx.json` is still what that declaration renders.
 
+The search checks are `tests/search.js` and run the search of a built site on terms readers type: in each supported language, with typos, and on this documentation, where the page asked for has to be among the first results. The cases only compare the files of the search, so a change to its ranking would pass them unnoticed. They cover the `lunr` adapter, and the parts `orama` shares with it.
+
 Each part also runs alone, and those with something to write back do it under an `:update` name:
 
 | Command | Runs |
@@ -42,6 +44,7 @@ Each part also runs alone, and those with something to write back do it under an
 | `npm run checks` | the runner checks |
 | `npm run sbom` | the SBOM comparison |
 | `npm run sbom:update` | the SBOM comparison, rewriting `sbom.cdx.json` |
+| `npm run search` | the search checks |
 | `npm run golden` | the cases |
 | `npm run golden:update` | the cases, rewriting the expected output |
 

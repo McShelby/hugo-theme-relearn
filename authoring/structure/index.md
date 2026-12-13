@@ -25,6 +25,6 @@ Organize your site like [any other Hugo project](https://gohugo.io/content-manag
 ````
 
 > [!note]
-> While you can also go different, `_index.md` (with an underscore) is recommended for each directory, it's your _directory's home page_.
+> The theme works with each way to name your files: `_index.md` or `index.md` in a directory of its own, or just a single file like `third-day.md`. Only a directory with further pages below it needs an `_index.md`, as Hugo doesn't create pages below an `index.md`.
 >
-> See [Hugo's guide for content ](https://gohugo.io/content-management/) to learn more.
+> See [Hugo's guide for page bundles](https://gohugo.io/content-management/page-bundles/) to learn when to use which.

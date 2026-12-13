@@ -18,7 +18,19 @@
 
 - {{% badge style="change" %}}Change{{% /badge %}} The option `link.underline` is replaced by the [`link-underlined` effect](configuration/publishing/accessibility#underlined-links). Import it into your variant to underline the links in your content. The [color variants](configuration/branding/colors#shipped-variants) [`contrast-light`](configuration/branding/colors?variant=contrast-light#shipped-variants) and [`contrast-dark`](configuration/branding/colors?variant=contrast-dark#shipped-variants) now come with it. The old option still works but issues a deprecation warning.
 
+- {{% badge style="change" %}}Change{{% /badge %}} The Lunr [search](configuration/sidebar/search#lunr) finds other forms of a word in every language whose language support has a stemmer, English included, so "installing" finds "install". It also applies everything the language support of your page's languages brings along, so a French search finds "élève" for "eleve", and finds words typed without their accents in Hungarian, Italian, Polish, Portuguese, Romanian, Spanish and Turkish. Your readers get more results than before.
+
 ### New
+
+- {{% badge style="new" %}}New{{% /badge %}} The Lunr [search](configuration/sidebar/search) supports Persian.
+
+- {{% badge style="new" %}}New{{% /badge %}} With the new [`search.exclude`](configuration/sidebar/search#excluding-pages) front matter, you can leave pages out of the results of the Lunr and Orama search.
+
+- {{% badge style="new" %}}New{{% /badge %}} The Lunr [search](configuration/sidebar/search#lunr) suggests the word your readers most likely meant if they made a typo. Long result lists leave out pages that hardly match.
+
+- {{% badge style="new" %}}New{{% /badge %}} The results of the Lunr and Orama [search](configuration/sidebar/search) now jump to the best matching section of a page. If you use your [own template for the search index](configuration/sidebar/search#customizing-the-search-index-generation), it has to provide the sections for this.
+
+- {{% badge style="new" %}}New{{% /badge %}} The new [`hugo` search adapter](configuration/sidebar/search#hugo) uses the search index that Hugo {{% badge style="hugo" %}}0.172.0{{% /badge %}} or higher builds itself. Like Hugo's search, it is experimental, so its configuration may still change. It only works if your site is served by a web server, not if it is opened from the file system; Hugo [may support this](https://github.com/gohugoio/hugo/issues/15721) in the future.
 
 - {{% badge style="new" %}}New{{% /badge %}} The [`badge` shortcode](shortcodes/badge#parameters) now takes `href`, `action` and `hint` like the [`button` shortcode](shortcodes/button#parameters), so a badge can link to a page or run an action.
 

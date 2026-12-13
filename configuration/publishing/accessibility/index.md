@@ -1,7 +1,7 @@
 # Accessibility
 
 {{% replaceRE "https://mcshelby.github.io/hugo-theme-relearn/" "" %}}
-{{< include "ACCESSIBILITY.md" "true" >}}
+{{< include "/ACCESSIBILITY.md" "true" >}}
 {{% /replaceRE %}}
 
 ## Underlined Links
