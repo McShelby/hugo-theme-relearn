@@ -3,7 +3,7 @@ categories:
 - howto
 description: Configure search and the search form
 frontmatter:
-- search.relevance
+- search.exclude
 options:
 - search.adapter.identifier
 - search.adapter.params.additionalContentLanguage
@@ -120,7 +120,7 @@ The `hugo` adapter uses the [search index Hugo builds itself](https://gohugo.io/
     identifier = 'hugo'
 {{< /multiconfig >}}
 
-The theme configures [Hugo's search options](https://gohugo.io/configuration/search/) to index your content pages split into their sections, without taxonomy and term pages, and to search Hugo's default fields together with the front matter `tags`. Like Hugo's own documentation, only the best matching sections are shown, grouped by their page, and each result jumps to its best matching section. Each of these options you set in your project configuration replaces the theme's. The theme's options for its own index, like `search.index.template` and `search.index.json`, as well as `search.adapter.params.additionalContentLanguage`, `disableSearchHiddenPages` and the front matter `search.relevance` don't apply.
+The theme configures [Hugo's search options](https://gohugo.io/configuration/search/) to index your content pages split into their sections, without taxonomy and term pages, and to search Hugo's default fields together with the front matter `tags`. Like Hugo's own documentation, only the best matching sections are shown, grouped by their page, and each result jumps to its best matching section. Each of these options you set in your project configuration replaces the theme's. The theme's options for its own index, like `search.index.template` and `search.index.json`, as well as `search.adapter.params.additionalContentLanguage`, `disableSearchHiddenPages` and the front matter `search.exclude` don't apply.
 
 > [!warning]
 > Hugo loads its search client and index in a way browsers refuse for pages opened from the file system. This adapter only works if your site is served by a web server. Hugo [may support the file system](https://github.com/gohugoio/hugo/issues/15721) in the future.
@@ -129,21 +129,48 @@ The theme configures [Hugo's search options](https://gohugo.io/configuration/sea
 
 The theme also ships with the additional experimental `orama` and `orama-esm` (not usable for headless server deployments) adapters.
 
-In contrast to Lunr, they list every page found, no matter how well it matches, mark words only as typed, not their other forms, and don't suggest another word for a typo. `search.adapter.params.additionalContentLanguage` doesn't apply.
+In contrast to Lunr, they also list pages that hardly match, mark words only as typed, not their other forms, and don't suggest another word for a typo. `search.adapter.params.additionalContentLanguage` doesn't apply.
 
-## Search Relevance
+## Excluding Pages
 
-{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `search.relevance` to let a page rank higher or lower in the search results than others. Its score is multiplied by this value: `1` is the default, `2` doubles it, `0.5` halves it. A page set to `0` doesn't show up in the search results at all.
+How to leave pages out of the search results depends on your search adapter.
+
+### With Lunr and Orama
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `search.exclude` to `true` to leave a page out. This only works with the `lunr`, `orama` and `orama-esm` adapters.
 
 {{< multiconfig fm=true section=params >}}
-search.relevance = 0.5
+search.exclude = true
 {{< /multiconfig >}}
 
-A search naming a section the page is in, by a title in its breadcrumbs or a word of its path within your site, asks for that page, so a relevance below `1` doesn't apply. If your release notes are set to a low relevance, a search for a feature finds the page describing it first, while a search for the feature together with `releasenotes` finds the release notes first.
+To exclude many pages at once, use Hugo's [`cascade`](https://gohugo.io/configuration/cascade/) in your project configuration. This example excludes all sections, which makes sense if yours only list their pages.
 
-To set it for a whole section, use Hugo's [`cascade`](https://gohugo.io/content-management/front-matter/#cascade) in the front matter of the section's page. Set it for that page as well, as `cascade` only applies to the pages below it.
+{{< multiconfig file=hugo >}}
+[[cascade]]
+  [cascade.target]
+    kind = 'section'
+  [cascade.params.search]
+    exclude = true
+{{< /multiconfig >}}
 
-The value works the same with every search adapter that uses the theme's search index, so not with the [`hugo` adapter](#hugo). If you use your [own template for the search index](#customizing-the-search-index-generation), it has to leave out the pages set to `0` and write the value of all others into the index as `relevance`.
+A page setting `search.exclude` to `false` in its own front matter stays in the search results.
+
+If you use your [own template for the search index](#customizing-the-search-index-generation), it has to leave out the pages itself.
+
+### With Hugo's Search
+
+The [`hugo` adapter](#hugo) ignores `search.exclude`. Set [Hugo's own filters](https://gohugo.io/configuration/search/#page-matchers) in your project configuration instead. This example excludes a single page and all sections.
+
+{{< multiconfig file=hugo >}}
+[[search.excludes]]
+  path = '/my-page'
+[[search.excludes]]
+  kind = 'section'
+[[search.excludes]]
+  path = '/_relearn**'
+{{< /multiconfig >}}
+
+Your filters replace the theme's, so keep the last one. It leaves out the theme's own pages, like the search page.
 
 ## Publishing the Search Index as JSON
 

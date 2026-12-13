@@ -445,8 +445,7 @@ Must return the term to offer, or null.
           boost: 5,
         });
         // the sections a page is in, by the titles of its breadcrumb and by the
-        // words of its path within the site, like "releasenotes"; a search
-        // naming one of them asks for the pages in them
+        // words of its path within the site, like "releasenotes"
         this.field('breadcrumb', {
           boost: 10,
         });
@@ -746,16 +745,10 @@ Must return the term to offer, or null.
     // count
     var held = Object.create(null);
     var counted = 0;
-    // the forms of the words counted, which name a section of a page only as
-    // they are, not as the start of another word, like "in" of "introduction"
-    var named = Object.create(null);
     groups.forEach(function (g) {
       if (g.stop) {
         return;
       }
-      g.exact.forEach(function (form) {
-        named[form] = true;
-      });
       var found = query(g.clauses);
       if (!found.length) {
         return;
@@ -765,24 +758,12 @@ Must return the term to offer, or null.
         held[r.ref] = (held[r.ref] || 0) + 1;
       });
     });
-    // a page's relevance from its front matter weighs in as a factor, the same
-    // with every search adapter; a search naming a section the page is in, by
-    // a title of its breadcrumb or a word of its path, asks for it, so a page
-    // ranked lower counts in full, like "changelog" for the changelog
     var results = query(clauses)
       .map(function (result) {
         // a page found only by the words starting with a stopword holds none
         // of the words counted
         var share = counted ? (held[result.ref] || 0) / counted : 1;
-        var metadata = result.matchData.metadata;
-        var asked = Object.keys(metadata).some(function (term) {
-          return (metadata[term].breadcrumb || metadata[term].address) && named[term];
-        });
-        var relevance = pagesIndex[result.ref].relevance ?? 1;
-        if (asked) {
-          relevance = Math.max(relevance, 1);
-        }
-        return Object.assign({}, result, { score: result.score * share * share * relevance, share: share });
+        return Object.assign({}, result, { score: result.score * share * share, share: share });
       })
       .sort(function (a, b) {
         return b.score - a.score;

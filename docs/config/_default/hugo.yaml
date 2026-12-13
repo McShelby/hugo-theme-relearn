@@ -40,6 +40,16 @@ defaultContentLanguage: en
 # don't use any auto-generated summaries
 summaryLength: 10
 
+# most sections only list their pages, so they would bury these in the search
+# results; a section with content of its own sets this to `false` in its front
+# matter
+cascade:
+  - target:
+      kind: section
+    params:
+      search:
+        exclude: true
+
 # add showcase-specific output formats
 # `markdown` and `source` are costly to build for every page, so they are
 # only activated in the front matter of the pages showing them; the `github`

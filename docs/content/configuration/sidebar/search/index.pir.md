@@ -3,7 +3,7 @@ categories:
 - howto
 description: Configure search and the search form
 frontmatter:
-- search.relevance
+- search.exclude
 options:
 - search.adapter.identifier
 - search.adapter.params.additionalContentLanguage
