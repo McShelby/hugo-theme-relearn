@@ -31,7 +31,6 @@
             - don't show suggestions coming in after the box was left
             - forget the suggestions shown once there are none for the term in the box, so UP and DOWN don't bring them back
             - add onUpdate, telling that the suggestions shown changed
-            - skip lines of the list that are no suggestions on UP
 
     Copyright (c) 2014 Simon Steinberger / Pixabay
     GitHub: https://github.com/Pixabay/JavaScript-autoComplete
@@ -248,7 +247,7 @@ var autoComplete = (function(){
                         if (next.getAttribute('data-val')) that.value = next.getAttribute('data-val');
                     } else {
                         next = (key == 40) ? sel.nextSibling : sel.previousSibling;
-                        if (next && hasClass(next, 'autocomplete-suggestion')) {
+                        if (next) {
                             deselect(sel);
                             select(next);
                             if (next.getAttribute('data-val')) that.value = next.getAttribute('data-val');

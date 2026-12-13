@@ -46,7 +46,6 @@ Each array item needs the following layout:
     score: number, // optional, how well the page matches; higher is better, and only comparable between results of the same search
     matches: string[], // optional, array of found terms; will be used to show an excerpt of the content positioned at the term
     marks: string[], // optional, the words found in the page's title and content, as they are written there; used to mark the words on the pages, and for the excerpt where the term itself isn't found as a word
-    corrected: string, // optional, the term as it was searched for, if some of its words were found nowhere and replaced by the words they were most likely meant as
     page: {
         breadcrumb: string,
         title: string,
@@ -57,6 +56,18 @@ Each array item needs the following layout:
     }
 }
 ````
+
+## suggest()
+
+Optional. Offers another term if a word of the search term was most likely a typo.
+
+### Parameters
+
+term: string // the search term that was typed in by the user
+
+### Returns
+
+Must return the term to offer, or null.
 */
 
 (function () {
@@ -232,7 +243,8 @@ Each array item needs the following layout:
 
   // the parts of a name written as one word, like "editURL", "Table.sortable"
   // or "search.adapter.params", each at its position, so a search for its
-  // parts finds it
+  // parts finds it; not those of one or two letters, as in "IDs" or "KaTeX",
+  // which would find every word starting or ending with them
   var compound = /[._:/]\p{L}|\p{Ll}\p{Lu}|\p{Lu}\p{Lu}\p{Ll}/u;
   var part = /\p{Lu}+(?=\p{Lu}[\p{Ll}\p{M}])|\p{Lu}?[\p{Ll}\p{M}]+|\p{Lu}+|\p{N}+/gu;
   function subwords(obj, tokens) {
@@ -259,6 +271,9 @@ Each array item needs the following layout:
         return;
       }
       found.forEach(function (m) {
+        if (m[0].length < 3) {
+          return;
+        }
         var metadata = Object.assign({}, t.metadata, { position: [p[0] + m.index, m[0].length] });
         parts.push(new lunr.Token(m[0].toLowerCase(), metadata));
       });
@@ -561,10 +576,8 @@ Each array item needs the following layout:
   // the word of the index a word found nowhere was most likely meant as: one
   // typo for a word of four letters, two from eight on; starting with the same
   // letter, as a typo there is rare and more likely another word; the fewest
-  // typos, and of those the word on the most pages; one word only, as the
-  // reader meant one, and all words close to it bury the pages holding it; no
-  // word is as long as an address or a key pasted, for which looking up all
-  // spellings takes seconds
+  // typos, and of those the word on the most pages; no word is as long as an
+  // address or a key pasted, for which looking up all spellings takes seconds
   function correction(word) {
     var allowed = word.length > 30 ? 0 : word.length >= 8 ? 2 : word.length >= 4 ? 1 : 0;
     if (!allowed) {
@@ -596,115 +609,129 @@ Each array item needs the following layout:
     return best && best.c;
   }
 
+  // the query is built term by term, so Lunr's query syntax has no meaning,
+  // except for a hyphen that separates words; as long as the term as typed, so
+  // the positions are the same
+  function plainTerm(term) {
+    return term.replace(/[*:^~+-]/g, ' ');
+  }
+
+  // a word of a language without spaces between its words, like Japanese, is
+  // the whole run, found by its parts, not by itself
+  var spaceless = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
+
+  // what to search for to find a word; Lunr skips the search pipeline for
+  // wildcard terms, so we run the steps ourselves: the word as written gets all
+  // of them but the stemming, its stem all of them
+  function clausesOf(token) {
+    var written = words(searchSetup.wildcard, token);
+    var texts = written.map(String);
+    var stems = words(searchSetup.all, token).filter(function (stem) {
+      return texts.indexOf(stem.toString()) < 0;
+    });
+    // the word as written first, then other forms of it, then words starting
+    // with it
+    var clauses = written
+      .map(function (word) {
+        return { term: word, options: { boost: 100 } };
+      })
+      .concat(
+        stems.map(function (stem) {
+          return { term: stem, options: { boost: 50 } };
+        }),
+        written.map(function (word) {
+          return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.TRAILING } };
+        })
+      );
+    // words ending with it, like "workflow" for "flow", are the costliest to
+    // look up; a run without spaces is split into many words, most of them
+    // short, so these only get them if there is nothing else
+    if (!spaceless.test(texts.join()) || !query(clauses).length) {
+      clauses = clauses.concat(
+        written.map(function (word) {
+          return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.LEADING } };
+        })
+      );
+    }
+    return {
+      written: texts,
+      // the word as written and its stems, without the words starting with it
+      exact: texts.concat(stems.map(String)),
+      // the words the index leaves out, like "the" or "how"; searched for, as a
+      // word typed so far may start another one, but neither counted nor taken
+      // for a typo
+      stop: !!texts.length && !!searchSetup.stopwords.length && !chain(searchSetup.stopwords, new lunr.Token(texts[0], {}), 0, []),
+      clauses: clauses,
+    };
+  }
+
+  // a word of the index may be a stem, like the French "elev"; this is the word
+  // as a page writes it, of those the closest to what was typed
+  function writtenAs(term, typed) {
+    var fold = function (s) {
+      return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
+    };
+    var found = query([{ term: term, options: {} }])
+      .slice(0, 10)
+      .reduce(function (a, result) {
+        return a.concat(
+          marks(pagesIndex[result.ref], result.matchData.metadata, function (t) {
+            return t == term;
+          })
+        );
+      }, []);
+    if (!found.length || found.indexOf(term) >= 0) {
+      return term;
+    }
+    return found.reduce(function (a, w) {
+      return distance(fold(typed), fold(w)) < distance(fold(typed), fold(a)) ? w : a;
+    });
+  }
+
+  // the term with each word found nowhere replaced by the one it was most
+  // likely meant as, or null; the search itself only finds what was typed, so a
+  // wrong guess does no harm
+  function suggest(term) {
+    if (!window.lunr || !lunrIndex) {
+      return null;
+    }
+    var text = plainI(plainTerm(term));
+    // a name written as one word, like "toString", is no typo if its parts are
+    // words of the index
+    var isName = function (token) {
+      var parts = subwords(text, [token]);
+      return (
+        !!parts.length &&
+        parts.every(function (part) {
+          return clausesOf(part).exact.some(function (form) {
+            return lunrIndex.invertedIndex[form];
+          });
+        })
+      );
+    };
+    var suggestion = lunr
+      .tokenizer(text)
+      // from the end on, so a word of another length doesn't move the next one
+      .reverse()
+      .reduce(function (s, token) {
+        var word = clausesOf(token);
+        var typed = word.written[0];
+        if (!typed || word.stop || spaceless.test(typed) || query(word.clauses).length || isName(token)) {
+          return s;
+        }
+        var meant = correction(typed);
+        var start = token.metadata.position[0];
+        return meant ? s.slice(0, start) + writtenAs(meant, typed) + s.slice(start + token.metadata.position[1]) : s;
+      }, term);
+    return suggestion == term ? null : suggestion;
+  }
+
   function search(term) {
     if (!window.lunr || !lunrIndex) {
       return [];
     }
-    // the query is built term by term, so Lunr's query syntax has no meaning,
-    // except for a hyphen that separates words
-    var typed = term;
-    term = term.replace(/[*:^~+-]/g, ' ');
-    // a word of a language without spaces between its words, like Japanese,
-    // is the whole run, found by its parts, not by itself
-    var spaceless = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
-    // Lunr skips the search pipeline for wildcard terms, so we run the steps
-    // ourselves: the word as written gets all of them but the stemming, its
-    // stem all of them
-    var clausesOf = function (token) {
-      var written = words(searchSetup.wildcard, token);
-      var texts = written.map(String);
-      var stems = words(searchSetup.all, token).filter(function (stem) {
-        return texts.indexOf(stem.toString()) < 0;
-      });
-      // the word as written first, then other forms of it, then words
-      // starting with it
-      var found = written
-        .map(function (word) {
-          return { term: word, options: { boost: 100 } };
-        })
-        .concat(
-          stems.map(function (stem) {
-            return { term: stem, options: { boost: 50 } };
-          }),
-          written.map(function (word) {
-            return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.TRAILING } };
-          })
-        );
-      var ending = written.map(function (word) {
-        return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.LEADING } };
-      });
-      // words ending with it, like "workflow" for "flow", are the costliest to
-      // look up; a run without spaces is split into many words, most of them
-      // short, so these only get them if there is nothing else
-      var known = found.length && query(found).length;
-      if (!known || !spaceless.test(texts.join())) {
-        known = known || (found.length && query(ending).length);
-        found = found.concat(ending);
-      }
-      return {
-        written: texts,
-        // the word as written and its stems, without the words starting with it
-        exact: found
-          .filter(function (c) {
-            return !c.options.wildcard;
-          })
-          .map(function (c) {
-            return c.term.toString();
-          }),
-        known: known,
-        clauses: found,
-      };
-    };
-    // a word found nowhere is searched for as the word it was most likely
-    // meant as, and the reader is told so
-    var corrected = false;
-    var asSearched = [];
-    // the words the index leaves out, like "the" or "how"; searched for, as a
-    // word typed so far may start another one, but neither corrected nor
-    // counted below
-    var isStopword = function (written) {
-      return !!searchSetup.stopwords.length && !chain(searchSetup.stopwords, new lunr.Token(written, {}), 0, []);
-    };
-    var typedWords = searchSetup.tokenizer(term).map(function (token) {
-      var word = clausesOf(token);
-      var position = token.metadata.position;
-      word.start = position ? position[0] : -1;
-      word.end = position ? position[0] + position[1] : -1;
-      word.stop = !!word.written.length && isStopword(word.written[0]);
-      word.meant = position && !word.known && !word.stop && word.written.length && !spaceless.test(word.written[0]) && correction(word.written[0]);
-      return word;
-    });
-    // a name written as one word, like "toString", is searched for by its parts
-    // as well; it is only corrected as a whole if one of them is no word of the
-    // index, not even corrected, like the "rul" of "editRUL"
-    typedWords.forEach(function (word) {
-      var parts = typedWords.filter(function (part) {
-        return part.start >= word.start && part.end <= word.end && part.end - part.start < word.end - word.start;
-      });
-      if (!word.meant || !parts.length) {
-        return;
-      }
-      if (
-        parts.every(function (part) {
-          return part.stop || part.meant || part.exact.some((form) => lunrIndex.invertedIndex[form]);
-        })
-      ) {
-        word.meant = null;
-      } else {
-        parts.forEach(function (part) {
-          part.meant = null;
-        });
-      }
-    });
-    var groups = typedWords.map(function (word) {
-      if (!word.meant) {
-        return word;
-      }
-      corrected = true;
-      asSearched.push({ start: word.start, end: word.end, typed: word.written[0], meant: word.meant });
-      var fixed = clausesOf(new lunr.Token(word.meant, {}));
-      return { clauses: fixed.clauses, exact: fixed.exact, stop: false };
-    });
+    term = plainTerm(term);
+    var groups = searchSetup.tokenizer(term).map(clausesOf);
     var clauses = groups.reduce(function (a, g) {
       return a.concat(g.clauses);
     }, []);
@@ -779,52 +806,14 @@ Each array item needs the following layout:
         return term.indexOf(form) >= 0;
       });
     };
-    // a correction is a word of the index, which may be a stem, like the French
-    // "elev"; the reader is told the word as a found page writes it, of those
-    // the closest to what was typed
-    var fold = function (s) {
-      return s.toLowerCase().normalize('NFD').replace(/\p{M}/gu, '');
-    };
-    var writtenAs = function (part) {
-      var closest = null;
-      for (var i = 0; i < results.length; i++) {
-        var found = marks(pagesIndex[results[i].ref], results[i].matchData.metadata, function (t) {
-          return t.indexOf(part.meant) >= 0;
-        });
-        // the correction itself, if a page writes it so
-        if (found.indexOf(part.meant) >= 0) {
-          return part.meant;
-        }
-        closest =
-          closest ||
-          (found.length &&
-            found.reduce(function (a, w) {
-              return distance(fold(part.typed), fold(w)) < distance(fold(part.typed), fold(a)) ? w : a;
-            }));
-      }
-      return closest || part.meant;
-    };
-    // the term as typed, with the corrected words in place; not built from all
-    // tokens, which also hold the parts of names and of runs without spaces;
-    // from its end on, so a word of another length doesn't move the next one
-    var meant = corrected
-      ? asSearched
-          .sort(function (a, b) {
-            return b.start - a.start;
-          })
-          .reduce(function (s, part) {
-            return s.slice(0, part.start) + writtenAs(part) + s.slice(part.end);
-          }, typed)
-      : undefined;
     return results.map(function (result) {
       var page = pagesIndex[result.ref];
       var metadata = result.matchData.metadata;
       return {
         index: result.ref,
         score: result.score,
-        matches: [meant || term, ...Object.keys(metadata)],
+        matches: [term, ...Object.keys(metadata)],
         marks: marks(page, metadata, related),
-        corrected: meant,
         page: page,
       };
     });
@@ -832,5 +821,5 @@ Each array item needs the following layout:
 
   window.relearn = window.relearn ?? {};
   window.relearn.search = window.relearn.search ?? {};
-  window.relearn.search.adapter = { init, search };
+  window.relearn.search.adapter = { init, search, suggest };
 })();

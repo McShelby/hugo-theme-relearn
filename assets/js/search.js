@@ -315,13 +315,30 @@
     });
   }
 
-  // what a search found; a term searched for as corrected is told as such
+  // what a search found
   function resultHint(value, results) {
     if (!results.length) {
       return resolvePlaceholders(window.T_No_results_found, [value]);
     }
-    var corrected = results[0].corrected;
-    return resolvePlaceholders(corrected && window.T_Corrected_results_found ? window.T_Corrected_results_found : window.T_N_results_found, [value, results.length, corrected]);
+    return resolvePlaceholders(window.T_N_results_found, [value, results.length]);
+  }
+
+  // the term a typo was most likely meant as, if the adapter knows; it is only
+  // offered, as the reader may have meant what was typed
+  function suggestionFor(value) {
+    var adapter = window.relearn.search.adapter;
+    return (adapter.suggest && adapter.suggest(value)) || null;
+  }
+
+  function renderSuggestion(suggestion, url) {
+    var link = document.createElement('a');
+    if (url) {
+      url = new URL(url);
+      url.searchParams.set('search-by', suggestion);
+      link.setAttribute('href', url.toString());
+    }
+    link.innerText = resolvePlaceholders(window.T_Did_you_mean, [suggestion]);
+    return link;
   }
 
   // a search box suggests the best pages only, and leads to the search page
@@ -343,13 +360,12 @@
     return more;
   }
 
-  // a line above the suggestions; screen readers are told by the status instead
-  function renderHint(item) {
-    var hint = document.createElement('div');
-    hint.className = 'autocomplete-hint';
-    hint.setAttribute('aria-hidden', 'true');
-    hint.innerText = item.text;
-    return hint;
+  // chosen, it is searched for in the box
+  function renderMeant(item) {
+    var meant = renderSuggestion(item.meant, item.page);
+    meant.className = 'autocomplete-suggestion autocomplete-meant';
+    meant.setAttribute('data-search-by', item.meant);
+    return meant;
   }
 
   // how many suggestions there are is told without having to look at them
@@ -390,8 +406,15 @@
         // a newer search lists its own results
         return;
       }
-      if (a.length) {
+      if (value.length) {
         hint.innerText = resultHint(value, a);
+        var suggestion = suggestionFor(value);
+        if (suggestion) {
+          hint.innerText += ' – ';
+          hint.appendChild(renderSuggestion(suggestion, window.location));
+        }
+      }
+      if (a.length) {
         a.forEach(function (item) {
           results.appendChild(renderItem(item));
         });
@@ -399,8 +422,6 @@
         if (!rememberMarks(value, a)) {
           window.relearn.markSearch();
         }
-      } else if (value.length) {
-        hint.innerText = resolvePlaceholders(window.T_No_results_found, [value]);
       }
       // the index may take a while, and the reader may be typing elsewhere by
       // now, like in the search box of the menu
@@ -466,15 +487,16 @@
           await searchEngineReady;
           let a = await window.relearn.search.adapter.search(term);
           hints[term] = resultHint(term, a);
-          var corrected = a.length && a[0].corrected;
           var shown = a;
           if (page && a.length > maxSuggestions) {
             var url = new URL(page);
             url.searchParams.set('search-by', term);
-            shown = a.slice(0, maxSuggestions).concat({ more: true, href: url.toString(), text: resolvePlaceholders(window.T_N_results_found, [corrected || term, a.length]) });
+            shown = a.slice(0, maxSuggestions).concat({ more: true, href: url.toString(), text: hints[term] });
           }
-          if (corrected) {
-            shown = [{ hint: true, text: hints[term] }].concat(shown);
+          var suggestion = suggestionFor(term);
+          if (suggestion) {
+            shown = [{ meant: suggestion, page: page }].concat(shown);
+            hints[term] += ' ' + resolvePlaceholders(window.T_Did_you_mean, [suggestion]);
           }
           response(shown);
           rememberMarks(term, a);
@@ -487,12 +509,20 @@
         },
         /* renderItem displays individual search results */
         renderItem: function (item, _term) {
-          return (item.hint ? renderHint(item) : item.more ? renderMore(item) : renderItem(item)).outerHTML;
+          return (item.meant ? renderMeant(item) : item.more ? renderMore(item) : renderItem(item)).outerHTML;
         },
         /* onSelect callback fires when a search suggestion is chosen */
         onSelect: function (e, term, item) {
-          location.href = item.getAttribute('href');
           e.preventDefault();
+          var meant = item.getAttribute('data-search-by');
+          if (meant) {
+            box.value = meant;
+            box.dispatchEvent(new Event('input'));
+            // once the list of the term typed is closed
+            setTimeout(box.focusHandler, 50, {});
+            return;
+          }
+          location.href = item.getAttribute('href');
         },
       });
       if (box.sc) {
