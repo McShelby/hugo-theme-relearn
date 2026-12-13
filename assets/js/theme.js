@@ -2387,7 +2387,8 @@ function scrollToPositions() {
     return;
   }
 
-  var re = searchRegex();
+  // the search page names the term above its results, so it starts at its top
+  var re = document.querySelector('#R-searchresults') ? null : searchRegex();
   if (re) {
     var found = elementContains(re, elc);
     var searchedElem = found.length && found[0];
