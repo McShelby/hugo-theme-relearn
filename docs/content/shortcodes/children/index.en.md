@@ -8,7 +8,6 @@ frontmatter:
 options:
 - ordersectionsby
 params:
-  alwaysopen: false
   hidden: true
 title: Children
 ---
