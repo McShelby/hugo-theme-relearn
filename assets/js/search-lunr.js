@@ -604,6 +604,9 @@ Each array item needs the following layout:
     // except for a hyphen that separates words
     var typed = term;
     term = term.replace(/[*:^~+-]/g, ' ');
+    // a word of a language without spaces between its words, like Japanese,
+    // is the whole run, found by its parts, not by itself
+    var spaceless = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
     // Lunr skips the search pipeline for wildcard terms, so we run the steps
     // ourselves: the word as written gets all of them but the stemming, its
     // stem all of them
@@ -631,8 +634,13 @@ Each array item needs the following layout:
         return { term: word, options: { boost: 10, wildcard: lunr.Query.wildcard.LEADING } };
       });
       // words ending with it, like "workflow" for "flow", are the costliest to
-      // look up, so only if there is nothing else
-      var known = found.length && (query(found).length || query(ending).length);
+      // look up; a run without spaces is split into many words, most of them
+      // short, so these only get them if there is nothing else
+      var known = found.length && query(found).length;
+      if (!known || !spaceless.test(texts.join())) {
+        known = known || (found.length && query(ending).length);
+        found = found.concat(ending);
+      }
       return {
         written: texts,
         // the word as written and its stems, without the words starting with it
@@ -644,7 +652,7 @@ Each array item needs the following layout:
             return c.term.toString();
           }),
         known: known,
-        clauses: found.concat(ending),
+        clauses: found,
       };
     };
     // a word found nowhere is searched for as the word it was most likely
@@ -657,20 +665,45 @@ Each array item needs the following layout:
     var isStopword = function (written) {
       return !!searchSetup.stopwords.length && !chain(searchSetup.stopwords, new lunr.Token(written, {}), 0, []);
     };
-    // a word of a language without spaces between its words, like Japanese,
-    // is the whole run, found by its parts, not by itself
-    var spaceless = /[\p{Script=Han}\p{Script=Hiragana}\p{Script=Katakana}\p{Script=Thai}]/u;
-    var groups = searchSetup.tokenizer(term).map(function (token) {
+    var typedWords = searchSetup.tokenizer(term).map(function (token) {
       var word = clausesOf(token);
-      var stop = !!word.written.length && isStopword(word.written[0]);
-      var meant = !word.known && !stop && word.written.length && !spaceless.test(word.written[0]) && correction(word.written[0]);
-      if (meant) {
-        corrected = true;
-        var fixed = clausesOf(new lunr.Token(meant, {}));
-        asSearched.push({ text: token.toString(), typed: word.written[0], meant: meant });
-        return { clauses: fixed.clauses, exact: fixed.exact, stop: false };
+      var position = token.metadata.position;
+      word.start = position ? position[0] : -1;
+      word.end = position ? position[0] + position[1] : -1;
+      word.stop = !!word.written.length && isStopword(word.written[0]);
+      word.meant = position && !word.known && !word.stop && word.written.length && !spaceless.test(word.written[0]) && correction(word.written[0]);
+      return word;
+    });
+    // a name written as one word, like "toString", is searched for by its parts
+    // as well; it is only corrected as a whole if one of them is no word of the
+    // index, not even corrected, like the "rul" of "editRUL"
+    typedWords.forEach(function (word) {
+      var parts = typedWords.filter(function (part) {
+        return part.start >= word.start && part.end <= word.end && part.end - part.start < word.end - word.start;
+      });
+      if (!word.meant || !parts.length) {
+        return;
       }
-      return { clauses: word.clauses, exact: word.exact, stop: stop };
+      if (
+        parts.every(function (part) {
+          return part.stop || part.meant || part.exact.some((form) => lunrIndex.invertedIndex[form]);
+        })
+      ) {
+        word.meant = null;
+      } else {
+        parts.forEach(function (part) {
+          part.meant = null;
+        });
+      }
+    });
+    var groups = typedWords.map(function (word) {
+      if (!word.meant) {
+        return word;
+      }
+      corrected = true;
+      asSearched.push({ start: word.start, end: word.end, typed: word.written[0], meant: word.meant });
+      var fixed = clausesOf(new lunr.Token(word.meant, {}));
+      return { clauses: fixed.clauses, exact: fixed.exact, stop: false };
     });
     var clauses = groups.reduce(function (a, g) {
       return a.concat(g.clauses);
@@ -772,12 +805,16 @@ Each array item needs the following layout:
       return closest || part.meant;
     };
     // the term as typed, with the corrected words in place; not built from all
-    // tokens, which also hold the parts of names and of runs without spaces
+    // tokens, which also hold the parts of names and of runs without spaces;
+    // from its end on, so a word of another length doesn't move the next one
     var meant = corrected
-      ? asSearched.reduce(function (s, part) {
-          var at = s.toLowerCase().indexOf(part.text);
-          return at < 0 ? s : s.slice(0, at) + writtenAs(part) + s.slice(at + part.text.length);
-        }, typed)
+      ? asSearched
+          .sort(function (a, b) {
+            return b.start - a.start;
+          })
+          .reduce(function (s, part) {
+            return s.slice(0, part.start) + writtenAs(part) + s.slice(part.end);
+          }, typed)
       : undefined;
     return results.map(function (result) {
       var page = pagesIndex[result.ref];
