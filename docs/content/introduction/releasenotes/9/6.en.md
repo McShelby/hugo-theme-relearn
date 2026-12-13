@@ -8,7 +8,7 @@ type: releasenotes
 weight: -6
 ---
 
-## 9.6.0 (XXXX-XX-XX) {#9-6-0}
+## 9.6.0 (2026-12-13) {#9-6-0}
 
 ### Change
 
