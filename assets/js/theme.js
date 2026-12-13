@@ -2286,6 +2286,16 @@ function initOverflowTitle() {
   });
 }
 
+// with a full storage, the page has to work without the value; the old one would
+// be wrong by now, so it goes
+function storeInSession(key, value) {
+  try {
+    window.sessionStorage.setItem(key, value);
+  } catch (e) {
+    window.sessionStorage.removeItem(key);
+  }
+}
+
 function clearHistory() {
   var visitedItem = window.relearn.absBaseUri + '/visited-url';
   for (var item in window.sessionStorage) {
@@ -2301,7 +2311,7 @@ function clearHistory() {
 
 function initHistory() {
   var visitedItem = window.relearn.absBaseUri + '/visited-url';
-  window.sessionStorage.setItem(visitedItem + document.querySelector('body').dataset.origin, 1);
+  storeInSession(visitedItem + document.querySelector('body').dataset.origin, 1);
 
   // loop through the sessionStorage and see if something should be marked as visited
   for (var item in window.sessionStorage) {
@@ -2325,7 +2335,7 @@ function initScrollPositionSaver() {
     if (isPrintPreview) {
       return;
     }
-    window.sessionStorage.setItem(scrollPositionKey, +elc.scrollTop);
+    storeInSession(scrollPositionKey, +elc.scrollTop);
   }
 
   // #996 only where the scrolling has come to rest, as saving on every step is
@@ -2585,7 +2595,7 @@ window.relearn.setSearchMarks = function (value, marks) {
   terms = others.concat(marks.length ? [[value, marks]] : []);
   var key = window.relearn.absBaseUri + '/search-marks';
   // with a full storage, the words of the oldest terms make room
-  terms = terms.slice(-100);
+  terms = terms.slice(-20);
   for (;;) {
     try {
       window.sessionStorage.setItem(key, JSON.stringify(terms));
@@ -2771,7 +2781,7 @@ function searchInputHandler(value) {
   window.sessionStorage.removeItem(window.relearn.absBaseUri + '/search-value');
   unmark();
   if (value.length) {
-    window.sessionStorage.setItem(window.relearn.absBaseUri + '/search-value', value);
+    storeInSession(window.relearn.absBaseUri + '/search-value', value);
     mark();
     scrollMarkedIntoView();
   }
@@ -2862,12 +2872,12 @@ function initSearch() {
   var urlParams = new URLSearchParams(window.location.search);
   var value = urlParams.get('search-by');
   if (value) {
-    window.sessionStorage.setItem(window.relearn.absBaseUri + '/search-value', value);
+    storeInSession(window.relearn.absBaseUri + '/search-value', value);
     mark();
   }
 
   // set initial search value for inputs on page load
-  var search = window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value');
+  var search = value || window.sessionStorage.getItem(window.relearn.absBaseUri + '/search-value');
   if (search) {
     inputs.forEach(function (e) {
       e.value = search;
