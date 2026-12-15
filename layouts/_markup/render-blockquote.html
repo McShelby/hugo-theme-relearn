@@ -12,6 +12,7 @@
 {{- if $alerttype }}
   {{- partial "shortcodes/callout.html" (dict
     "page" .Page
+    "ordinal" (printf "blockquote#%d" .Ordinal)
     "content"  $text
     "color"    .Attributes.color
     "expanded" (cond (eq $alertsign "+") true (cond (eq $alertsign "-") false ""))

@@ -1,0 +1,14 @@
+{{- /* where a shortcode is in the content of its page, for `elementId.gotmpl`;
+	Hugo counts `.Ordinal` among the shortcodes of one parent, so the chain of
+	parents makes it unique on the page; Go templates have no loop without a
+	bound, so the walk up the chain stops at a depth no content reaches */}}
+{{- $ordinal := slice }}
+{{- $shortcode := . }}
+{{- range seq 1000 }}
+	{{- if not $shortcode }}
+		{{- break }}
+	{{- end }}
+	{{- $ordinal = $ordinal | append (printf "%s#%d" $shortcode.Name $shortcode.Ordinal) }}
+	{{- $shortcode = $shortcode.Parent }}
+{{- end }}
+{{- return delimit $ordinal "<" }}

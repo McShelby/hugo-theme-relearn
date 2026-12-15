@@ -5,7 +5,6 @@ description: How to make your generated HTML output stable
 options:
 - disableAssetsBusting
 - disableGeneratorVersion
-- disableRandomIds
 - minify
 title: Stable Output
 weight: 4
@@ -35,18 +34,6 @@ To disable this, set `disableAssetsBusting` to `true`.
 
 {{< multiconfig file=hugo section=params >}}
 disableAssetsBusting = true
-{{< /multiconfig >}}
-
-## Disabling IDs for Interactive HTML Elements
-
-{{% badge style="option" %}}Option{{% /badge %}} Features like expanders, notices, and tabs use unique IDs to work. These IDs change with each build.
-
-This is necessary for the theme to work properly, but it can make comparing outputs between builds difficult.
-
-To turn this off, set `disableRandomIds` to `true`. Note, that this will result in a non-functional site!.
-
-{{< multiconfig file=hugo section=params >}}
-disableRandomIds = true
 {{< /multiconfig >}}
 
 ## Disabling Assets Minification

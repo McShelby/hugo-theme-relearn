@@ -3,7 +3,7 @@
 {{- if and (not $alt) .caption }}
   {{- /* the rendered caption holds entities, like those the typographer puts in;
     they are resolved, as the alt text is escaped once more where it is written */}}
-  {{- $alt = .caption | markdownify | plainify | htmlUnescape }}
+  {{- $alt = .caption | $.page.RenderString | plainify | htmlUnescape }}
 {{- end }}
 {{- $classes := slice }}
 {{- /* a link can not hold the link that enlarges the image */}}
@@ -36,10 +36,10 @@
 {{- end }}
 {{- partial "shortcodes/image.html" (dict
   "page"       .page
+  "ordinal"    .ordinal
   "url"        .src
   "alt"        $alt
   "decorative" false
-  "ordinal"    (print "figure " (.ordinal | default 0))
   "attributes" $attributes
 ) }}
 {{- if .link }}</a>{{ end }}
@@ -52,9 +52,9 @@
   {{- end }}
   {{- if or .caption .attr -}}
   <p>
-    {{- .caption | markdownify }}
+    {{- .caption | $.page.RenderString }}
     {{- if .attrlink }} <a href="{{ $attrlink | safeURL }}">{{ end }}
-    {{- .attr | markdownify }}
+    {{- .attr | $.page.RenderString }}
     {{- if .attrlink }}</a>{{ end -}}
   </p>
   {{- end -}}

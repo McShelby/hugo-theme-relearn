@@ -1,0 +1,23 @@
+{{- /* the ID of an element the theme generates, the same in every build; it
+	has to be unique in the document the element lands in, and a print puts the
+	content of other pages beside it, so the page is part of it.
+	Where the element is on the page comes from the caller as `ordinal`: a
+	shortcode hands in `shortcodeOrdinal.gotmpl`, a render hook its kind and
+	`.Ordinal`. Without one, as from a layout, the template calling in names it.
+	A count on the page could tell apart more, but a page whose shortcodes
+	another page renders by `.RenderShortcodes` counts in two threads at once.
+	Hugo restarts `.Ordinal` in every piece of Markdown rendered on its own, so
+	the content tells apart what is left, all but identical elements. Hugo
+	numbers the placeholders of shortcodes in content anew in every build, so
+	they are left out of it */}}
+{{- $ordinal := .ordinal }}
+{{- if not $ordinal }}
+	{{- range templates.Current.Ancestors }}
+		{{- if not (hasPrefix .Name "_partials/shortcodes/") }}
+			{{- $ordinal = .Name }}
+			{{- break }}
+		{{- end }}
+	{{- end }}
+{{- end }}
+{{- $content := .content | default "" | replaceRE "HAHAHUGOSHORTCODE[0-9A-Za-z]*?HBHB" "" }}
+{{- return md5 (print (and .page .page.Path) "|" $ordinal "|" $content) }}

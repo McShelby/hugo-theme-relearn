@@ -67,16 +67,17 @@
   {{- $page := .page }}
   {{- $item := .item }}
   {{- $rawContent := .rawContent }}
+  {{- $ordinal := .ordinal }}
   {{- $result := dict }}
   {{- range $k, $v := $item }}
     {{- if eq $k "multishortcode" }}
       {{- $nestedName := $v.name }}
       {{- $nestedContent := index $v "content" }}
-      {{- $nestedParams := dict "page" $page }}
+      {{- $nestedParams := dict "page" $page "ordinal" $ordinal }}
       {{- if reflect.IsSlice $nestedContent }}
         {{- $processedItems := slice }}
-        {{- range $nestedContent }}
-          {{- $processedItems = $processedItems | append (partial "inline/multishortcode-recurse.html" (dict "page" $page "item" . "rawContent" $rawContent)) }}
+        {{- range $j, $_ := $nestedContent }}
+          {{- $processedItems = $processedItems | append (partial "inline/multishortcode-recurse.html" (dict "page" $page "item" . "rawContent" $rawContent "ordinal" (printf "%s/%d" $ordinal $j))) }}
         {{- end }}
         {{- $nestedParams = merge $nestedParams (dict "content" $processedItems) }}
       {{- else if reflect.IsMap $nestedContent }}
@@ -102,8 +103,8 @@
     {{- else if eq $k "content" }}
       {{- if reflect.IsSlice $v }}
         {{- $processedItems := slice }}
-        {{- range $v }}
-          {{- $processedItems = $processedItems | append (partial "inline/multishortcode-recurse.html" (dict "page" $page "item" . "rawContent" $rawContent)) }}
+        {{- range $j, $_ := $v }}
+          {{- $processedItems = $processedItems | append (partial "inline/multishortcode-recurse.html" (dict "page" $page "item" . "rawContent" $rawContent "ordinal" (printf "%s/%d" $ordinal $j))) }}
         {{- end }}
         {{- $result = merge $result (dict $k $processedItems) }}
       {{- else if $rawContent }}
@@ -462,18 +463,18 @@
 {{- end }}
 
 {{- if $print }}
-{{ partial "shortcodes/tabs.html" (dict "page" $page "groupid" "shortcode-code" "content" $tabContent) }}
+{{ partial "shortcodes/tabs.html" (dict "page" $page "groupid" "shortcode-code" "content" $tabContent "ordinal" .ordinal) }}
 {{- end }}
 {{- if $execute }}
   {{- if $format }}
     {{- $executeResults := slice }}
-    {{- range $calls }}
-      {{- $renderedParams := partial "inline/multishortcode-recurse.html" (dict "page" $page "item" . "rawContent" $rawContent) }}
+    {{- range $i, $_ := $calls }}
+      {{- $renderedParams := partial "inline/multishortcode-recurse.html" (dict "page" $page "item" . "rawContent" $rawContent "ordinal" (printf "%v/%d" $.ordinal $i)) }}
       {{- $contentVal := index $renderedParams "content" }}
       {{- if and (not $rawContent) $contentVal (not (reflect.IsSlice $contentVal)) (eq (printf "%T" $contentVal) "string") (not (strings.HasPrefix $contentVal "<")) }}
         {{- $renderedParams = merge $renderedParams (dict "content" ($contentVal | $page.RenderString)) }}
       {{- end }}
-      {{- $executeResults = $executeResults | append (partial (printf "shortcodes/%s.html" $.name) (dict "page" $page | merge $renderedParams)) }}
+      {{- $executeResults = $executeResults | append (partial (printf "shortcodes/%s.html" $.name) (dict "page" $page "ordinal" (printf "%v/%d" $.ordinal $i) | merge $renderedParams)) }}
     {{- end }}
     {{- $executeContent := $format }}
     {{- range $executeResults }}
@@ -481,13 +482,13 @@
     {{- end }}
 {{ $executeContent | $page.RenderString }}
   {{- else }}
-    {{- range $calls }}
-      {{- $renderedParams := partial "inline/multishortcode-recurse.html" (dict "page" $page "item" . "rawContent" $rawContent) }}
+    {{- range $i, $_ := $calls }}
+      {{- $renderedParams := partial "inline/multishortcode-recurse.html" (dict "page" $page "item" . "rawContent" $rawContent "ordinal" (printf "%v/%d" $.ordinal $i)) }}
       {{- $contentVal := index $renderedParams "content" }}
       {{- if and (not $rawContent) $contentVal (not (reflect.IsSlice $contentVal)) (eq (printf "%T" $contentVal) "string") (not (strings.HasPrefix $contentVal "<")) }}
         {{- $renderedParams = merge $renderedParams (dict "content" ($contentVal | $page.RenderString)) }}
       {{- end }}
-{{ partial (printf "shortcodes/%s.html" $.name) (dict "page" $page | merge $renderedParams) | $page.RenderString }}
+{{ partial (printf "shortcodes/%s.html" $.name) (dict "page" $page "ordinal" (printf "%v/%d" $.ordinal $i) | merge $renderedParams) | $page.RenderString }}
     {{- end }}
   {{- end }}
 {{- end }}

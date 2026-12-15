@@ -1,7 +1,7 @@
 {{- $page := .page }}
 {{- $renderedtitle := .title | $page.RenderString }}
 {{- $renderedcontent := .content | $page.RenderString }}
-{{- $itemid := printf "R-card-%s" (printf "%s%s" $renderedtitle $renderedcontent | plainify | md5) }}
+{{- $itemid := printf "R-card-%s" (partial "_relearn/elementId.gotmpl" (dict "page" $page "ordinal" .ordinal "content" (print $renderedtitle "|" $renderedcontent))) }}
 {{- $isButton := or .action .onclick }}
 {{- $popout := or .href .hrefattributes $isButton }}
 <li>

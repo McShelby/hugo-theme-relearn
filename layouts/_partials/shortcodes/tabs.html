@@ -1,5 +1,8 @@
 {{- $page := .page }}
-{{- $groupid := printf "R-tabs-%s" (or .groupid (partial "_relearn/makeRandomMd5.gotmpl" $page) | md5) }}
+{{- /* the tabs and their parts are named after the whole set, so it takes
+  everything that tells sets apart */}}
+{{- $id := partial "_relearn/elementId.gotmpl" (dict "page" $page "ordinal" .ordinal "content" (print .title "|" .content)) }}
+{{- $groupid := printf "R-tabs-%s" (or .groupid $id | md5) }}
 {{- $style := .style }}
 {{- $color := .color }}
 {{- $icon := .icon }}
@@ -45,7 +48,6 @@
       {{- $style = "code" }}
     {{- end }}
 
-    {{- $id := partial "_relearn/makeRandomMd5.gotmpl" $page }}
     {{- /* a tab may have only an icon with no title, so we need to take this into account for groupid switching */}}
     {{- $itemid := or ($title | $page.RenderString | plainify) $icon | md5 }}
     {{- if $hasContent }}
@@ -55,7 +57,7 @@
         "content" $content
         "hint"    (.hint | default "")
         "icon"    $icon
-        "id"      (printf "R-tab-id-%s" $id)
+        "id"      (printf "R-tab-id-%s-%d" $id (len $tabs))
         "itemid"  (printf "R-tab-%s" $itemid)
         "style"   $style
         "title"   $title
@@ -79,7 +81,7 @@
 {{- /* the list of tabs is named by the title, if there is one */}}
 {{- $titleid := "" }}
 {{- if $title }}
-  {{- $titleid = printf "R-tabs-title-%s" (partial "_relearn/makeRandomMd5.gotmpl" $page) }}
+  {{- $titleid = printf "R-tabs-title-%s" $id }}
 {{- end -}}
 <div class="tab-panel" data-tab-group="{{ $groupid }}">
   <div class="tab-nav">

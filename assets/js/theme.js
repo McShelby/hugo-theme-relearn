@@ -1023,7 +1023,6 @@ function initOpenapi(update, attrs) {
   document.querySelectorAll('pre.sc-openapi-spec').forEach(function (pre) {
     var oc = document.createElement('div');
     oc.classList.add('sc-openapi-container');
-    oc.id = pre.id;
     for (var key in pre.dataset) {
       oc.dataset[key] = pre.dataset[key];
     }

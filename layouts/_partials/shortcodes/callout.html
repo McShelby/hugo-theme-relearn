@@ -52,7 +52,7 @@
 {{- /* only a box that can be collapsed is a disclosure; any other is a note, named by its title */}}
 {{- $labelid := "" }}
 {{- if and (not $expander) $title }}
-  {{- $labelid = printf "R-box-label-%s" (partial "_relearn/makeRandomMd5.gotmpl" $page) }}
+  {{- $labelid = printf "R-box-label-%s" (partial "_relearn/elementId.gotmpl" (dict "page" $page "ordinal" .ordinal "content" (print $title "|" $content))) }}
 {{- end }}
 {{- with $page }}
   {{- if or $icon $title $hasContent -}}

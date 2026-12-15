@@ -32,9 +32,10 @@
   {{- $classes = printf "%s columnize columnize-%d" $classes $p.columns }}
 {{- end }}
 
-{{- range $groups }}
+{{- range $i, $_ := $groups }}
   {{- $output := partial (printf "pages/%s.html" $display) (dict
     "page"         $page
+    "ordinal"      (cond (not $.ordinal) "" (printf "%v/%d" $.ordinal $i))
     "group"        .
     "pages"        .Pages
     "headinglevel" (cond $grouped (math.Min 6 (add $headingLevel 1) | int) $headingLevel)

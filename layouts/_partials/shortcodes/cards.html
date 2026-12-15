@@ -96,9 +96,9 @@
 {{- $columns := (math.Max 1 (math.Min 5 (.columns | default 3 | float))) | int }}
 {{- if len $cards -}}
 <ul class="card-container card-columnize card-columnize-{{ $columns }}">
-  {{- range $cards }}
+  {{- range $i, $_ := $cards }}
     {{- $template = printf "cards/%s.html" .template }}
-    {{- $params := merge . (dict "page" $page) }}
+    {{- $params := merge . (dict "page" $page "ordinal" (cond (not $.ordinal) "" (printf "%v/%d" $.ordinal $i))) }}
     {{- partial $template $params }}
   {{- end }}
 </ul>
