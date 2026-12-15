@@ -685,7 +685,7 @@ Write yet non-dynamic stuff
 		{{- $themecontent = print $themecontent (replaceRE `([ \t]*)(:root)` "${1}&${2}" .Content) }}
 	{{- else }}
 		{{- if not $imports }}
-			{{- errorf "\"theme-%s.css\": file not found in \"assets/css\"; if you are migrating from a theme version older thant 6.0.0, you have to move it over from \"static/css\"" $identifier }}
+			{{- errorf "\"theme-%s.css\": file not found in \"assets/css\"" $identifier }}
 		{{- end }}
 	{{- end }}
 	{{- $chroma := "" }}
@@ -821,7 +821,7 @@ Write yet non-dynamic stuff
 	{{- with resources.Get (printf "/css/chroma-%s.css" $chroma) }}
 		{{- $chromacontent = .Content }}
 	{{- else }}
-		{{- errorf "\"chroma-%s.css\": file not found in \"assets/css\"; if you are migrating from a theme version older thant 6.0.0, you have to move it over from \"static/css\"" $chroma }}
+		{{- errorf "\"chroma-%s.css\": file not found in \"assets/css\"" $chroma }}
 	{{- end }}
 	{{- return $chromacontent }}
 {{- end }}

@@ -5,7 +5,7 @@
   {{- $page = $page.Parent }}
   {{- $to = $page }}
 {{- end }}
-{{- $depth := add 1 (int (partial "_relearn/pageDepth.gotmpl" (dict "page" $page))) }}
+{{- $depth := add 1 (len (and $page $page.Ancestors | default slice)) }}
 {{- $breadcrumb := slice }}
 {{- range seq $depth }}
   {{- if $to }}
