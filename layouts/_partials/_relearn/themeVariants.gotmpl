@@ -490,10 +490,10 @@ Print run:
 {{- $integrity := dict }}
 
 {{- /*
-- Read variables.css and add custom box styles
+- Read theme-core/variables.css and add custom box styles
 */}}
 {{- $variablescontent := "" }}
-{{- with resources.Get "/css/variables.css" }}
+{{- with resources.Get "/css/theme-core/variables.css" }}
 	{{- $boxcontent := "" }}
 	{{- /* replicate variables.css */}}
 	{{- range $styles }}
@@ -523,8 +523,8 @@ Print run:
 {{- /*
 - Write theme.css
 */}}
-{{- with resources.Get "/css/theme.css" }}
-	{{- $basecontent := partial "inline/themeVariants/get-imports" (dict "file" "theme.css" "content" .Content) }}
+{{- with resources.Get "/css/theme-core/index.css" }}
+	{{- $basecontent := partial "inline/themeVariants/get-imports" (dict "file" "theme-core/index.css" "content" .Content) }}
 	{{- $boxcontent := "" }}
 	{{- /* replicate theme.css */}}
 	{{- range $styles }}
@@ -580,7 +580,7 @@ Print run:
 {{- /*
 - Write swagger.css
 */}}
-{{- with resources.Get "/css/swagger.css" }}
+{{- with resources.Get "/css/theme-core/swagger-ui.css" }}
 	{{- /* the following code causes Hugo to generate our file in public */}}
 	{{- with partial "asset.gotmpl" . }}
 		{{- $css = merge $css (dict "swagger" .RelPermalink) }}
@@ -803,10 +803,10 @@ Write yet non-dynamic stuff
 	{{- range findRESubmatch `(?m)^[ \t]*@import\s+['"](?:\./)?([^'"]+)['"]\s*;[ \t]*\n?` $content }}
 		{{- $statement := index . 0 }}
 		{{- $path := index . 1 }}
-		{{- with resources.Get (path.Join "css" $path) }}
+		{{- with resources.Get (path.Join "css" (path.Dir $file) $path) }}
 			{{- $content = replace $content $statement .Content 1 }}
 		{{- else }}
-			{{- errorf "\"%s\": file of @import '%s' not found relative to \"assets/css\"" $file $path }}
+			{{- errorf "\"%s\": file of @import '%s' not found relative to it" $file $path }}
 		{{- end }}
 	{{- end }}
 	{{- return $content }}

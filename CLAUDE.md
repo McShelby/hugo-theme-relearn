@@ -213,7 +213,7 @@ Theme supports custom output formats:
 - Multiple built-in variants in `assets/css/theme-*.css`
 - Variants: relearn-light, relearn-dark, learn, neon, blue, green, red, zen-light, zen-dark, contrast-light, contrast-dark, tome-light, tome-dark
 - Users can switch variants via the topbar
-- Base theme variables in `assets/css/variables.css`
+- Base theme variables in `assets/css/theme-core/variables.css`
 
 **Chroma Syntax Highlighting:**
 - Separate chroma stylesheets for each variant: `chroma-*.css`
@@ -228,7 +228,7 @@ Theme supports custom output formats:
 
 - **theme-boot/** - Theme JavaScript that runs parser blocking in the head, before the first paint
 - **theme-defer/** - Theme JavaScript that runs deferred, once the document is parsed
-- Both are ES modules, each bundled by Hugo's `js.Build` into one classic script, so they also run from `file://`; their `init.js` starts the parts in order. The two bundles meet only at `window.relearn`; inside theme-defer the parts talk through the private bus in `core.js`
+- Both are ES modules, each bundled by Hugo's `js.Build` into one classic script, so they also run from `file://`; their `index.js` starts the parts in order. The two bundles meet only at `window.relearn`; inside theme-defer the parts talk through the private bus in `core.js`
 - A script learns its configuration by when a value is settled: one that differs between pages is a `data-*` attribute of its `<script>` element, read through `document.currentScript`; one of the site known while building goes into the bundle as `js.Build` `params`; one of the site only known once all pages are rendered goes into a JSON block inside `templates.Defer`, generated once for all pages (`#R-search-config`). Page values never go into the deferred block, and get no JSON block of their own
 - Modular dependencies loaded from subdirectories:
   - `auto-complete/` - Search autocomplete

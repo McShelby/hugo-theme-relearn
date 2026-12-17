@@ -1,6 +1,6 @@
 // what all parts of the theme share: the environment of the page, and the few
 // helpers the parts call directly. a part calls directly only on the parts
-// loaded before it, see `init.js`; everything else it learns of by the events
+// loaded before it, see `index.js`; everything else it learns of by the events
 // they send on `document`
 window.relearn = window.relearn || {};
 

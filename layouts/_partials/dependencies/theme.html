@@ -66,7 +66,7 @@
     {{- /* Hugo caches a generated file by its name alone, while the translations, the
       variants and their scripts differ between the sites of its sites matrix */}}
     {{- $bootid := md5 (jsonify $bootparams) }}
-    {{- $bootjs := resources.Get "/js/theme-boot/init.js" | js.Build (dict "targetPath" (printf "js/theme-boot-modules.%s.js" $bootid) "format" "iife" "params" $bootparams) }}
+    {{- $bootjs := resources.Get "/js/theme-boot/index.js" | js.Build (dict "targetPath" (printf "js/theme-boot-modules.%s.js" $bootid) "format" "iife" "params" $bootparams) }}
     {{- $headid := md5 (print $headcontent $bootid) }}
     {{- $headjs := slice (resources.FromString (printf "js/theme-boot-parts.%s.js" (md5 $headcontent)) $headcontent) $bootjs | resources.Concat (printf "js/theme-boot.%s.js" $headid) }}
     {{- with partial "asset.gotmpl" $headjs }}
@@ -86,7 +86,7 @@
     {{- /* the parts of the theme are ES modules, bundled into a classic script that
       also runs from the file system; the settings differ between pages, so they are
       attributes of the script, see the header above */}}
-    {{- with partial "asset.gotmpl" (resources.Get "/js/theme-defer/init.js" | js.Build (dict "targetPath" "js/theme-defer.js" "format" "iife")) }}
+    {{- with partial "asset.gotmpl" (resources.Get "/js/theme-defer/index.js" | js.Build (dict "targetPath" "js/theme-defer.js" "format" "iife")) }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }}{{ if eq $disableInlineCopyToClipboard true }} data-disable-inline-copy-to-clipboard{{ end }}{{ if eq $wrap true }} data-enable-block-code-wrap{{ end }} defer></script>
     {{- end }}
   {{- end }}
