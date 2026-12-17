@@ -328,14 +328,7 @@ Print run:
 {{- $printvariablescontent := "" }}
 {{- $printvariableschroma := "" }}
 {{- $printvariableschromacontent := "" }}
-{{- /* the theme keeps its own print variables in `theme-print`, so a file at the
-	former place can only be the site's */}}
-{{- $printvariables := resources.Get "/css/theme-print/variables.css" }}
-{{- with resources.Get "/css/format-print-variables.css" }}
-	{{- warnf "DEPRECATED stylesheet 'assets/css/format-print-variables.css' found, mark the values to keep on paper '!important' in your print variant instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
-	{{- $printvariables = . }}
-{{- end }}
-{{- with $printvariables }}
+{{- with resources.Get "/css/theme-print/variables.css" }}
 	{{- $printvariablescontent = .Content }}
 	{{- range findRESubmatch `[ \t]*--CODE-theme\s*:\s*([^;]*?)\s*;` $printvariablescontent }}
 		{{- $printvariableschroma = index . 1 }}
@@ -468,20 +461,9 @@ Print run:
 {{- with resources.Get "/css/fonts.css" }}
 	{{- $fontscontent = .Content }}
 {{- end }}
-{{- /* the theme ships no `format-html.css` and keeps its own print stylesheet in
-	`theme-print`, so a file of either name can only be the site's */}}
-{{- $htmlcontent := "" }}
-{{- with resources.Get "/css/format-html.css" }}
-	{{- warnf "DEPRECATED stylesheet 'assets/css/format-html.css' found, move its rules into 'assets/css/custom.css' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
-	{{- $htmlcontent = .Content }}
-{{- end }}
 {{- $printcontent := "" }}
 {{- with resources.Get "/css/theme-print/index.css" }}
 	{{- $printcontent = partial "inline/themeVariants/get-imports" (dict "file" "theme-print/index.css" "content" .Content) }}
-{{- end }}
-{{- with resources.Get "/css/format-print.css" }}
-	{{- warnf "DEPRECATED stylesheet 'assets/css/format-print.css' found, move its rules into 'assets/css/custom.css' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
-	{{- $printcontent = .Content }}
 {{- end }}
 {{- /* the URLs of the CSS we generate below; they carry a cache buster, so they
 	can not be guessed by their name and have to be handed to whoever links them */}}
@@ -551,7 +533,7 @@ Print run:
 			{{- $customcontent = .Content }}
 		{{- end }}
 	{{- end }}
-	{{- $fontusage := print $variablescontent $basecontent $formathtml $formatprint $htmlcontent $printcontent $customcontent }}
+	{{- $fontusage := print $variablescontent $basecontent $formathtml $formatprint $printcontent $customcontent }}
 	{{- $usedfontscontent := "" }}
 	{{- range findRE `(?s)@font-face\s*\{.*?\}` (replaceRE `(?s)/\*.*?\*/` "" $fontscontent) }}
 		{{- $fontface := . }}
@@ -591,7 +573,7 @@ Print run:
 {{- /*
 - Write format-html.css
 */}}
-{{- $htmlcontent = print
+{{- $htmlcontent := print
 	"@media screen {"
 	"\n" $formathtmlpre "),"
 	$formathtml
@@ -603,7 +585,7 @@ Print run:
 	"\n" $printcontent
 	"\n}"
 	$printthemesblocks
-	"\n" $htmlcontent
+	"\n"
 }}
 {{- $cssres := $htmlcontent | resources.FromString "css/format-html.css" }}
 {{- /* the following code causes Hugo to generate our file in public */}}
