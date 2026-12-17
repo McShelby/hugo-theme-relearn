@@ -169,7 +169,7 @@ test-hugo min
 
 - **assets/** - Source files processed by Hugo Pipes
   - **css/** - Stylesheets including theme variants and chroma syntax highlighting
-  - **js/** - JavaScript modules (theme.js, search, clipboard, etc.)
+  - **js/** - JavaScript modules (theme-boot/, theme-defer/, search, etc.)
 
 - **i18n/** - Translation files (.toml) for 26+ languages
 
@@ -226,7 +226,10 @@ Theme supports custom output formats:
 
 ### JavaScript Architecture
 
-- **theme.js** - Main theme JavaScript
+- **theme-boot/** - Theme JavaScript that runs parser blocking in the head, before the first paint
+- **theme-defer/** - Theme JavaScript that runs deferred, once the document is parsed
+- Both are ES modules, each bundled by Hugo's `js.Build` into one classic script, so they also run from `file://`; their `init.js` starts the parts in order. The two bundles meet only at `window.relearn`; inside theme-defer the parts talk through the private bus in `core.js`
+- A script learns its configuration by when a value is settled: one that differs between pages is a `data-*` attribute of its `<script>` element, read through `document.currentScript`; one of the site known while building goes into the bundle as `js.Build` `params`; one of the site only known once all pages are rendered goes into a JSON block inside `templates.Defer`, generated once for all pages (`#R-search-config`). Page values never go into the deferred block, and get no JSON block of their own
 - Modular dependencies loaded from subdirectories:
   - `auto-complete/` - Search autocomplete
   - `clipboard/` - Copy-to-clipboard

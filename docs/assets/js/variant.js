@@ -50,7 +50,7 @@ var variants = {
     }.bind(this);
     extractVariables(this.structure);
 
-    // we are loaded in the head, so our listener comes before the one of theme.js
+    // we are loaded in the head, so our listener comes before the one of theme-defer
     // and the graph definition is in place before Mermaid draws it
     ready(
       function () {

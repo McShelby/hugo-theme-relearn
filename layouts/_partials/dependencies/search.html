@@ -80,9 +80,11 @@
     {{- with partial "asset.gotmpl" (dict "res" "/js/search.js" "fingerprint" false) }}
       {{- $parts = $parts | append . }}
     {{- end }}
-    {{- /* the parts are minified one by one, as some of them must not be */}}
+    {{- /* the parts are minified one by one, as some of them must not be; the page's
+      own way up to the roots of the site and of the server differs between pages, so
+      it is an attribute of the script, as `dependencies/theme.html` explains */}}
     {{- with partial "asset.gotmpl" (dict "res" ($parts | resources.Concat (printf "js/search.%s.js" $searchSite)) "minify" false) }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
+    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-rel-base-path="{{ partial "_relearn/relBasePath.gotmpl" $page }}" data-rel-base-uri="{{ partial "_relearn/relBaseUri.gotmpl" $page }}" defer></script>
     {{- end }}
     {{- with $bundle.Get "indexFile" }}
       {{- /* an adapter bringing its own index tells where it starts */}}
@@ -100,7 +102,8 @@
         {{- $indexDir = cond (eq $indexDir ".") "" (printf "%s/" $indexDir) }}
         {{- /* the index can only be generated once all pages are rendered, so the element is
           deferred; it is the same for every page and therefore generated once for all of
-          them */}}
+          them, as `dependencies/theme.html` explains; an attribute of the script would
+          make it differ for every page */}}
         {{- with (templates.Defer (dict "key" (printf "R-searchindex-%s" $searchIndexUrl) "data" (dict "url" $searchIndexUrl "template" $searchIndexTemplate "json" $searchIndexJSON "dir" $indexDir))) }}
           {{- $dir := .dir }}
           {{- with partial "_relearn/searchIndex.gotmpl" . }}
