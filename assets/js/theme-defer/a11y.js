@@ -1,5 +1,7 @@
 // what assistive technology needs beyond what the HTML tells it
 
+import { T } from './core.js';
+
 export function initOverflowTitle() {
   // truncation depends on the current width, so decide on each hover whether the tooltip is needed
   document.addEventListener('pointerover', function (event) {
@@ -28,10 +30,10 @@ export function initEdits() {
   // ends, so the stylesheet writes it around the text; being the same for
   // all languages, it gets the texts from here
   var texts = {
-    '--ins-start-text': window.T_Inserted_text_start,
-    '--ins-end-text': window.T_Inserted_text_end,
-    '--del-start-text': window.T_Deleted_text_start,
-    '--del-end-text': window.T_Deleted_text_end,
+    '--ins-start-text': T.Inserted_text_start,
+    '--ins-end-text': T.Inserted_text_end,
+    '--del-start-text': T.Deleted_text_start,
+    '--del-end-text': T.Deleted_text_end,
   };
   Object.keys(texts).forEach(function (name) {
     document.documentElement.style.setProperty(name, JSON.stringify(' ' + texts[name] + ' '));

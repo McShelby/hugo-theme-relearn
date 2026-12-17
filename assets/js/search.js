@@ -1,8 +1,9 @@
 (function () {
   var elc = document.querySelector('#R-main');
   // the page's way up to the root of the site and of the server
-  var relBasePath = document.currentScript.dataset.relBasePath;
-  var relBaseUri = document.currentScript.dataset.relBaseUri;
+  var pageConfig = document.querySelector('#R-search-page-config').dataset;
+  var relBasePath = pageConfig.relBasePath;
+  var relBaseUri = pageConfig.relBaseUri;
 
   function ready(fn) {
     if (document.readyState == 'complete') {
@@ -82,7 +83,7 @@
     // the adapters expect the index URL and its integrity as globals; our data block
     // is the same for every page, so it knows the index's path from the site's root
     // and we put the page's own way up there in front of it
-    var config = JSON.parse(document.querySelector('#R-search-config').textContent);
+    var config = JSON.parse(document.querySelector('#R-search-site-config').textContent);
     window.relearn.index_js_url = relBasePath + '/' + config.indexFile;
     window.relearn.index_js_integrity = config.indexIntegrity;
     window.relearn.search.adapter.init();

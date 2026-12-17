@@ -1,6 +1,6 @@
 // marking the terms searched for on the page
 
-import { CONTENT_CHANGED, CONTENT_CHANGING, NO_SCROLL_POSITION, SEARCH_MARKED, bus, elc, isPrint, notify, storeInSession } from './core.js';
+import { CONTENT_CHANGED, CONTENT_CHANGING, NO_SCROLL_POSITION, SEARCH_MARKED, T, bus, elc, isPrint, notify, storeInSession } from './core.js';
 import { showToast } from './toast.js';
 import { closeNav, openNav } from './overlay.js';
 
@@ -311,7 +311,7 @@ function announceMarked(search, delay = 1000) {
     var count = document.querySelectorAll('#R-main mark.search').length;
     if (count) {
       showToast(
-        window.T_N_matches_on_page.replace('{1}', count).replace('{0}', function () {
+        T.N_matches_on_page.replace('{1}', count).replace('{0}', function () {
           return search;
         })
       );

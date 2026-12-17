@@ -22,43 +22,21 @@
     <link href="{{ $themecss.theme }}" rel="stylesheet"{{ partial "_relearn/integrityAttribute.gotmpl" $themeintegrity.theme }}>
     <link href="{{ index $themecss (printf "format-%s" $outputFormat) }}" rel="stylesheet"{{ partial "_relearn/integrityAttribute.gotmpl" (index $themeintegrity (printf "format-%s" $outputFormat)) }} id="R-format-style">
     {{- $translations := dict
-        "Copy_to_clipboard" (T `Copy-to-clipboard`)
-        "Copied_to_clipboard" (T `Copied-to-clipboard`)
-        "Link_copied_to_clipboard" (T `Link-copied-to-clipboard`)
-        "History_cleared" (T `History-cleared`)
-        "Reset_view" (T `Reset-view`)
-        "View_reset" (T `View-reset`)
-        "Enlarge_graph" (T `Enlarge-graph`)
-        "Close_graph" (T `Close-graph`)
-        "Sortable_columns" (T `Sortable-columns`)
-        "Sort_key_ascending" (T `Sort-key-ascending`)
-        "Sort_key_descending" (T `Sort-key-descending`)
-        "Sorted_by_ascending" (T `Sorted-by-ascending`)
-        "Sorted_by_descending" (T `Sorted-by-descending`)
-        "Unsorted_by" (T `Unsorted-by`)
-        "Change_sorting" (T `Change-sorting`)
-        "Reset_sorting" (T `Reset-sorting`)
-        "Sorting_reset" (T `Sorting-reset`)
         "No_results_found" (T "No-results-found")
         "N_results_found" (T "N-results-found")
         "Did_you_mean" (T "Did-you-mean")
-        "N_matches_on_page" (T "N-matches-on-page")
-        "Browser_unsupported_feature" (T "Browser-unsupported-feature")
-        "Inserted_text_start" (T "Inserted-text-start")
-        "Inserted_text_end" (T "Inserted-text-end")
-        "Deleted_text_start" (T "Deleted-text-start")
-        "Deleted_text_end" (T "Deleted-text-end")
     }}
-    {{- /* the translations stay globals of their own, that is how our scripts read them */}}
+    {{- /* the search reads its texts as globals of their own */}}
     {{- $headcontent := printf "(function (translations) {\n  Object.keys(translations).forEach(function (key) {\n    window['T_' + key] = translations[key];\n  });\n})(%s);\n" (jsonify $translations) }}
     {{- $headcontent = print $headcontent $themevariantsdata.variantscripts }}
     {{- /* the parts of the theme are ES modules, bundled into a classic script that
       also runs from the file system. how a script learns its configuration depends on
-      when a value is settled: a value that differs between pages becomes a `data-*`
-      attribute of the script's element; a value of the site known while building is
-      handed to the bundle as `params`; a value of the site only known once all pages
-      are rendered goes into a deferred JSON block, like `#R-search-config`. the
-      variants are of the second kind */}}
+      when a value is settled: a value that differs between the pages sharing a bundle
+      becomes a `data-*` attribute of the script's element, `#R-<feature>-page-config`;
+      a value alike for all of them, known while building, is handed to the bundle as
+      `params`; a value of the site only known once all pages are rendered goes into a
+      deferred JSON block, `#R-<feature>-site-config`. the variants are of the second
+      kind */}}
     {{- $bootparams := dict
       "themeVariants" $themevariantsdata.configuredvariants
       "forceDefaultThemeVariant" (eq site.Params.forceDefaultThemeVariant true)
@@ -86,8 +64,53 @@
     {{- /* the parts of the theme are ES modules, bundled into a classic script that
       also runs from the file system; the settings differ between pages, so they are
       attributes of the script, see the header above */}}
-    {{- with partial "asset.gotmpl" (resources.Get "/js/theme-defer/index.js" | js.Build (dict "targetPath" "js/theme-defer.js" "format" "iife")) }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }}{{ if eq $disableInlineCopyToClipboard true }} data-disable-inline-copy-to-clipboard{{ end }}{{ if eq $wrap true }} data-enable-block-code-wrap{{ end }} defer></script>
+    {{- with partial "asset.gotmpl" (partialCached "inline/theme-defer" true) }}
+    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }}{{ if eq $disableInlineCopyToClipboard true }} data-disable-inline-copy-to-clipboard{{ end }}{{ if eq $wrap true }} data-enable-block-code-wrap{{ end }} data-language-name="{{ site.Language.Name }}" id="R-theme-page-config" defer></script>
     {{- end }}
   {{- end }}
+{{- end }}
+
+{{- /*
+Returns the bundle of the theme's deferred scripts.
+
+Their texts are handed in as `params`, for every language of the site at once, so all
+sites share the one bundle and the script picks the language of the page.
+*/}}
+{{- define "_partials/inline/theme-defer" }}
+	{{- $keys := slice
+		"Browser-unsupported-feature"
+		"Change-sorting"
+		"Close-graph"
+		"Copied-to-clipboard"
+		"Copy-to-clipboard"
+		"Deleted-text-end"
+		"Deleted-text-start"
+		"Enlarge-graph"
+		"History-cleared"
+		"Inserted-text-end"
+		"Inserted-text-start"
+		"Link-copied-to-clipboard"
+		"N-matches-on-page"
+		"Reset-sorting"
+		"Reset-view"
+		"Sort-key-ascending"
+		"Sort-key-descending"
+		"Sortable-columns"
+		"Sorted-by-ascending"
+		"Sorted-by-descending"
+		"Sorting-reset"
+		"Unsorted-by"
+		"View-reset"
+	}}
+	{{- /* a scratch keeps the keys as written, where merging maps would not */}}
+	{{- $translations := newScratch }}
+	{{- range $site := hugo.Sites }}
+		{{- range $keys }}
+			{{- $translations.SetInMap $site.Language.Name (replace . "-" "_") ($site.Language.Translate .) }}
+		{{- end }}
+	{{- end }}
+	{{- $params := dict "translations" $translations.Values }}
+	{{- /* Hugo caches a generated file by its name alone */}}
+	{{- $js := resources.Get "/js/theme-defer/index.js" | js.Build (dict "targetPath" (printf "js/theme-defer.%s.js" (md5 (jsonify $params))) "format" "iife" "params" $params) }}
+	{{- return $js }}
 {{- end }}

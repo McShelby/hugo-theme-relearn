@@ -1,12 +1,12 @@
 // copying code and links to sections
 
-import { reducedmotion } from './core.js';
+import { T, reducedmotion } from './core.js';
 import { showToast } from './toast.js';
 
-// what the page asks of the copy buttons; the script runs this once, while it is
-// the current one
-var disableInlineCopyToClipboard = 'disableInlineCopyToClipboard' in document.currentScript.dataset;
-var enableBlockCodeWrap = 'enableBlockCodeWrap' in document.currentScript.dataset;
+// what the page asks of the copy buttons
+var pageConfig = document.querySelector('#R-theme-page-config').dataset;
+var disableInlineCopyToClipboard = 'disableInlineCopyToClipboard' in pageConfig;
+var enableBlockCodeWrap = 'enableBlockCodeWrap' in pageConfig;
 
 // set while we copy with our own textarea, so the global copy event handler
 // in initCodeClipboard() doesn't hijack the clipboard data with a possibly
@@ -54,7 +54,7 @@ function writeTextToClipboard(text, message) {
       showToast(message);
     },
     function () {
-      showToast(window.T_Browser_unsupported_feature);
+      showToast(T.Browser_unsupported_feature);
     }
   );
 }
@@ -71,7 +71,7 @@ export function initAnchorClipboard() {
       anchor.addEventListener('click', function () {
         this.blur();
         const text = this.getAttribute('data-clipboard-text');
-        writeTextToClipboard(text, window.T_Link_copied_to_clipboard);
+        writeTextToClipboard(text, T.Link_copied_to_clipboard);
       });
     }
     if (anchor.classList.contains('scrollanchor')) {
@@ -194,8 +194,8 @@ export function initCodeClipboard() {
       if (isBlock || (!disableInlineCopyToClipboard && !inHeading)) {
         button = document.createElement('button');
         button.type = 'button';
-        button.setAttribute('title', window.T_Copy_to_clipboard);
-        button.setAttribute('aria-label', window.T_Copy_to_clipboard);
+        button.setAttribute('title', T.Copy_to_clipboard);
+        button.setAttribute('aria-label', T.Copy_to_clipboard);
 
         if (isBlock) {
           // Wrap in actionbar structure for block buttons
@@ -260,7 +260,7 @@ export function initCodeClipboard() {
         return;
       }
       var text = codeElement.dataset.code || '';
-      writeTextToClipboard(text, window.T_Copied_to_clipboard);
+      writeTextToClipboard(text, T.Copied_to_clipboard);
     });
   });
 }

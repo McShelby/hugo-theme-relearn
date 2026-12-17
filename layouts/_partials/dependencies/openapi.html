@@ -19,16 +19,16 @@
         {{- $swaggeruiintegrity = (partial "_relearn/integrity.gotmpl" .) }}
       {{- end }}
     {{- end }}
+    {{- /* the shadow tree we render the spec into takes no styles from the page and has to
+      be handed every stylesheet it needs, together with its integrity; the URLs differ
+      between pages with `relativeURLs`, as Hugo rewrites a value where the text `url=`
+      precedes it, so they are attributes of the script, as `dependencies/theme.html`
+      explains, whose names have to end in `url` */}}
     {{- with partial "asset.gotmpl" (dict "res" "/js/swagger-ui/swagger-ui-bundle.js" "minify" false) }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
+    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-openapi-css-url="{{ $swaggeruicss }}"{{ with $swaggeruiintegrity }}{{ printf " data-openapi-css-integrity=%q" . | safeHTMLAttr }}{{ end }} data-swagger-css-url="{{ index $themecss "swagger" }}"{{ with (index $themeintegrity "swagger") }}{{ printf " data-swagger-css-integrity=%q" . | safeHTMLAttr }}{{ end }} id="R-openapi-page-config" defer></script>
     {{- end }}
     {{- with partial "asset.gotmpl" (dict "res" "/js/swagger-ui/swagger-ui-standalone-preset.js" "minify" false) }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
     {{- end }}
-    {{- /* the shadow tree we render the spec into takes no styles from the page and has to
-      be handed every stylesheet it needs, together with its integrity; these are
-      attributes and not JSON keys because Hugo only rewrites a value for `relativeURLs`
-      where the text `url=` precedes it */}}
-    <script type="application/json" id="R-openapi-config" data-openapi-css-url="{{ $swaggeruicss }}"{{ with $swaggeruiintegrity }}{{ printf " data-openapi-css-integrity=%q" . | safeHTMLAttr }}{{ end }} data-swagger-css-url="{{ index $themecss "swagger" }}"{{ with (index $themeintegrity "swagger") }}{{ printf " data-swagger-css-integrity=%q" . | safeHTMLAttr }}{{ end }}>{}</script>
   {{- end }}
 {{- end }}

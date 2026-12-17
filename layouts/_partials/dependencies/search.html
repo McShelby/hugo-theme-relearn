@@ -84,7 +84,7 @@
       own way up to the roots of the site and of the server differs between pages, so
       it is an attribute of the script, as `dependencies/theme.html` explains */}}
     {{- with partial "asset.gotmpl" (dict "res" ($parts | resources.Concat (printf "js/search.%s.js" $searchSite)) "minify" false) }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-rel-base-path="{{ partial "_relearn/relBasePath.gotmpl" $page }}" data-rel-base-uri="{{ partial "_relearn/relBaseUri.gotmpl" $page }}" defer></script>
+    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-rel-base-path="{{ partial "_relearn/relBasePath.gotmpl" $page }}" data-rel-base-uri="{{ partial "_relearn/relBaseUri.gotmpl" $page }}" id="R-search-page-config" defer></script>
     {{- end }}
     {{- with $bundle.Get "indexFile" }}
       {{- /* an adapter bringing its own index tells where it starts */}}
@@ -95,7 +95,7 @@
         "indent" "  "
         "prefix" "    "
       }}
-    <script type="application/json" id="R-search-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
+    <script type="application/json" id="R-search-site-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
     {{- else }}
       {{- if $searchIndexUrl }}
         {{- $indexDir := path.Dir $searchIndexUrl }}
@@ -117,7 +117,7 @@
               "indent" "  "
               "prefix" "    "
             }}
-    <script type="application/json" id="R-search-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
+    <script type="application/json" id="R-search-site-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
           {{- end }}
         {{- end }}
       {{- end }}

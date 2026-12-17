@@ -1,6 +1,6 @@
 // what the reader has visited and where they were on a page
 
-import { NO_SCROLL_POSITION, elc, isPrintPreview, notify, storeInSession } from './core.js';
+import { NO_SCROLL_POSITION, T, elc, isPrintPreview, notify, storeInSession } from './core.js';
 import { showToast } from './toast.js';
 
 function clearHistory() {
@@ -121,7 +121,7 @@ export function handleHistoryClearer() {
   document.querySelectorAll('.R-historyclearer button').forEach(function (select) {
     select.addEventListener('click', function (event) {
       clearHistory();
-      showToast(window.T_History_cleared);
+      showToast(T.History_cleared);
     });
   });
 }

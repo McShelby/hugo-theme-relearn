@@ -8,9 +8,9 @@ var openapiStates = new WeakMap();
 var openapiInitialized = false;
 
 export function initOpenapi(update, attrs) {
-  // the block is only written by the openapi dependency, so without it the page has
+  // the element is only written by the openapi dependency, so without it the page has
   // nothing to render
-  var config = document.querySelector('#R-openapi-config');
+  var config = document.querySelector('#R-openapi-page-config');
   if (!config) {
     return;
   }

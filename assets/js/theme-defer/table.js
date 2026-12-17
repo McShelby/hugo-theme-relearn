@@ -1,6 +1,6 @@
 // sorting tables by a column
 
-import { isPrint } from './core.js';
+import { T, isPrint } from './core.js';
 import { showToast } from './toast.js';
 
 function sortableTableCells(row) {
@@ -52,13 +52,13 @@ export function initSortableTables() {
 
     var caption = table.createCaption();
     caption.classList.add('a11y-only');
-    caption.textContent = window.T_Sortable_columns;
+    caption.textContent = T.Sortable_columns;
 
     var headers = Array.from(table.querySelectorAll('th[data-sort-col]')).map(function (th) {
       var label = th.textContent.trim();
       var button = document.createElement('button');
       button.type = 'button';
-      button.title = window.T_Change_sorting;
+      button.title = T.Change_sorting;
       var text = document.createElement('span');
       text.classList.add('sort-caption');
       while (th.firstChild) {
@@ -71,7 +71,7 @@ export function initSortableTables() {
     });
 
     // the actionbar is shown above the table but follows it for the keyboard, after the column headers
-    wrapper.insertAdjacentHTML('beforeend', '<div class="actionbar"><span class="btn cstyle sort-reset-button action noborder notitle interactive"><button type="button" title="' + window.T_Reset_sorting + '" aria-label="' + window.T_Reset_sorting + '"><i class="fa-fw fas fa-undo-alt" aria-hidden="true"></i></button></span></div>');
+    wrapper.insertAdjacentHTML('beforeend', '<div class="actionbar"><span class="btn cstyle sort-reset-button action noborder notitle interactive"><button type="button" title="' + T.Reset_sorting + '" aria-label="' + T.Reset_sorting + '"><i class="fa-fw fas fa-undo-alt" aria-hidden="true"></i></button></span></div>');
     var reset = wrapper.querySelector('.sort-reset-button');
 
     var update = function () {
@@ -112,7 +112,7 @@ export function initSortableTables() {
         } else {
           header.th.removeAttribute('aria-sort');
         }
-        header.button.querySelector('.sort-state').textContent = k > 0 ? (key.dir > 0 ? window.T_Sort_key_ascending : window.T_Sort_key_descending).replace('{0}', k + 1) : '';
+        header.button.querySelector('.sort-state').textContent = k > 0 ? (key.dir > 0 ? T.Sort_key_ascending : T.Sort_key_descending).replace('{0}', k + 1) : '';
       });
       reset.classList.toggle('sorted', keys.length > 0);
     };
@@ -127,16 +127,16 @@ export function initSortableTables() {
         var message = '';
         if (k == 0 && keys[0].dir > 0) {
           keys[0].dir = -1;
-          message = window.T_Sorted_by_descending;
+          message = T.Sorted_by_descending;
         } else if (k == 0) {
           keys.shift();
-          message = window.T_Unsorted_by;
+          message = T.Unsorted_by;
         } else {
           if (k > 0) {
             keys.splice(k, 1);
           }
           keys.unshift({ col: header.col, dir: 1 });
-          message = window.T_Sorted_by_ascending;
+          message = T.Sorted_by_ascending;
         }
         update();
         // a function, as a replacement string would take `$&` and the like of a caption as patterns
@@ -161,7 +161,7 @@ export function initSortableTables() {
       if (primary && focused) {
         primary.button.focus();
       }
-      showToast(window.T_Sorting_reset);
+      showToast(T.Sorting_reset);
     });
   });
 }

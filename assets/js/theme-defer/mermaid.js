@@ -1,6 +1,6 @@
 // drawing Mermaid graphs, and enlarging them
 
-import { COLORS_CHANGED, CONTENT_CHANGED, CONTENT_CHANGING, CONTENT_SHOWN, LINE_SCROLL, bus, getColorValue, isPrint, isRtl, loadYaml, notify } from './core.js';
+import { COLORS_CHANGED, CONTENT_CHANGED, CONTENT_CHANGING, CONTENT_SHOWN, LINE_SCROLL, T, bus, getColorValue, isPrint, isRtl, loadYaml, notify } from './core.js';
 import { showToast } from './toast.js';
 import { setLightboxInert } from './overlay.js';
 
@@ -18,7 +18,7 @@ function mermaidLightbox(box, show) {
   setLightboxInert('graph', show ? box : null);
   var button = box.querySelector('.svg-lightbox-button button');
   if (button) {
-    var label = show ? window.T_Close_graph : window.T_Enlarge_graph;
+    var label = show ? T.Close_graph : T.Enlarge_graph;
     button.setAttribute('title', label);
     button.setAttribute('aria-label', label);
     button.querySelector('i').className = 'fa-fw fas ' + (show ? 'fa-compress' : 'fa-expand');
@@ -121,8 +121,8 @@ function mermaidPostRender(id) {
   var svgs = d3.selectAll('body:not(.print) .mermaid-container > .mermaid > #' + id);
   svgs.each(function () {
     var parent = this.parentElement;
-    var reset = '<span class="btn cstyle svg-reset-button action noborder notitle interactive"><button type="button" title="' + window.T_Reset_view + '" aria-label="' + window.T_Reset_view + '"><i class="fa-fw fas fa-undo-alt" aria-hidden="true"></i></button></span>';
-    var enlarge = '<span class="btn cstyle svg-lightbox-button action noborder notitle interactive"><button type="button" title="' + window.T_Enlarge_graph + '" aria-label="' + window.T_Enlarge_graph + '"><i class="fa-fw fas fa-expand" aria-hidden="true"></i></button></span>';
+    var reset = '<span class="btn cstyle svg-reset-button action noborder notitle interactive"><button type="button" title="' + T.Reset_view + '" aria-label="' + T.Reset_view + '"><i class="fa-fw fas fa-undo-alt" aria-hidden="true"></i></button></span>';
+    var enlarge = '<span class="btn cstyle svg-lightbox-button action noborder notitle interactive"><button type="button" title="' + T.Enlarge_graph + '" aria-label="' + T.Enlarge_graph + '"><i class="fa-fw fas fa-expand" aria-hidden="true"></i></button></span>';
     parent.insertAdjacentHTML('beforeend', '<div class="actionbar">' + reset + enlarge + '</div>');
     var enlargeButton = parent.querySelector('.svg-lightbox-button button');
     enlargeButton.addEventListener('click', function () {
@@ -183,7 +183,7 @@ function mermaidPostRender(id) {
     });
     button.addEventListener('click', function () {
       svg.transition().duration(350).call(zoom.transform, d3.zoomIdentity);
-      showToast(window.T_View_reset);
+      showToast(T.View_reset);
     });
     svg.call(zoom);
     // the keyboard has neither a wheel nor can it drag, so the graph is a stop
@@ -357,10 +357,10 @@ var mermaidConfig = null;
 
 export function initMermaid(update, attrs) {
   if (!update) {
-    // the block is only written by the mermaid dependency
-    var config = document.querySelector('#R-mermaid-config');
+    // the element is only written by the mermaid dependency
+    var config = document.querySelector('#R-mermaid-page-config');
     if (config) {
-      useMermaid(JSON.parse(config.textContent));
+      useMermaid(JSON.parse(config.dataset.mermaidInitialize));
     }
   }
   if (!mermaidConfig) {

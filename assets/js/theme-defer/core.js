@@ -2,7 +2,13 @@
 // helpers the parts call directly. a part calls directly only on the parts
 // loaded before it, see `index.js`; everything else it learns of by the events
 // they send on `document`
+import * as params from '@params';
+
 window.relearn = window.relearn || {};
+
+// the texts of the theme in the language of the page; the bundle carries those of
+// every language of the site, so all of them share it
+export var T = params.translations[document.querySelector('#R-theme-page-config').dataset.languageName];
 
 export var isPrint = document.querySelector('body').classList.contains('print');
 // whether the browser is laying out a printout of this page right now

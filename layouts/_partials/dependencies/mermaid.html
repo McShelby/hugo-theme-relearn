@@ -32,9 +32,6 @@
     {{- with partial "asset.gotmpl" "/js/d3/d3-zoom.min.js" }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
     {{- end }}
-    {{- with partial "asset.gotmpl" "/js/mermaid/mermaid.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
     {{- $init := "{}" }}
     {{- range slice .Site.Params .Params }}
       {{- with index . "mermaid" }}
@@ -43,10 +40,12 @@
         {{- end }}
       {{- end }}
     {{- end }}
-    {{- $jsonOptions := dict
-      "indent" "  "
-      "prefix" "    "
-    }}
-    <script type="application/json" id="R-mermaid-config">{{ $init | transform.Unmarshal | jsonify $jsonOptions | safeJS }}</script>
+    {{- /* the configuration may differ between pages, so it is an attribute of the
+      script, as `dependencies/theme.html` explains; it is escaped for the attribute
+      like any other value, which also keeps Hugo from rewriting what looks like a URL
+      inside of it for `relativeURLs` */}}
+    {{- with partial "asset.gotmpl" "/js/mermaid/mermaid.min.js" }}
+    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-mermaid-initialize="{{ $init | transform.Unmarshal | jsonify }}" id="R-mermaid-page-config" defer></script>
+    {{- end }}
   {{- end }}
 {{- end }}
