@@ -341,7 +341,14 @@ Print run:
 {{- $printvariablescontent := "" }}
 {{- $printvariableschroma := "" }}
 {{- $printvariableschromacontent := "" }}
+{{- /* the theme keeps its own print variables in `theme-print`, so a file at the
+	former place can only be the site's */}}
+{{- $printvariables := resources.Get "/css/theme-print/variables.css" }}
 {{- with resources.Get "/css/format-print-variables.css" }}
+	{{- warnf "DEPRECATED stylesheet 'assets/css/format-print-variables.css' found, mark the values to keep on paper '!important' in your print variant instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
+	{{- $printvariables = . }}
+{{- end }}
+{{- with $printvariables }}
 	{{- $printvariablescontent = .Content }}
 	{{- range findRESubmatch `[ \t]*--CODE-theme\s*:\s*([^;]*?)\s*;` $printvariablescontent }}
 		{{- $printvariableschroma = index . 1 }}
@@ -369,7 +376,7 @@ Print run:
 	{{- end }}
 	{{- $chroma := $printthemevariant.chroma }}
 	{{- $chromacontent := $printthemevariant.chromacontent }}
-	{{- if $printvariableschroma }}
+	{{- if and $printvariableschroma (not $printthemevariant.chromaimportant) }}
 		{{- $chroma = $printvariableschroma }}
 		{{- $chromacontent = $printvariableschromacontent }}
 	{{- end }}
@@ -474,12 +481,19 @@ Print run:
 {{- with resources.Get "/css/fonts.css" }}
 	{{- $fontscontent = .Content }}
 {{- end }}
+{{- /* the theme ships no `format-html.css` and keeps its own print stylesheet in
+	`theme-print`, so a file of either name can only be the site's */}}
 {{- $htmlcontent := "" }}
 {{- with resources.Get "/css/format-html.css" }}
+	{{- warnf "DEPRECATED stylesheet 'assets/css/format-html.css' found, move its rules into 'assets/css/custom.css' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
 	{{- $htmlcontent = .Content }}
 {{- end }}
 {{- $printcontent := "" }}
+{{- with resources.Get "/css/theme-print/index.css" }}
+	{{- $printcontent = .Content }}
+{{- end }}
 {{- with resources.Get "/css/format-print.css" }}
+	{{- warnf "DEPRECATED stylesheet 'assets/css/format-print.css' found, move its rules into 'assets/css/custom.css' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
 	{{- $printcontent = .Content }}
 {{- end }}
 {{- /* the URLs of the CSS we generate below; they carry a cache buster, so they
@@ -720,8 +734,12 @@ Write yet non-dynamic stuff
 		{{- $tempthemecontent = replaceRE (printf `[ \t]*@import\s+[^$;]*?[('"/\s]effect-%s\.css["']?\s*\)?\s*;?` $effect) (replace (partial "inline/themeVariants/get-effect" (dict "effect" $effect)) "$" "$$") $tempthemecontent 1 }}
 	{{- end }}
 	{{- $themecontent = replaceRE `(&\s*)+:root` "&:root" $tempthemecontent }}
+	{{- /* a variant marks its style `!important` to keep it also on paper */}}
+	{{- $chromaimportant := false }}
 	{{- range findRESubmatch `[ \t]*--CODE-theme\s*:\s*([^;]*?)\s*;` $themecontent }}
-		{{- $chroma = index . 1 }}
+		{{- $value := index . 1 }}
+		{{- $chroma = replaceRE `\s*!\s*important$` "" $value }}
+		{{- $chromaimportant = ne $chroma $value }}
 		{{- $chromacontent = partial "inline/themeVariants/get-chroma" $chroma }}
 	{{- end }}
 	{{- if not $chroma }}
@@ -731,6 +749,7 @@ Write yet non-dynamic stuff
 	{{- end }}
 	{{- $themevariant = collections.Merge $themevariant (dict "themecontent" $themecontent) }}
 	{{- $themevariant = collections.Merge $themevariant (dict "chroma" $chroma) }}
+	{{- $themevariant = collections.Merge $themevariant (dict "chromaimportant" $chromaimportant) }}
 	{{- $themevariant = collections.Merge $themevariant (dict "chromacontent" $chromacontent) }}
 	{{- return $themevariant }}
 {{- end }}
