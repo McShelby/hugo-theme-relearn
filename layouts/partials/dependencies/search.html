@@ -5,6 +5,9 @@
 {{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.adapter) site.Params.search.adapter }}
   {{- $adapter = .identifier | default $adapter }}
 {{- end }}
+{{- if eq $adapter "orama-esm" }}
+  {{- warnf "DEPRECATED search adapter 'orama-esm' found, use 'orama' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
+{{- end }}
 {{- $disableSearchIndex := false }}
 {{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.index) site.Params.search.index.disable }}
   {{- $disableSearchIndex = . }}
