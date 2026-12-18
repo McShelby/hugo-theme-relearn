@@ -102,10 +102,6 @@ bundles come out alike share one.
 */}}
 {{- define "_partials/inline/search-bundle" }}
 	{{- $adapter := . }}
-	{{- if eq $adapter "orama-esm" }}
-		{{- warnf "DEPRECATED search adapter 'orama-esm' found, use 'orama' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/10/#10-0-0" }}
-		{{- $adapter = "orama" }}
-	{{- end }}
 	{{- $bundle := newScratch }}
 	{{- $bundle.Set "imports" slice }}
 	{{- $bundle.Set "setup" slice }}
@@ -125,6 +121,9 @@ bundles come out alike share one.
 		{{- $dep := printf "dependencies/search-%s.html" . }}
 		{{- if templates.Exists (printf "_partials/%s" $dep) }}
 			{{- partial $dep (dict "bundle" $bundle) }}
+		{{- else }}
+			{{- errorf "search adapter '%s' not found, it needs the partial '%s'; see https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search/#search-adapter--engine" . $dep }}
+			{{- $adapter = "" }}
 		{{- end }}
 	{{- end }}
 	{{- $imports := slice "import { initSearch } from 'js/theme-search/index.js';" }}
