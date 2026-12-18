@@ -319,10 +319,29 @@ function announceMarked(search, delay = 1000) {
   }, delay);
 }
 
+// outside the search page the search is only loaded once a reader is about to
+// use it; its script waits without a source until then
+function loadSearch() {
+  var script = document.querySelector('#R-search-page-config');
+  if (!script || script.hasAttribute('src') || !script.dataset.src) {
+    return;
+  }
+  if (script.dataset.integrity) {
+    script.integrity = script.dataset.integrity;
+  }
+  script.src = script.dataset.src;
+}
+
 export function initSearch() {
   if (!isPrint) {
     document.addEventListener('keydown', searchShortcutHandler);
   }
+  document.querySelectorAll('.searchbox input.search-by').forEach(function (box) {
+    if (box == document.activeElement) {
+      loadSearch();
+    }
+    box.addEventListener('focus', loadSearch, { once: true });
+  });
   // content about to be rewritten is read without the marks, and once it is
   // there it is marked anew
   bus.addEventListener(CONTENT_CHANGING, unmark);

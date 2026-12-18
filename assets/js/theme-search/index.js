@@ -543,6 +543,11 @@ function initSearchAfterLoad() {
     if (box.sc) {
       status = initStatus(box.sc);
     }
+    // outside the search page the search is only loaded once a box gets the focus,
+    // which it can't see anymore; a term typed meanwhile gets its suggestions
+    if (box == document.activeElement) {
+      box.dispatchEvent(new Event('focus'));
+    }
   });
 }
 

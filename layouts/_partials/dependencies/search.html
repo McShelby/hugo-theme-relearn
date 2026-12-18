@@ -46,7 +46,18 @@
       `dependencies/theme.html` explains; uglyURLs add a file name to the home page */}}
     {{- $searchjs := partialCached "inline/search-bundle" (cond $disableSearchIndex "" $adapter) }}
     {{- with partial "asset.gotmpl" $searchjs.js }}
+      {{- if eq $page (site.GetPage "_relearn_searchpage") }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-home="{{ replaceRE "[^/]+$" "" site.Home.RelPermalink }}" data-language-name="{{ site.Language.Name }}" data-rel-base-path="{{ partial "_relearn/relBasePath.gotmpl" $page }}" data-rel-base-uri="{{ partial "_relearn/relBaseUri.gotmpl" $page }}" id="R-search-page-config" defer></script>
+      {{- else }}
+        {{- /* any other page only needs the search once a reader is about to use it, so
+          the script waits without a source until `theme-defer` gives it one; without a
+          source and content, it doesn't run, not even as inline script */}}
+        {{- $integrity := "" }}
+        {{- if site.Params.enableSubresourceIntegrity }}
+          {{- $integrity = partial "_relearn/integrity.gotmpl" . }}
+        {{- end }}
+    <script data-src="{{ .RelPermalink }}"{{ with $integrity }} data-integrity="{{ . }}"{{ end }} data-home="{{ replaceRE "[^/]+$" "" site.Home.RelPermalink }}" data-language-name="{{ site.Language.Name }}" data-rel-base-path="{{ partial "_relearn/relBasePath.gotmpl" $page }}" data-rel-base-uri="{{ partial "_relearn/relBaseUri.gotmpl" $page }}" id="R-search-page-config"></script>
+      {{- end }}
     {{- end }}
     {{- if and $searchIndexUrl (not $searchjs.ownIndex) }}
       {{- $indexDir := path.Dir $searchIndexUrl }}
