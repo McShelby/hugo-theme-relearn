@@ -1121,7 +1121,7 @@ article a:is(:hover, :active, :focus) > :is(svg, img):only-child:empty {
 
 #R-body h1 + hr {
   margin-bottom: 2rem;
-  margin-top: -1rem;
+  margin-top: -1.4rem;
 }
 
 #R-body .flex-block-wrapper {
@@ -1227,7 +1227,7 @@ h1 {
   font-family: var(--INTERNAL-MAIN-TITLES-H1-font);
   hyphens: auto;
   letter-spacing: var(--INTERNAL-MAIN-TITLES-H1-letter-spacing);
-  margin: 0.85rem 0 1rem 0;
+  margin: 0.85rem 0 1.4rem 0;
   overflow: clip;
   /* what a font draws beyond its box, like a swash, a slanted letter or a
      glow, would be cut off; it may paint into the room around it, which leaves
@@ -1235,7 +1235,14 @@ h1 {
   overflow-clip-margin: 0.5em;
   /* big titles cause a horizontal scrollbar - fixing this by wrapping text */
   overflow-wrap: break-word;
+  /* each font places its letters elsewhere in the line, so the title only keeps
+     its capitals to its baseline and gets the same room around them, whatever
+     the font; below, this is as much as from the box to the text following it,
+     so a line at the end of the box is centered between title and text, with
+     the same room around it as a divider of the content has */
+  padding: 0.42em 0 1.8rem 0;
   text-align: center;
+  text-box: trim-both cap alphabetic;
   text-rendering: optimizeLegibility;
 }
 
@@ -1261,7 +1268,12 @@ h1 {
   text-align: center;
 }
 #R-main > .flex-block-wrapper article > .article-subheading {
+  /* leads the title, so it is trimmed to its letters the same way; the title
+     brings most of the room between them */
+  margin-bottom: 0.9rem;
   margin-top: 0;
+  padding-top: 0.4em;
+  text-box: trim-both cap alphabetic;
 }
 #R-main > .flex-block-wrapper article.narrow > .article-subheading {
   margin-top: 2rem;
@@ -1542,6 +1554,11 @@ p:empty {
   margin-bottom: 0;
   margin-top: 1rem;
 }
+.pages-headings h1,
+.children-type-list h1 {
+  /* only a title of a page needs the room for a divider below it */
+  padding-bottom: 1.4rem;
+}
 
 code,
 kbd,
@@ -1693,7 +1710,7 @@ hr {
   border-left: none;
   border-right: none;
   border-top: none;
-  margin: 1.5rem 0;
+  margin: 1.25rem 0;
 }
 #R-body hr {
   /* a radius too large is cut down to half the height, whatever that is, so the ends are round
@@ -4219,7 +4236,11 @@ article.notfound h1 {
   color: var(--MAIN-TEXT-color);
   line-height: 1;
   font-size: 5rem;
+  margin-bottom: 1rem;
+  margin-top: 0.85rem;
   overflow: hidden;
+  padding: 0;
+  text-box: normal;
 }
 article.notfound h1 span {
   font-size: 6.5rem;
