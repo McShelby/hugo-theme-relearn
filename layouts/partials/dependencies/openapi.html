@@ -18,9 +18,6 @@
     {{- $swaggeruicss := "" }}
     {{- $swaggeruiintegrity := "" }}
     {{- $urlOpenapi := "" }}
-    {{- with partial "asset.gotmpl" "/js/js-yaml/js-yaml.umd.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
     {{- if and (isset .Params "customopenapiurl") .Params.customOpenapiURL }}
       {{- $swaggeruicss = .Params.customOpenapiURL }}
       {{- $swaggeruicss = replace $swaggeruicss "swagger-ui-bundle" "swagger-ui" }}

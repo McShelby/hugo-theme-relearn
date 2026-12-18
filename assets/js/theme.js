@@ -966,20 +966,18 @@ function initOpenapi(update, attrs) {
           },
           validatorUrl: 'none',
         };
-        if (oc.dataset.openapiSpec) {
-          try {
-            Object.assign(options, { spec: JSON.parse(oc.dataset.openapiSpec) });
-          } catch (err) {
-            try {
-              Object.assign(options, { spec: loadYaml(oc.dataset.openapiSpec) });
-            } catch (err) {
-              console.error('OpenAPI: file "' + oc.dataset.openapiUrl + '" could not be parsed as JSON or YAML');
-            }
-          }
-        } else {
+        if (!oc.dataset.openapiSpec) {
           Object.assign(options, { url: oc.dataset.openapiUrl });
         }
         current.ui = SwaggerUIBundle(options);
+        if (oc.dataset.openapiSpec) {
+          // the library reads a spec given as text, JSON or YAML, by the same rules
+          // as one it loads from a URL; it is handed over the way the library does
+          // with a spec given as an object
+          current.ui.specActions.updateUrl('');
+          current.ui.specActions.updateLoadingStatus('success');
+          current.ui.specActions.updateSpec(oc.dataset.openapiSpec);
+        }
         if (!print && shown) {
           shown.forEach(function (isShown, thing) {
             current.ui.layoutActions.show(thing && thing.toJS ? thing.toJS() : thing, isShown);
