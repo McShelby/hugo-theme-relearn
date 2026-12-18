@@ -325,49 +325,30 @@
   usage = 'theme'
   name = 'Orama'
   scope = 'search'
-  version = '3.0.8'
+  version = '3.1.18'
   license = 'Apache-2.0'
-  copyright = 'Copyright (c) 2023-present Michele Riva'
+  copyright = 'Copyright 2023 OramaSearch Inc'
   description = 'A high performance full-text and vector search engine with zero dependencies'
   homepage = 'https://orama.com'
   vcs = 'https://github.com/oramasearch/orama'
-  purl = 'pkg:npm/%40orama/orama@3.0.8'
-  range = '3.0.8'
-  paths = ['assets/js/orama']
-  patched = true
-  notes = 'The jsDelivr ESM build, with import specifiers rewritten for local hosting. The rewrites are listed in the header of orama.js. A vulnerability match against the upstream coordinate should account for the copy not being pristine.'
+  purl = 'pkg:npm/%40orama/orama@3.1.18'
+  range = '^3'
+  paths = ['assets/js/orama/core']
+  notes = 'The modules of the browser build at their paths within the `dist` of the package, which Hugo bundles. An update refreshes the files that are here; a module new in a release has to be added by hand.'
 
 [[components]]
   usage = 'theme'
   name = 'Orama Plugin PT15'
   scope = 'search'
-  version = '3.0.8'
+  version = '3.1.18'
   license = 'Apache-2.0'
   copyright = 'Copyright 2024 OramaSearch Inc'
   homepage = 'https://docs.orama.com/docs/orama-js/plugins/plugin-pt15'
   vcs = 'https://github.com/oramasearch/orama'
-  purl = 'pkg:npm/%40orama/plugin-pt15@3.0.8'
-  range = '3.0.8'
-  paths = ['assets/js/orama/plugin-pt15.js']
+  purl = 'pkg:npm/%40orama/plugin-pt15@3.1.18'
+  range = '^3'
+  paths = ['assets/js/orama/plugin-pt15']
   extends = 'Orama'
-  patched = true
-  notes = 'A package of its own, vendored into the Orama directory. Its import specifiers carry the same rewrite as Orama, listed in the header of orama.js.'
-
-[[components]]
-  usage = 'theme'
-  name = 'Orama Plugin QPS'
-  scope = 'search'
-  version = '3.0.8'
-  license = 'Apache-2.0'
-  copyright = 'Copyright 2024 OramaSearch Inc'
-  homepage = 'https://docs.orama.com/docs/orama-js/plugins/plugin-qps'
-  vcs = 'https://github.com/oramasearch/orama'
-  purl = 'pkg:npm/%40orama/plugin-qps@3.0.8'
-  range = '3.0.8'
-  paths = ['assets/js/orama/plugin-qps.js']
-  extends = 'Orama'
-  patched = true
-  notes = 'A package of its own, vendored into the Orama directory. Its import specifiers carry the same rewrite as Orama, listed in the header of orama.js.'
 
 [[components]]
   usage = 'theme'
@@ -654,6 +635,10 @@
 [[own]]
   path = 'assets/css/theme-print'
   reason = 'The print stylesheet, which `index.css` puts together from the modules beside it, and its variables.'
+
+[[own]]
+  path = 'assets/js/theme-search'
+  reason = 'The modules of the search and its adapters, of which Hugo bundles those a site needs into `theme-search.<hash>.js`.'
 
 [[own]]
   path = 'assets/js/theme-boot'

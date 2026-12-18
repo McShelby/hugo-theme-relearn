@@ -7,9 +7,6 @@
 {{- $searchIndex := cond (reflect.IsMap $search.index) $search.index dict }}
 {{- $searchPage := cond (reflect.IsMap $search.page) $search.page dict }}
 {{- $adapter := $searchAdapter.identifier | default "lunr" }}
-{{- if eq $adapter "orama-esm" }}
-  {{- warnf "DEPRECATED search adapter 'orama-esm' found, use 'orama' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
-{{- end }}
 {{- $disableSearchIndex := $searchIndex.disable | default false }}
 {{- $searchIndexURL := $searchIndex.URL | default "searchindex.js" }}
 {{- $searchIndexTemplate := $searchIndex.template | default "/_relearn_searchindex.json" }}
@@ -23,9 +20,9 @@
 {{- else if eq $location "header" }}
   {{- with $page }}
     {{- $searchIndexUrl := "" }}
-    {{- /* every site of Hugo's sites matrix has an index and a search bundle of its
-      own; all of them are published into the same directory, and Hugo caches a
-      generated file by its name alone, so the name has to tell them apart */}}
+    {{- /* every site of Hugo's sites matrix has an index of its own; all of them are
+      published into the same directory, and Hugo caches a generated file by its name
+      alone, so the name has to tell them apart */}}
     {{- $searchSite := .Language.Name }}
     {{- if gt (len (site.Home.Rotate "version")) 1 }}
       {{- $searchSite = print $searchSite "." site.Version.Name }}
@@ -39,86 +36,39 @@
     {{- with partial "asset.gotmpl" (dict "res" ($cssparts | resources.Concat "css/search.css") "minify" false) }}
     <link href="{{ .RelPermalink }}" rel="stylesheet"{{ partial "_relearn/integrityAttribute.gotmpl" . }}>
     {{- end }}
-    {{- /* the scripts are joined into one bundle; the adapter adds its own files and
-      settings to it */}}
-    {{- $bundle := newScratch }}
-    {{- /* where the site's pages start, so the adapters can take the path of a
-      page within the site, without the base path or a folder of its language;
-      uglyURLs add a file name */}}
-    {{- $bundle.SetInMap "config" "home" (replaceRE "[^/]+$" "" site.Home.RelPermalink) }}
-    {{- $adapterres := "" }}
     {{- if not $disableSearchIndex }}
       {{- $searchIndexUrl = trim $searchIndexURL "/" }}
       {{- $searchIndexUrl = path.Join (path.Dir $searchIndexUrl) (print (path.BaseName $searchIndexUrl) "." $searchSite (path.Ext $searchIndexUrl)) }}
-      {{- with partial "asset.gotmpl" (dict "res" (printf "/js/search-%s.js" $adapter) "fingerprint" false) }}
-        {{- $adapterres = . }}
-      {{- else }}
-        {{- /* a module can't share a file with classic scripts */}}
-        {{- with partial "asset.gotmpl" (printf "/js/search-%s.mjs" $adapter) }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} type="module" defer></script>
-        {{- end }}
-      {{- end }}
-      {{- $dep := printf "dependencies/search-%s.html" $adapter }}
-      {{- partial $dep (dict "page" $page "location" $location "bundle" $bundle) }}
     {{- end }}
-    {{- $parts := slice }}
-    {{- with partial "asset.gotmpl" (dict "res" "/js/auto-complete/auto-complete.js" "fingerprint" false) }}
-      {{- $parts = $parts | append . }}
+    {{- /* the page's own way up to the roots of the site and of the server differs
+      between pages, and its language and where its site starts between the sites
+      sharing the bundle, so they are attributes of the script, as
+      `dependencies/theme.html` explains; uglyURLs add a file name to the home page */}}
+    {{- $searchjs := partialCached "inline/search-bundle" (cond $disableSearchIndex "" $adapter) }}
+    {{- with partial "asset.gotmpl" $searchjs.js }}
+    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-home="{{ replaceRE "[^/]+$" "" site.Home.RelPermalink }}" data-language-name="{{ site.Language.Name }}" data-rel-base-path="{{ partial "_relearn/relBasePath.gotmpl" $page }}" data-rel-base-uri="{{ partial "_relearn/relBaseUri.gotmpl" $page }}" id="R-search-page-config" defer></script>
     {{- end }}
-    {{- with $bundle.Get "config" }}
-      {{- $configjs := printf "window.relearn = window.relearn || {};\nwindow.relearn.search = window.relearn.search || {};\nwindow.relearn.search.config = %s;\n" (jsonify .) }}
-      {{- with partial "asset.gotmpl" (dict "res" (resources.FromString (printf "js/search-config.%s.js" $searchSite) $configjs) "fingerprint" false) }}
-        {{- $parts = $parts | append . }}
-      {{- end }}
-    {{- end }}
-    {{- with $adapterres }}
-      {{- $parts = $parts | append . }}
-    {{- end }}
-    {{- with $bundle.Get "parts" }}
-      {{- $parts = $parts | append . }}
-    {{- end }}
-    {{- with partial "asset.gotmpl" (dict "res" "/js/search.js" "fingerprint" false) }}
-      {{- $parts = $parts | append . }}
-    {{- end }}
-    {{- /* the parts are minified one by one, as some of them must not be; the page's
-      own way up to the roots of the site and of the server differs between pages, so
-      it is an attribute of the script, as `dependencies/theme.html` explains */}}
-    {{- with partial "asset.gotmpl" (dict "res" ($parts | resources.Concat (printf "js/search.%s.js" $searchSite)) "minify" false) }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-rel-base-path="{{ partial "_relearn/relBasePath.gotmpl" $page }}" data-rel-base-uri="{{ partial "_relearn/relBaseUri.gotmpl" $page }}" id="R-search-page-config" defer></script>
-    {{- end }}
-    {{- with $bundle.Get "indexFile" }}
-      {{- /* an adapter bringing its own index tells where it starts */}}
-      {{- $config := dict
-        "indexFile" .
-      }}
-      {{- $jsonOptions := dict
-        "indent" "  "
-        "prefix" "    "
-      }}
-    <script type="application/json" id="R-search-site-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
-    {{- else }}
-      {{- if $searchIndexUrl }}
-        {{- $indexDir := path.Dir $searchIndexUrl }}
-        {{- $indexDir = cond (eq $indexDir ".") "" (printf "%s/" $indexDir) }}
-        {{- /* the index can only be generated once all pages are rendered, so the element is
-          deferred; it is the same for every page and therefore generated once for all of
-          them, as `dependencies/theme.html` explains; an attribute of the script would
-          make it differ for every page */}}
-        {{- with (templates.Defer (dict "key" (printf "R-searchindex-%s" $searchIndexUrl) "data" (dict "url" $searchIndexUrl "template" $searchIndexTemplate "json" $searchIndexJSON "dir" $indexDir))) }}
-          {{- $dir := .dir }}
-          {{- with partial "_relearn/searchIndex.gotmpl" . }}
-            {{- $config := dict
-              "indexFile" (print $dir (path.Base .RelPermalink))
-            }}
-            {{- with partial "_relearn/integrity.gotmpl" . }}
-              {{- $config = merge $config (dict "indexIntegrity" .) }}
-            {{- end }}
-            {{- $jsonOptions := dict
-              "indent" "  "
-              "prefix" "    "
-            }}
-    <script type="application/json" id="R-search-site-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
+    {{- if and $searchIndexUrl (not $searchjs.ownIndex) }}
+      {{- $indexDir := path.Dir $searchIndexUrl }}
+      {{- $indexDir = cond (eq $indexDir ".") "" (printf "%s/" $indexDir) }}
+      {{- /* the index can only be generated once all pages are rendered, so the element is
+        deferred; it is the same for every page and therefore generated once for all of
+        them, as `dependencies/theme.html` explains; an attribute of the script would
+        make it differ for every page */}}
+      {{- with (templates.Defer (dict "key" (printf "R-searchindex-%s" $searchIndexUrl) "data" (dict "url" $searchIndexUrl "template" $searchIndexTemplate "json" $searchIndexJSON "dir" $indexDir))) }}
+        {{- $dir := .dir }}
+        {{- with partial "_relearn/searchIndex.gotmpl" . }}
+          {{- $config := dict
+            "indexFile" (print $dir (path.Base .RelPermalink))
+          }}
+          {{- with partial "_relearn/integrity.gotmpl" . }}
+            {{- $config = merge $config (dict "indexIntegrity" .) }}
           {{- end }}
+          {{- $jsonOptions := dict
+            "indent" "  "
+            "prefix" "    "
+          }}
+    <script type="application/json" id="R-search-site-config">{{ $config | jsonify $jsonOptions | safeJS }}</script>
         {{- end }}
       {{- end }}
     {{- end }}
@@ -141,8 +91,68 @@
         {{ if $link }}</form>{{ end }}</search>
 {{- end }}
 
-{{- /* the header calls the adapter itself, as its files go into the bundle */}}
-{{- if and (not $disableSearchIndex) (ne $location "header") }}
-  {{- $dep := printf "dependencies/search-%s.html" $adapter }}
-  {{- partial $dep (dict "page" $page "location" $location) }}
+{{- /*
+Returns the script of the search, with `ownIndex` set if its adapter doesn't use the
+theme's index.
+
+The search is made of ES modules, bundled into one script, as which of them a site
+needs depends on its settings: the first module imports the adapter, which adds
+whatever it needs by its own partial, and hands it to the search box. Sites whose
+bundles come out alike share one.
+*/}}
+{{- define "_partials/inline/search-bundle" }}
+	{{- $adapter := . }}
+	{{- if eq $adapter "orama-esm" }}
+		{{- warnf "DEPRECATED search adapter 'orama-esm' found, use 'orama' instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/10/#10-0-0" }}
+		{{- $adapter = "orama" }}
+	{{- end }}
+	{{- $bundle := newScratch }}
+	{{- $bundle.Set "imports" slice }}
+	{{- $bundle.Set "setup" slice }}
+	{{- $bundle.Set "importContext" slice }}
+	{{- $bundle.Set "shims" dict }}
+	{{- /* the texts of the search in every language of the site, so the bundle doesn't
+		differ by them; a scratch keeps the keys as written, where merging maps would
+		not */}}
+	{{- $translations := newScratch }}
+	{{- range $site := hugo.Sites }}
+		{{- range slice "Did-you-mean" "N-results-found" "No-results-found" }}
+			{{- $translations.SetInMap $site.Language.Name (replace . "-" "_") ($site.Language.Translate .) }}
+		{{- end }}
+	{{- end }}
+	{{- $bundle.SetInMap "params" "translations" $translations.Values }}
+	{{- with $adapter }}
+		{{- $dep := printf "dependencies/search-%s.html" . }}
+		{{- if templates.Exists (printf "_partials/%s" $dep) }}
+			{{- partial $dep (dict "bundle" $bundle) }}
+		{{- end }}
+	{{- end }}
+	{{- $imports := slice "import { initSearch } from 'js/theme-search/index.js';" }}
+	{{- $setup := slice }}
+	{{- $start := "initSearch(null);" }}
+	{{- if and $adapter (not ($bundle.Get "unsupported")) }}
+		{{- $imports = $imports | append (printf "import * as adapter from 'js/theme-search/adapter/%s.js';" $adapter) | append ($bundle.Get "imports") }}
+		{{- $setup = $bundle.Get "setup" }}
+		{{- $start = "initSearch(adapter);" }}
+	{{- end }}
+	{{- /* a library trying to load an optional package of Node would log that it can't,
+		like Lunr's file for Chinese */}}
+	{{- $defines := dict "require" "undefined" }}
+	{{- $entry := print (delimit ($imports | append $setup | append $start) "\n") "\n" }}
+	{{- /* Hugo caches a generated file by its name alone, so the name tells apart what
+		makes bundles differ: the modules, the values and the resources handed in */}}
+	{{- $context := slice }}
+	{{- range $bundle.Get "importContext" }}
+		{{- $context = $context | append (md5 .Content) }}
+	{{- end }}
+	{{- $id := md5 (jsonify (slice $entry ($bundle.Get "params") ($bundle.Get "shims") $context)) }}
+	{{- $js := resources.FromString (printf "js/theme-search-entry.%s.js" (md5 $entry)) $entry | js.Build (dict
+		"targetPath" (printf "js/theme-search.%s.js" $id)
+		"format" "iife"
+		"params" ($bundle.Get "params")
+		"importContext" ($bundle.Get "importContext")
+		"shims" ($bundle.Get "shims")
+		"defines" $defines
+	) }}
+	{{- return dict "js" $js "ownIndex" ($bundle.Get "ownIndex") }}
 {{- end }}

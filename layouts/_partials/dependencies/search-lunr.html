@@ -1,55 +1,44 @@
-{{- $page := .page }}
-{{- $location := .location }}
 {{- $bundle := .bundle }}
 
-{{- if eq $location "header" }}
-  {{- with $page }}
-    {{- $pageBaseLang := replaceRE "([a-z]+).*" "${1}" .Page.Language.Locale }}
-    {{- $additionalContentLanguage := slice }}
-    {{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.adapter) (reflect.IsMap site.Params.search.adapter.params) site.Params.search.adapter.params }}
-      {{- $additionalContentLanguage = .additionalContentLanguage | default $additionalContentLanguage }}
+{{- $siteBaseLang := replaceRE "([a-z]+).*" "${1}" site.Language.Locale }}
+{{- $additionalContentLanguage := slice }}
+{{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.adapter) (reflect.IsMap site.Params.search.adapter.params) site.Params.search.adapter.params }}
+  {{- $additionalContentLanguage = .additionalContentLanguage | default $additionalContentLanguage }}
+{{- end }}
+{{- $contentlangs := (union (slice | append $additionalContentLanguage) (slice $siteBaseLang)) }}
+{{- /* a file of Lunr doesn't reach for it by itself but is handed to the adapter, the
+  segmenters in front of the languages looking for them; the comments keep the notices
+  the bundle would lose */}}
+{{- $imports := slice }}
+{{- $setup := slice }}
+{{- $missingcontentlangs := slice }}
+{{- $tinyseg := false }}
+{{- $wordcut := false }}
+{{- range $i, $lang := $contentlangs }}
+  {{- if resources.Get (printf "/js/lunr/lunr.%s.min.js" $lang) }}
+    {{- if and (not $tinyseg) (eq $lang "ja") }}
+      {{- $tinyseg = true }}
+      {{- $imports = $imports | append "/*! TinySegmenter, http://chasen.org/~taku/software/TinySegmenter/, (c) 2008 Taku Kudo, BSD License */" "import tinyseg from 'js/lunr/tinyseg.js';" }}
+      {{- $setup = $setup | append "adapter.addLanguage(tinyseg);" }}
     {{- end }}
-    {{- $contentlangs := (union (slice | append $additionalContentLanguage) (slice $pageBaseLang)) }}
-    {{- /* the files go into the search bundle, in the order they have to run; each
-      of them only once, as running a file of Lunr a second time either drops
-      the languages attached to it or registers its functions again */}}
-    {{- $parts := slice }}
-    {{- with partial "asset.gotmpl" (dict "res" "/js/lunr/lunr.min.js" "fingerprint" false) }}
-      {{- $parts = $parts | append . }}
+    {{- if and (not $wordcut) (or (eq $lang "hi") (eq $lang "th")) }}
+      {{- $wordcut = true }}
+      {{- $imports = $imports | append "/*! wordcut, https://github.com/veer66/wordcut, LGPL-3.0 License */" "import wordcut from 'js/lunr/wordcut.js';" }}
+      {{- $setup = $setup | append "adapter.addWordcut(wordcut);" }}
     {{- end }}
-    {{- with partial "asset.gotmpl" (dict "res" "/js/lunr/lunr.stemmer.support.min.js" "fingerprint" false) }}
-      {{- $parts = $parts | append . }}
+    {{- /* English is built into Lunr, its file is empty */}}
+    {{- if ne $lang "en" }}
+      {{- $imports = $imports | append (printf "import language%d from 'js/lunr/lunr.%s.min.js';" $i $lang) }}
+      {{- $setup = $setup | append (printf "adapter.addLanguage(language%d);" $i) }}
     {{- end }}
-    {{- $missingcontentlangs := slice }}
-    {{- $tinyseg := false }}
-    {{- $wordcut := false }}
-    {{- range $contentlangs }}
-      {{- $lang := . }}
-      {{- with partial "asset.gotmpl" (dict "res" (printf "/js/lunr/lunr.%s.min.js" $lang) "fingerprint" false) }}
-        {{- $lunrlang := . }}
-        {{- if and (not $tinyseg) (or (eq $lang "ja")) }}
-          {{- $tinyseg = true }}
-          {{- /* built segmenters that are not named `.min` */}}
-          {{- with partial "asset.gotmpl" (dict "res" "/js/lunr/tinyseg.js" "minify" false "fingerprint" false) }}
-            {{- $parts = $parts | append . }}
-          {{- end }}
-        {{- end }}
-        {{- if and (not $wordcut) (or (eq $lang "hi") (eq $lang "th")) }}
-          {{- $wordcut = true }}
-          {{- with partial "asset.gotmpl" (dict "res" "/js/lunr/wordcut.js" "minify" false "fingerprint" false) }}
-            {{- $parts = $parts | append . }}
-          {{- end }}
-        {{- end }}
-        {{- $parts = $parts | append $lunrlang }}
-      {{- else }}
-        {{- $missingcontentlangs = $missingcontentlangs | append . }}
-      {{- end }}
-    {{- end }}
-    {{- with $missingcontentlangs }}
-      {{- warnf "UNSUPPORTED search language %v found, content of this language will not be findable by the lunr search adapter; see https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search#supported-languages" . }}
-    {{- end }}
-    {{- $contentlangs = $contentlangs | complement $missingcontentlangs }}
-    {{- $bundle.Set "parts" $parts }}
-    {{- $bundle.SetInMap "config" "contentLangs" $contentlangs }}
+  {{- else }}
+    {{- $missingcontentlangs = $missingcontentlangs | append $lang }}
   {{- end }}
 {{- end }}
+{{- with $missingcontentlangs }}
+  {{- warnf "UNSUPPORTED search language %v found, content of this language will not be findable by the lunr search adapter; see https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search#supported-languages" . }}
+{{- end }}
+{{- $contentlangs = $contentlangs | complement $missingcontentlangs }}
+{{- $bundle.Set "imports" $imports }}
+{{- $bundle.Set "setup" $setup }}
+{{- $bundle.SetInMap "params" "contentLangs" $contentlangs }}

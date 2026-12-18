@@ -221,7 +221,7 @@ Theme supports custom output formats:
 ### Search Implementation
 
 - Two search engines supported: Lunr and Orama
-- Search files in `assets/js/search*.js`
+- Search modules in `assets/js/theme-search/`: the search box and page in `index.js`, one `adapter/<identifier>.js` per engine. `dependencies/search.html` generates the module that imports the adapter of the site and bundles it into one script, named by its content, so sites whose bundles come out alike share it; an adapter needs its partial `dependencies/search-<identifier>.html`, which may add imports, `params`, `shims` and an `importContext`
 - Search index generated at build time via `_relearn_searchindex.json`
 
 ### JavaScript Architecture

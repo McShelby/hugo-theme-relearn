@@ -127,9 +127,9 @@ The theme configures [Hugo's search options](https://gohugo.io/configuration/sea
 
 ### Experimental Adapters
 
-The theme also ships with the additional experimental `orama` adapter. The `orama-esm` adapter is deprecated; use `orama` instead.
+The theme also ships with the additional experimental `orama` adapter.
 
-In contrast to Lunr, they also list pages that hardly match, mark words only as typed, not their other forms, and don't suggest another word for a typo. `search.adapter.params.additionalContentLanguage` doesn't apply.
+In contrast to Lunr, it also lists pages that hardly match, marks words only as typed, not their other forms, and doesn't suggest another word for a typo. `search.adapter.params.additionalContentLanguage` doesn't apply.
 
 ## Excluding Pages
 
@@ -137,7 +137,7 @@ How to leave pages out of the search results depends on your search adapter.
 
 ### With Lunr and Orama
 
-{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `search.exclude` to `true` to leave a page out. This only works with the `lunr`, `orama` and `orama-esm` adapters.
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `search.exclude` to `true` to leave a page out. This only works with the `lunr` and `orama` adapters.
 
 {{< multiconfig fm=true section=params >}}
 search.exclude = true

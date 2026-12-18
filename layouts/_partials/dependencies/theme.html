@@ -21,14 +21,7 @@
     {{- end }}
     <link href="{{ $themecss.theme }}" rel="stylesheet"{{ partial "_relearn/integrityAttribute.gotmpl" $themeintegrity.theme }}>
     <link href="{{ index $themecss (printf "format-%s" $outputFormat) }}" rel="stylesheet"{{ partial "_relearn/integrityAttribute.gotmpl" (index $themeintegrity (printf "format-%s" $outputFormat)) }} id="R-format-style">
-    {{- $translations := dict
-        "No_results_found" (T "No-results-found")
-        "N_results_found" (T "N-results-found")
-        "Did_you_mean" (T "Did-you-mean")
-    }}
-    {{- /* the search reads its texts as globals of their own */}}
-    {{- $headcontent := printf "(function (translations) {\n  Object.keys(translations).forEach(function (key) {\n    window['T_' + key] = translations[key];\n  });\n})(%s);\n" (jsonify $translations) }}
-    {{- $headcontent = print $headcontent $themevariantsdata.variantscripts }}
+    {{- $headcontent := $themevariantsdata.variantscripts }}
     {{- /* the parts of the theme are ES modules, bundled into a classic script that
       also runs from the file system. how a script learns its configuration depends on
       when a value is settled: a value that differs between the pages sharing a bundle
