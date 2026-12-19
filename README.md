@@ -5,7 +5,7 @@
 <div align="center" class="ignore">
 
 **[Relearn](https://mcshelby.github.io/hugo-theme-relearn) the joy of building websites with [Hugo](https://gohugo.io/)**<br>
-<em><sub>Like it? Spread the love with a [★ on GitHub](https://github.com/McShelby/hugo-theme-relearn) and make the maintainer smile.</sub></em>
+<em><sub>Like it? Spread the love with a [★ on GitHub](https://github.com/McShelby/hugo-theme-relearn) and make a maintainer smile.</sub></em>
 
 </div>
 
