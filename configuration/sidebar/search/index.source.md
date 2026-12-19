@@ -127,7 +127,7 @@ The theme configures [Hugo's search options](https://gohugo.io/configuration/sea
 
 ### Experimental Adapters
 
-The theme also ships with the additional experimental `orama` and `orama-esm` (not usable for headless server deployments) adapters.
+The theme also ships with the additional experimental `orama` adapter. The `orama-esm` adapter is deprecated; use `orama` instead.
 
 In contrast to Lunr, they also list pages that hardly match, mark words only as typed, not their other forms, and don't suggest another word for a typo. `search.adapter.params.additionalContentLanguage` doesn't apply.
 
