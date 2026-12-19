@@ -159,7 +159,7 @@ You can upload this directory to any web server, or use one of [Hugo's many othe
 
 Your site is now fully functional.
 
-Like what you see? Spread the love with a [★ on GitHub](https://github.com/McShelby/hugo-theme-relearn) and make the maintainer smile.
+Like what you see? Spread the love with a [★ on GitHub](https://github.com/McShelby/hugo-theme-relearn) and make a maintainer smile.
 
 You can continue [configuring your site](configuration) to your needs.
 
