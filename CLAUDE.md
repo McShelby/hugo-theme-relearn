@@ -160,7 +160,7 @@ test-hugo min
 
 ### Directory Structure
 
-- **layouts/** - Hugo templates in Hugo's template structure; base layouts (baseof.html, single.html, list.html, etc.) sit at its root
+- **layouts/** - Hugo templates in Hugo's template structure; base layouts (baseof.html, all.html, article.html, etc.) sit at its root
   - **_markup/** - Render hooks
   - **_partials/** - Reusable template partials
     - **_relearn/** - Core theme helper functions (.gotmpl files)

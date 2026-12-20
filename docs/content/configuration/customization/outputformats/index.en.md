@@ -102,29 +102,25 @@ Therefore we add a new output format called `email` that outputs HTML and assemb
 
 If you want to keep the general HTML framework and only change specific parts, you can provide these as blocks:
 
+- `layouts/all.<FORMAT>.html`: _Optional_: Controls how all pages are displayed that have no more specific file
 - `layouts/list.<FORMAT>.html`: _Optional_: Controls how sections are displayed
-- `layouts/single.<FORMAT>.html`: _Optional_: Controls how a pages are displayed
+- `layouts/single.<FORMAT>.html`: _Optional_: Controls how pages are displayed
 - `layouts/taxonomy.<FORMAT>.html`: _Optional_: Controls how taxonomy pages are displayed
 - `layouts/term.<FORMAT>.html`: _Optional_: Controls how term pages are displayed
 
 For a real-world example, check out the `print` output format implementation
 
-- [`layouts/list.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/list.print.html)
-- [`layouts/single.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/single.print.html)
-- [`layouts/taxonomy.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/taxonomy.print.html)
-- [`layouts/term.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/term.print.html)
+- [`layouts/all.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/all.print.html)
 
 ### For Non-HTML Output Formats
 
-- `layouts/list.<FORMAT>.<EXTENSION>`: _Mandatory_: Controls how sections are displayed
-- `layouts/single.<FORMAT>.<EXTENSION>`: _Mandatory_: Controls how pages are displayed
-- `layouts/baseof.<FORMAT>.<EXTENSION>`: _Optional_: Controls how sections and pages are displayed. If not provided, you have to provide your implementation in `list.<FORMAT>.<EXTENSION>` and `single.<FORMAT>.<EXTENSION>`
+- `layouts/all.<FORMAT>.<EXTENSION>`: _Mandatory_: Controls how sections and pages are displayed. You can provide `list.<FORMAT>.<EXTENSION>` for sections and `single.<FORMAT>.<EXTENSION>` for pages instead
+- `layouts/baseof.<FORMAT>.<EXTENSION>`: _Optional_: Controls how sections and pages are displayed. If not provided, you have to provide your implementation in `all.<FORMAT>.<EXTENSION>`
 
 For a real-world example, check out the `markdown` output format implementation
 
-- [`layouts/baseof.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/baseof.markdown.md)
-- [`layouts/list.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/list.markdown.md)
-- [`layouts/single.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/single.markdown.md)
+- [`layouts/baseof.markdown.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/baseof.markdown.md)
+- [`layouts/all.markdown.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/all.markdown.md)
 
 ## Migration from Relearn 7
 

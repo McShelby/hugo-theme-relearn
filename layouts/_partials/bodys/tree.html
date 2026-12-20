@@ -32,12 +32,11 @@
   {{- end }}
 
   {{- $article := "" }}
-  {{- if eq .Kind "taxonomy" }}
-    {{- $article = partial "bodys/taxonomy.html" . }}
-  {{- else if eq .Kind "term" }}
-    {{- $article = partial "bodys/term.html" . }}
-  {{- else if .Title }}
-	  {{- $article = .Render "article" }}
+  {{- /* a page without a title is left out of the print, but its subpages are
+    printed; a taxonomy or term always prints its list, even if a content file
+    of its own leaves the title empty */}}
+  {{- if or .Title (in (slice "taxonomy" "term") .Kind) }}
+    {{- $article = .Render "article" }}
   {{- end }}
   {{- /* every printed page starts with the breadcrumbs leading to it, which carry
     its divider; they only depend on the page itself, so a page nested into its

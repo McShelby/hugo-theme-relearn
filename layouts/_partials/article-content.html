@@ -1,5 +1,11 @@
 {{/* the following check avoids to print out content of headless bundles if called from nestedContent.gotmpl */}}
 {{- if .RelPermalink }}
-{{- partial "content-lead.html" . | safeHTML }}
-{{- partial "content.html" . | safeHTML }}
+  {{- partial "content-lead.html" . | safeHTML }}
+  {{- /* the list of a taxonomy's terms or a term's pages; added here instead of
+    a content view, so every design shows it, also one chosen by `type` */}}
+  {{- if in (slice "taxonomy" "term") .Kind }}
+    {{- partial "shortcodes/taxonomy.html" (dict "page" . "taxonomy" .) }}
+  {{- else }}
+    {{- partial "content.html" . | safeHTML }}
+  {{- end }}
 {{- end }}
