@@ -2,12 +2,15 @@
    for the screen only, it does not apply to print */
 :root:not([data-r-output-format='print']) {
   --INTERNAL-PAGE-GLOWING-color: var(--PAGE-GLOWING-color, var(--INTERNAL-PRIMARY-color));
+  --INTERNAL-PAGE-GLOWING-LINE-color: var(--PAGE-GLOWING-LINE-color, color-mix(in srgb, var(--INTERNAL-PAGE-GLOWING-color) 70%, transparent));
+  --INTERNAL-PAGE-GLOWING-blur: var(--PAGE-GLOWING-blur, 32px);
+  --INTERNAL-PAGE-GLOWING-spread: var(--PAGE-GLOWING-spread, 6px);
 
   @media screen {
     body::after {
       box-shadow:
-        inset 0 0 0 1px color-mix(in srgb, var(--INTERNAL-PAGE-GLOWING-color) 70%, transparent),
-        inset 0 0 32px 6px color-mix(in srgb, var(--INTERNAL-PAGE-GLOWING-color) 55%, transparent);
+        inset 0 0 0 1px var(--INTERNAL-PAGE-GLOWING-LINE-color),
+        inset 0 0 var(--INTERNAL-PAGE-GLOWING-blur) var(--INTERNAL-PAGE-GLOWING-spread) color-mix(in srgb, var(--INTERNAL-PAGE-GLOWING-color) 55%, transparent);
       content: '';
       inset: 0;
       pointer-events: none;
