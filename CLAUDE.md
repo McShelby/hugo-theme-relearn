@@ -125,6 +125,20 @@ npm ci
 npm run fontweight
 ```
 
+### Chroma Styles Tool
+
+Regenerates the `chroma-*.css` stylesheets with the Hugo at hand, from the
+command each names in its first line, and adjusts them to the variants. Commit
+Chroma's output and the adjustments separately. An adjustment belongs in the
+tool, or the next run drops it.
+
+```bash
+cd ../hugo-theme-relearn-infra
+npm ci
+npm run chromastyles -- --generated   # commit Chroma's output
+npm run chromastyles                  # commit the adjustments
+```
+
 ### Vendor Tool
 
 Vendors a release of a component into the files it already has, and writes
