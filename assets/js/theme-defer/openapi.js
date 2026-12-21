@@ -113,10 +113,10 @@ export function initOpenapi(update, attrs) {
     // the shortcode may ask for another language than the one of the page
     oc.dir = (oc.dataset.openapiDir ? oc.dataset.openapiDir == 'rtl' : isRtl) ? 'rtl' : 'ltr';
     oc.classList.toggle('dark-mode', swagger_theme == 'dark');
-    Promise.all([loadStylesheet(view, config.dataset.openapiCssUrl, config.dataset.openapiCssIntegrity), loadStylesheet(view, config.dataset.swaggerCssUrl, config.dataset.swaggerCssIntegrity)])
+    loadStylesheet(view, config.dataset.openapiCssUrl, config.dataset.openapiCssIntegrity)
       .then(function () {
         if (openapiStates.get(oc) !== current) {
-          // a later run has taken over the tree while the stylesheets were loading
+          // a later run has taken over the tree while the stylesheet was loading
           view.remove();
           return;
         }

@@ -2,33 +2,58 @@
 {{- $location := .location }}
 {{- if eq $location "footer" }}
   {{- with $page }}
-    {{- $themevariantsdata := partialCached "_relearn/themeVariants.gotmpl" site.Home }}
-    {{- $themecss := $themevariantsdata.css }}
-    {{- $themeintegrity := $themevariantsdata.integrity }}
-    {{- $swaggeruicss := "" }}
-    {{- $swaggeruiintegrity := "" }}
-    {{- /* the swagger-ui distribution arrives built but is not named `.min` */}}
-    {{- with resources.Get "/css/swagger-ui/swagger-ui.css" }}
-      {{- /* the library switches to its dark mode by a class on the root element of
-        the document, which a stylesheet inside a shadow tree can not reach; the
-        host of that tree takes its place */}}
-      {{- $cssres := replace .Content "html.dark-mode" ":host(.dark-mode)" | resources.FromString "css/swagger-ui/swagger-ui.css" }}
-      {{- with partial "asset.gotmpl" (dict "res" $cssres "minify" false) }}
-        {{- /* the following code causes Hugo to generate our file in public */}}
-        {{- $swaggeruicss = .RelPermalink }}
-        {{- $swaggeruiintegrity = (partial "_relearn/integrity.gotmpl" .) }}
-      {{- end }}
+    {{- $openapicss := "" }}
+    {{- $openapiintegrity := "" }}
+    {{- with partial "asset.gotmpl" (partialCached "inline/openapi-styles" "") }}
+      {{- /* the following code causes Hugo to generate our file in public */}}
+      {{- $openapicss = .RelPermalink }}
+      {{- $openapiintegrity = (partial "_relearn/integrity.gotmpl" .) }}
     {{- end }}
     {{- /* the shadow tree we render the spec into takes no styles from the page and has to
-      be handed every stylesheet it needs, together with its integrity; the URLs differ
+      be handed the stylesheet it needs, together with its integrity; the URL differs
       between pages with `relativeURLs`, as Hugo rewrites a value where the text `url=`
-      precedes it, so they are attributes of the script, as `dependencies/theme.html`
-      explains, whose names have to end in `url` */}}
-    {{- with partial "asset.gotmpl" (dict "res" "/js/swagger-ui/swagger-ui-bundle.js" "minify" false) }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-openapi-css-url="{{ $swaggeruicss }}"{{ with $swaggeruiintegrity }}{{ printf " data-openapi-css-integrity=%q" . | safeHTMLAttr }}{{ end }} data-swagger-css-url="{{ index $themecss "swagger" }}"{{ with (index $themeintegrity "swagger") }}{{ printf " data-swagger-css-integrity=%q" . | safeHTMLAttr }}{{ end }} id="R-openapi-page-config" defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" (dict "res" "/js/swagger-ui/swagger-ui-standalone-preset.js" "minify" false) }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
+      precedes it, so it is an attribute of the script, as `dependencies/theme.html`
+      explains, whose name has to end in `url` */}}
+    {{- with partial "asset.gotmpl" (dict "res" (partialCached "inline/openapi-bundle" "") "minify" false) }}
+    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-openapi-css-url="{{ $openapicss }}"{{ with $openapiintegrity }}{{ printf " data-openapi-css-integrity=%q" . | safeHTMLAttr }}{{ end }} id="R-openapi-page-config" defer></script>
     {{- end }}
   {{- end }}
+{{- end }}
+
+{{- /*
+Returns the stylesheet of the Swagger UI, followed by the adjustments of the theme,
+which win by coming later.
+
+The library switches to its dark mode by a class on the root element of the document,
+which a stylesheet inside a shadow tree can not reach; the host of that tree takes its
+place.
+*/}}
+{{- define "_partials/inline/openapi-styles" }}
+	{{- $content := "" }}
+	{{- with resources.Get "/css/swagger-ui/swagger-ui.css" }}
+		{{- $content = replace .Content "html.dark-mode" ":host(.dark-mode)" }}
+	{{- end }}
+	{{- with resources.Get "/css/theme-openapi/index.css" }}
+		{{- $content = print $content "\n" .Content }}
+	{{- end }}
+	{{- return ($content | resources.FromString "css/theme-openapi.css") }}
+{{- end }}
+
+{{- /*
+Returns the script of the Swagger UI, joined from the files of its distribution.
+
+They are joined as they are: they arrive built, are found by the globals they set, and
+a site may replace each of them by its own.
+*/}}
+{{- define "_partials/inline/openapi-bundle" }}
+	{{- $parts := slice }}
+	{{- range slice
+		"swagger-ui/swagger-ui-bundle.js"
+		"swagger-ui/swagger-ui-standalone-preset.js"
+	}}
+		{{- with resources.Get (print "/js/" .) }}
+			{{- $parts = $parts | append . }}
+		{{- end }}
+	{{- end }}
+	{{- return ($parts | resources.Concat "js/theme-openapi.js") }}
 {{- end }}

@@ -560,17 +560,6 @@ Print run:
 {{- end }}
 
 {{- /*
-- Write swagger.css
-*/}}
-{{- with resources.Get "/css/theme-core/swagger-ui.css" }}
-	{{- /* the following code causes Hugo to generate our file in public */}}
-	{{- with partial "asset.gotmpl" . }}
-		{{- $css = merge $css (dict "swagger" .RelPermalink) }}
-		{{- $integrity = merge $integrity (dict "swagger" (partial "_relearn/integrity.gotmpl" .)) }}
-	{{- end }}
-{{- end }}
-
-{{- /*
 - Write format-html.css
 */}}
 {{- $htmlcontent := print

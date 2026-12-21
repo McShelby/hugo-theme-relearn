@@ -103,7 +103,8 @@ sites share the one bundle and the script picks the language of the page.
 		{{- end }}
 	{{- end }}
 	{{- $params := dict "translations" $translations.Values }}
-	{{- /* Hugo caches a generated file by its name alone */}}
+	{{- /* the name follows the texts, so without a fingerprint a browser doesn't keep using
+		a cached file that lacks a language added since */}}
 	{{- $js := resources.Get "/js/theme-defer/index.js" | js.Build (dict "targetPath" (printf "js/theme-defer.%s.js" (md5 (jsonify $params))) "format" "iife" "params" $params) }}
 	{{- return $js }}
 {{- end }}
