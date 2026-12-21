@@ -4,10 +4,10 @@
   {{- with $page }}
     {{- $filepath := "[virtual file]" }}{{ with and .File .File.Filename }}{{ $filepath = . }}{{ end }}
     {{- if partial "inline/math-macros-map" (index $page.Params "math") }}
-      {{- warnf "%q: WARNING front matter 'math.toMath.macros' given as a map found, Hugo lowercases the names of your macros; give them as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath }}
+      {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-math-macros-map-frontmatter" "msg" (printf "%q: WARNING front matter 'math.toMath.macros' given as a map found, Hugo lowercases the names of your macros; give them as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" $filepath)) }}
     {{- end }}
     {{- if and $page.IsHome (partial "inline/math-macros-map" (index site.Params "math")) }}
-      {{- warnf "WARNING option 'math.toMath.macros' given as a map found, Hugo lowercases the names of your macros; give them as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0" }}
+      {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-math-macros-map-option" "msg" (printf "WARNING option 'math.toMath.macros' given as a map found, Hugo lowercases the names of your macros; give them as a list of name and definition pairs instead; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-5-0")) }}
     {{- end }}
   {{- end }}
 {{- else if eq $location "header" }}

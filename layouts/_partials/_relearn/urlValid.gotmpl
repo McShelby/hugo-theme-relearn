@@ -15,7 +15,7 @@
 			{{- $filepath := "[virtual file]" }}{{ with and $.page $.page.File $.page.File.Filename }}{{ $filepath = . }}{{ end }}
 			{{- $msg = printf "%q: %s" $filepath $msg }}
 		{{- end }}
-		{{- errorf "%s" $msg }}
+		{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-url-invalid" "msg" $msg) }}
 		{{- $url = "" }}
 	{{- end }}
 {{- end }}

@@ -79,14 +79,14 @@ Unification run:
 	{{- if isset $themevariant "imports" }}
 		{{- $imports := slice | append ($themevariant.imports | default slice) }}
 		{{- if isset $themevariant "auto" }}
-			{{- errorf "the variant '%s' has both, 'imports' and 'auto', instead import into its light and dark variant; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#imports" $themevariant.identifier }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-options-imports-auto" "msg" (printf "the variant '%s' has both, 'imports' and 'auto', instead import into its light and dark variant; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#imports" $themevariant.identifier)) }}
 		{{- end }}
 		{{- if isset $themevariant "script" }}
-			{{- errorf "the variant '%s' has both, 'imports' and 'script', instead import into the variants its script chooses; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#imports" $themevariant.identifier }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-options-imports-script" "msg" (printf "the variant '%s' has both, 'imports' and 'script', instead import into the variants its script chooses; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#imports" $themevariant.identifier)) }}
 		{{- end }}
 		{{- range $imports }}
 			{{- if not (findRE `^(theme|effect)-[^./\\'"();\s]+\.css$` . 1) }}
-				{{- errorf "the import '%s' of variant '%s' is neither a variant nor an effect, instead name a file like 'theme-<IDENTIFIER>.css' or 'effect-<NAME>.css'; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#imports" . $themevariant.identifier }}
+				{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-import" "msg" (printf "the import '%s' of variant '%s' is neither a variant nor an effect, instead name a file like 'theme-<IDENTIFIER>.css' or 'effect-<NAME>.css'; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#imports" . $themevariant.identifier)) }}
 			{{- end }}
 		{{- end }}
 		{{- $themevariant = collections.Merge $themevariant (dict "imports" $imports) }}
@@ -94,13 +94,13 @@ Unification run:
 	{{- with $themevariant.script }}
 		{{- /* the script's function is reached by its name, so it has to be one */}}
 		{{- if not (findRE `^[A-Za-z_$][A-Za-z0-9_$]*$` . 1) }}
-			{{- errorf "the script '%s' of variant '%s' is not a JavaScript name, instead name it like a JavaScript function; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#scripted-variants" . $themevariant.identifier }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-script-name" "msg" (printf "the script '%s' of variant '%s' is not a JavaScript name, instead name it like a JavaScript function; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#scripted-variants" . $themevariant.identifier)) }}
 		{{- end }}
 		{{- if isset $themevariant "auto" }}
-			{{- errorf "the variant '%s' has both, 'script' and 'auto', instead give it only one of them; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#scripted-variants" $themevariant.identifier }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-options-script-auto" "msg" (printf "the variant '%s' has both, 'script' and 'auto', instead give it only one of them; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#scripted-variants" $themevariant.identifier)) }}
 		{{- end }}
 		{{- if isset $themevariant "print" }}
-			{{- errorf "the variant '%s' has both, 'script' and 'print', instead remove its print variant, it prints with the variant its script chooses; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#scripted-variants" $themevariant.identifier }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-options-script-print" "msg" (printf "the variant '%s' has both, 'script' and 'print', instead remove its print variant, it prints with the variant its script chooses; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#scripted-variants" $themevariant.identifier)) }}
 		{{- end }}
 		{{- $scriptthemevariants = merge $scriptthemevariants (dict $themevariant.identifier $themevariant) }}
 	{{- end }}
@@ -113,7 +113,7 @@ Unification run:
 		{{- $themevariant = collections.Merge $themevariant (dict "logo" (dict "src" $logoSrc)) }}
 	{{- end }}
 	{{- if hasPrefix $themevariant.identifier "my-custom-" }}
-		{{- errorf "\"theme-%s.css\": the variant identifier '%s' is reserved for the theme's variant generator, instead rename it to something different" $themevariant.identifier $themevariant.identifier }}
+		{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-reserved" "msg" (printf "\"theme-%s.css\": the variant identifier '%s' is reserved for the theme's variant generator, instead rename it to something different" $themevariant.identifier $themevariant.identifier)) }}
 	{{- end }}
 	{{- $themevariants = $themevariants | append $themevariant }}
 {{- end }}
@@ -166,7 +166,7 @@ Generator run:
 			{{- break }}
 		{{- end }}
 		{{- if in $chain $next }}
-			{{- errorf "the print variant of variant '%s' runs in a loop '%s', instead make one of them name itself; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#theme-variant-print" $.identifier (delimit ($chain | append $next) " -> ") }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-loop-print" "msg" (printf "the print variant of variant '%s' runs in a loop '%s', instead make one of them name itself; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#theme-variant-print" $.identifier (delimit ($chain | append $next) " -> "))) }}
 			{{- break }}
 		{{- end }}
 		{{- $chain = $chain | append $next }}
@@ -266,7 +266,7 @@ Generator run:
 	{{- range $scriptthemevariants }}
 		{{- $identifiers = $identifiers | append .identifier }}
 	{{- end }}
-	{{- errorf "the variants '%s' have a script but there is no variant they could choose, instead also configure the variants their script returns, hidden if they should not show in the variant switcher; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#scripted-variants" (delimit $identifiers "', '") }}
+	{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-script-targets" "msg" (printf "the variants '%s' have a script but there is no variant they could choose, instead also configure the variants their script returns, hidden if they should not show in the variant switcher; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/#scripted-variants" (delimit $identifiers "', '"))) }}
 {{- end }}
 
 {{- /*
@@ -631,7 +631,7 @@ Write yet non-dynamic stuff
 				"\n})();"
 			}}
 		{{- else }}
-			{{- errorf "\"%s.js\": file of the variant script not found in \"assets/js\"" $script }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-script-file" "msg" (printf "\"%s.js\": file of the variant script not found in \"assets/js\"" $script)) }}
 		{{- end }}
 	{{- end }}
 	{{- $variantscripts = print $variantscripts "\n" }}
@@ -656,7 +656,7 @@ Write yet non-dynamic stuff
 		{{- $themecontent = print $themecontent (replaceRE `([ \t]*)(:root)` "${1}&${2}" .Content) }}
 	{{- else }}
 		{{- if not $imports }}
-			{{- errorf "\"theme-%s.css\": file not found in \"assets/css\"" $identifier }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-file" "msg" (printf "\"theme-%s.css\": file not found in \"assets/css\"" $identifier)) }}
 		{{- end }}
 	{{- end }}
 	{{- $chroma := "" }}
@@ -670,7 +670,7 @@ Write yet non-dynamic stuff
 	{{- range findRESubmatch `[ \t]*@import\s+[^$;]*?[('"/\s]theme-([^.]*?)\.css` $themecontent }}
 		{{- $subidentifier := index . 1 }}
 		{{- if in $chain $subidentifier }}
-			{{- errorf "the imports of variant '%s' run in a loop '%s', instead remove one of the imports; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#imports" (index $chain 0) (delimit ($chain | append $subidentifier) " -> ") }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-loop-imports" "msg" (printf "the imports of variant '%s' run in a loop '%s', instead remove one of the imports; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#imports" (index $chain 0) (delimit ($chain | append $subidentifier) " -> "))) }}
 			{{- continue }}
 		{{- end }}
 		{{- $themevariant = partial "inline/themeVariants/get-theme-details" (dict "themevariant" $themevariant "identifier" $subidentifier "themevariants" $.themevariants "chain" $chain) }}
@@ -717,18 +717,18 @@ Write yet non-dynamic stuff
 			{{- continue }}
 		{{- end }}
 		{{- if hasPrefix $url "/" }}
-			{{- errorf "\"%s\": UNSUPPORTED root-relative url(%s), instead give the path relative to \"assets/css\"" $file $url }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-url-root" "msg" (printf "\"%s\": UNSUPPORTED root-relative url(%s), instead give the path relative to \"assets/css\"" $file $url)) }}
 			{{- continue }}
 		{{- end }}
 		{{- if findRE `[?#]` $url 1 }}
-			{{- errorf "\"%s\": UNSUPPORTED query string or fragment in url(%s), instead give the plain path of the file" $file $url }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-url-query" "msg" (printf "\"%s\": UNSUPPORTED query string or fragment in url(%s), instead give the plain path of the file" $file $url)) }}
 			{{- continue }}
 		{{- end }}
 		{{- with resources.Get (path.Join "css" $url) }}
 			{{- /* the following code causes Hugo to generate our file in public */}}
 			{{- $published := .RelPermalink }}
 		{{- else }}
-			{{- errorf "\"%s\": file of url(%s) not found relative to \"assets/css\"" $file $url }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-url-file" "msg" (printf "\"%s\": file of url(%s) not found relative to \"assets/css\"" $file $url)) }}
 		{{- end }}
 	{{- end }}
 	{{- return "" }}
@@ -744,14 +744,14 @@ Write yet non-dynamic stuff
 		{{- /* an effect can import other effects, which are taken in where they
 			are imported, like the effects of a variant */}}
 		{{- if findRE `@import\b` (replaceRE `[ \t]*@import\s+[^$;]*?[('"/\s]effect-[^.]*?\.css["']?\s*\)?\s*;?` "" $effectcontent) 1 }}
-			{{- errorf "\"effect-%s.css\": UNSUPPORTED use of @import for anything but an effect in an effect, instead import it in the variant" $effect }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-effect-import" "msg" (printf "\"effect-%s.css\": UNSUPPORTED use of @import for anything but an effect in an effect, instead import it in the variant" $effect)) }}
 		{{- end }}
 		{{- $tempeffectcontent := $effectcontent }}
 		{{- range findRESubmatch `[ \t]*@import\s+[^$;]*?[('"/\s]effect-([^.]*?)\.css` $effectcontent }}
 			{{- $subeffect := index . 1 }}
 			{{- $subeffectcontent := "" }}
 			{{- if in $chain $subeffect }}
-				{{- errorf "the imports of effect '%s' run in a loop '%s', instead remove one of the imports; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#writing-your-own-effect" (index $chain 0) (delimit ($chain | append $subeffect) " -> ") }}
+				{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-loop-effect" "msg" (printf "the imports of effect '%s' run in a loop '%s', instead remove one of the imports; see https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/#writing-your-own-effect" (index $chain 0) (delimit ($chain | append $subeffect) " -> "))) }}
 			{{- else }}
 				{{- $subeffectcontent = partial "inline/themeVariants/get-effect" (dict "effect" $subeffect "chain" $chain) }}
 			{{- end }}
@@ -761,7 +761,7 @@ Write yet non-dynamic stuff
 		{{- /* a file is only published if a configured effect asks for it */}}
 		{{- partial "inline/themeVariants/publish-css-files" (dict "file" (printf "effect-%s.css" $effect) "content" .Content) }}
 	{{- else }}
-		{{- errorf "\"effect-%s.css\": file not found in \"assets/css\"" $effect }}
+		{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-effect-file" "msg" (printf "\"effect-%s.css\": file not found in \"assets/css\"" $effect)) }}
 	{{- end }}
 	{{- return $effectcontent }}
 {{- end }}
@@ -777,7 +777,7 @@ Write yet non-dynamic stuff
 		{{- with resources.Get (path.Join "css" (path.Dir $file) $path) }}
 			{{- $content = replace $content $statement .Content 1 }}
 		{{- else }}
-			{{- errorf "\"%s\": file of @import '%s' not found relative to it" $file $path }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-import-file" "msg" (printf "\"%s\": file of @import '%s' not found relative to it" $file $path)) }}
 		{{- end }}
 	{{- end }}
 	{{- return $content }}
@@ -789,7 +789,7 @@ Write yet non-dynamic stuff
 	{{- with resources.Get (printf "/css/chroma-%s.css" $chroma) }}
 		{{- $chromacontent = .Content }}
 	{{- else }}
-		{{- errorf "\"chroma-%s.css\": file not found in \"assets/css\"" $chroma }}
+		{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-chroma-file" "msg" (printf "\"chroma-%s.css\": file not found in \"assets/css\"" $chroma)) }}
 	{{- end }}
 	{{- return $chromacontent }}
 {{- end }}

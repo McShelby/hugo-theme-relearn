@@ -3,7 +3,7 @@
 {{- if .IsHome }}
   {{- $hugoVersion := "0.169.0" }}
   {{- if lt hugo.Version $hugoVersion }}
-    {{- errorf "The Relearn theme requires Hugo %s or later" $hugoVersion }}
+    {{- partial "_relearn/error.gotmpl" (dict "id" "relearn-hugo-version" "msg" (printf "The Relearn theme requires Hugo %s or later" $hugoVersion)) }}
   {{- end }}
 {{- end }}
 <html id="R-html" lang="{{ .Page.Language.Locale }}" dir="{{ .Page.Language.Direction | default (T "Reading-direction") | default "ltr" }}" itemscope itemtype="http://schema.org/Article" data-r-output-format="{{ .Store.Get "relearnOutputFormat" }}">

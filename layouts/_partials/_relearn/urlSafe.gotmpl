@@ -12,7 +12,7 @@
 		{{- $filepath := "[virtual file]" }}{{ with and .page .page.File .page.File.Filename }}{{ $filepath = . }}{{ end }}
 		{{- $msg = printf "%q: %s" $filepath $msg }}
 	{{- end }}
-	{{- warnf "%s" $msg }}
+	{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-url-script" "msg" $msg) }}
 	{{- $url = "#ZgotmplZ" }}
 {{- end }}
 {{- return $url }}

@@ -35,7 +35,7 @@
 			{{- $where = dict "expr" $expr "op" $op "literals" $literals }}
 		{{- end }}
 	{{- else }}
-		{{- warnf "%q: invalid parameter 'where=%s' for shortcode 'pages': expected '<pipeline> <operator> <literal>'" $filepath . }}
+		{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-pages-param-where" "msg" (printf "%q: invalid parameter 'where=%s' for shortcode 'pages': expected '<pipeline> <operator> <literal>'" $filepath .)) }}
 	{{- end }}
 {{- end }}
 {{- $groupby := "" }}
@@ -99,7 +99,7 @@
 		{{- $roots = $roots | append (dict "Page" .Page "Label" .LinkTitle "Children" slice) }}
 	{{- end }}
 {{- else }}
-	{{- warnf "%q: invalid parameter 'axis=%s' for shortcode 'pages'" $filepath $axis }}
+	{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-pages-param-axis" "msg" (printf "%q: invalid parameter 'axis=%s' for shortcode 'pages'" $filepath $axis)) }}
 {{- end }}
 
 {{- /* the structure is only ever changed on request; a flattened forest keeps

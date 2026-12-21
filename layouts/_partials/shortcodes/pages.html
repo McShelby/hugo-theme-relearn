@@ -9,7 +9,7 @@
   {{- else if partial "_relearn/urlValid.gotmpl" (dict "url" . "page" $call.page) }}
     {{- /* a value that does not parse is reported for that alone */}}
     {{- $filepath := "[virtual file]" }}{{ with and $call.page $call.page.File $call.page.File.Filename }}{{ $filepath = . }}{{ end }}
-    {{- errorf "%q: parameter 'pageref' %q for shortcode 'pages' is not a page" $filepath . }}
+    {{- partial "_relearn/error.gotmpl" (dict "id" "relearn-pages-pageref" "msg" (printf "%q: parameter 'pageref' %q for shortcode 'pages' is not a page" $filepath .)) }}
   {{- end }}
 {{- end }}
 {{- $p := partial "_relearn/pagesParams.gotmpl" $call }}
@@ -19,7 +19,7 @@
 {{- /* an unknown display, be it a typo or inherited by cascade, must not abort the build */}}
 {{- $display := $p.display }}
 {{- if not (templates.Exists (printf "_partials/pages/%s.html" $display)) }}
-  {{- warnf "%q: unknown display '%s' for shortcode 'pages', falling back to 'tree'; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/pages#parameters" $filepath $display }}
+  {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-pages-display" "msg" (printf "%q: unknown display '%s' for shortcode 'pages', falling back to 'tree'; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/pages#parameters" $filepath $display)) }}
   {{- $display = "tree" }}
 {{- end }}
 

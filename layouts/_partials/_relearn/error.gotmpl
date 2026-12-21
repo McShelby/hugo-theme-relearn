@@ -1,0 +1,9 @@
+{{- /*
+Logs an error under an ID. The message ends with the ID, like a warning's.
+Ignoring an error lets a build pass that is broken.
+
+	{{ partial "_relearn/error.gotmpl" (dict "id" "relearn-<scope>-<topic>" "msg" (printf "..." $value)) }}
+
+Each call has an ID of its own.
+*/}}
+{{- erroridf .id "%s [%s]" .msg .id }}

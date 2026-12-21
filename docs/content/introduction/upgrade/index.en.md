@@ -50,6 +50,14 @@ Say, you are using Relearn 4.0.1 and want to upgrade your project to the latest 
 
 This procedure may lead to more work than updating in one single step, but it will be far easier to make adaptions and can be divided into smaller units of work.
 
+Each message of the theme ends with its ID. If you've checked a warning and want to keep your project as it is, add its ID to Hugo's [`ignoreLogs`](https://gohugo.io/configuration/all/#ignorelogs) option to stop it from showing.
+
+{{< multiconfig file=hugo >}}
+ignoreLogs = ['relearn-search-lunr-language']
+{{< /multiconfig >}}
+
+An error names its ID as well, but ignoring it lets a broken build pass.
+
 ## Upgrade the Theme
 
 Updating the theme depends on the way [how you've installed it](introduction/quickstart#install-the-theme).

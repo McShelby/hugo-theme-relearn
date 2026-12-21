@@ -36,7 +36,7 @@
   {{- end }}
 {{- end }}
 {{- with $missingcontentlangs }}
-  {{- warnf "UNSUPPORTED search language %v found, content of this language will not be findable by the lunr search adapter; see https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search#supported-languages" . }}
+  {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-search-lunr-language" "msg" (printf "UNSUPPORTED search language %v found, content of this language will not be findable by the lunr search adapter; see https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search#supported-languages" .)) }}
 {{- end }}
 {{- $contentlangs = $contentlangs | complement $missingcontentlangs }}
 {{- $bundle.Set "imports" $imports }}

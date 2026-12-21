@@ -78,7 +78,7 @@
 	{{- with try (int (index $p $name)) }}
 		{{- if .Err }}
 			{{- $filepath := "[virtual file]" }}{{ with and $origin $origin.File $origin.File.Filename }}{{ $filepath = . }}{{ end }}
-			{{- warnf "%q: invalid parameter '%s=%v' for shortcode 'pages': expected a number" $filepath $name (index $p $name) }}
+			{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-pages-param-number" "msg" (printf "%q: invalid parameter '%s=%v' for shortcode 'pages': expected a number" $filepath $name (index $p $name))) }}
 			{{- $default := index $defaults $name }}
 			{{- if eq $default "" }}
 				{{- $default = 1 }}
@@ -125,7 +125,7 @@
 				{{- $params = .Value }}
 			{{- else }}
 				{{- $filepath := "[virtual file]" }}{{ with and $origin $origin.File $origin.File.Filename }}{{ $filepath = . }}{{ end }}
-				{{- warnf "%q: invalid parameter 'params' for shortcode 'pages': expected JSON, TOML or YAML describing a map" $filepath }}
+				{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-pages-param-params" "msg" (printf "%q: invalid parameter 'params' for shortcode 'pages': expected JSON, TOML or YAML describing a map" $filepath)) }}
 			{{- end }}
 		{{- end }}
 	{{- else }}

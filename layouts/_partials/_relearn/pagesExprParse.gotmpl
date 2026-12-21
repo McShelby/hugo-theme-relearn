@@ -80,7 +80,7 @@
 
 {{- if $error }}
 	{{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-	{{- warnf "%q: invalid parameter '%s=%s' for shortcode 'pages': %s" $filepath $param $expr $error }}
+	{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-pages-param-expression" "msg" (printf "%q: invalid parameter '%s=%s' for shortcode 'pages': %s" $filepath $param $expr $error)) }}
 {{- end }}
 
 {{- return (dict

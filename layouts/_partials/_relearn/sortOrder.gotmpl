@@ -18,7 +18,7 @@
 {{- end }}
 {{- if not (in (slice "weight" "linktitle" "lastmod" "expirydate" "publishdate" "date" "length" "default") $by) }}
 	{{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-	{{- warnf "%q: Unknown pages sort order %q" $filepath $by }}
+	{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-pages-sort" "msg" (printf "%q: Unknown pages sort order %q" $filepath $by)) }}
 	{{- $by = "default" }}
 {{- end }}
 

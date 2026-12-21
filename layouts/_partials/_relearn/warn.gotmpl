@@ -1,0 +1,11 @@
+{{- /*
+Logs a warning under an ID, so a site can silence it by listing the ID in
+`ignoreLogs` of its project configuration. The message ends with the ID, as
+Hugo names it only in the hint to suppress it, printed on lines of their own.
+
+	{{ partial "_relearn/warn.gotmpl" (dict "id" "relearn-<scope>-<topic>" "msg" (printf "..." $value)) }}
+
+Each call has an ID of its own. Called only when there is something to report,
+so the partial call costs nothing on a build without warnings.
+*/}}
+{{- warnidf .id "%s [%s]" .msg .id }}

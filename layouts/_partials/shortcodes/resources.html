@@ -10,7 +10,7 @@
   {{- $page = $target }}
 {{- else if and $pageref (partial "_relearn/urlValid.gotmpl" (dict "url" $pageref "page" $page)) }}
   {{- /* a value that does not parse is reported for that alone */}}
-  {{- errorf "%q: parameter 'pageref' %q for shortcode 'resources' is not a page" $filepath $pageref }}
+  {{- partial "_relearn/error.gotmpl" (dict "id" "relearn-resources-pageref" "msg" (printf "%q: parameter 'pageref' %q for shortcode 'resources' is not a page" $filepath $pageref)) }}
 {{- end }}
 
 {{- $style := .style | default "" }}

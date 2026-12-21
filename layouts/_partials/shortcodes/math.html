@@ -71,7 +71,7 @@
     {{- with .Err }}
       {{- /* only KaTeX's own message is of use, not the template call wrapped around it */}}
       {{- $err := replaceRE `^.*?error calling ToMath: ` "" (printf "%s" .) }}
-      {{- warnf "%q: math formula %q could not be rendered: %s" $.filepath $.tex $err }}
+      {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-math-formula" "msg" (printf "%q: math formula %q could not be rendered: %s" $.filepath $.tex $err)) }}
       {{- $html = partial "inline/math-markdown-proof" (printf "<span class=\"katex-error\" title=\"%s\">%s</span>" (htmlEscape $err) (htmlEscape $.tex)) }}
     {{- else }}
       {{- $html = partial "inline/math-markdown-proof" .Value }}

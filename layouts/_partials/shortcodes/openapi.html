@@ -9,7 +9,7 @@
   {{- $site = index . 0 }}
 {{- else }}
   {{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-  {{- warnf "%q: WARNING parameter 'lang' for shortcode 'openapi' is '%s' which is not a language of this site, using the language of the page instead" $filepath $lang }}
+  {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-openapi-lang" "msg" (printf "%q: WARNING parameter 'lang' for shortcode 'openapi' is '%s' which is not a language of this site, using the language of the page instead" $filepath $lang)) }}
 {{- end }}
 {{- $expandAll := $site.Language.Translate "Expand-all" }}
 {{- $collapseAll := $site.Language.Translate "Collapse-all" }}
