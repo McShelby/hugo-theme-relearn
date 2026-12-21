@@ -650,10 +650,18 @@ function initMermaid(update, attrs) {
     return yamlPart + dirPart + graph.content;
   };
 
+  // asked for all graphs before the first of them is changed, as the browser would have
+  // to lay out the whole page anew for each answer otherwise
+  var visibleGraphs = function (elements) {
+    return new Set(Array.from(elements).filter((element) => element.offsetParent !== null));
+  };
+
   var init_func = function (attrs) {
     var is_initialized = false;
     var theme = attrs.theme;
-    document.querySelectorAll('.mermaid').forEach(function (element) {
+    var elements = document.querySelectorAll('.mermaid');
+    var visible = visibleGraphs(elements);
+    elements.forEach(function (element) {
       var parse = parseGraph(decodeHTML(element.innerHTML));
 
       if (parse.yaml.theme) {
@@ -688,7 +696,7 @@ function initMermaid(update, attrs) {
       }
 
       element.innerHTML = graph;
-      if (element.offsetParent !== null) {
+      if (visible.has(element)) {
         element.classList.add('mermaid-render');
       }
       new_element.innerHTML = '<div class="mermaid-code">' + graph + '</div>' + element.outerHTML;
@@ -700,6 +708,7 @@ function initMermaid(update, attrs) {
   var update_func = function (attrs) {
     var is_initialized = false;
     var theme = attrs.theme;
+    var visible = visibleGraphs(document.querySelectorAll('.mermaid-container .mermaid'));
     document.querySelectorAll('.mermaid-container').forEach(function (e) {
       var element = e.querySelector('.mermaid');
       var code = e.querySelector('.mermaid-code');
@@ -713,7 +722,7 @@ function initMermaid(update, attrs) {
           return;
         }
       }
-      if (element.offsetParent !== null) {
+      if (visible.has(element)) {
         element.classList.add('mermaid-render');
       } else {
         element.classList.remove('mermaid-render');
