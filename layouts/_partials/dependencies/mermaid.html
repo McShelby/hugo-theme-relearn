@@ -2,36 +2,6 @@
 {{- $location := .location }}
 {{- if eq $location "footer" }}
   {{- with $page }}
-    {{- with partial "asset.gotmpl" "/js/js-yaml/js-yaml.umd.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" "/js/d3/d3-color.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" "/js/d3/d3-dispatch.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" "/js/d3/d3-drag.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" "/js/d3/d3-ease.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" "/js/d3/d3-interpolate.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" "/js/d3/d3-selection.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" "/js/d3/d3-timer.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" "/js/d3/d3-transition.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
-    {{- with partial "asset.gotmpl" "/js/d3/d3-zoom.min.js" }}
-    <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} defer></script>
-    {{- end }}
     {{- $init := "{}" }}
     {{- range slice .Site.Params .Params }}
       {{- with index . "mermaid" }}
@@ -44,8 +14,36 @@
       script, as `dependencies/theme.html` explains; it is escaped for the attribute
       like any other value, which also keeps Hugo from rewriting what looks like a URL
       inside of it for `relativeURLs` */}}
-    {{- with partial "asset.gotmpl" "/js/mermaid/mermaid.min.js" }}
+    {{- with partial "asset.gotmpl" (dict "res" (partialCached "inline/mermaid-bundle" "") "minify" false) }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-mermaid-initialize="{{ $init | transform.Unmarshal | jsonify }}" id="R-mermaid-page-config" defer></script>
     {{- end }}
   {{- end }}
+{{- end }}
+
+{{- /*
+Returns the script of Mermaid with everything the theme needs for it, joined into one.
+
+The files are joined as they are: they arrive built, find each other by the globals
+they set, and a site may replace each of them by its own.
+*/}}
+{{- define "_partials/inline/mermaid-bundle" }}
+	{{- $parts := slice }}
+	{{- range slice
+		"js-yaml/js-yaml.umd.min.js"
+		"d3/d3-color.min.js"
+		"d3/d3-dispatch.min.js"
+		"d3/d3-drag.min.js"
+		"d3/d3-ease.min.js"
+		"d3/d3-interpolate.min.js"
+		"d3/d3-selection.min.js"
+		"d3/d3-timer.min.js"
+		"d3/d3-transition.min.js"
+		"d3/d3-zoom.min.js"
+		"mermaid/mermaid.min.js"
+	}}
+		{{- with resources.Get (print "/js/" .) }}
+			{{- $parts = $parts | append . }}
+		{{- end }}
+	{{- end }}
+	{{- return ($parts | resources.Concat "js/theme-mermaid.js") }}
 {{- end }}

@@ -422,10 +422,9 @@ var variants = {
     // the color; a value that is no color leaves all of this to the fallback
     var text = 'oklch(from ' + color + ' clamp(0, (0.6 - l) * 1000, 1) 0 0 / 1)';
     var halo = 'oklch(from ' + color + ' clamp(0, (l - 0.6) * 1000, 1) 0 0 / calc(1 - alpha))';
-    var label = 'color: ' + text + '; -webkit-text-stroke-color: ' + halo + ';';
+    var label = 'color: ' + text + '; stroke: ' + halo + ';';
     this.adjustCSSRules('#R-body svg ' + selector + ' > rect', 'fill: ' + color + ';', sheet);
-    this.adjustCSSRules('#R-body svg ' + selector + ' > .label .nodeLabel', label, sheet);
-    this.adjustCSSRules('#R-body svg ' + selector + ' > .cluster-label .nodeLabel', label, sheet);
+    this.adjustCSSRules('#R-body svg ' + selector + ' > text', label, sheet);
   },
 
   // whatever is drawn in the graph may end up on any color, so it comes in a light and
@@ -435,9 +434,11 @@ var variants = {
     var graph = '#R-vargenerator svg';
     sheet.insertRule(graph + ' :is(.node, .cluster) > rect { stroke: #fff; stroke-width: 2px; outline: 2px solid #000; }', sheet.cssRules.length);
     // the fallback for a value that is no color: its box inherits the fill, its text the color
-    sheet.insertRule(graph + ' :is(.node, .cluster) { fill: #fff; }', sheet.cssRules.length);
-    sheet.insertRule(graph + ' :is(.label, .cluster-label) { color: #000; -webkit-text-stroke: 3px transparent; paint-order: stroke fill; }', sheet.cssRules.length);
-    sheet.insertRule(graph + ' path.flowchart-link { stroke: #fff !important; stroke-width: 4px !important; }', sheet.cssRules.length);
+    sheet.insertRule(graph + ' :is(.node, .cluster) { color: #000; fill: #fff; }', sheet.cssRules.length);
+    sheet.insertRule(graph + ' :is(.node, .cluster) > text { fill: currentColor; paint-order: stroke fill; stroke-width: 3px; }', sheet.cssRules.length);
+    // the arrow ends are drawn as big as the lines are wide; the boxes cover what reaches into them
+    sheet.insertRule(graph + ' .edge > path { stroke: #fff; stroke-width: 4px; }', sheet.cssRules.length);
+    sheet.insertRule(graph + ' .edge > .marker { fill: #fff; stroke-width: 8px; }', sheet.cssRules.length);
     sheet.insertRule(graph + ' .edgePaths { filter: drop-shadow(0 0 2px #000) drop-shadow(0 0 2px #000); }', sheet.cssRules.length);
   },
 
@@ -451,8 +452,7 @@ var variants = {
     var styleSubgraphs = function (node) {
       if (!node) return;
       if (node.id && node.color) {
-        // Mermaid puts the id of its SVG in front of the one we gave the subgraph
-        this.styleGraphGroup('[id$="-' + node.id + '"]', node.color);
+        this.styleGraphGroup('.cluster[data-id="' + node.id + '"]', node.color);
       }
       if (node.children) {
         node.children.forEach((child) => styleSubgraphs.call(this, child));
@@ -464,11 +464,6 @@ var variants = {
     this.styleGraphContrast();
 
     var sheet = this.graphSheet();
-    // the arrow ends grow from their tip, so they still end at the box and not inside of it
-    sheet.insertRule('#R-vargenerator svg marker.flowchart-v2 { overflow: visible; }', sheet.cssRules.length);
-    sheet.insertRule('#R-vargenerator svg marker.flowchart-v2 .arrowMarkerPath { transform: scale(3); transform-origin: 10px 5px; }', sheet.cssRules.length);
-    // an arrow end is shared by all edges, so it takes its color from the edge it is drawn for
-    sheet.insertRule('#R-vargenerator svg marker.flowchart-v2 .arrowMarkerPath { fill: context-stroke !important; stroke: context-stroke !important; }', sheet.cssRules.length);
     sheet.insertRule('#R-vargenerator svg .node:hover > rect { ' + this.graphhighlight + ' }', sheet.cssRules.length);
     this.variantvariables.forEach(
       function (e) {
@@ -487,9 +482,11 @@ var variants = {
     var highlight = this.graphhighlight;
     var graph = '#R-vargenerator svg';
     // Mermaid makes the id of an edge from the names of the boxes it connects, followed by a counter
-    var edge = 'path[data-id*="L_' + from + '_' + to + '_"]';
+    var edge = '.edge[data-id^="L_' + from + '_' + to + '_"]';
     var boxes = ':is(.node.' + from + ', .node.' + to + ')';
-    sheet.insertRule(graph + ' ' + edge + ':hover, ' + graph + ':has(' + boxes + ':hover) ' + edge + ' { ' + highlight + ' }', sheet.cssRules.length);
+    var edges = ':is(' + graph + ' ' + edge + ':hover, ' + graph + ':has(' + boxes + ':hover) ' + edge + ')';
+    sheet.insertRule(edges + ' > path { ' + highlight + ' }', sheet.cssRules.length);
+    sheet.insertRule(edges + ' > .marker { fill: var(--INTERNAL-ACCENT-color); }', sheet.cssRules.length);
     sheet.insertRule(graph + ':has(' + edge + ':hover) ' + boxes + ' > rect { ' + highlight + ' }', sheet.cssRules.length);
   },
 
@@ -533,8 +530,7 @@ var variants = {
       return content;
     }.bind(this);
 
-    // ELK packs the nested subgraphs into a block too dense to read
-    var graph = '---\nconfig:\n  layout: dagre\n---\nflowchart LR\n' + generateSubgraph(this.structure, '  ') + this.variantvariables.reduce((a, e) => a + this.generateGraphVarGroupedEdge(e), '') + g_handler;
+    var graph = 'flowchart LR\n' + generateSubgraph(this.structure, '  ') + this.variantvariables.reduce((a, e) => a + this.generateGraphVarGroupedEdge(e), '') + g_handler;
 
     console.log(graph);
     return graph;

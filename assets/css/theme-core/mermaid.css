@@ -3,7 +3,8 @@
   margin-top: 1.7rem;
 }
 
-.mermaid {
+/* the graph drawn by Mermaid has this class as well */
+.mermaid:not(svg) {
   display: inline-block;
   border: 1px solid transparent;
   border-radius: var(--block-radius);
@@ -14,7 +15,7 @@
   width: 100%;
 }
 /* a graph not drawn yet still holds its source, whose long lines must not widen the page */
-.mermaid:not([data-processed]) {
+.mermaid:not(svg, [data-processed]) {
   overflow: hidden;
 }
 .mermaid-container.zoomable > .mermaid:hover {

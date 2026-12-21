@@ -246,8 +246,16 @@ function drawMermaidGraph(element) {
   var box = document.createElement('div');
   box.style.cssText = 'position: absolute; top: 0; inset-inline-start: 0; visibility: hidden; width: ' + element.offsetWidth + 'px;';
   document.body.appendChild(box);
-  return mermaid
-    .render(id, source, box)
+  return Promise.resolve()
+    .then(function () {
+      if (mermaid.mermaidAPI) {
+        // the site brings an older Mermaid of its own
+        return mermaid.render(id, source, box);
+      }
+      // since Mermaid 13, the width is told instead of taken from the box; it would
+      // squeeze any other diagram
+      return mermaid.render(id, source, mermaid.detectType(source) == 'gantt' ? { availableWidth: element.offsetWidth } : {});
+    })
     .then(function (result) {
       // the source was changed while we were drawing, e.g. as printing began or
       // ended; its own drawing takes care of it and must not be overwritten
@@ -424,7 +432,7 @@ export function initMermaid(update, attrs) {
   var init_func = function (attrs) {
     var is_initialized = false;
     var theme = attrs.theme;
-    var elements = document.querySelectorAll('.mermaid');
+    var elements = document.querySelectorAll('.mermaid:not(svg)');
     var visible = visibleGraphs(elements);
     elements.forEach(function (element) {
       var parse = parseGraph(decodeHTML(element.innerHTML));
@@ -473,7 +481,7 @@ export function initMermaid(update, attrs) {
   var update_func = function (attrs) {
     var is_initialized = false;
     var theme = attrs.theme;
-    var visible = visibleGraphs(document.querySelectorAll('.mermaid-container .mermaid'));
+    var visible = visibleGraphs(document.querySelectorAll('.mermaid-container .mermaid:not(svg)'));
     document.querySelectorAll('.mermaid-container').forEach(function (e) {
       var element = e.querySelector('.mermaid');
       var code = e.querySelector('.mermaid-code');
@@ -507,7 +515,7 @@ export function initMermaid(update, attrs) {
   if (update && !mermaidInitialized) {
     return;
   }
-  if (typeof mermaid == 'undefined' || typeof mermaid.mermaidAPI == 'undefined') {
+  if (typeof mermaid == 'undefined' || typeof mermaid.render == 'undefined') {
     return;
   }
 
@@ -578,10 +586,95 @@ export function initMermaid(update, attrs) {
   }
 }
 
+// an icon in the text of a graph, like `fa:fa-book`
+var MERMAID_ICON = /(fa[bdklrs]?):fa-([\w-]+)/;
+
+// the icon as Font Awesome draws it by its font, for an em of the given size; nothing
+// if its stylesheet doesn't know the icon
+function mermaidIcon(style, name, size, attrs) {
+  var element = document.createElement('i');
+  element.className = style + ' fa-' + name;
+  document.body.appendChild(element);
+  // the character, which may be followed by a slash and its alternative text
+  var glyph = /^"([^"]+)"/.exec(getComputedStyle(element, '::before').content);
+  var font = getComputedStyle(element);
+  var family = font.fontFamily;
+  var weight = font.fontWeight;
+  element.remove();
+  return glyph && { tag: 'text', attrs: Object.assign({ 'font-family': family, 'font-weight': weight, 'font-size': size, 'text-anchor': 'middle' }, attrs), children: [glyph[1]] };
+}
+
+// Mermaid leaves icons and click callbacks to its plugins; this one covers what the theme
+// needs of them without shipping theirs
+var mermaidPlugin = {
+  kind: 'extension',
+  id: 'relearn',
+  claims: ['icons', 'callbacks'],
+  // the icons in the text of a graph; one we don't know stays as it is written
+  inline: [
+    {
+      pattern: MERMAID_ICON,
+      box: function (source, request) {
+        var match = MERMAID_ICON.exec(source);
+        var size = request.font.size;
+        // as wide as Font Awesome makes its icons
+        var width = 1.25 * size;
+        var baseline = 0.875 * size;
+        var node = mermaidIcon(match[1], match[2], size, { x: width / 2, y: baseline });
+        return node ? { width: width, height: size, baseline: baseline, node: node } : undefined;
+      },
+    },
+  ],
+  // the icons that are a shape of their own, like in a mindmap, drawn into a square
+  glyphs: {
+    glyph: function (name, request) {
+      var match = /^(fa[bdklrs]?):(?:fa-)?([\w-]+)$/.exec(name);
+      var size = request.size;
+      return match ? mermaidIcon(match[1], match[2], 0.8 * size, { x: size / 2, y: 0.8 * size, fill: request.paint || 'currentColor' }) : null;
+    },
+  },
+  postParse: function (ast, context) {
+    var callbacks = [];
+    var collect = function (node) {
+      if (node.callback) {
+        callbacks.push(node.callback);
+      }
+      (node.children || []).forEach(collect);
+    };
+    if (context.securityLevel == 'loose') {
+      collect(ast);
+    }
+    context.state.callbacks = callbacks;
+    return ast;
+  },
+  // called by the `bindFunctions` of a drawn graph
+  afterMount: function (element, result, state) {
+    (state.callbacks || []).forEach(function (callback) {
+      callback.targets.forEach(function (id) {
+        // the arguments are separated by commas, those holding one are quoted
+        var args = callback.args === undefined ? [id] : (callback.args.match(/"[^"]*"|[^,\s][^,]*/g) || []).map((arg) => arg.trim().replace(/^"(.*)"$/, '$1'));
+        element.querySelectorAll('.node[data-id="' + CSS.escape(id) + '"]').forEach(function (node) {
+          node.addEventListener('click', function () {
+            // the name may lead through objects, like `variants.changeColor`
+            var path = callback.name.split('.');
+            var name = path.pop();
+            var owner = path.reduce((object, key) => object?.[key], window);
+            if (typeof owner?.[name] == 'function') {
+              owner[name](...args);
+            }
+          });
+        });
+      });
+    });
+  },
+};
+
 function useMermaid(config) {
   delete config.theme;
   mermaidConfig = config;
-  if (typeof mermaid != 'undefined' && typeof mermaid.mermaidAPI != 'undefined') {
+  if (typeof mermaid != 'undefined' && typeof mermaid.render != 'undefined') {
+    // a Mermaid older than 13 has no plugins and does all of this itself
+    mermaid.registerPlugins && mermaid.registerPlugins([mermaidPlugin]);
     mermaid.initialize(Object.assign({ securityLevel: 'antiscript', startOnLoad: false }, config));
   }
 }
