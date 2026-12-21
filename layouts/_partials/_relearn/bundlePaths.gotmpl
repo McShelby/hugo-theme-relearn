@@ -1,0 +1,28 @@
+{{- /*
+Returns a bundle made by `js.Build` with the paths Hugo writes into it cut to
+their part inside `assets`, so the bundle, and any hash taken from it, is the
+same on every machine.
+
+	{{ $js = partial "_relearn/bundlePaths.gotmpl" (dict "res" $js "targetPath" $targetPath) }}
+
+Hugo names each module after its absolute path on the machine building the site
+(https://github.com/gohugoio/hugo/issues/15809): in comments, and for a CommonJS module as the key of its
+wrapper. A minified bundle has none, and is returned as it is. As those keys
+tell the modules apart, a path is cut after its last `assets` folder, which is
+unique as long as no folder inside `assets` has that name.
+
+`targetPath` is the one given to `js.Build`; asking the bundle for its name
+would publish it.
+*/}}
+{{- $res := .res }}
+{{- $content := $res.Content }}
+{{- $paths := findRE `ns-hugo-[a-z]+:[^"\r\n]+` $content | uniq }}
+{{- if $paths }}
+	{{- range $paths }}
+		{{- $path := replaceRE `^(ns-hugo-[a-z]+:).*[/\\]assets[/\\]+` "${1}" . }}
+		{{- $path = replaceRE `[/\\]+` "/" $path }}
+		{{- $content = replace $content . $path }}
+	{{- end }}
+	{{- $res = resources.FromString .targetPath $content }}
+{{- end }}
+{{- return $res }}

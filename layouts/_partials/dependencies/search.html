@@ -157,8 +157,9 @@ bundles come out alike share one.
 	{{- $id := md5 (jsonify (slice $entry ($bundle.Get "params") ($bundle.Get "shims") $context)) }}
 	{{- /* named like what Hugo's `minify` would have written */}}
 	{{- $minify := partialCached "_relearn/minify.gotmpl" "" }}
+	{{- $target := printf "js/theme-search.%s%s.js" $id (cond $minify ".min" "") }}
 	{{- $js := resources.FromString (printf "js/theme-search-entry.%s.js" (md5 $entry)) $entry | js.Build (dict
-		"targetPath" (printf "js/theme-search.%s%s.js" $id (cond $minify ".min" ""))
+		"targetPath" $target
 		"format" "iife"
 		"params" ($bundle.Get "params")
 		"importContext" ($bundle.Get "importContext")
@@ -166,5 +167,6 @@ bundles come out alike share one.
 		"defines" $defines
 		"minify" $minify
 	) }}
+	{{- $js = partial "_relearn/bundlePaths.gotmpl" (dict "res" $js "targetPath" $target) }}
 	{{- return dict "js" $js "ownIndex" ($bundle.Get "ownIndex") }}
 {{- end }}

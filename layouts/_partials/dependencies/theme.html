@@ -37,7 +37,9 @@
     {{- /* Hugo caches a generated file by its name alone, while the translations, the
       variants and their scripts differ between the sites of its sites matrix */}}
     {{- $bootid := md5 (jsonify $bootparams) }}
-    {{- $bootjs := resources.Get "/js/theme-boot/index.js" | js.Build (dict "targetPath" (printf "js/theme-boot-modules.%s.js" $bootid) "format" "iife" "params" $bootparams "minify" (partialCached "_relearn/minify.gotmpl" "")) }}
+    {{- $boottarget := printf "js/theme-boot-modules.%s.js" $bootid }}
+    {{- $bootjs := resources.Get "/js/theme-boot/index.js" | js.Build (dict "targetPath" $boottarget "format" "iife" "params" $bootparams "minify" (partialCached "_relearn/minify.gotmpl" "")) }}
+    {{- $bootjs = partial "_relearn/bundlePaths.gotmpl" (dict "res" $bootjs "targetPath" $boottarget) }}
     {{- $headid := md5 (print $headcontent $bootid) }}
     {{- $headjs := slice (resources.FromString (printf "js/theme-boot-parts.%s.js" (md5 $headcontent)) $headcontent) $bootjs | resources.Concat (printf "js/theme-boot.%s.js" $headid) }}
     {{- with partial "asset.gotmpl" $headjs }}
@@ -107,6 +109,7 @@ sites share the one bundle and the script picks the language of the page.
 		a cached file that lacks a language added since */}}
 	{{- /* named like what Hugo's `minify` would have written */}}
 	{{- $minify := partialCached "_relearn/minify.gotmpl" "" }}
-	{{- $js := resources.Get "/js/theme-defer/index.js" | js.Build (dict "targetPath" (printf "js/theme-defer.%s%s.js" (md5 (jsonify $params)) (cond $minify ".min" "")) "format" "iife" "params" $params "minify" $minify) }}
-	{{- return $js }}
+	{{- $target := printf "js/theme-defer.%s%s.js" (md5 (jsonify $params)) (cond $minify ".min" "") }}
+	{{- $js := resources.Get "/js/theme-defer/index.js" | js.Build (dict "targetPath" $target "format" "iife" "params" $params "minify" $minify) }}
+	{{- return partial "_relearn/bundlePaths.gotmpl" (dict "res" $js "targetPath" $target) }}
 {{- end }}
