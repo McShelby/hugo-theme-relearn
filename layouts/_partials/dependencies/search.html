@@ -43,7 +43,7 @@
       sharing the bundle, so they are attributes of the script, as
       `dependencies/theme.html` explains; uglyURLs add a file name to the home page */}}
     {{- $searchjs := partialCached "inline/search-bundle" (cond $disableSearchIndex "" $adapter) }}
-    {{- with partial "asset.gotmpl" $searchjs.js }}
+    {{- with partial "asset.gotmpl" (dict "res" $searchjs.js "minify" false) }}
       {{- if eq $page (site.GetPage "_relearn_searchpage") }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-home="{{ replaceRE "[^/]+$" "" site.Home.RelPermalink }}" data-language-name="{{ site.Language.Name }}" data-rel-base-path="{{ partial "_relearn/relBasePath.gotmpl" $page }}" data-rel-base-uri="{{ partial "_relearn/relBaseUri.gotmpl" $page }}" id="R-search-page-config" defer></script>
       {{- else }}
@@ -155,13 +155,16 @@ bundles come out alike share one.
 		{{- $context = $context | append (md5 .Content) }}
 	{{- end }}
 	{{- $id := md5 (jsonify (slice $entry ($bundle.Get "params") ($bundle.Get "shims") $context)) }}
+	{{- /* named like what Hugo's `minify` would have written */}}
+	{{- $minify := partialCached "_relearn/minify.gotmpl" "" }}
 	{{- $js := resources.FromString (printf "js/theme-search-entry.%s.js" (md5 $entry)) $entry | js.Build (dict
-		"targetPath" (printf "js/theme-search.%s.js" $id)
+		"targetPath" (printf "js/theme-search.%s%s.js" $id (cond $minify ".min" ""))
 		"format" "iife"
 		"params" ($bundle.Get "params")
 		"importContext" ($bundle.Get "importContext")
 		"shims" ($bundle.Get "shims")
 		"defines" $defines
+		"minify" $minify
 	) }}
 	{{- return dict "js" $js "ownIndex" ($bundle.Get "ownIndex") }}
 {{- end }}

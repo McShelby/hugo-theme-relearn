@@ -32,10 +32,7 @@ change.
 	{{- $options = . }}
 {{- end }}
 
-{{- $minify := not hugo.IsServer }}
-{{- if and (isset site.Params "minify") (ne site.Params.minify "") }}
-	{{- $minify = site.Params.minify }}
-{{- end }}
+{{- $minify := partialCached "_relearn/minify.gotmpl" "" }}
 {{- if isset $options "minify" }}
 	{{- $minify = and $minify $options.minify }}
 {{- end }}

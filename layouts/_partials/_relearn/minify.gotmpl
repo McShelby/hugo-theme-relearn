@@ -1,0 +1,15 @@
+{{- /*
+Returns whether the theme minifies what it publishes, as your site's `minify`
+setting asks; left empty, it does unless running `hugo server`.
+
+A bundle should be minified by `js.Build` itself: only esbuild knows the names
+it gives the modules inside are internal, and drops them, where they hold the
+absolute path of each module on the machine building the site.
+*/}}
+{{- $minify := not hugo.IsServer }}
+{{- if and (isset site.Params "minify") (ne site.Params.minify "") }}
+	{{- /* set by an environment variable, the value is a string, and "false" is true
+		to a template */}}
+	{{- $minify = eq (lower (string site.Params.minify)) "true" }}
+{{- end }}
+{{- return $minify }}
