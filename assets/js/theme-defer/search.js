@@ -3,6 +3,7 @@
 import { CONTENT_CHANGED, CONTENT_CHANGING, NO_SCROLL_POSITION, SEARCH_MARKED, T, bus, elc, isPrint, notify, storeInSession } from './core.js';
 import { showToast } from './toast.js';
 import { closeNav, openNav } from './overlay.js';
+import { pluralForm } from './plural.js';
 
 function searchShortcutHandler(event) {
   if (!event.shiftKey && event.altKey && event.ctrlKey && !event.metaKey && event.which == 70 /* f */) {
@@ -311,9 +312,11 @@ function announceMarked(search, delay = 1000) {
     var count = document.querySelectorAll('#R-main mark.search').length;
     if (count) {
       showToast(
-        T.N_matches_on_page.replace('{1}', count).replace('{0}', function () {
-          return search;
-        })
+        pluralForm(T.N_matches_on_page, count)
+          .replace('{1}', count)
+          .replace('{0}', function () {
+            return search;
+          })
       );
     }
   }, delay);

@@ -3,6 +3,7 @@
 
 import * as params from '@params';
 import autoComplete from '../auto-complete/auto-complete.js';
+import { pluralForm } from '../theme-defer/plural.js';
 
 // what the page tells the search; the sites of several languages may share the bundle
 var pageConfig = document.querySelector('#R-search-page-config').dataset;
@@ -336,7 +337,7 @@ function resultHint(value, results) {
   if (!results.length) {
     return resolvePlaceholders(T.No_results_found, [value]);
   }
-  return resolvePlaceholders(T.N_results_found, [value, results.length]);
+  return resolvePlaceholders(pluralForm(T.N_results_found, results.length), [value, results.length]);
 }
 
 // the term a typo was most likely meant as, if the adapter knows; it is only

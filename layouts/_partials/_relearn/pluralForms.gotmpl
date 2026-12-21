@@ -1,0 +1,26 @@
+{{- /*
+Returns a text in all its plural forms, for a script to pick one by a number only known
+in the browser; a text alike for every number is returned as it is.
+
+- language: the language of the text
+- key: the key of the text
+
+The forms are keyed by a number each of them is used for. The numbers follow from the
+plural rules of the CLDR: every form any language has from 1 up is hit by at least one of
+them, and leaving one out loses a form of some language. The text for 0 is a key of its
+own, as most languages have no plural form for it.
+*/}}
+{{- $language := .language }}
+{{- $key := .key }}
+{{- $forms := dict }}
+{{- $texts := slice }}
+{{- range slice 1 2 3 6 7 11 21 1000000 }}
+	{{- $text := $language.Translate $key . }}
+	{{- $forms = merge $forms (dict (string .) $text) }}
+	{{- $texts = $texts | append $text }}
+{{- end }}
+{{- $result := $forms }}
+{{- if eq (len (uniq $texts)) 1 }}
+	{{- $result = index $texts 0 }}
+{{- end }}
+{{- return $result }}

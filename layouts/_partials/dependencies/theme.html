@@ -83,7 +83,6 @@ sites share the one bundle and the script picks the language of the page.
 		"Inserted-text-end"
 		"Inserted-text-start"
 		"Link-copied-to-clipboard"
-		"N-matches-on-page"
 		"Reset-sorting"
 		"Reset-view"
 		"Sort-key-ascending"
@@ -101,6 +100,7 @@ sites share the one bundle and the script picks the language of the page.
 		{{- range $keys }}
 			{{- $translations.SetInMap $site.Language.Name (replace . "-" "_") ($site.Language.Translate .) }}
 		{{- end }}
+		{{- $translations.SetInMap $site.Language.Name "N_matches_on_page" (partial "_relearn/pluralForms.gotmpl" (dict "language" $site.Language "key" "N-matches-on-page")) }}
 	{{- end }}
 	{{- $params := dict "translations" $translations.Values }}
 	{{- /* the name follows the texts, so without a fingerprint a browser doesn't keep using

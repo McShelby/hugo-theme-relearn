@@ -121,9 +121,10 @@ bundles come out alike share one.
 		not */}}
 	{{- $translations := newScratch }}
 	{{- range $site := hugo.Sites }}
-		{{- range slice "Did-you-mean" "N-results-found" "No-results-found" }}
+		{{- range slice "Did-you-mean" "No-results-found" }}
 			{{- $translations.SetInMap $site.Language.Name (replace . "-" "_") ($site.Language.Translate .) }}
 		{{- end }}
+		{{- $translations.SetInMap $site.Language.Name "N_results_found" (partial "_relearn/pluralForms.gotmpl" (dict "language" $site.Language "key" "N-results-found")) }}
 	{{- end }}
 	{{- $bundle.SetInMap "params" "translations" $translations.Values }}
 	{{- with $adapter }}
