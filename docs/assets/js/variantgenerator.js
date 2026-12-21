@@ -285,7 +285,7 @@ var variants = {
         return;
       }
     } else if (c == 'CODE-theme') {
-      // value emptied; Hugo reads this one as the name of a file
+      // value emptied; Hugo reads this one as the name of a file or a Chroma style
       n = e.default;
     } else {
       // value emptied, so the one of the base must not come through
@@ -704,7 +704,7 @@ var variants = {
             direction: 'TB',
             color: 'CODE-BLOCK-BG-color',
             variables: [
-              { name: 'CODE-theme', default: 'relearn-light', tooltip: 'name of the chroma stylesheet file' },
+              { name: 'CODE-theme', default: 'relearn-light', tooltip: 'name of the chroma stylesheet file, or of one of Hugo\'s syntax highlighting styles' },
               { name: 'CODE-font', default: '"Consolas", menlo, monospace', tooltip: 'text font of code' },
             ],
             children: [

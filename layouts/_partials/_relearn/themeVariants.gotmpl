@@ -789,7 +789,15 @@ Write yet non-dynamic stuff
 	{{- with resources.Get (printf "/css/chroma-%s.css" $chroma) }}
 		{{- $chromacontent = .Content }}
 	{{- else }}
-		{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-chroma-file" "msg" (printf "\"chroma-%s.css\": file not found in \"assets/css\"" $chroma)) }}
+		{{- /* a name no file carries is taken for one of Chroma's styles; only its
+			content is used, so the stylesheet is not published on its own */}}
+		{{- with try (css.ChromaStyles (dict "style" $chroma "targetPath" (printf "css/chroma-%s.css" $chroma))) }}
+			{{- with .Err }}
+				{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-chroma" "msg" (printf "\"chroma-%s.css\": file not found in \"assets/css\" and '%s' is no Chroma style" $chroma $chroma)) }}
+			{{- else }}
+				{{- $chromacontent = .Value.Content }}
+			{{- end }}
+		{{- end }}
 	{{- end }}
 	{{- return $chromacontent }}
 {{- end }}
