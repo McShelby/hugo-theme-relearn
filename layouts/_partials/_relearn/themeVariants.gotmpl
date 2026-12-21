@@ -796,9 +796,6 @@ Write yet non-dynamic stuff
 
 {{- define "_partials/inline/themeVariants/get-chroma" }}
 	{{- $chroma := . }}
-	{{- if eq $chroma "neon" }}
-		{{- warnf "DEPRECATED chroma stylesheet 'chroma-neon.css' found, use 'unicorn-dark' for '--CODE-theme' instead, or to keep it copy 'chroma-neon.css' into your site's 'assets/css' under a different name and use that; see https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/#9-7-0" }}
-	{{- end }}
 	{{- $chromacontent := "" }}
 	{{- with resources.Get (printf "/css/chroma-%s.css" $chroma) }}
 		{{- $chromacontent = .Content }}
