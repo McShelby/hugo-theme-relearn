@@ -17,7 +17,9 @@
   {{- if hasPrefix .Path "/_relearn" }}
     {{- $visible = false }}
   {{- else if or (eq .Kind "taxonomy") (eq .Kind "term") }}
-    {{- $visible = and .Title .Permalink (or (ne site.Params.disableTagHiddenPages true) (not (partialCached "_relearn/pageIsHidden.gotmpl" . .Path) ) ) }}
+    {{- /* with a content file of its own its title may be empty, title.gotmpl
+      makes one up */}}
+    {{- $visible = and .Permalink (or (ne site.Params.disableTagHiddenPages true) (not (partialCached "_relearn/pageIsHidden.gotmpl" . .Path) ) ) }}
   {{- else }}
     {{- $visible = and .Title .Permalink (or (ne site.Params.disableSeoHiddenPages true) (not (partialCached "_relearn/pageIsHiddenSelfOrAncestor.gotmpl" (dict "page" . "to" $page) .Path $page.Path) ) ) }}
   {{- end }}
