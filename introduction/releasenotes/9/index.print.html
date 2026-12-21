@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
     <meta name="generator" content="Hugo 0.172.4">
-    <meta name="generator" content="Relearn 9.6.0+e85a670cf8fe6c5c86d3226cd5c24b851d5429c5">
+    <meta name="generator" content="Relearn 9.6.0+5b1f0c9839ab663dca05b606daf98cf5c018ac53">
     <meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
     <meta name="description" content="Heads-up for the upcoming 10.0.0 version, the Decade Release – Clearing Out Ten Years of Baggage The Relearn theme has come a long way. Its predecessor, the Learn theme, was started more than ten years ago, and Relearn was forked from it over five years ago. Since then, a lot has been added to the theme, and Hugo itself has evolved tremendously.
 All that history left its marks, and the source code still carries a lot of it along: options and features that have long been replaced and forgotten but are kept alive for compatibility, and remnants whose only remaining job is to print a warning. In other places, the theme got there first, and Hugo later added similar functionality of its own, often under a different name. Today it is hard to argue why the theme should do things differently from Hugo, and two terms for the same thing (like menuTitle vs. linkTitle, or the expand shortcode vs. details) only cause confusion.
@@ -37,7 +37,7 @@ All that history left its marks, and the source code still carries a lot of it a
 Version 10.0.0 is about cleaning this up. It removes everything that currently triggers a DEPRECATED or UNSUPPORTED message during a build. That covers deprecated features that still work as well as the hints for features that were already dropped.
 What you should do now
 No messages, no work: if your site builds on the latest 9.x release without DEPRECATED, UNSUPPORTED or WARNING messages from the theme, you can update to 10.0.0 without changing anything. Messages? Fix them now: each message names the replacement and links to the release notes describing the migration. Don’t wait: with 10.0.0, these messages are gone. Old usages will simply stop working, either silently or with a build error.">
-    <meta itemprop="wordCount" content="5336">
+    <meta itemprop="wordCount" content="5387">
     <meta itemprop="image" content="https://mcshelby.github.io/hugo-theme-relearn/images/hero.png">
     <title>Version 9 :: Hugo Relearn Theme</title>
     <link href="https://mcshelby.github.io/hugo-theme-relearn/introduction/releasenotes/9/index.html" rel="alternate" hreflang="x-default">
@@ -51,11 +51,11 @@ No messages, no work: if your site builds on the latest 9.x release without DEPR
     <link href="/hugo-theme-relearn/css/search.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
     <script src="/hugo-theme-relearn/js/search.en.1b7a7727af47369352620eb580326b449f0ae1322e96571bfe0e79bebaf3d6e7.js" defer></script>
     <script type="application/json" id="R-search-config">{
-      "indexFile": "searchindex.en.min.43cff1064d3b6dc6c053e7631c91485820d604b28efce221e85726cdf0d9e85c.js"
+      "indexFile": "searchindex.en.min.0c8cc8fa0ab1a5747f51f8e287ce2e78395a81daf1960bd226ba3937ced8969f.js"
     }</script>
     <link href="/hugo-theme-relearn/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet" media="print" class="R-async-style"><noscript><link href="/hugo-theme-relearn/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet"></noscript>
     <link href="/hugo-theme-relearn/css/theme.min.36d1073cb81f68eb2088e22042c530ba9775db7d5fc1eef8eb0c69c627cd9a0f.css" rel="stylesheet">
-    <link href="/hugo-theme-relearn/css/format-print.min.a8afbc5d623a3562bbe2121506a03e652a68591277e9d3ed5fa52e3ef7ec304d.css" rel="stylesheet" id="R-format-style">
+    <link href="/hugo-theme-relearn/css/format-print.min.25acb2f58f605b18b42879fc476c45b4408f6013d2043e3074672027d76dcd72.css" rel="stylesheet" id="R-format-style">
     <script type="application/json" id="R-theme-config">{
       "disableInlineCopyToClipboard": true,
       "enableBlockCodeWrap": true,
@@ -249,6 +249,9 @@ See the <a href="/hugo-theme-relearn/introduction/changelog/9/index.html">change
 <li>
 <p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> If you&rsquo;ve set <code>search.adapter.identifier</code> to <code>orama-esm</code>, set it to <a href="/hugo-theme-relearn/configuration/sidebar/search/index.html#experimental-adapters"><code>orama</code></a> instead, which does the same. The <code>orama-esm</code> adapter still works but issues a deprecation warning.</p>
 </li>
+<li>
+<p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> If your own variant sets <code>--CODE-theme</code> to <code>neon</code>, set it to <code>unicorn-dark</code> instead. To keep the old colors, copy <code>assets/css/chroma-neon.css</code> from the theme into your site&rsquo;s <code>assets/css</code> directory under a different name, like <code>chroma-my-neon.css</code>, and use that name in <code>--CODE-theme</code>. The <code>neon</code> stylesheet still works but issues a deprecation warning.</p>
+</li>
 </ul>
 <hr>
 <h2 id="9-6-0">9.6.0 (2026-12-13)<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h2>
@@ -397,12 +400,12 @@ See the <a href="/hugo-theme-relearn/introduction/changelog/9/index.html">change
 <li>
 <p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> Level one headings, the section titles of the sidebar menu and the title of the <a href="/hugo-theme-relearn/shortcodes/openapi/index.html"><code>openapi</code> shortcode</a> are no longer forced to uppercase but show as written. The uppercase look, inherited from the Learn theme, became iconic for this theme, but it is strongly opinionated and looks strange with many fonts, especially script and serif fonts.</p>
 <p>If you want to keep the iconic look for headings and the sidebar menu, add the following to your <a href="/hugo-theme-relearn/configuration/customization/extending/index.html#simple-solution"><code>assets/css/custom.css</code></a>:</p>
-<div class="tab-panel" data-tab-group="R-tabs-a64d648a58793380aecf97d36b100b36">
+<div class="tab-panel" data-tab-group="R-tabs-0b1688e9231a67171b5289617c6292db">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <div class="tab-nav-list" role="tablist">
       <button
-        role="tab" id="R-tab-id-c0627bed00bac246f3e4e1d66e1a99fd-tab" aria-controls="R-tab-id-c0627bed00bac246f3e4e1d66e1a99fd" aria-selected="true"
+        role="tab" id="R-tab-id-379933660806598320883982bebdb2ad-tab" aria-controls="R-tab-id-379933660806598320883982bebdb2ad" aria-selected="true"
         data-tab-item="R-tab-311a161192e4ffa168423a7a9943b548"
         class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
       >
@@ -412,7 +415,7 @@ See the <a href="/hugo-theme-relearn/introduction/changelog/9/index.html">change
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-c0627bed00bac246f3e4e1d66e1a99fd" role="tabpanel" aria-labelledby="R-tab-id-c0627bed00bac246f3e4e1d66e1a99fd-tab"
+      id="R-tab-id-379933660806598320883982bebdb2ad" role="tabpanel" aria-labelledby="R-tab-id-379933660806598320883982bebdb2ad-tab"
       data-tab-item="R-tab-311a161192e4ffa168423a7a9943b548"
       class="tab-content tab-panel-style cstyle code active codify">
       <div class="tab-content-text">
@@ -595,12 +598,12 @@ See the <a href="/hugo-theme-relearn/introduction/changelog/9/index.html">change
 <li>
 <p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> Assets are now busted by their content instead of by the time of your build, so a visitor only refetches what actually changed.</p>
 <p>Formerly every build appended a new id to each asset&rsquo;s URL, emptying a visitor&rsquo;s cache on each deployment even when no asset was different. If you referenced assets from your own partials, <code>assetbusting.gotmpl</code> is replaced by <code>asset.gotmpl</code>, which takes a resource and returns it ready to be linked. It is still honored but now issues a deprecation warning and will be removed with a future update of the theme.</p>
-<div class="tab-panel" data-tab-group="R-tabs-6922fdd34ca1b54d2ad210a02b92936d">
+<div class="tab-panel" data-tab-group="R-tabs-5448f92baacb05470876c60bc701b380">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <div class="tab-nav-list" role="tablist">
       <button
-        role="tab" id="R-tab-id-6f3d8c2ce2be90d4004ee585adb700ec-tab" aria-controls="R-tab-id-6f3d8c2ce2be90d4004ee585adb700ec" aria-selected="true"
+        role="tab" id="R-tab-id-090800f52f34b833e4c51141d2f723ab-tab" aria-controls="R-tab-id-090800f52f34b833e4c51141d2f723ab" aria-selected="true"
         data-tab-item="R-tab-9d4cc6bb0d840c16e06ccc32f8403c2a"
         class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
       >
@@ -610,7 +613,7 @@ See the <a href="/hugo-theme-relearn/introduction/changelog/9/index.html">change
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-6f3d8c2ce2be90d4004ee585adb700ec" role="tabpanel" aria-labelledby="R-tab-id-6f3d8c2ce2be90d4004ee585adb700ec-tab"
+      id="R-tab-id-090800f52f34b833e4c51141d2f723ab" role="tabpanel" aria-labelledby="R-tab-id-090800f52f34b833e4c51141d2f723ab-tab"
       data-tab-item="R-tab-9d4cc6bb0d840c16e06ccc32f8403c2a"
       class="tab-content tab-panel-style cstyle code active codify">
       <div class="tab-content-text">
@@ -657,21 +660,21 @@ See the <a href="/hugo-theme-relearn/introduction/changelog/9/index.html">change
     <div class="tab-nav-title">&#8203;</div>
     <div class="tab-nav-list" role="tablist">
       <button
-        role="tab" id="R-tab-id-d10dde809f18d75c3db83017c6316ab2-tab" aria-controls="R-tab-id-d10dde809f18d75c3db83017c6316ab2" aria-selected="true"
+        role="tab" id="R-tab-id-3bb8cf9fbc69b0c3b56ea1fb5da15070-tab" aria-controls="R-tab-id-3bb8cf9fbc69b0c3b56ea1fb5da15070" aria-selected="true"
         data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
         class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
       >
         <span class="tab-nav-text">yaml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-45f3d4d682088633354bb40946159c81-tab" aria-controls="R-tab-id-45f3d4d682088633354bb40946159c81" aria-selected="false"
+        role="tab" id="R-tab-id-d08da8c03a7eb8e52d921277352437a5-tab" aria-controls="R-tab-id-d08da8c03a7eb8e52d921277352437a5" aria-selected="false"
         data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
         <span class="tab-nav-text">toml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-fc35d0259f4ac6bb9fb9c546ade47295-tab" aria-controls="R-tab-id-fc35d0259f4ac6bb9fb9c546ade47295" aria-selected="false"
+        role="tab" id="R-tab-id-7f22752ac32049d4857bfee6e2d4a75f-tab" aria-controls="R-tab-id-7f22752ac32049d4857bfee6e2d4a75f" aria-selected="false"
         data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
@@ -681,7 +684,7 @@ See the <a href="/hugo-theme-relearn/introduction/changelog/9/index.html">change
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-d10dde809f18d75c3db83017c6316ab2" role="tabpanel" aria-labelledby="R-tab-id-d10dde809f18d75c3db83017c6316ab2-tab"
+      id="R-tab-id-3bb8cf9fbc69b0c3b56ea1fb5da15070" role="tabpanel" aria-labelledby="R-tab-id-3bb8cf9fbc69b0c3b56ea1fb5da15070-tab"
       data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
       class="tab-content tab-panel-style cstyle code active codify">
       <div class="tab-content-text">
@@ -690,7 +693,7 @@ See the <a href="/hugo-theme-relearn/introduction/changelog/9/index.html">change
       </div>
     </div>
     <div
-      id="R-tab-id-45f3d4d682088633354bb40946159c81" role="tabpanel" aria-labelledby="R-tab-id-45f3d4d682088633354bb40946159c81-tab"
+      id="R-tab-id-d08da8c03a7eb8e52d921277352437a5" role="tabpanel" aria-labelledby="R-tab-id-d08da8c03a7eb8e52d921277352437a5-tab"
       data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">
@@ -699,7 +702,7 @@ See the <a href="/hugo-theme-relearn/introduction/changelog/9/index.html">change
       </div>
     </div>
     <div
-      id="R-tab-id-fc35d0259f4ac6bb9fb9c546ade47295" role="tabpanel" aria-labelledby="R-tab-id-fc35d0259f4ac6bb9fb9c546ade47295-tab"
+      id="R-tab-id-7f22752ac32049d4857bfee6e2d4a75f" role="tabpanel" aria-labelledby="R-tab-id-7f22752ac32049d4857bfee6e2d4a75f-tab"
       data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">
