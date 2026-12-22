@@ -44,7 +44,7 @@
       `dependencies/theme.html` explains; uglyURLs add a file name to the home page */}}
     {{- $searchjs := partialCached "inline/search-bundle" (cond $disableSearchIndex "" $adapter) }}
     {{- with partial "asset.gotmpl" (dict "res" $searchjs.js "minify" false) }}
-      {{- if eq $page (site.GetPage "_relearn_searchpage") }}
+      {{- if eq $page (site.GetPage "/_relearn/searchpage") }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }} data-home="{{ replaceRE "[^/]+$" "" site.Home.RelPermalink }}" data-language-name="{{ site.Language.Name }}" data-rel-base-path="{{ partial "_relearn/relBasePath.gotmpl" $page }}" data-rel-base-uri="{{ partial "_relearn/relBaseUri.gotmpl" $page }}" id="R-search-page-config" defer></script>
       {{- else }}
         {{- /* any other page only needs the search once a reader is about to use it, so
@@ -86,7 +86,7 @@
   {{- $link := "" }}
   {{- if not $disableSearchIndex }}
     {{- if not $disableSearchPage }}
-      {{- with site.GetPage "_relearn_searchpage" }}
+      {{- with site.GetPage "/_relearn/searchpage" }}
         {{- $link = partial "permalink.gotmpl" (dict "to" .) }}
       {{- end }}
     {{- end }}

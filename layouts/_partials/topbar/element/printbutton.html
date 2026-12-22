@@ -9,7 +9,7 @@
 	{{- $format := .OutputFormats.Get "print" }}
 	{{- $show := and $format (not (.Param "disablePrintButton")) }}
 	{{- if $show }}
-		{{- if eq . (site.GetPage "_relearn_searchpage") }}
+		{{- if eq . (site.GetPage "/_relearn/searchpage") }}
 			{{- /* of the pages of the theme itself only the search page can be
 				printed; without explicit outputs it follows the home page */}}
 			{{- if not (and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.page) site.Params.search.page.outputs) }}

@@ -10,7 +10,7 @@
 {{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.page) site.Params.search.page }}
 	{{- $searchPageURL = .URL | default $searchPageURL }}
 {{- end }}
-{{- $searchPageType := "_relearn_searchpage" }}
+{{- $searchPageType := "_relearn/searchpage" }}
 {{- with and (reflect.IsMap site.Params.search) (reflect.IsMap site.Params.search.page) site.Params.search.page }}
 	{{- $searchPageType = .type | default $searchPageType }}
 {{- end }}
@@ -33,7 +33,7 @@
 		"content" $content
 		"kind" "page"
 		"outputs" $searchPageOutputs
-		"path" "_relearn_searchpage"
+		"path" "searchpage"
 		"title" (T "Search")
 		"type" $searchPageType
 		"url" $url

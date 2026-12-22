@@ -208,7 +208,7 @@ This advanced option is useful if you need to modify how content is indexed or c
 search.page.type = 'custom_search_layout'
 {{< /multiconfig >}}
 
-By default, the theme uses `_relearn_searchpage` as the search content view. When you set `search.page.type` to a custom value `[YOUR-VIEWNAME]`, Hugo will look for a template file at `layouts/[YOUR-VIEWNAME]/article.html`.
+By default, the theme uses `_relearn/searchpage` as the search content view. When you set `search.page.type` to a custom value `[YOUR-VIEWNAME]`, Hugo will look for a template file at `layouts/[YOUR-VIEWNAME]/article.html`.
 
 For example, if you set `search.page.type` to `custom_search_layout`, you would need to create a file at `layouts/custom_search_layout/article.html` in your site to define the custom layout.
 
