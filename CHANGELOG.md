@@ -1,5 +1,13 @@
 # Changelog
 
+## 9.7.1 (2026-12-22)
+
+### Fixes
+
+- [**bug**] history: keep the scroll position when a page is reloaded [#1480](https://github.com/McShelby/hugo-theme-relearn/issues/1480)
+
+---
+
 ## 9.7.0 (2026-12-21)
 
 ### Enhancements
