@@ -2351,6 +2351,9 @@ function initScrollPositionSaver() {
 
   document.addEventListener('click', transferScrollToHistory);
   window.addEventListener('pagehide', transferScrollToHistory);
+  // #1014 on reload, `pagehide` is too late, as browsers drop what we write to
+  // the history there; so this is not redundant
+  window.addEventListener('beforeunload', transferScrollToHistory);
 }
 
 function transferScrollToHistory(event) {
