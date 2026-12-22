@@ -50,7 +50,7 @@
 	{{- end }}
 	{{- $base := index $styles $set.style | default (index $baseStyles $set.style) }}
 	{{- if and (not $base) $set.style }}
-		{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-boxes-style" "msg" (printf "WARNING dependend box style '%s' was not found for box identifier '%s'" $set.style $set.identifier)) }}
+		{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-boxes-style" "msg" (printf "dependend box style '%s' was not found for box identifier '%s'" $set.style $set.identifier)) }}
 	{{- end }}
 	{{- if $base }}
 		{{- if eq $set.icon "" }}

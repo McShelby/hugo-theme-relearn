@@ -2,7 +2,7 @@
 {{- $page := .page }}
 {{- if strings.HasPrefix .url "HAHAHUGOSHORTCODE" }}
   {{- $filepath := "[virtual file]" }}{{ with and $page $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-  {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-link-ref-delimiter" "msg" (printf "%q: WARNING you must call the ref / relref shortcode with '%% %%' instead of '< >' to work correctly for the anchor target attribute" $filepath)) }}
+  {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-link-ref-delimiter" "msg" (printf "%q: you must call the ref / relref shortcode with '%% %%' instead of '< >' to work correctly for the anchor target attribute" $filepath)) }}
 {{- end }}
 {{- $attributes := .attributes | default dict }}
 {{- $title := .title | default "" }}

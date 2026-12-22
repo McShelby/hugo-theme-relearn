@@ -717,11 +717,11 @@ Write yet non-dynamic stuff
 			{{- continue }}
 		{{- end }}
 		{{- if hasPrefix $url "/" }}
-			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-url-root" "msg" (printf "\"%s\": UNSUPPORTED root-relative url(%s), instead give the path relative to \"assets/css\"" $file $url)) }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-url-root" "msg" (printf "\"%s\": root-relative url(%s) found, instead give the path relative to \"assets/css\"" $file $url)) }}
 			{{- continue }}
 		{{- end }}
 		{{- if findRE `[?#]` $url 1 }}
-			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-url-query" "msg" (printf "\"%s\": UNSUPPORTED query string or fragment in url(%s), instead give the plain path of the file" $file $url)) }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-url-query" "msg" (printf "\"%s\": query string or fragment in url(%s) found, instead give the plain path of the file" $file $url)) }}
 			{{- continue }}
 		{{- end }}
 		{{- with resources.Get (path.Join "css" $url) }}
@@ -744,7 +744,7 @@ Write yet non-dynamic stuff
 		{{- /* an effect can import other effects, which are taken in where they
 			are imported, like the effects of a variant */}}
 		{{- if findRE `@import\b` (replaceRE `[ \t]*@import\s+[^$;]*?[('"/\s]effect-[^.]*?\.css["']?\s*\)?\s*;?` "" $effectcontent) 1 }}
-			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-effect-import" "msg" (printf "\"effect-%s.css\": UNSUPPORTED use of @import for anything but an effect in an effect, instead import it in the variant" $effect)) }}
+			{{- partial "_relearn/error.gotmpl" (dict "id" "relearn-variant-effect-import" "msg" (printf "\"effect-%s.css\": @import of anything but an effect found in an effect, instead import it in the variant" $effect)) }}
 		{{- end }}
 		{{- $tempeffectcontent := $effectcontent }}
 		{{- range findRESubmatch `[ \t]*@import\s+[^$;]*?[('"/\s]effect-([^.]*?)\.css` $effectcontent }}

@@ -43,9 +43,9 @@ stylesheet.
 					{{- $macros.SetInMap "macros" (index . 0) (index . 1) }}
 				{{- else if $i }}
 					{{- $filepath := "[virtual file]" }}{{ with and $page.File $page.File.Filename }}{{ $filepath = . }}{{ end }}
-					{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-math-macros-entry-frontmatter" "msg" (printf "%q: WARNING front matter 'math.toMath.macros' with entry %q found, which is ignored as it is not a list of a name and a definition; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/math/#providing-options-for-katex" $filepath (printf "%v" .))) }}
+					{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-math-macros-entry-frontmatter" "msg" (printf "%q: front matter 'math.toMath.macros' with entry %q found, which is ignored as it is not a list of a name and a definition; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/math/#providing-options-for-katex" $filepath (printf "%v" .))) }}
 				{{- else }}
-					{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-math-macros-entry-option" "msg" (printf "WARNING option 'math.toMath.macros' with entry %q found, which is ignored as it is not a list of a name and a definition; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/math/#providing-options-for-katex" (printf "%v" .))) }}
+					{{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-math-macros-entry-option" "msg" (printf "option 'math.toMath.macros' with entry %q found, which is ignored as it is not a list of a name and a definition; see https://mcshelby.github.io/hugo-theme-relearn/shortcodes/math/#providing-options-for-katex" (printf "%v" .))) }}
 				{{- end }}
 			{{- end }}
 		{{- end }}

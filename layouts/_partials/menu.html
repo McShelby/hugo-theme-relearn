@@ -46,7 +46,7 @@
     {{- else if eq $config.type "divider" }}
       {{- partial "inline/divider" (dict "currentnode" $currentNode "config" $config "elements" $config.elements) }}
     {{- else }}
-      {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-menu-type" "msg" (printf "WARNING: unknown menu type '%s' found in parameter '%s' for menu '%s'; use either 'page', 'menu', 'custom' or 'divider'; see https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/menus/#defining-sidebar-menus" ($config.type | default "") $param ($config.identifier | default ""))) }}
+      {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-menu-type" "msg" (printf "unknown menu type '%s' found in parameter '%s' for menu '%s'; use either 'page', 'menu', 'custom' or 'divider'; see https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/menus/#defining-sidebar-menus" ($config.type | default "") $param ($config.identifier | default ""))) }}
     {{- end }}
   {{- end }}
 {{- end }}
