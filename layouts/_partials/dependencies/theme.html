@@ -21,28 +21,8 @@
     {{- end }}
     <link href="{{ $themecss.theme }}" rel="stylesheet"{{ partial "_relearn/integrityAttribute.gotmpl" $themeintegrity.theme }}>
     <link href="{{ index $themecss (printf "format-%s" $outputFormat) }}" rel="stylesheet"{{ partial "_relearn/integrityAttribute.gotmpl" (index $themeintegrity (printf "format-%s" $outputFormat)) }} id="R-format-style">
-    {{- $headcontent := $themevariantsdata.variantscripts }}
-    {{- /* the parts of the theme are ES modules, bundled into a classic script that
-      also runs from the file system. how a script learns its configuration depends on
-      when a value is settled: a value that differs between the pages sharing a bundle
-      becomes a `data-*` attribute of the script's element, `#R-<feature>-page-config`;
-      a value alike for all of them, known while building, is handed to the bundle as
-      `params`; a value of the site only known once all pages are rendered goes into a
-      deferred JSON block, `#R-<feature>-site-config`. the variants are of the second
-      kind */}}
-    {{- $bootparams := dict
-      "themeVariants" $themevariantsdata.configuredvariants
-      "forceDefaultThemeVariant" (eq site.Params.forceDefaultThemeVariant true)
-    }}
-    {{- /* Hugo caches a generated file by its name alone, while the translations, the
-      variants and their scripts differ between the sites of its sites matrix */}}
-    {{- $bootid := md5 (jsonify $bootparams) }}
-    {{- $boottarget := printf "js/theme-boot-modules.%s.js" $bootid }}
-    {{- $bootjs := resources.Get "/js/theme-boot/index.js" | js.Build (dict "targetPath" $boottarget "format" "iife" "params" $bootparams "minify" (partialCached "_relearn/minify.gotmpl" "")) }}
-    {{- $bootjs = partial "_relearn/bundlePaths.gotmpl" (dict "res" $bootjs "targetPath" $boottarget) }}
-    {{- $headid := md5 (print $headcontent $bootid) }}
-    {{- $headjs := slice (resources.FromString (printf "js/theme-boot-parts.%s.js" (md5 $headcontent)) $headcontent) $bootjs | resources.Concat (printf "js/theme-boot.%s.js" $headid) }}
-    {{- with partial "asset.gotmpl" $headjs }}
+    {{- /* alike for all pages of a site, so built once */}}
+    {{- with partialCached "inline/theme-boot" true }}
     <script src="{{ .RelPermalink }}"{{ partial "_relearn/integrityAttribute.gotmpl" . }}></script>
     {{- end }}
   {{- end }}
@@ -112,4 +92,34 @@ sites share the one bundle and the script picks the language of the page.
 	{{- $target := printf "js/theme-defer.%s%s.js" (md5 (jsonify $params)) (cond $minify ".min" "") }}
 	{{- $js := resources.Get "/js/theme-defer/index.js" | js.Build (dict "targetPath" $target "format" "iife" "params" $params "minify" $minify) }}
 	{{- return partial "_relearn/bundlePaths.gotmpl" (dict "res" $js "targetPath" $target) }}
+{{- end }}
+
+{{- /*
+Returns the bundle of the theme's scripts that run before the first paint, ready
+to be linked.
+*/}}
+{{- define "_partials/inline/theme-boot" }}
+	{{- $themevariantsdata := partialCached "_relearn/themeVariants.gotmpl" site.Home }}
+	{{- $headcontent := $themevariantsdata.variantscripts }}
+	{{- /* the parts of the theme are ES modules, bundled into a classic script that
+	  also runs from the file system. how a script learns its configuration depends on
+	  when a value is settled: a value that differs between the pages sharing a bundle
+	  becomes a `data-*` attribute of the script's element, `#R-<feature>-page-config`;
+	  a value alike for all of them, known while building, is handed to the bundle as
+	  `params`; a value of the site only known once all pages are rendered goes into a
+	  deferred JSON block, `#R-<feature>-site-config`. the variants are of the second
+	  kind */}}
+	{{- $bootparams := dict
+	  "themeVariants" $themevariantsdata.configuredvariants
+	  "forceDefaultThemeVariant" (eq site.Params.forceDefaultThemeVariant true)
+	}}
+	{{- /* Hugo caches a generated file by its name alone, while the translations, the
+	  variants and their scripts differ between the sites of its sites matrix */}}
+	{{- $bootid := md5 (jsonify $bootparams) }}
+	{{- $boottarget := printf "js/theme-boot-modules.%s.js" $bootid }}
+	{{- $bootjs := resources.Get "/js/theme-boot/index.js" | js.Build (dict "targetPath" $boottarget "format" "iife" "params" $bootparams "minify" (partialCached "_relearn/minify.gotmpl" "")) }}
+	{{- $bootjs = partial "_relearn/bundlePaths.gotmpl" (dict "res" $bootjs "targetPath" $boottarget) }}
+	{{- $headid := md5 (print $headcontent $bootid) }}
+	{{- $headjs := slice (resources.FromString (printf "js/theme-boot-parts.%s.js" (md5 $headcontent)) $headcontent) $bootjs | resources.Concat (printf "js/theme-boot.%s.js" $headid) }}
+	{{- return partial "asset.gotmpl" $headjs }}
 {{- end }}
