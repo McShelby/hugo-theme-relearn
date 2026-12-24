@@ -21,7 +21,8 @@
 		{{- end }}
 	{{- end }}
 {{- end }}
-{{- with $u.RawQuery }}
+{{- /* the parameters choosing what to link to are no part of the written link */}}
+{{- with strings.TrimPrefix "&" (replaceRE `(^|&)(lang|version|format)=[^&]*` "" $u.RawQuery) }}
 	{{- $href = printf "%s?%s" $href . }}
 {{- end }}
 {{- if strings.Contains .url "#" }}
@@ -30,16 +31,6 @@
 		{{- partial "inline/decoratedLink/validate-fragment.html" (dict "page" $.page "linkObject" $.linkObject "parsedURL" $u "url" $.url "param" $.param "hideFilepath" $hideFilepath) }}
 	{{- end }}
 {{- end }}
-{{- $href = replaceRE `&lang=\w*\b` "" $href }}
-{{- $href = replaceRE `\?lang=\w*&\b` "?" $href }}
-{{- $href = replaceRE `\?lang=\w*\b` "" $href }}
-{{- /* a version name may contain dots */}}
-{{- $href = replaceRE `&version=[^&#]*` "" $href }}
-{{- $href = replaceRE `\?version=[^&#]*&\b` "?" $href }}
-{{- $href = replaceRE `\?version=[^&#]*` "" $href }}
-{{- $href = replaceRE `&format=\w*\b` "" $href }}
-{{- $href = replaceRE `\?format=\w*&\b` "?" $href }}
-{{- $href = replaceRE `\?format=\w*\b` "" $href }}
 {{- return $href }}
 {{- define "_partials/inline/decoratedLink/validate-fragment.html" }}
 	{{- $u := .parsedURL }}
