@@ -24,8 +24,8 @@
 {{- with $u.RawQuery }}
 	{{- $href = printf "%s?%s" $href . }}
 {{- end }}
-{{- with $u.Fragment }}
-	{{- $href = printf "%s#%s" $href . }}
+{{- if strings.Contains .url "#" }}
+	{{- $href = printf "%s#%s" $href $u.EscapedFragment }}
 	{{- if $isPage }}
 		{{- partial "inline/decoratedLink/validate-fragment.html" (dict "page" $.page "linkObject" $.linkObject "parsedURL" $u "url" $.url "param" $.param "hideFilepath" $hideFilepath) }}
 	{{- end }}
@@ -43,7 +43,8 @@
 {{- return $href }}
 {{- define "_partials/inline/decoratedLink/validate-fragment.html" }}
 	{{- $u := .parsedURL }}
-	{{- with $u.Fragment }}
+	{{- /* a text fragment follows the heading ID, if there is one */}}
+	{{- with index (split $u.Fragment ":~:") 0 }}
 		{{- if $.linkObject.Fragments.Identifiers.Contains . }}
 			{{- if gt ($.linkObject.Fragments.Identifiers.Count .) 1 }}
 				{{- $filepath := "[virtual file]" }}{{ with and $.page $.page.File $.page.File.Filename }}{{ $filepath = . }}{{ end }}
