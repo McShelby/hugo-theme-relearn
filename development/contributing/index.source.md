@@ -58,19 +58,17 @@ Following is an incomplete list of some of the used scopes. Be creative.
 
 | Common     | Feature    | Structure       | Shortcodes  |
 |------------|------------|-----------------|-------------|
-| browser    | a11y       | favicon         | attachments |
-| shortcodes | archetypes | search          | badge       |
-| theme      | alias      | menu            | button      |
-|            | generator  | history         | callout     |
-|            | i18n       | scrollbar       | children    |
-|            | mobile     | nav             | details     |
-|            | print      | toc             | icon        |
-|            | rss        | clipboard       | include     |
-|            | variant    | syntaxhighlight | math        |
-|            |            | boxes           | mermaid     |
-|            |            | table           | openapi     |
-|            |            |                 | piratify    |
-|            |            |                 | siteparam   |
+| browser    | a11y       | favicon         | badge       |
+| shortcodes | archetypes | search          | button      |
+| theme      | alias      | menu            | callout     |
+|            | generator  | history         | details     |
+|            | i18n       | scrollbar       | icon        |
+|            | mobile     | nav             | include     |
+|            | print      | toc             | math        |
+|            | rss        | clipboard       | mermaid     |
+|            | variant    | syntaxhighlight | openapi     |
+|            |            | boxes           | piratify    |
+|            |            | table           | siteparam   |
 |            |            |                 | tabs        |
 
 Issue titles are not written in the conventional commit format. They start with the affected part, like `table: make columns sortable` or `docs: write commit messages with type and scope`.

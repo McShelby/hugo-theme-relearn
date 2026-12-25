@@ -96,9 +96,9 @@ If you just want a single card, you can call the `card` shortcode standalone, wi
 
 ## Card Templates
 
-If you have advanced requirements to display your cards, you can place a card layout partial into `layouts/partials/card` that will be used for each single card.
+If you have advanced requirements to display your cards, you can place a card layout partial into `layouts/_partials/card` that will be used for each single card.
 
-For example, if you want to see debug output displaying the parameter the partial receives, you could set `template=debug` which will cause the partial `layouts/partials/cards/debug.html` to be called. The `debug` card template is shipped with the theme.
+For example, if you want to see debug output displaying the parameter the partial receives, you could set `template=debug` which will cause the partial `layouts/_partials/cards/debug.html` to be called. The `debug` card template is shipped with the theme.
 
 A card template will be called with all the [card parameters](#card-parameters). `href` and `image` are transformed into a form ready to be consumed.
 

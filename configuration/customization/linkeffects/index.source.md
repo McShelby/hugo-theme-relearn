@@ -57,11 +57,11 @@ would result in
 
 If the resulting effect value is `true` a class with the effect's name will be added.
 
-Styles for default effects are contained in the theme. Add styles for your custom effects to `layouts/partials/content-header.html`.
+Styles for default effects are contained in the theme. Add styles for your custom effects to `layouts/_partials/content-header.html`.
 
 For the above custom effect you could add the following style:
 
-````html {title="layouts/partials/content-header.html"}
+````html {title="layouts/_partials/content-header.html"}
 <style>
 a.bg-white {
   background-color: white;

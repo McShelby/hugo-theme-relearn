@@ -8,7 +8,7 @@ weight: 1
 
 The theme adjusts the menu width based on browser size.
 
-If you want to change the chosen default width, you can add CSS variables to `layouts/partials/custom-header.html`.
+If you want to change the chosen default width, you can add CSS variables to `layouts/_partials/custom-header.html`.
 
 ## Changing Menu Width
 
@@ -24,7 +24,7 @@ You can change the menu width but not the screen width breakpoints.
 
 To adjust the menu width, use these CSS variables. Note that `--MENU-S-width` is for the mobile menu flyout on small screens.
 
-````html {title="layouts/partials/custom-header.html"}
+````html {title="layouts/_partials/custom-header.html"}
 <style>
 :root {
     --MENU-S-width: 14.375rem;

@@ -424,29 +424,15 @@ content: |
 
 ### ZenUML
 
-ZenUML is currently not available with the Mermaid version shipped with the theme due to further required dependencies. Use [sequence diagrams](#sequence-diagram-with-configuration-directive) instead.
-
-<!--
-````md
-```mermaid
-zenuml
+{{% multishortcode name="mermaid" %}}
+content: |
+  zenuml
     title Annotators
     @Actor Alice
     @Database Bob
     Alice->Bob: Hi Bob
     Bob->Alice: Hi Alice
-```
-````
-
-````mermaid
-zenuml
-    title Annotators
-    @Actor Alice
-    @Database Bob
-    Alice->Bob: Hi Bob
-    Bob->Alice: Hi Alice
-````
--->
+{{% /multishortcode %}}
 
 ### Sankey
 

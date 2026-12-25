@@ -107,9 +107,9 @@ The theme configures [Hugo's search options](https://gohugo.io/configuration/sea
 
 ### Experimental Adapters
 
-The theme also ships with the additional experimental `orama` adapter. The `orama-esm` adapter is deprecated; use `orama` instead.
+The theme also ships with the additional experimental `orama` adapter.
 
-In contrast to Lunr, they also list pages that hardly match, mark words only as typed, not their other forms, and don't suggest another word for a typo. `search.adapter.params.additionalContentLanguage` doesn't apply.
+In contrast to Lunr, it also lists pages that hardly match, marks words only as typed, not their other forms, and doesn't suggest another word for a typo. `search.adapter.params.additionalContentLanguage` doesn't apply.
 
 ## Excluding Pages
 
@@ -117,7 +117,7 @@ How to leave pages out of the search results depends on your search adapter.
 
 ### With Lunr and Orama
 
-{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `search.exclude` to `true` to leave a page out. This only works with the `lunr`, `orama` and `orama-esm` adapters.
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `search.exclude` to `true` to leave a page out. This only works with the `lunr` and `orama` adapters.
 
 {{< multiconfig fm=true section=params >}}
 search.exclude = true
@@ -188,7 +188,7 @@ This advanced option is useful if you need to modify how content is indexed or c
 search.page.type = 'custom_search_layout'
 {{< /multiconfig >}}
 
-By default, the theme uses `_relearn_searchpage` as the search content view. When you set `search.page.type` to a custom value `[YOUR-VIEWNAME]`, Hugo will look for a template file at `layouts/[YOUR-VIEWNAME]/article.html`.
+By default, the theme uses `_relearn/searchpage` as the search content view. When you set `search.page.type` to a custom value `[YOUR-VIEWNAME]`, Hugo will look for a template file at `layouts/[YOUR-VIEWNAME]/article.html`.
 
 For example, if you set `search.page.type` to `custom_search_layout`, you would need to create a file at `layouts/custom_search_layout/article.html` in your site to define the custom layout.
 

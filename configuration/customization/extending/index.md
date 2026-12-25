@@ -12,7 +12,7 @@ To gain more flexibility, see the [next section](#flexible-solution) below.
 
 ### Flexible Solution
 
-To add CSS stylesheets, JavaScript files or any other addition to the `<head>` of every page, you can include them in `layouts/partials/custom-header.html` or `layouts/partials/custom-footer.html`.
+To add CSS stylesheets, JavaScript files or any other addition to the `<head>` of every page, you can include them in `layouts/_partials/custom-header.html` or `layouts/_partials/custom-footer.html`.
 
 However, this can make your site larger than necessary if these files are only needed on a few pages. The next section explains how to add dependencies only when needed.
 
@@ -24,9 +24,9 @@ Some shortcodes need extra JavaScript and CSS files. The theme only loads these 
 
 For example, to create a shortcode called `myshortcode` that needs the `jquery` library:
 
-1. Create the shortcode file `layouts/shortcodes/myshortcode.html` and add the folloging line somewhere:
+1. Create the shortcode file `layouts/_shortcodes/myshortcode.html` and add the folloging line somewhere:
 
-    ````go {title="layouts/shortcodes/myshortcode.html"}
+    ````go {title="layouts/_shortcodes/myshortcode.html"}
     ...
     {{- .Page.Store.Set "hasMyShortcode" true }}
     ...
@@ -40,9 +40,9 @@ For example, to create a shortcode called `myshortcode` that needs the `jquery` 
         name = 'MyShortcode'
     {{< /multiconfig >}}
 
-3. Create loader file `layouts/partials/dependencies/myshortcode.html`:
+3. Create loader file `layouts/_partials/dependencies/myshortcode.html`:
 
-    ````go {title="layouts/partials/dependencies/myshortcode.html"}
+    ````go {title="layouts/_partials/dependencies/myshortcode.html"}
     {{- if eq .location "footer" }}
       <script src="https://www.unpkg.com/jquery/dist/jquery.js"></script>
     {{- end }}

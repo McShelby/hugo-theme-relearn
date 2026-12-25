@@ -37,9 +37,9 @@ Therefore we add a new output format called `email` that outputs HTML and assemb
       page = ['html', 'email']
     {{< /multiconfig >}}
 
-2. Create a file `layouts/_default/baseof.email.html`
+2. Create a file `layouts/baseof.email.html`
 
-    ````html {title="layouts/_default/baseof.email.html" hl_Lines="15"}
+    ````html {title="layouts/baseof.email.html" hl_Lines="15"}
     <!DOCTYPE html>
     <html>
     <head>
@@ -62,11 +62,11 @@ Therefore we add a new output format called `email` that outputs HTML and assemb
 
     The marked `block` construct above will cause the display of the article with a default HTML structure. 	In case you want to keep it really simple, you could replace this line with just `{{ .Content }}`.
 
-3. _Optional_: create a file `layouts/_default/article.email.html`
+3. _Optional_: create a file `layouts/article.email.html`
 
 	In our case, we want to display a disclaimer in front of every article. To do this we have to define the output of an article ourself and rely on the above `block` statement to call our template.
 
-    ````html {title="layouts/_default/article.email.html"}
+    ````html {title="layouts/article.email.html"}
     <article class="email">
       <blockquote>
         View this article on <a href="http://example.com{{ .RelPermalink }}">our website</a>
@@ -75,11 +75,11 @@ Therefore we add a new output format called `email` that outputs HTML and assemb
     </article>
     ````
 
-4. _Optional_: create a file `layouts/_default/_markup_/render-image.email.html`
+4. _Optional_: create a file `layouts/_markup/render-image.email.html`
 
     In our case, we want to convert each image into a base 64 encoded string to display it inline in the email without loading external assets.
 
-    ````html {title="layouts/_default/_markup_/render-image.email.html"}
+    ````html {title="layouts/_markup/render-image.email.html"}
     {{- $dest_url := urls.Parse .Destination }}
     {{- $dest_path := path.Clean ($dest_url.Path) }}
     {{- $img := .Page.Resources.GetMatch $dest_path }}
@@ -102,29 +102,25 @@ Therefore we add a new output format called `email` that outputs HTML and assemb
 
 If you want to keep the general HTML framework and only change specific parts, you can provide these as blocks:
 
-- `layouts/_default/list.<FORMAT>.html`: _Optional_: Controls how sections are displayed
-- `layouts/_default/single.<FORMAT>.html`: _Optional_: Controls how a pages are displayed
-- `layouts/_default/taxonomy.<FORMAT>.html`: _Optional_: Controls how taxonomy pages are displayed
-- `layouts/_default/term.<FORMAT>.html`: _Optional_: Controls how term pages are displayed
+- `layouts/all.<FORMAT>.html`: _Optional_: Controls how all pages are displayed that have no more specific file
+- `layouts/list.<FORMAT>.html`: _Optional_: Controls how sections are displayed
+- `layouts/single.<FORMAT>.html`: _Optional_: Controls how pages are displayed
+- `layouts/taxonomy.<FORMAT>.html`: _Optional_: Controls how taxonomy pages are displayed
+- `layouts/term.<FORMAT>.html`: _Optional_: Controls how term pages are displayed
 
 For a real-world example, check out the `print` output format implementation
 
-- [`layouts/_default/list.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_default/list.print.html)
-- [`layouts/_default/single.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_default/single.print.html)
-- [`layouts/_default/taxonomy.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_default/taxonomy.print.html)
-- [`layouts/_default/term.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_default/taxonomy.print.html)
+- [`layouts/all.print.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/all.print.html)
 
 ### For Non-HTML Output Formats
 
-- `layouts/_default/list.<FORMAT>.<EXTENSION>`: _Mandatory_: Controls how sections are displayed
-- `layouts/_default/single.<FORMAT>.<EXTENSION>`: _Mandatory_: Controls how pages are displayed
-- `layouts/_default/baseof.<FORMAT>.<EXTENSION>`: _Optional_: Controls how sections and pages are displayed. If not provided, you have to provide your implementation in `list.<FORMAT>.<EXTENSION>` and `single.<FORMAT>.<EXTENSION>`
+- `layouts/all.<FORMAT>.<EXTENSION>`: _Mandatory_: Controls how sections and pages are displayed. You can provide `list.<FORMAT>.<EXTENSION>` for sections and `single.<FORMAT>.<EXTENSION>` for pages instead
+- `layouts/baseof.<FORMAT>.<EXTENSION>`: _Optional_: Controls how sections and pages are displayed. If not provided, you have to provide your implementation in `all.<FORMAT>.<EXTENSION>`
 
 For a real-world example, check out the `markdown` output format implementation
 
-- [`layouts/_default/baseof.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_default/baseof.markdown.md)
-- [`layouts/_default/list.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_default/list.markdown.md)
-- [`layouts/_default/single.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_default/single.markdown.md)
+- [`layouts/baseof.markdown.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/baseof.markdown.md)
+- [`layouts/all.markdown.md`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/all.markdown.md)
 
 ## Migration from Relearn 7
 
@@ -144,7 +140,7 @@ Previous to Relearn 7, HTML output formats did not use the `baseof.html` but now
 
 ### For HTML Output Formats
 
-- Move your files `layouts/partials/article.<FORMAT>.html` to `layouts/_default/article.<FORMAT>.html`
+- Move your files `layouts/partials/article.<FORMAT>.html` to `layouts/article.<FORMAT>.html`
 
     The files will most likely require further modifications as they now receive the page as it context (dot `.`) instead of the `.page` and `.content` parameter.
 
@@ -171,7 +167,7 @@ Previous to Relearn 7, HTML output formats did not use the `baseof.html` but now
 
 	**New**:
 
-    ````html {title="layouts/_default/article.&lt;FORMAT&gt;.html" hl_Lines="7"}
+    ````html {title="layouts/article.&lt;FORMAT&gt;.html" hl_Lines="7"}
     <article class="default">
       <header class="headline">
         {{- partial "content-header.html" . }}
@@ -188,7 +184,7 @@ Previous to Relearn 7, HTML output formats did not use the `baseof.html` but now
 
 ### For Non-HTML Output Formats
 
-- Merge your files `layouts/partials/header.<FORMAT>.html`, `layouts/partials/footer.<FORMAT>.html` to `layouts/_default/baseof.<FORMAT>.html`
+- Merge your files `layouts/partials/header.<FORMAT>.html`, `layouts/partials/footer.<FORMAT>.html` to `layouts/baseof.<FORMAT>.html`
 
 	**Old**:
 
@@ -219,9 +215,9 @@ Previous to Relearn 7, HTML output formats did not use the `baseof.html` but now
 
 	The upper part of the file is from your `header.<FORMAT>.html` and the lower part is from your `footer.<FORMAT>.html`.
 
-	The marked line needs to be added, so your output format uses a potential `layouts/_default/article.<FORMAT>.html`
+	The marked line needs to be added, so your output format uses a potential `layouts/article.<FORMAT>.html`
 
-    ````html {title="layouts/_default/baseof.&lt;FORMAT&gt;.html" hl_Lines="15"}
+    ````html {title="layouts/baseof.&lt;FORMAT&gt;.html" hl_Lines="15"}
     <!DOCTYPE html>
     <html>
     <head>

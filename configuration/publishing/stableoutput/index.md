@@ -26,18 +26,6 @@ To disable this, set `disableAssetsBusting` to `true`.
 disableAssetsBusting = true
 {{< /multiconfig >}}
 
-## Disabling IDs for Interactive HTML Elements
-
-{{% badge style="option" %}}Option{{% /badge %}} Features like expanders, notices, and tabs use unique IDs to work. These IDs change with each build.
-
-This is necessary for the theme to work properly, but it can make comparing outputs between builds difficult.
-
-To turn this off, set `disableRandomIds` to `true`. Note, that this will result in a non-functional site!.
-
-{{< multiconfig file=hugo section=params >}}
-disableRandomIds = true
-{{< /multiconfig >}}
-
 ## Disabling Assets Minification
 
 {{% badge style="option" %}}Option{{% /badge %}} If `minify` is set to `true`, further theme assets will be minified during build. If no value is set, the theme will avoid minification if you have started with `hugo server` and otherwise will minify.

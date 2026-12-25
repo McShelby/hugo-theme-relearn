@@ -28,16 +28,16 @@ Everything displayed in an area is an element. Most elements are buttons, but an
 
 The theme ships with the following predefined elements (from left to right in the screenshot). Each is identified by its type:
 
-- {{% button style="transparent" icon="bars" %}}{{% /button %}} [**sidebarbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/sidebarbutton.html): opens the sidebar flyout if in mobile layout
-- {{% button style="transparent" icon="table-list" %}}{{% /button %}} [**tocbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/tocbutton.html): [opens the table of contents in an overlay](authoring/frontmatter/topbar#table-of-contents)
-- {{% button style="transparent" %}}{{% /button %}} [**breadcrumbs**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/breadcrumbs.html): the [breadcrumb](authoring/frontmatter/topbar#breadcrumbs) of the page, or its title if the breadcrumb is disabled
-- {{% button style="transparent" icon="pen" %}}{{% /button %}} [**editbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/editbutton.html): browses to the editable page if the `editURL` [parameter is set](authoring/frontmatter/topbar#edit-button)
-- {{% button style="transparent" icon="code" %}}{{% /button %}} [**sourcebutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/sourcebutton.html): shows the page's source code if [source support](configuration/sitemanagement/outputformats#source-support) was activated
-- {{% button style="transparent" icon="fa-fw fab fa-markdown" %}}{{% /button %}} [**markdownbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/markdownbutton.html): shows the page's markdown source if [markdown support](configuration/sitemanagement/outputformats#markdown-support) was activated
-- {{% button style="transparent" icon="print" %}}{{% /button %}} [**printbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/printbutton.html): browses to the chapter's printable page if [print support](configuration/sitemanagement/outputformats#print-support) was activated
-- {{% button style="transparent" icon="chevron-left" %}}{{% /button %}} [**prevbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/prevbutton.html): browses to the [previous page](authoring/frontmatter/topbar#arrow-navigation) if there is one
-- {{% button style="transparent" icon="chevron-right" %}}{{% /button %}} [**nextbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/nextbutton.html): browses to the [next page](authoring/frontmatter/topbar#arrow-navigation) if there is one
-- {{% button style="transparent" icon="ellipsis-v" %}}{{% /button %}} [**morebutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/morebutton.html): opens the overlay for the _more_ area
+- {{% button style="transparent" icon="bars" %}}{{% /button %}} [**sidebarbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/sidebarbutton.html): opens the sidebar flyout if in mobile layout
+- {{% button style="transparent" icon="table-list" %}}{{% /button %}} [**tocbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/tocbutton.html): [opens the table of contents in an overlay](authoring/frontmatter/topbar#table-of-contents)
+- {{% button style="transparent" %}}{{% /button %}} [**breadcrumbs**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/breadcrumbs.html): the [breadcrumb](authoring/frontmatter/topbar#breadcrumbs) of the page, or its title if the breadcrumb is disabled
+- {{% button style="transparent" icon="pen" %}}{{% /button %}} [**editbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/editbutton.html): browses to the editable page if the `editURL` [parameter is set](authoring/frontmatter/topbar#edit-button)
+- {{% button style="transparent" icon="code" %}}{{% /button %}} [**sourcebutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/sourcebutton.html): shows the page's source code if [source support](configuration/sitemanagement/outputformats#source-support) was activated
+- {{% button style="transparent" icon="fa-fw fab fa-markdown" %}}{{% /button %}} [**markdownbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/markdownbutton.html): shows the page's markdown source if [markdown support](configuration/sitemanagement/outputformats#markdown-support) was activated
+- {{% button style="transparent" icon="print" %}}{{% /button %}} [**printbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/printbutton.html): browses to the chapter's printable page if [print support](configuration/sitemanagement/outputformats#print-support) was activated
+- {{% button style="transparent" icon="chevron-left" %}}{{% /button %}} [**prevbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/prevbutton.html): browses to the [previous page](authoring/frontmatter/topbar#arrow-navigation) if there is one
+- {{% button style="transparent" icon="chevron-right" %}}{{% /button %}} [**nextbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/nextbutton.html): browses to the [next page](authoring/frontmatter/topbar#arrow-navigation) if there is one
+- {{% button style="transparent" icon="ellipsis-v" %}}{{% /button %}} [**morebutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/morebutton.html): opens the overlay for the _more_ area
 
 Not all elements are displayed at every given time. This is configurable (see below if interested).
 
@@ -138,7 +138,7 @@ title = "Captain's Log"
 
 ## Defining Own Elements
 
-Besides the predefined elements, you can write your own. Store its template in `layouts/partials/topbar/element/<TYPE>.html` of your site and add it with `{ type = '<TYPE>' }` to one of the topbar areas.
+Besides the predefined elements, you can write your own. Store its template in `layouts/_partials/topbar/element/<TYPE>.html` of your site and add it with `{ type = '<TYPE>' }` to one of the topbar areas.
 
 Your template receives
 
@@ -148,13 +148,11 @@ Your template receives
 
 For example, with the configuration `{ type = 'homebutton', label = 'Start' }` your template finds `Start` in `.element.label`.
 
-The parameters of the element's configuration are also given directly, like `.label`, for templates written before 9.5.0. This is deprecated and will be removed with 10.0.0.
-
 The topbar manages what the [button](#button) function writes: it shows, hides and moves it depending on the screen width. So use this function to display your element, even if it is not a plain button, putting what you want to show into the content of the button.
 
 The function only knows what your template passes to it. So pass on the [screen width parameters](#element-parameters) of your element's configuration, if you want them to be configurable.
 
-````go {title="layouts/partials/topbar/element/homebutton.html"}
+````go {title="layouts/_partials/topbar/element/homebutton.html"}
 {{- $element := .element }}
 {{- with .page }}
   {{- partial "topbar/func/button.html" (dict
@@ -176,11 +174,11 @@ The function only knows what your template passes to it. So pass on the [screen 
 
 ## Defining Own Areas
 
-The _more_ area is nothing special: the [_more_ button](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/morebutton.html) opens it by calling the [area-button](#area-button) function with the area name `more`, and the option `topbarmore` fills it.
+The _more_ area is nothing special: the [_more_ button](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/morebutton.html) opens it by calling the [area-button](#area-button) function with the area name `more`, and the option `topbarmore` fills it.
 
 You can add further areas the same way. Write your own element calling the area-button function with an area name `<AREA>`. Its area is filled by the option `topbar<AREA>`, which is configured like the options of the predefined areas and can be set in the front matter as well.
 
-````go {title="layouts/partials/topbar/element/toolsbutton.html"}
+````go {title="layouts/_partials/topbar/element/toolsbutton.html"}
 {{- partial "topbar/func/area-button.html" (dict
   "page" .page
   "area" "tools"
@@ -250,16 +248,16 @@ topbarmore = [
 
 While hiding an element depending on the screen size can be configured with the above-described _hide_ action, you may want to hide the element on certain other conditions as well.
 
-For example, the _print_ button in its default configuration should only be displayed if print support was configured. This is done in your element template by checking the conditions first before displaying the element (see [`layouts/partials/topbar/element/printbutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/printbutton.html)).
+For example, the _print_ button in its default configuration should only be displayed if print support was configured. This is done in your element template by checking the conditions first before displaying the element (see [`layouts/_partials/topbar/element/printbutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/printbutton.html)).
 
-Another preferred condition for hiding a button is if the displayed overlay is empty. This is the case for the _toc_ (see [`layouts/partials/topbar/element/tocbutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/tocbutton.html)) as well as the _more_ button and controlled by the parameter `onempty`.
+Another preferred condition for hiding a button is if the displayed overlay is empty. This is the case for the _toc_ (see [`layouts/_partials/topbar/element/tocbutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/tocbutton.html)) as well as the _more_ button and controlled by the parameter `onempty`.
 
 This parameter can have one of the following values:
 
 - `disable`: the button is displayed in a disabled state if the overlay is empty
 - `hide`: the button is removed if the overlay is empty
 
-If you want to disable a button containing _no overlay_, this can be achieved by an empty `href` parameter. An example can be seen in the _prev_ button (see `layouts/partials/topbar/element/prevbutton.html`) where the URL for the previous site may be empty.
+If you want to disable a button containing _no overlay_, this can be achieved by an empty `href` parameter. An example can be seen in the _prev_ button (see `layouts/_partials/topbar/element/prevbutton.html`) where the URL for the previous site may be empty.
 
 ## Reference
 
@@ -298,9 +296,9 @@ The _&lt;varying&gt;_ parameter values are different for each element and config
 
 ### Button
 
-Contains the basic button functionality and is used as a base implementation for all predefined button elements ([`layouts/partials/topbar/func/button.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/func/button.html)).
+Contains the basic button functionality and is used as a base implementation for all predefined button elements ([`layouts/_partials/topbar/func/button.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/func/button.html)).
 
-Call this from your own element templates if you want to implement a button without an overlay like the _print_ button ([`layouts/partials/topbar/element/printbutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/printbutton.html)) or with an overlay containing arbitrary content like the _toc_ button ([`layouts/partials/topbar/element/tocbutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/tocbutton.html)).
+Call this from your own element templates if you want to implement a button without an overlay like the _print_ button ([`layouts/_partials/topbar/element/printbutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/printbutton.html)) or with an overlay containing arbitrary content like the _toc_ button ([`layouts/_partials/topbar/element/tocbutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/tocbutton.html)).
 
 For displaying an area in the button's overlay, see [Area-Button](#area-button).
 
@@ -328,9 +326,9 @@ For displaying an area in the button's overlay, see [Area-Button](#area-button).
 
 ### Area-Button
 
-Contains the basic functionality to display area overlay buttons ([`layouts/partials/topbar/func/area-button.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/func/area-button.html)).
+Contains the basic functionality to display area overlay buttons ([`layouts/_partials/topbar/func/area-button.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/func/area-button.html)).
 
-Call this from your own element templates if you want to implement a button with an area overlay like the _more_ button ([`layouts/partials/topbar/element/morebutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/partials/topbar/element/morebutton.html)), see [Defining Own Areas](#defining-own-areas).
+Call this from your own element templates if you want to implement a button with an area overlay like the _more_ button ([`layouts/_partials/topbar/element/morebutton.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/morebutton.html)), see [Defining Own Areas](#defining-own-areas).
 
 #### Parameters
 
@@ -351,9 +349,9 @@ Call this from your own element templates if you want to implement a button with
 
 ## Migration for Relearn 9
 
-Previously, the content of an area was defined by a template in `layouts/partials/topbar/area` that you had to override in your site to change it, calling button templates from `layouts/partials/topbar/button`. Now the areas are [configured by options](#defining-topbar-elements), the same way as the [sidebar menus](configuration/sidebar/menus#defining-sidebar-menus), listing elements stored in `layouts/partials/topbar/element`.
+Previously, the content of an area was defined by a template in `layouts/partials/topbar/area` that you had to override in your site to change it, calling button templates from `layouts/partials/topbar/button`. Now the areas are [configured by options](#defining-topbar-elements), the same way as the [sidebar menus](configuration/sidebar/menus#defining-sidebar-menus), listing elements stored in `layouts/_partials/topbar/element`.
 
-Your templates are still honored. If the theme finds an area template, it defines the area and takes precedence over the options. The theme's button templates can still be called from it. In both cases your build will give you a deprecation warning naming the file. Start to migrate early, as this will be removed with the next major update of the theme.
+Your area templates and the theme's button templates are not used anymore. Migrate them as described below.
 
 ### Predefined Areas
 
@@ -404,19 +402,19 @@ If your template showed different buttons depending on the page, set the option 
 
 ### Own Buttons
 
-Move your button templates from `layouts/partials/topbar/button` to `layouts/partials/topbar/element`. Once the area template calling them is deleted, list them in the option by their file name.
+Move your button templates from `layouts/partials/topbar/button` to `layouts/_partials/topbar/element`. Once the area template calling them is deleted, list them in the option by their file name.
 
-An element receives the displayed page as `page` and the parameters of its entry as `element`, where your button previously received what your area template passed to it next to the page. So a template reading `.onwidths` should read `.element.onwidths`; reading the parameter directly still works until 10.0.0. A template only reading `.page` doesn't need to be changed.
+An element receives the displayed page as `page` and the parameters of its entry as `element`, where your button previously received what your area template passed to it next to the page. So a template reading `.onwidths` must read `.element.onwidths`. A template only reading `.page` doesn't need to be changed.
 
 ### Overridden Buttons
 
-If you have overridden one of the theme's button templates in `layouts/partials/topbar/button`, your version is only used by your own area templates. The configured elements don't know of it.
+If you have overridden one of the theme's button templates in `layouts/partials/topbar/button`, the theme doesn't use your version.
 
-Move it to `layouts/partials/topbar/element`, renaming it according to the table above.
+Move it to `layouts/_partials/topbar/element`, renaming it according to the table above.
 
 ### Own Areas
 
-If you have written your own button calling [`topbar/func/area-button.html`](#area-button) together with a template `layouts/partials/topbar/area/<AREA>.html` for its content, move your button to `layouts/partials/topbar/element` like your [other buttons](#own-buttons) and replace the area template by the [option of its area](#defining-own-areas).
+If you have written your own button calling [`topbar/func/area-button.html`](#area-button) together with a template `layouts/partials/topbar/area/<AREA>.html` for its content, move your button to `layouts/_partials/topbar/element` like your [other buttons](#own-buttons) and replace the area template by the [option of its area](#defining-own-areas).
 
 For example, these templates
 
@@ -434,7 +432,7 @@ For example, these templates
 )}}
 ````
 
-become the unchanged button template moved to `layouts/partials/topbar/element/toolsbutton.html` and
+become the unchanged button template moved to `layouts/_partials/topbar/element/toolsbutton.html` and
 
 {{< multiconfig section=params >}}
 topbarend = [

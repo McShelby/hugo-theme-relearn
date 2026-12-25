@@ -46,7 +46,7 @@ Suppose you are writing a documentation site for some software. Each time a new 
     </article>
     ````
 
-    The marked lines are your customizations, the rest of the file was copied over from the default implementation of [`layouts/_default/article.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_default/article.html)
+    The marked lines are your customizations, the rest of the file was copied over from the default implementation of [`layouts/article.html`](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/article.html)
 
     In this file, you can customize the page structure as needed. For HTML based output formats, typically you'll want to:
 
@@ -64,9 +64,9 @@ Suppose you are writing a documentation site for some software. Each time a new 
     This is a new releasenote.
     ````
 
-4. _Optional_: add CSS in the file `layouts/partials/custom-header.html`
+4. _Optional_: add CSS in the file `layouts/_partials/custom-header.html`
 
-    ````html {title="layouts/partials/custom-header.html"}
+    ````html {title="layouts/_partials/custom-header.html"}
     <style>
     .releasenotes .disclaimer {
       background-color: pink;

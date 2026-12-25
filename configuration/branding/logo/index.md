@@ -27,9 +27,9 @@ Some browsers only pick up a changed OS setting for the favicon after a reload.
 
 If no favicon file is found, the theme will look up the alternative filename `logo` in the same location and will repeat the search for the list of supported file types.
 
-If you need to change this default behavior, create a new file `layouts/partials/favicon.html` in your site's directory and write something like this:
+If you need to change this default behavior, create a new file `layouts/_partials/favicon.html` in your site's directory and write something like this:
 
-````html {title="layouts/partials/favicon.html"}
+````html {title="layouts/_partials/favicon.html"}
 <link rel="icon" href="/images/favicon.bmp" type="image/bmp">
 ````
 
@@ -51,7 +51,7 @@ linkTitle = "Relearn\nis the greatest\ntheme since\nsliced bread"
 
 You can change font settings with the following CSS variables
 
-````html {title="layouts/partials/custom-header.html"}
+````html {title="layouts/_partials/custom-header.html"}
 <style>
 :root {
     --LOGO-font: 'Georgia', serif;
@@ -67,7 +67,7 @@ On smaller screens the logo font size is automatically reduced to 80% of the con
 
 The logo inherits its colors from the menu header by default. You can customize the normal and hover states
 
-````html {title="layouts/partials/custom-header.html"}
+````html {title="layouts/_partials/custom-header.html"}
 <style>
 :root {
     --LOGO-LINK-color: #ff6600;
@@ -148,9 +148,9 @@ themeVariant = [
 
 ### Changing the Size of the Logo
 
-The theme provides CSS variables to customize the logo's size. You can add these to `layouts/partials/custom-header.html`. The logo image has a default width of `4em`. The height is determined by the aspect ratio of the logo.
+The theme provides CSS variables to customize the logo's size. You can add these to `layouts/_partials/custom-header.html`. The logo image has a default width of `4em`. The height is determined by the aspect ratio of the logo.
 
-````html {title="layouts/partials/custom-header.html"}
+````html {title="layouts/_partials/custom-header.html"}
 <style>
 :root {
     --LOGO-IMAGE-width: 6rem;
@@ -172,7 +172,7 @@ The recoloring applies to all black elements in your SVG. Elements that get thei
 
 A SVG logo inherits its color from the menu title by default. You can customize both the normal and hover states
 
-````html {title="layouts/partials/custom-header.html"}
+````html {title="layouts/_partials/custom-header.html"}
 <style>
 :root {
     --LOGO-IMAGE-color: #0066cc;
@@ -185,13 +185,13 @@ A SVG logo inherits its color from the menu title by default. You can customize 
 
 For advanced customization beyond configuration options, you can override the logo partial entirely.
 
-Create a new file `layouts/partials/logo.html` in your site's directory. Then write any HTML you want. You could use an `img` HTML tag and reference an image, or you could paste an SVG definition!
+Create a new file `layouts/_partials/logo.html` in your site's directory. Then write any HTML you want. You could use an `img` HTML tag and reference an image, or you could paste an SVG definition!
 
 ### Example
 
 Suppose you've stored your logo as `static/images/logo.png` and want full control over the HTML:
 
-````html {title="layouts/partials/logo.html"}
+````html {title="layouts/_partials/logo.html"}
 <a id="R-logo" href="{{ partial "permalink.gotmpl" (dict "to" .Site.Home) }}">
   <img src="{{"images/logo.png" | relURL}}" alt="brand logo">
 </a>

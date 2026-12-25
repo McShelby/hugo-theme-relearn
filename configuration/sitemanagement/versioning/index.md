@@ -190,7 +190,7 @@ A version has the following fields:
 
 ### Method 2
 
-You can override `layouts/partials/versioning-warning.html`. This is called once a version conflict was recognized. So the only thing for you to do is writing the message.
+You can override `layouts/_partials/versioning-warning.html`. This is called once a version conflict was recognized. So the only thing for you to do is writing the message.
 
 The following parameters are available in this partial:
 
@@ -204,7 +204,7 @@ The following parameters are available in this partial:
 
 Previously, versions were configured with the theme's options `versions`, `version` and `versionIndexURL`. Each version was a separate project that had to be generated and deployed on its own, and an archived version asked the latest version for the list of available versions when a page was displayed.
 
-Your configuration is still honored as long as your project has not more than one of Hugo's versions configured, but your build will give you a deprecation warning. Start to migrate early, as this will be removed with the next major update of the theme.
+This configuration is not used anymore.
 
 To migrate
 

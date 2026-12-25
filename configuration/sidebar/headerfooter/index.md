@@ -55,4 +55,4 @@ showVisitedLinks = true
 
 ## Footer
 
-To change the menu footer, edit the `layouts/partials/menu-footer.html` file. Check out the [Partials section](configuration/customization/partials) for more ways to customize your site.
+To change the menu footer, edit the `layouts/_partials/menu-footer.html` file. Check out the [Partials section](configuration/customization/partials) for more ways to customize your site.

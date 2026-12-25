@@ -8,7 +8,7 @@ weight: 1
 
 The theme adjusts the content width when you resize your browser.
 
-If you want to change the chosen default width, you can add CSS variables to `layouts/partials/custom-header.html`.
+If you want to change the chosen default width, you can add CSS variables to `layouts/_partials/custom-header.html`.
 
 ## Changing the Main Area's Maximum Width
 
@@ -16,7 +16,7 @@ The main area has a default maximum width of `81.25rem` for better readability. 
 
 For full width, use a large value like `1000rem`.
 
-````html {title="layouts/partials/custom-header.html"}
+````html {title="layouts/_partials/custom-header.html"}
 <style>
 :root {
     --MAIN-MAX-width: 1000rem;

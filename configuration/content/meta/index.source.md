@@ -11,7 +11,7 @@ title: Page Meta Information
 weight: 3
 ---
 
-The theme supports a default display of page meta information in `layouts/partials/content-footer.html`.
+The theme supports a default display of page meta information in `layouts/_partials/content-footer.html`.
 
 The content footer dynamically pulls information based on the availability of [GitInfo metadata](https://gohugo.io/methods/page/gitinfo/). If Git information is present, it uses the author's name, email, and the date from the Git commit details. This ensures that the displayed information is always up-to-date with the latest modifications.
 

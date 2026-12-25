@@ -352,11 +352,11 @@ The custom menu allows you to define arbitrary HTML snippets wrapped inside of a
 | **type**              | _&lt;empty&gt;_ | `custom`, required |
 | **identifier**        | _&lt;empty&gt;_ | Optional with no special meaning besides for error messages |
 | **main**              | `false`         | Whether to add additional spacing and larger text to the menu |
-| **elements**          | _&lt;empty&gt;_ | The list of snippets, contained in `layouts/partials/sidebar/element`, to be displayed. See below.
+| **elements**          | _&lt;empty&gt;_ | The list of snippets, contained in `layouts/_partials/sidebar/element`, to be displayed. See below.
 
 ### Custom Element
 
-An HTML element snippet of a custom menu has its own parameter. Self-defined snippets have further parameters that are passed to your snippet partial when called. Your snippets must be stored in `layouts/partials/sidebar/element` and the name of the snippet partial needs to be `<TYPE>.html` where `<TYPE>` is the type of the element.
+An HTML element snippet of a custom menu has its own parameter. Self-defined snippets have further parameters that are passed to your snippet partial when called. Your snippets must be stored in `layouts/_partials/sidebar/element` and the name of the snippet partial needs to be `<TYPE>.html` where `<TYPE>` is the type of the element.
 
 Your snippet receives
 

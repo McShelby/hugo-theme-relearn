@@ -8,21 +8,18 @@ frontmatter:
 options:
 - ordersectionsby
 params:
-  alwaysopen: false
   hidden: true
 title: Children
 ---
 
 > [!warning]
-> This shortcode is deprecated in favor of the new [`pages` shortcode](shortcodes/pages). See [migration instructions](#migration) below.
->
-> The examples on this page were removed.
+> This shortcode was removed in favor of the [`pages` shortcode](shortcodes/pages). See [migration instructions](#migration) below.
 
-The `children` shortcode lists child pages in various layouts.
+The `children` shortcode listed child pages in various layouts.
 
 ## Migration
 
-Each use of the `children` shortcode issues a warning during the build, naming the `pages` call that produces the same listing. The parameters translate as follows.
+The parameters translate as follows.
 
 | `children`                                  | `pages`                                           |
 |---------------------------------------------|---------------------------------------------------|
@@ -40,13 +37,7 @@ Each use of the `children` shortcode issues a warning during the build, naming t
 
 The listing written by the `pages` shortcode carries the CSS classes `pages pages-<display>` instead of `children children-type-<type>`. If you styled the listing in your own CSS, adapt your selectors.
 
-## Usage
-
-{{% multishortcode name="children" execute="false" %}}
-- sort: "title"
-{{% /multishortcode %}}
-
-### Parameters
+## Parameters
 
 | Name               | Default           | Notes       |
 |--------------------|-------------------|-------------|

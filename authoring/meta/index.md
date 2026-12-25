@@ -52,7 +52,7 @@ headingPre = '<i class="fab fa-github"></i> '
 
 ## Footer Information
 
-{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} If you use the default `layouts/partials/content-footer.html` is not overridden by you, it will display authoring information, namely
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} If you use the default `layouts/_partials/content-footer.html` is not overridden by you, it will display authoring information, namely
 
 - `AuthorName` if [GitInfo](https://gohugo.io/methods/page/gitinfo/) is active, otherwise `LastModifierDisplayName` front matter
 - `AuthorEmail` if [GitInfo](https://gohugo.io/methods/page/gitinfo/) is active, otherwise `LastModifierEmail` front matter
