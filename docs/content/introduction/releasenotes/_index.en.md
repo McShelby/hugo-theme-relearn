@@ -7,7 +7,7 @@ params:
   disableToc: false
   search:
     exclude: false
-  minHugoVersion: 0.169.0
+  minHugoVersion: 0.170.0
 title: What's New
 type: releasenotes
 weight: 4

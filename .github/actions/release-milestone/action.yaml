@@ -117,7 +117,7 @@ runs:
       # matter is overwritten, as its body may be written by hand, like an
       # announcement above the list of versions.
       run: |
-        FRONTMATTER="---\nparams:\n  disableToc: false\n  hidden: true\n  minHugoVersion: 0.169.0\ntitle: Version ${{ steps.majorvers.outputs.value }}\ntype: releasenotes\nweight: -${{ steps.majorvers.outputs.value }}\n---"
+        FRONTMATTER="---\nparams:\n  disableToc: false\n  hidden: true\n  minHugoVersion: 0.170.0\ntitle: Version ${{ steps.majorvers.outputs.value }}\ntype: releasenotes\nweight: -${{ steps.majorvers.outputs.value }}\n---"
         if [ ! -f "$FILE" ]; then
           echo -e "$FRONTMATTER\n\n{{% pages display=\"content\" hidden=\"true\" %}}" > "$FILE"
         else
@@ -153,8 +153,8 @@ runs:
     - name: Generate piratish releasenotes
       shell: bash
       run: |
-        echo -e "---\nparams:\n  disableToc: false\n  hidden: true\n  minHugoVersion: 0.169.0\ntitle: Version ${{ steps.majorvers.outputs.value }}\ntype: releasenotes\nweight: -${{ steps.majorvers.outputs.value }}\n---\n{{< piratify >}}" > docs/content/introduction/releasenotes/${{ steps.majorvers.outputs.value }}/_index.pir.md
-        echo -e "---\nparams:\n  disableToc: false\n  hidden: true\n  minHugoVersion: 0.169.0\ntitle: Version ${{ steps.majorvers.outputs.value }}.${{ steps.minorvers.outputs.value }}\ntype: releasenotes\nweight: -${{ steps.minorvers.outputs.value }}\n---\n{{< piratify >}}" > docs/content/introduction/releasenotes/${{ steps.majorvers.outputs.value }}/${{ steps.minorvers.outputs.value }}.pir.md
+        echo -e "---\nparams:\n  disableToc: false\n  hidden: true\n  minHugoVersion: 0.170.0\ntitle: Version ${{ steps.majorvers.outputs.value }}\ntype: releasenotes\nweight: -${{ steps.majorvers.outputs.value }}\n---\n{{< piratify >}}" > docs/content/introduction/releasenotes/${{ steps.majorvers.outputs.value }}/_index.pir.md
+        echo -e "---\nparams:\n  disableToc: false\n  hidden: true\n  minHugoVersion: 0.170.0\ntitle: Version ${{ steps.majorvers.outputs.value }}.${{ steps.minorvers.outputs.value }}\ntype: releasenotes\nweight: -${{ steps.minorvers.outputs.value }}\n---\n{{< piratify >}}" > docs/content/introduction/releasenotes/${{ steps.majorvers.outputs.value }}/${{ steps.minorvers.outputs.value }}.pir.md
 
     # The version lives in infra's `.nvmrc`, so a working copy and CI cannot
     # drift apart.
