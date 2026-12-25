@@ -2,7 +2,7 @@
 params:
   disableToc: false
   hidden: true
-  minHugoVersion: 0.169.0
+  minHugoVersion: 0.170.0
 title: Version 10.0
 type: releasenotes
 weight: 0
@@ -10,9 +10,9 @@ weight: 0
 
 ## 10.0.0 (XXXX-XX-XX) {#10-0-0}
 
-### Hugo 0.169.0
+### Hugo 0.170.0
 
-- {{% badge style="hugo" %}}0.169.0{{% /badge %}} This release requires a newer Hugo version.
+- {{% badge style="hugo" %}}0.170.0{{% /badge %}} This release requires a newer Hugo version.
 
 ### Breaking
 
@@ -84,14 +84,6 @@ weight: 0
 
 ### Change
 
-- {{% badge style="change" %}}Change{{% /badge %}} Hugo now bundles the theme's scripts, and with that writes a `jsconfig.json` into your project's `assets` directory. To keep it from doing so, add `build.noJSConfigInAssets: true` to your project configuration, as the [recommended Hugo settings](configuration/reference#hugo-configuration) do now.
-
-- {{% badge style="change" %}}Change{{% /badge %}} The experimental `orama-esm` search adapter is gone, as the [`orama` adapter](configuration/sidebar/search#experimental-adapters) does the same. If you've set `search.adapter.identifier` to `orama-esm`, set it to `orama` instead.
-
-- {{% badge style="change" %}}Change{{% /badge %}} The IDs the theme gives to tabs, boxes, and enlarged images and graphs are the same in every build now, so the option `disableRandomIds` is gone; remove it from your project configuration.
-
-- {{% badge style="change" %}}Change{{% /badge %}} The Ukrainian translation is now stored under the correct language code `uk` instead of `ua`. If your site uses `ua` as its language, set the `locale` of that language to `uk` in your project configuration. The language key, and with it your URLs and file names, can stay as they are.
-
 - {{% badge style="change" %}}Change{{% /badge %}} [Links](authoring/linking/pages) to a page elsewhere in your site need its path now. Before, the name of the page was enough, but that could also lead to the wrong page or fail the build. This also applies to `menuPageRef` and the `pageRef` of your `sidebarmenus`. Use a path relative to the current page or one starting at your content directory, like `/log/third-day` instead of `third-day`. To find affected links, set [`link.errorlevel`](authoring/frontmatter/linking) to `warning`.
 
 - {{% badge style="change" %}}Change{{% /badge %}} If your site has its own `layouts/list.html` or `layouts/list.print.html`, it now also applies to the taxonomy and term pages. To keep the theme's look for them, copy the theme's `layouts/all.html` to `layouts/taxonomy.html` and `layouts/term.html` in your site, and likewise its `layouts/all.print.html` to `layouts/taxonomy.print.html` and `layouts/term.print.html`. Your own `layouts/all.html` or `layouts/all.print.html` now applies to all pages.
@@ -109,8 +101,16 @@ weight: 0
 
   To keep your graphs as they are, [store Mermaid 12 in your site](shortcodes/mermaid#using-a-different-version-of-the-mermaid-library).
 
+- {{% badge style="change" %}}Change{{% /badge %}} The experimental `orama-esm` search adapter is gone, as the [`orama` adapter](configuration/sidebar/search#experimental-adapters) does the same. If you've set `search.adapter.identifier` to `orama-esm`, set it to `orama` instead.
+
+- {{% badge style="change" %}}Change{{% /badge %}} Hugo now bundles the theme's scripts, and with that writes a `jsconfig.json` into your project's `assets` directory. To keep it from doing so, add `build.noJSConfigInAssets: true` to your project configuration, as the [recommended Hugo settings](configuration/reference#hugo-configuration) do now.
+
+- {{% badge style="change" %}}Change{{% /badge %}} The Ukrainian translation is now stored under the correct language code `uk` instead of `ua`. If your site uses `ua` as its language, set the `locale` of that language to `uk` in your project configuration. The language key, and with it your URLs and file names, can stay as they are.
+
+- {{% badge style="change" %}}Change{{% /badge %}} The IDs the theme gives to tabs, boxes, and enlarged images and graphs are the same in every build now, so the option `disableRandomIds` is gone; remove it from your project configuration.
+
 ### New
 
-- {{% badge style="new" %}}New{{% /badge %}} Each warning and error of the theme now ends with its ID. Add the ID of a warning you've decided to live with to Hugo's `ignoreLogs` option to [stop it from showing](introduction/upgrade#planning-the-upgrade).
-
 - {{% badge style="new" %}}New{{% /badge %}} The `--CODE-theme` of your color variant can now name any of [Hugo's syntax highlighting styles](https://gohugo.io/quick-reference/syntax-highlighting-styles/), like `dracula`, without providing a `chroma-<NAME>.css` file. See [how to change the syntax highlighting](configuration/branding/modules#change-syntax-highlighting) of your variant.
+
+- {{% badge style="new" %}}New{{% /badge %}} Each warning and error of the theme now ends with its ID. Add the ID of a warning you've decided to live with to Hugo's `ignoreLogs` option to [stop it from showing](introduction/upgrade#planning-the-upgrade).
