@@ -26,4 +26,4 @@ The moonlit sky casts {{% badge style="primary" icon="anchor" %}}The Purple Pulp
 
 ---
 
-Stay tuned for [more updates](second-day) from our floating festival of noodles and nautical nonsense.
+Stay tuned for [more updates](../second-day) from our floating festival of noodles and nautical nonsense.

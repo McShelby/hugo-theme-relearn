@@ -53,11 +53,12 @@
 {{- end }}
 {{- if and $transSite (not $rejected) }}
 	{{- if $path }}
+		{{- /* the leading slash keeps the site's GetPage from searching all pages and
+		  terms for one of the same base name, which would hide a resource */}}
 		{{- with or
 			(and $searchLocal $searchPage $transPage ($transPage.GetPage $path))
 			(and $searchLocal $searchPage $transPage ($transPage.GetPage (strings.TrimRight "/" $path)))
-			(and $searchGlobal $searchPage ($transSite.GetPage $path))
-			(and $searchGlobal $searchPage ($transSite.GetPage (strings.TrimRight "/" $path)))
+			(and $searchGlobal $searchPage ($transSite.GetPage (printf "/%s" (strings.Trim $path "/"))))
 			(and $searchLocal $searchResource $transPage ($transPage.Resources.Get $path))
 			(and $searchGlobal $searchResource (resources.Get $path))
 		}}
