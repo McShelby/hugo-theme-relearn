@@ -1,0 +1,17 @@
+{{- /* the author of a page or site as name and email, given either as a string
+  or as a map; it is taken as a whole, so the name of a page's author is never
+  combined with the email of the site's author; a list is no author but may be
+  the terms of a taxonomy */}}
+{{- $author := dict "name" "" "email" "" }}
+{{- range slice .Params.author site.Params.author }}
+	{{- if reflect.IsMap . }}
+		{{- if or .name .email }}
+			{{- $author = dict "name" (.name | default "") "email" (.email | default "") }}
+			{{- break }}
+		{{- end }}
+	{{- else if and . (not (reflect.IsSlice .)) }}
+		{{- $author = dict "name" . "email" "" }}
+		{{- break }}
+	{{- end }}
+{{- end }}
+{{- return $author }}

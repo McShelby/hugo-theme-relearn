@@ -1,14 +1,5 @@
 {{- /* based on Hugo 0.171.0 rss.xml */}}
-{{- $authorEmail := "" }}
-{{- with site.Params.author }}
-  {{- if reflect.IsMap . }}
-    {{- with .email }}
-      {{- $authorEmail = . }}
-    {{- end }}
-  {{- end }}
-{{- end }}
-
-{{- $authorName := partialCached "_relearn/authorName.gotmpl" site.Home }}
+{{- $author := partial "_relearn/author.gotmpl" site }}
 
 {{- $page := . }}
 {{- $pages := slice }}
@@ -39,9 +30,9 @@
     <link>{{ partial "permalink.gotmpl" (dict "to" . "abs" true) }}</link>
     <description>{{ trim (or .Description .Summary | plainify | htmlUnescape | replaceRE `\r` " ") "\n\r\t " | transform.XMLEscape | safeHTML }}</description>
     <generator>Hugo</generator>
-    <language>{{ site.Language.Locale }}</language>{{ with $authorEmail }}
-    <managingEditor>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</managingEditor>{{ end }}{{ with $authorEmail }}
-    <webMaster>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</webMaster>{{ end }}{{ with site.Copyright }}
+    <language>{{ site.Language.Locale }}</language>{{ with $author.email }}
+    <managingEditor>{{ . }}{{ with $author.name }} ({{ . }}){{ end }}</managingEditor>{{ end }}{{ with $author.email }}
+    <webMaster>{{ . }}{{ with $author.name }} ({{ . }}){{ end }}</webMaster>{{ end }}{{ with site.Copyright }}
     <copyright>{{ . }}</copyright>{{ end }}{{ if not .Date.IsZero }}{{ with index (sort $pages "Lastmod" "desc") 0 }}
     <lastBuildDate>{{ .Lastmod.Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</lastBuildDate>{{ end }}{{ end }}
     {{- with .OutputFormats.Get "rss" }}
@@ -52,7 +43,8 @@
       <title>{{ partial "title.gotmpl" (dict "page" .) }}</title>
       <link>{{ partial "permalink.gotmpl" (dict "to" . "abs" true) }}</link>
       <pubDate>{{ (or .PublishDate .Date).Format "Mon, 02 Jan 2006 15:04:05 -0700" | safeHTML }}</pubDate>
-      {{- with $authorEmail }}<author>{{ . }}{{ with $authorName }} ({{ . }}){{ end }}</author>{{ end }}
+      {{- $author := partial "_relearn/author.gotmpl" . }}
+      {{- with $author.email }}<author>{{ . }}{{ with $author.name }} ({{ . }}){{ end }}</author>{{ end }}
       <guid>{{ partial "permalink.gotmpl" (dict "to" . "abs" true) }}</guid>
       <description>{{ trim (or .Description .Summary | plainify | htmlUnescape | replaceRE `\r` " ") "\n\r\t " | transform.XMLEscape | safeHTML }}</description>
     </item>

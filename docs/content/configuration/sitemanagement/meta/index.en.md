@@ -5,6 +5,7 @@ description: What site-wide meta information can be set
 frontmatter:
 - description
 options:
+- author
 - author.email
 - author.name
 title: Meta Information
@@ -20,6 +21,14 @@ weight: 4
   name = 'Santa Claus'
   email = 'santa@example.com'
 {{< /multiconfig >}}
+
+If you only need the name, you can also set it directly.
+
+{{< multiconfig file=hugo section=params >}}
+author = 'Santa Claus'
+{{< /multiconfig >}}
+
+A page can [name its own author](authoring/meta#author).
 
 ## Site Title
 

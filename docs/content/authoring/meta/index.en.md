@@ -3,6 +3,9 @@ categories:
 - howto
 description: What page meta information are available
 frontmatter:
+- author
+- author.email
+- author.name
 - headingPost
 - headingPre
 - hidden
@@ -30,6 +33,24 @@ If not set, the set value of your project configuration is used for the HTML met
 
 {{< multiconfig fm=true >}}
 description = 'Some lenghty example description'
+{{< /multiconfig >}}
+
+## Author
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} The `author` is used for the page in meta tags and RSS feeds.
+
+If not set, the [author of your site](configuration/sitemanagement/meta#site-author-information) is used. The page's author replaces it as a whole, so without an `email` of its own, the page has none.
+
+{{< multiconfig fm=true section=params >}}
+[author]
+  name = 'Santa Claus'
+  email = 'santa@example.com'
+{{< /multiconfig >}}
+
+If you only need the name, you can also set it directly.
+
+{{< multiconfig fm=true section=params >}}
+author = 'Santa Claus'
 {{< /multiconfig >}}
 
 ## Social Media Images

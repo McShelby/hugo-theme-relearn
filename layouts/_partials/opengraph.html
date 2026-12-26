@@ -20,7 +20,9 @@
 {{- if and .IsPage (not (hasPrefix .Path "/_relearn")) }}
     <meta property="og:type" content="article">
   {{- with .FirstSection }}
-    <meta property="article:section" content="{{ partial "title.gotmpl" (dict "page" .) | plainify | htmlUnescape }}">
+    {{- with trim (partial "title.gotmpl" (dict "page" .) | plainify | htmlUnescape) " " }}
+    <meta property="article:section" content="{{ . }}">
+    {{- end }}
   {{- end }}
   {{- $iso8601 := "2006-01-02T15:04:05-07:00" }}
   {{- with or .PublishDate .Date }}

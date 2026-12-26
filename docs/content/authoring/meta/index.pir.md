@@ -3,6 +3,9 @@ categories:
 - howto
 description: What page meta information are available
 frontmatter:
+- author
+- author.email
+- author.name
 - headingPost
 - headingPre
 - hidden
