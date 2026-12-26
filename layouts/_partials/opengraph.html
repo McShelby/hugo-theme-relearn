@@ -57,7 +57,7 @@
 {{- end }}
 
 {{- range .GetTerms "series" }}
-  {{- range .Pages | first 7 }}
+  {{- range partialCached "inline/series-pages" .Page .Page.Path }}
     {{- if ne $ . }}
     <meta property="og:see_also" content="{{ .Permalink }}">
     {{- end }}
@@ -74,4 +74,19 @@
       {{- end }}
     {{- end }}
   {{- end }}
+{{- end }}
+
+{{- define "_partials/inline/series-pages" }}
+  {{- /* the pages of a series to link to; those without a `series_weight` come
+    first, so hidden ones could take the place of all others */}}
+  {{- $pages := slice }}
+  {{- range .Pages }}
+    {{- if or (ne site.Params.disableSeoHiddenPages true) (not (partialCached "_relearn/pageIsHiddenSelfOrAncestor.gotmpl" (dict "page" . "to" site.Home) .Path site.Home.Path)) }}
+      {{- $pages = $pages | append . }}
+    {{- end }}
+    {{- if ge (len $pages) 7 }}
+      {{- break }}
+    {{- end }}
+  {{- end }}
+  {{- return $pages }}
 {{- end }}
