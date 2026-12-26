@@ -80,6 +80,14 @@ disableSourceButton = true
 disablePrintButton = true
 {{< /multiconfig >}}
 
+## EPUB Button
+
+{{% badge style="option" %}}Option{{% /badge %}} {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} You can hide the EPUB button if the [EPUB output format](configuration/sitemanagement/outputformats/#epub-support) is active by setting `disableEpubButton` to `true`.
+
+{{< multiconfig section=params >}}
+disableEpubButton = true
+{{< /multiconfig >}}
+
 ## Arrow Navigation
 
 {{% badge style="option" %}}Option{{% /badge %}} {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} You can hide the previous/next buttons by setting `disableNextPrev` to `true`. If the buttons are hidden, also the keyboard shortcuts are disabled.

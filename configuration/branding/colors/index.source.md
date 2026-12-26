@@ -295,6 +295,8 @@ Each variant can name its own print variant with the `print` [parameter](#parame
 
 If a print variant has a different print variant itself, by its `print` parameter or by `themeVariantPrint`, that one is used instead, and so on, until a variant names itself. If this comes back to a variant already visited, the build stops with an error. An auto mode variant prints with the print variants of its light and dark variant, following the reader's OS setting.
 
+An [EPUB](configuration/sitemanagement/outputformats#epub-support) takes its fonts and dividers from the print variant of your default variant.
+
 In the following example, both variants print with the fonts of the light variant.
 
 {{< multiconfig file=hugo section=params >}}

@@ -20,7 +20,7 @@ disableSearchHiddenPages = true
 
 ## Hide from Search Engines
 
-{{% badge style="option" %}}Option{{% /badge %}} To hide pages from search engines by removing them from the sitemap, RSS feed and [make them `nofollow`](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag#directives), set `disableSeoHiddenPages` to `true`.
+{{% badge style="option" %}}Option{{% /badge %}} To hide pages from search engines by removing them from the sitemap, RSS feed, the links to other pages of a [series](authoring/meta#series) in the meta tags and [make them `nofollow`](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag#directives), set `disableSeoHiddenPages` to `true`.
 
 {{< multiconfig file=hugo section=params >}}
 disableSeoHiddenPages = true

@@ -8,6 +8,7 @@ frontmatter:
 - disableMarkdownButton
 - disableSourceButton
 - disablePrintButton
+- disableEpubButton
 - disableToc
 - editURL
 options:
@@ -16,12 +17,14 @@ options:
 - disableMarkdownButton
 - disableSourceButton
 - disablePrintButton
+- disableEpubButton
 - disableToc
 - editURL
 outputs:
 - html
 - rss
 - print
+- epub
 - markdown
 - source
 title: Topbar
@@ -106,6 +109,14 @@ disableSourceButton = true
 
 {{< multiconfig section=params >}}
 disablePrintButton = true
+{{< /multiconfig >}}
+
+## EPUB Button
+
+{{% badge style="option" %}}Option{{% /badge %}} {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} You can hide the EPUB button if the [EPUB output format](configuration/sitemanagement/outputformats/#epub-support) is active by setting `disableEpubButton` to `true`.
+
+{{< multiconfig section=params >}}
+disableEpubButton = true
 {{< /multiconfig >}}
 
 ## Arrow Navigation

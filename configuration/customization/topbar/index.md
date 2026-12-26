@@ -35,6 +35,7 @@ The theme ships with the following predefined elements (from left to right in th
 - {{% button style="transparent" icon="code" %}}{{% /button %}} [**sourcebutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/sourcebutton.html): shows the page's source code if [source support](configuration/sitemanagement/outputformats#source-support) was activated
 - {{% button style="transparent" icon="fa-fw fab fa-markdown" %}}{{% /button %}} [**markdownbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/markdownbutton.html): shows the page's markdown source if [markdown support](configuration/sitemanagement/outputformats#markdown-support) was activated
 - {{% button style="transparent" icon="print" %}}{{% /button %}} [**printbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/printbutton.html): browses to the chapter's printable page if [print support](configuration/sitemanagement/outputformats#print-support) was activated
+- {{% button style="transparent" icon="book-open-reader" %}}{{% /button %}} [**epubbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/epubbutton.html): browses to the title page of the chapter's EPUB if [EPUB support](configuration/sitemanagement/outputformats#epub-support) was activated
 - {{% button style="transparent" icon="chevron-left" %}}{{% /button %}} [**prevbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/prevbutton.html): browses to the [previous page](authoring/frontmatter/topbar#arrow-navigation) if there is one
 - {{% button style="transparent" icon="chevron-right" %}}{{% /button %}} [**nextbutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/nextbutton.html): browses to the [next page](authoring/frontmatter/topbar#arrow-navigation) if there is one
 - {{% button style="transparent" icon="ellipsis-v" %}}{{% /button %}} [**morebutton**](https://github.com/McShelby/hugo-theme-relearn/blob/main/layouts/_partials/topbar/element/morebutton.html): opens the overlay for the _more_ area
@@ -69,6 +70,7 @@ topbarend = [
   { type = 'sourcebutton' },
   { type = 'markdownbutton' },
   { type = 'printbutton' },
+  { type = 'epubbutton' },
   { type = 'prevbutton' },
   { type = 'nextbutton' },
   { type = 'morebutton' }

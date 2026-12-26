@@ -5,8 +5,10 @@ description: What site-wide meta information can be set
 frontmatter:
 - description
 options:
+- author
 - author.email
 - author.name
+- copyright
 title: Meta Information
 weight: 4
 ---
@@ -20,6 +22,24 @@ weight: 4
   name = 'Santa Claus'
   email = 'santa@example.com'
 {{< /multiconfig >}}
+
+If you only need the name, you can also set it directly.
+
+{{< multiconfig file=hugo section=params >}}
+author = 'Santa Claus'
+{{< /multiconfig >}}
+
+A page can [name its own author](authoring/meta#author).
+
+## Site Copyright
+
+{{% badge style="option" %}}Option{{% /badge %}} The `copyright` will be used in RSS feeds and meta tags.
+
+{{< multiconfig file=hugo >}}
+copyright = '© 2000 Santa Claus'
+{{< /multiconfig >}}
+
+A page can [set its own copyright](authoring/meta#copyright).
 
 ## Site Title
 

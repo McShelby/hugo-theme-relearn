@@ -8,6 +8,7 @@ frontmatter:
 - disableMarkdownButton
 - disableSourceButton
 - disablePrintButton
+- disableEpubButton
 - disableToc
 - editURL
 options:
@@ -16,12 +17,14 @@ options:
 - disableMarkdownButton
 - disableSourceButton
 - disablePrintButton
+- disableEpubButton
 - disableToc
 - editURL
 outputs:
 - html
 - rss
 - print
+- epub
 - markdown
 - source
 title: Topbarrr

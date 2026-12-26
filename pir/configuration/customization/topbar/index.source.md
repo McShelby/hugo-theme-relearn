@@ -18,6 +18,7 @@ outputs:
 - html
 - rss
 - print
+- epub
 - markdown
 - source
 title: Topbarrr

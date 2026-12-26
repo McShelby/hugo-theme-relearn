@@ -1,0 +1,460 @@
+@font-face {
+  font-family: 'Roboto Flex';
+  font-style: normal;
+  font-weight: 100 1000;
+  font-stretch: 100%;
+  font-display: swap;
+  src: url('fonts/8c440b7ab1ab9259dc4114d460f4d061.woff2') format('woff2-variations');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+2074, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+/* the stylesheet for the files of an EPUB, put together from the files below in
+   the order they are named, which is the order they cascade in; it stands on its
+   own, as reading apps know little CSS, so there is no nesting and no layer;
+   variables are replaced by the value they have in print while building, and a
+   rule asking for one that is not set is left out; it sets no colors, so the
+   book follows the day and night mode of the app */
+body {
+  font-family: "Roboto Flex", "Roboto Flex Fallback", "Roboto Flex Fallback Roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-variation-settings: "wdth" 118, "GRAD" 0, "YTFI" 710;
+  font-weight: 400;
+  line-height: 1.55;
+}
+/* Thorium adds room above and below the whole chapter, not each of its pages, so
+   the first one starts lower than the one beside it and the last may be blank;
+   the id only outweighs its `!important` */
+:root.r2-css-paginated:not(#R) > body:has(> article) {
+  padding-bottom: 0 !important;
+  padding-top: 0 !important;
+}
+b,
+strong,
+th {
+  font-variation-settings: "wdth" 127, "GRAD" 100, "YTFI" 710;
+  font-weight: 700;
+}
+p {
+  margin: 1em 0;
+  orphans: 2;
+  widows: 2;
+}
+a {
+  color: inherit;
+}
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  break-after: avoid;
+  line-height: 1.3;
+  margin: 1.2em 0 0.6em;
+}
+h1 {
+  font-family: "Roboto Flex", "Roboto Flex Fallback", "Roboto Flex Fallback Roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-size: 2.6em;
+  font-variation-settings: "wdth" 118, "GRAD" -100, "YTFI" 710;
+  font-weight: 300;
+}
+h2 {
+  font-family: "Roboto Flex", "Roboto Flex Fallback", "Roboto Flex Fallback Roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-size: 1.9em;
+  font-variation-settings: "wdth" 126, "GRAD" 100, "YTFI" 710;
+  font-weight: 500;
+}
+h3 {
+  font-family: "Roboto Flex", "Roboto Flex Fallback", "Roboto Flex Fallback Roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-size: 1.6em;
+  font-variation-settings: "wdth" 126, "GRAD" 100, "YTFI" 710;
+  font-weight: 500;
+}
+h4 {
+  font-family: "Roboto Flex", "Roboto Flex Fallback", "Roboto Flex Fallback Roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-size: 1.4em;
+  font-variation-settings: "wdth" 126, "GRAD" 100, "YTFI" 710;
+  font-weight: 500;
+}
+h5 {
+  font-family: "Roboto Flex", "Roboto Flex Fallback", "Roboto Flex Fallback Roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-size: 1.2em;
+  font-variation-settings: "wdth" 126, "GRAD" 100, "YTFI" 710;
+  font-weight: 500;
+}
+h6 {
+  font-family: "Roboto Flex", "Roboto Flex Fallback", "Roboto Flex Fallback Roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-size: 1.1em;
+  font-variation-settings: "wdth" 126, "GRAD" 100, "YTFI" 710;
+  font-weight: 500;
+}
+/* each font places its letters elsewhere in the line, so the title only keeps its
+   capitals to its baseline and gets the same room around them, whatever the font */
+h1 {
+  margin: 1.8rem 0 1.4rem;
+  text-align: center;
+  text-box: trim-both cap alphabetic;
+}
+.article-breadcrumbs,
+.headline,
+.footline {
+  font-size: 0.85em;
+}
+.article-breadcrumbs {
+  text-align: end;
+}
+.headline {
+  break-after: avoid;
+  margin-top: 0.8rem;
+}
+/* the line of the text before it brings some room of its own */
+.headline + h1 {
+  margin-top: 1.5rem;
+}
+.headline a,
+.footline a {
+  text-decoration: none;
+}
+.footline {
+  margin-top: 2em;
+}
+/* like in print, a line stands under the breadcrumbs and the title of a page, in
+   place of the dividers of its content and at its end; it takes no room of its
+   own but is laid onto the edge of what it belongs to, so the room around it is
+   the same with and without an ornament */
+.article-breadcrumbs,
+h1,
+hr {
+  position: relative;
+}
+.article-breadcrumbs {
+  break-after: avoid;
+  padding-bottom: 0.75rem;
+}
+h1 {
+  padding-bottom: 1.8rem;
+}
+hr {
+  border: 0;
+  color: inherit;
+  /* without a height, the margins above and below would become one */
+  height: 1px;
+  margin: 2rem 0;
+  overflow: visible;
+}
+/* the title brings a line already */
+h1 + hr {
+  margin-top: calc(-1.4rem - 1px);
+}
+.article-breadcrumbs::after,
+h1::after,
+hr::after {
+  bottom: 0;
+  left: 0;
+  margin: 0 auto;
+  position: absolute;
+  right: 0;
+}
+.article-breadcrumbs::after,
+h1::after,
+hr::after,
+article[data-r-url]::after {
+  border-top: 1px solid;
+  clear: both;
+  content: '';
+  display: block;
+}
+article[data-r-url]::after {
+  margin-top: 1.8rem;
+}
+/* the line at the end never stands on a page of its own, but takes the last lines
+   of the text along */
+.footline,
+article[data-r-url]::after {
+  break-before: avoid;
+}
+/* the page at the top has no breadcrumbs, so there is nothing to divide */
+.article-breadcrumbs:empty {
+  display: none;
+}
+/* the only page of a book just starts like it ends */
+.article-breadcrumbs.article-start {
+  display: block;
+  margin-bottom: 1.8rem;
+}
+.titlepage {
+  text-align: center;
+}
+.titlepage a {
+  text-decoration: none;
+}
+.titlepage-logo {
+  font-family: "Roboto Flex", "Roboto Flex Fallback", "Roboto Flex Fallback Roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
+  font-size: 1.4em;
+  font-variation-settings: "wdth" 118, "GRAD" 0, "YTFI" 710;
+  font-weight: 400;
+  line-height: 1.2;
+  margin: 0.5em 0 1.8em;
+}
+.titlepage-logo .logo-image,
+.titlepage-logo .logo-title {
+  display: block;
+}
+.titlepage-logo .manual-wrap .logo-title {
+  white-space: pre-line;
+}
+.titlepage-logo img,
+.titlepage-logo svg {
+  height: 3em;
+  width: auto;
+}
+/* a logo of a single color is as readable as the text; parts that are left blank
+   or have a color of their own keep it */
+.titlepage-logo svg:not([fill='none']),
+.titlepage-logo svg [fill='black'],
+.titlepage-logo svg [fill='#000'],
+.titlepage-logo svg [fill='#000000'] {
+  fill: currentColor;
+}
+.titlepage-logo svg[stroke='black'],
+.titlepage-logo svg[stroke='#000'],
+.titlepage-logo svg[stroke='#000000'],
+.titlepage-logo svg [stroke='black'],
+.titlepage-logo svg [stroke='#000'],
+.titlepage-logo svg [stroke='#000000'] {
+  stroke: currentColor;
+}
+/* below the title, everything is of the same size and told apart by the room
+   around it */
+.titlepage-description {
+  font-size: 0.85em;
+  font-style: italic;
+  margin: 0 0 1.6rem;
+}
+.titlepage-author,
+.titlepage-series {
+  font-size: 0.85em;
+  margin: 0 0 0.35em;
+}
+.titlepage-imprint {
+  font-size: 0.85em;
+  margin-top: 2.4rem;
+}
+.titlepage-imprint p {
+  margin: 0.35em 0;
+}
+/* a side an author chose is the same in every language */
+.align-left {
+  text-align: left;
+}
+.align-center {
+  text-align: center;
+}
+.align-right {
+  text-align: right;
+}
+
+img,
+svg {
+  height: auto;
+  max-width: 100%;
+}
+img.left {
+  float: left;
+  margin: 0.3em 1em 0.6em 0;
+}
+img.right {
+  float: right;
+  margin: 0.3em 0 0.6em 1em;
+}
+figure {
+  margin: 1.5em 0;
+}
+
+blockquote {
+  border-inline-start: 0.17em solid;
+  margin: 1.5em 0;
+  padding-inline-start: 1.3em;
+}
+
+code,
+kbd,
+pre {
+  /* named twice, as browsers shrink a lone one */
+  font-family: monospace, monospace;
+  font-size: 0.85em;
+  overflow-wrap: anywhere;
+}
+pre {
+  border: 1px solid;
+  border-radius: 0.3em;
+  padding: 0.6em 0.9em;
+  /* there is no way to scroll */
+  white-space: pre-wrap;
+}
+pre code {
+  font-size: inherit;
+}
+
+table {
+  border-collapse: collapse;
+}
+th,
+td {
+  border: 1px solid;
+  padding: 0.3em 0.6em;
+}
+.box,
+.card,
+.tab-content {
+  border: 1px solid;
+  border-radius: 0.3em;
+  margin: 1.2em 0;
+  padding: 0.6em 0.9em;
+}
+.box-label,
+.card-title,
+.tab-nav-title,
+.tab-nav-button.active {
+  font-weight: bold;
+}
+.box-content > :first-child,
+.tab-content-text > :first-child {
+  margin-top: 0;
+}
+.box-content > :last-child,
+.tab-content-text > :last-child {
+  margin-bottom: 0;
+}
+
+/* code that fills a tab needs no frame of its own */
+.tab-content-text > .highlight:only-child pre,
+.tab-content-text > pre:only-child {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.badge,
+.btn {
+  border: 1px solid;
+  border-radius: 0.3em;
+  display: inline-block;
+  line-height: 1.35;
+  padding: 0 0.35em;
+}
+.btn a {
+  text-decoration: none;
+}
+.badge-title {
+  border-inline-end: 1px solid;
+  margin-inline-end: 0.35em;
+  padding-inline-end: 0.35em;
+}
+
+.card-container {
+  list-style: none;
+  padding: 0;
+}
+
+/* like in print, only the tab that is active */
+.tab-nav-title,
+.tab-nav-list {
+  display: inline;
+}
+.tab-nav-button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+.tab-nav-button:not(.active),
+.tab-content:not(.active) {
+  display: none;
+}
+.tab-nav + .tab-content-container > .tab-content {
+  margin-top: 0.3em;
+}
+/* the fonts and characters of the icons a book uses are added to it */
+i[class*='fa-'] {
+  display: inline-block;
+  font-style: normal;
+  line-height: 1;
+  text-align: center;
+  width: 1.25em;
+}
+/* what needs a script or a browser */
+.a11y-only,
+.actionbar,
+.btn button,
+.lightbox-back,
+i.expander-icon {
+  display: none;
+}
+
+/* what print leaves out, too */
+.R-taxonomy,
+h1 + .footline,
+.article-start + .footline {
+  display: none;
+}
+
+
+@font-face {
+  font-family: 'Icons solid';
+  src: url('fonts/ad8397aa43930edd6cff7b5ee60e7458.woff2') format('woff2');
+}
+.fas {
+  font-family: 'Icons solid';
+}
+@font-face {
+  font-family: 'Icons brands';
+  src: url('fonts/2f0cccaac058cf81a8446023cb392b38.woff2') format('woff2');
+}
+.fab {
+  font-family: 'Icons brands';
+}
+.fa-lightbulb::before {
+  content: "\f0eb";
+}
+.fa-ellipsis-v::before {
+  content: "\f142";
+}
+.fa-bars::before {
+  content: "\f0c9";
+}
+.fa-table-list::before {
+  content: "\f00b";
+}
+.fa-pen::before {
+  content: "\f304";
+}
+.fa-code::before {
+  content: "\f121";
+}
+.fa-markdown::before {
+  content: "\f60f";
+}
+.fa-print::before {
+  content: "\f02f";
+}
+.fa-book-open-reader::before {
+  content: "\f5da";
+}
+.fa-chevron-left::before {
+  content: "\f053";
+}
+.fa-chevron-right::before {
+  content: "\f054";
+}
+.fa-gears::before {
+  content: "\f085";
+}
+.fa-exclamation-circle::before {
+  content: "\f06a";
+}
+.fa-folder::before {
+  content: "\f07b";
+}
+.fa-layer-group::before {
+  content: "\f5fd";
+}

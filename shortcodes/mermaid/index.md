@@ -28,7 +28,7 @@ content: |
 
 | Name                  | Default          | Notes       |
 |-----------------------|------------------|-------------|
-| **align**             | `center`         | The vertical alignment.<br><br>Allowed values are `left`, `center` or `right`. |
+| **align**             | `center`         | The horizontal alignment.<br><br>Allowed values are `left`, `center` or `right`. |
 | **zoom**              | see notes        | Whether the graph is pan- and zoomable.<br><br>If not set the value is determined by the [`mermaid.zoom` setting](#configuring-pan-and-zoom) of your configurations options or the pages front matter or `false` if not set at all.<br><br>- `false`: no pan or zoom<br>- `true`: pan and zoom active |
 | _**&lt;content&gt;**_ | _&lt;empty&gt;_  | Your Mermaid graph. |
 

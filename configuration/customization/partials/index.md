@@ -22,6 +22,8 @@ Here's a list of partials you can safely override:
 
 - `layouts/_partials/custom-footer.html`: For adding custom JavaScript. Remember to include the `script` HTML tag.
 
+- `layouts/_partials/epub-titlepage.html`: The title page of an [EPUB](configuration/sitemanagement/outputformats#epub-support), written as XHTML. By default, it shows the logo, title, description, author, series, date, version and copyright.
+
 - `layouts/_partials/favicon.html`: The favicon. You should definitely customize this.
 
 - `layouts/_partials/heading.html`: the page's title headings

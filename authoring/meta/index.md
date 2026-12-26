@@ -20,6 +20,43 @@ If not set, the set value of your project configuration is used for the HTML met
 description = 'Some lenghty example description'
 {{< /multiconfig >}}
 
+## Author
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} The `author` is used for the page in meta tags and RSS feeds.
+
+If not set, the [author of your site](configuration/sitemanagement/meta#site-author-information) is used. The page's author replaces it as a whole, so without an `email` of its own, the page has none.
+
+{{< multiconfig fm=true section=params >}}
+[author]
+  name = 'Santa Claus'
+  email = 'santa@example.com'
+{{< /multiconfig >}}
+
+If you only need the name, you can also set it directly.
+
+{{< multiconfig fm=true section=params >}}
+author = 'Santa Claus'
+{{< /multiconfig >}}
+
+## Copyright
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} The `copyright` is used for the page in meta tags.
+
+If not set, the [copyright of your site](configuration/sitemanagement/meta#site-copyright) is used.
+
+{{< multiconfig fm=true section=params >}}
+copyright = '© 2000 Santa Claus'
+{{< /multiconfig >}}
+
+## Series
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} If your site has a [taxonomy](https://gohugo.io/content-management/taxonomies/) named `series`, the series of a page and its place in it are added to the meta tags. The place is given by [Hugo's `series_weight`](https://gohugo.io/content-management/taxonomies/#taxonomic-weight), which also orders the pages of the series. A page without it is not marked as a part of the series.
+
+{{< multiconfig fm=true >}}
+series = [ 'Christmas Stories' ]
+series_weight = 2
+{{< /multiconfig >}}
+
 ## Social Media Images
 
 The theme adds social media meta tags including feature images for the [Open Graph](https://gohugo.io/templates/embedded/#open-graph) protocol and [Twitter Cards](https://gohugo.io/templates/embedded/#x-twitter-cards) to your site. These are configured as mentioned in the linked Hugo docs.
