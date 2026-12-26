@@ -172,14 +172,15 @@ test-hugo min
 
 ### EPUB Tool
 
-Turns what a page of a running site prints into an EPUB that keeps the look of
-the print format. Every printed page becomes a chapter. The book holds what the
-print format shows; media and API specifications are left out.
+Makes a book of the files the `epub` output format writes, which Hugo can't zip,
+and turns their diagrams into pictures. Takes the directory of a built site or
+the address of a running one. Everything else about a book is decided in the
+theme.
 
 ```bash
 cd ../hugo-theme-relearn-infra
 npm ci
-npm run epub -- http://localhost:1313/story/index.print.html story.epub
+npm run epub -- ../my-site/public/story/epub story.epub
 ```
 
 ## Architecture
@@ -230,6 +231,7 @@ npm run epub -- http://localhost:1313/story/index.print.html story.epub
 
 Theme supports custom output formats:
 - **print** - Printable versions of pages
+- **epub** - Files of an EPUB, one directory per book; rendered from the same page tree as print (`_relearn/pageTree.gotmpl`), published by `all.epub.html` file by file, as Hugo's minifier would break the XHTML
 - **source** - Markdown source view
 - Define in `hugo.yaml` under `outputFormats`
 

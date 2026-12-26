@@ -1,0 +1,38 @@
+{{- /* the first page of an EPUB; what is not known about the book is left out */}}
+{{- $toc := replaceRE `[^/]*$` "nav.xhtml" (.OutputFormats.Get "epub").RelPermalink }}
+<section class="titlepage" epub:type="titlepage">
+  <div class="titlepage-logo">
+{{ partial "logo.html" . }}
+  </div>
+{{- $title := partial "title.gotmpl" (dict "page" .) }}
+  <h1>{{ $title }}</h1>
+{{- with .Description | plainify | htmlUnescape }}
+  <p class="titlepage-description">{{ . }}</p>
+{{- end }}
+{{- with (partial "_relearn/author.gotmpl" .).name | plainify | htmlUnescape }}
+  <p class="titlepage-author">{{ . }}</p>
+{{- end }}
+{{- range .GetTerms "series" | first 1 }}
+  {{- $series := partial "title.gotmpl" (dict "page" .Page "linkTitle" true) }}
+  {{- /* a book of the whole series has its name already */}}
+  {{- if ne $series $title }}
+  <p class="titlepage-series">{{ $series }}{{ with $.Params.series_weight }} · {{ . }}{{ end }}</p>
+  {{- end }}
+{{- end }}
+  <div class="titlepage-imprint">
+{{- $edition := slice }}
+{{- with or .PublishDate .Date }}
+  {{- $edition = $edition | append (. | time.Format (site.Params.dateFormat | default ":date_medium")) }}
+{{- end }}
+{{- with .Params.version }}
+  {{- $edition = $edition | append (printf "%s %v" (T "Version") .) }}
+{{- end }}
+{{- with $edition }}
+    <p>{{ delimit . " · " }}</p>
+{{- end }}
+{{- with trim (or .Params.copyright site.Copyright | plainify | htmlUnescape) "\n\r\t " }}
+    <p>{{ . }}</p>
+{{- end }}
+    <p><a href="{{ $toc }}">{{ T "Toc-toggle" }}</a></p>
+  </div>
+</section>

@@ -1,0 +1,103 @@
+{{- /*
+Returns the styles of an EPUB as a dict of
+
+- `css`       - the content of `format-epub.css`
+- `fontfaces` - the `@font-face` rules of the families it asks for; each book
+                only takes those it has characters of
+
+	{{ $styles := partialCached "_relearn/epubStyles.gotmpl" site.Home }}
+
+A book has a single look, which is the one the default variant prints with. Many
+reading apps don't know variables, so each is replaced by its value. A rule of
+the theme that asks for a variable nobody sets is left out, like the ornament
+of a print variant that has none; of the site's own rules, that's only the
+declaration.
+*/}}
+{{- $sources := slice }}
+{{- with resources.Get "/css/theme-core/variables.css" }}
+	{{- $sources = $sources | append .Content }}
+{{- end }}
+{{- $sources = $sources | append (partialCached "_relearn/themeVariants.gotmpl" site.Home).printstyle }}
+{{- $variables := slice }}
+{{- range $sources }}
+	{{- $variables = $variables | append (replaceRE `(?s)/\*.*?\*/` "" .) }}
+{{- end }}
+
+{{- $css := "" }}
+{{- with resources.Get "/css/theme-epub/index.css" }}
+	{{- $css = partial "inline/themeVariants/get-imports" (dict "file" "theme-epub/index.css" "content" .Content) }}
+{{- end }}
+{{- $css = partial "inline/epubStyles/resolve" (dict "css" $css "variables" $variables) }}
+{{- $css = $css | replaceRE `[^{}]*\{[^{}]*var\([^{}]*\}` "" }}
+
+{{- $custom := "" }}
+{{- with or (resources.Get "/css/custom.css") (partial "_relearn/staticResource.gotmpl" "css/custom.css") }}
+	{{- $custom = .Content | replaceRE `(?s)/\*.*?\*/` "" }}
+{{- end }}
+{{- $fonts := $custom }}
+{{- with resources.Get "/css/fonts.css" }}
+	{{- $fonts = print (replaceRE `(?s)/\*.*?\*/` "" .Content) $custom }}
+{{- end }}
+{{- /* a book can't load anything */}}
+{{- $custom = $custom | replaceRE `@font-face\s*\{[^}]*\}|@import[^;]*;` "" }}
+{{- $custom = partial "inline/epubStyles/resolve" (dict "css" $custom "variables" $variables) }}
+{{- $custom = $custom | replaceRE `[\w-]+\s*:[^;{}]*var\([^;{}]*;?` "" }}
+{{- $css = print $css "\n" $custom }}
+
+{{- $fontfaces := slice }}
+{{- range findRE `@font-face\s*\{[^}]*\}` $fonts }}
+	{{- $fontface := . }}
+	{{- range findRESubmatch `font-family\s*:\s*['"]?([^'";]+?)['"]?\s*;` . 1 }}
+		{{- if and (strings.Contains $css (index . 1)) (strings.Contains $fontface "url(") }}
+			{{- $fontfaces = $fontfaces | append $fontface }}
+		{{- end }}
+	{{- end }}
+{{- end }}
+{{- return dict "css" $css "fontfaces" $fontfaces }}
+
+{{- /* replaces variables by their values, which may hold variables again; one that
+  is not set takes its fallback, one without a fallback stays */}}
+{{- define "_partials/inline/epubStyles/resolve" }}
+	{{- $css := .css }}
+	{{- $variables := .variables }}
+	{{- range seq 20 }}
+		{{- $before := $css }}
+		{{- range findRESubmatch `var\(\s*--([\w-]+)\s*(?:,((?:[^()]|\((?:[^()]|\([^()]*\))*\))*))?\)` $css }}
+			{{- $value := "" }}
+			{{- if strings.HasSuffix (index . 1) "-BG-color" }}
+				{{- /* a book has no colors, so it follows the day and night mode of the app */}}
+				{{- $value = "transparent" }}
+			{{- else if strings.HasSuffix (index . 1) "-color" }}
+				{{- $value = "currentColor" }}
+			{{- else }}
+				{{- $value = partial "inline/epubStyles/value" (dict "name" (index . 1) "variables" $variables) | default (trim (index . 2) " \n\t") }}
+			{{- end }}
+			{{- if $value }}
+				{{- $css = replace $css (index . 0) $value }}
+			{{- end }}
+		{{- end }}
+		{{- if eq $css $before }}
+			{{- break }}
+		{{- end }}
+	{{- end }}
+	{{- return $css }}
+{{- end }}
+
+{{- /* the value of a variable; a later one wins, unless only an earlier one is
+  `!important`; `initial` is no value */}}
+{{- define "_partials/inline/epubStyles/value" }}
+	{{- $value := "" }}
+	{{- $isImportant := false }}
+	{{- $important := `\s*!\s*important$` }}
+	{{- $pattern := printf `(?:^|[\s;{])--%s\s*:\s*([^;{}]*?)\s*[;}]` .name }}
+	{{- range .variables }}
+		{{- with last 1 (findRESubmatch $pattern .) }}
+			{{- $found := index . 0 1 }}
+			{{- if or (not $isImportant) (findRE $important $found 1) }}
+				{{- $isImportant = gt (len (findRE $important $found 1)) 0 }}
+				{{- $value = replaceRE $important "" $found }}
+			{{- end }}
+		{{- end }}
+	{{- end }}
+	{{- return cond (eq $value "initial") "" $value }}
+{{- end }}

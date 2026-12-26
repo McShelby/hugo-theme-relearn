@@ -1,0 +1,103 @@
+/* like in print, a line stands under the breadcrumbs and the title of a page, in
+   place of the dividers of its content and at its end; it takes no room of its
+   own but is laid onto the edge of what it belongs to, so the room around it is
+   the same with and without an ornament */
+.article-breadcrumbs,
+h1,
+hr {
+  position: relative;
+}
+.article-breadcrumbs {
+  break-after: avoid;
+  padding-bottom: 0.75rem;
+}
+h1 {
+  padding-bottom: 1.8rem;
+}
+hr {
+  border: 0;
+  color: inherit;
+  /* without a height, the margins above and below would become one */
+  height: 1px;
+  margin: 2rem 0;
+  overflow: visible;
+}
+/* the title brings a line already */
+h1 + hr {
+  margin-top: calc(-1.4rem - 1px);
+}
+.article-breadcrumbs::after,
+h1::after,
+hr::after {
+  bottom: 0;
+  left: 0;
+  margin: 0 auto;
+  position: absolute;
+  right: 0;
+}
+.article-breadcrumbs::after,
+h1::after,
+hr::after,
+article[data-r-url]::after {
+  border-top: 1px solid;
+  clear: both;
+  content: '';
+  display: block;
+}
+article[data-r-url]::after {
+  margin-top: 1.8rem;
+}
+/* the line at the end never stands on a page of its own, but takes the last lines
+   of the text along */
+.footline,
+article[data-r-url]::after {
+  break-before: avoid;
+}
+/* the page at the top has no breadcrumbs, so there is nothing to divide */
+.article-breadcrumbs:empty {
+  display: none;
+}
+/* the only page of a book just starts like it ends */
+.article-breadcrumbs.article-start {
+  display: block;
+  margin-bottom: 1.8rem;
+}
+
+/* the ornament of effect-divider-ornamented.css, left out if the print variant
+   doesn't have it; the lines beside of it are drawn as its background, as that
+   takes no further elements; an app that can't do it shows the ornament alone;
+   the lines are in the middle of its height, so half of it goes below the edge */
+.article-breadcrumbs::after,
+h1::after,
+hr::after,
+article[data-r-url]::after {
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(currentColor, currentColor);
+  background-position:
+    left center,
+    right center;
+  background-repeat: no-repeat;
+  background-size: calc(50% - 1.25rem) 1px;
+  border: 0;
+  bottom: -0.75rem;
+  content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+  font-family: var(--INTERNAL-MAIN-font);
+  font-size: 1.25rem;
+  font-variation-settings: var(--INTERNAL-MAIN-font-variation-settings);
+  font-weight: var(--INTERNAL-MAIN-font-weight);
+  letter-spacing: normal;
+  line-height: 1.5rem;
+  text-align: center;
+}
+h1::after,
+hr::after {
+  /* set again, so this is left out along with the ornament */
+  content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+  max-width: 18rem;
+}
+article[data-r-url]::after {
+  /* moved instead of a smaller margin, which the one of an empty footer would
+     exceed */
+  content: var(--INTERNAL-DIVIDER-ORNAMENTED-content);
+  position: relative;
+  top: -0.75rem;
+}

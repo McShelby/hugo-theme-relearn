@@ -50,7 +50,7 @@ This is enough for most changes. If that is what you came to do, stop here.
 
 ### The Full Setup
 
-Add the infra repository as a sibling of the theme. This is what you need to run the [test suite](development/testing), regenerate the [screenshots](development/screenshooting), [export EPUBs](development/epub), or change the CI workflows.
+Add the infra repository as a sibling of the theme. This is what you need to run the [test suite](development/testing), regenerate the [screenshots](development/screenshooting), [pack EPUBs](development/epub), or change the CI workflows.
 
 ````tree
 repos/

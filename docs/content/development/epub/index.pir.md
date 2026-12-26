@@ -1,8 +1,8 @@
 ---
 categories:
 - howto
-description: How t' export th' print format o' a ship as an EPUB
-title: Exportin' EPUBs
+description: How t' make a book o' th' files o' th' EPUB output format
+title: Packin' EPUBs
 weight: 6
 ---
 {{< piratify >}}

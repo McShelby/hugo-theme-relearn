@@ -454,6 +454,11 @@ Print run:
 {{- end }}
 {{- $printthemesblocks := partial "inline/themeVariants/get-print-blocks" $printthemes }}
 
+{{- /* the variables the default variant prints with, the light one of an auto
+	mode variant, the later ones win; for formats that can only have a single look */}}
+{{- $printidentifier := (index $printselectors 0).print }}
+{{- $printstyle := slice (index (where $printdetails "identifier" $printidentifier) 0).themecontent $printvariablescontent }}
+
 {{- /*
 - Read default stuff
 */}}
@@ -637,7 +642,7 @@ Write yet non-dynamic stuff
 	{{- $variantscripts = print $variantscripts "\n" }}
 {{- end }}
 
-{{- return (dict "themevariants" $themevariants "printvariants" $printthemevariants "configuredvariants" $configuredthemevariants "variantscripts" $variantscripts "logolayout" $defaultLogoLayout "css" $css "integrity" $integrity) }}
+{{- return (dict "themevariants" $themevariants "printvariants" $printthemevariants "configuredvariants" $configuredthemevariants "variantscripts" $variantscripts "logolayout" $defaultLogoLayout "css" $css "integrity" $integrity "printidentifier" $printidentifier "printstyle" $printstyle) }}
 
 {{- define "_partials/inline/themeVariants/get-theme-details" }}
 	{{- $themevariant := .themevariant }}

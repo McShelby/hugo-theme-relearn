@@ -1,0 +1,85 @@
+{{- /*
+Returns a page with all of its visible subpages, rendered for a format that
+puts them into one document, like the `print` output format.
+
+	{{ $tree := partialCached "_relearn/pageTree.gotmpl" (dict "page" . "format" "print") .Path "print" }}
+
+Each page of the tree is a dict of
+
+- `page`     - the page itself
+- `article`  - its own HTML; empty if the page is left out, but not its subpages
+- `html`     - its HTML, followed by the one of all its subpages
+- `children` - the trees of its subpages
+
+A template of an output format may replace the one of an article, so what is
+rendered for one format is not reused for another.
+*/}}
+{{- $page := .page }}
+{{- $format := .format }}
+{{- $html := "" }}
+{{- $children := slice }}
+{{- $pages := slice }}
+{{- if eq $page.Kind "taxonomy" }}
+	{{- /* a taxonomy comes with its terms, in the order of its list, which is
+	  by the title a term is shown with; a term with its own content file may
+	  lack one */}}
+	{{- $entries := slice }}
+	{{- range $page.Pages }}
+		{{- $entries = $entries | append (dict "title" (lower (partial "title.gotmpl" (dict "page" . "linkTitle" true))) "page" .) }}
+	{{- end }}
+	{{- range sort $entries "title" }}
+		{{- $pages = $pages | append .page }}
+	{{- end }}
+{{- else if ne $page.Kind "term" }}
+	{{- /* a term lists its pages but doesn't come with their content */}}
+	{{- $pages = partialCached "_relearn/pages.gotmpl" (dict "page" $page) $page.Path }}
+{{- end }}
+{{- range $pages }}
+	{{- if not (partialCached "_relearn/pageIsHidden.gotmpl" . .Path) }}
+		{{- $tree := partialCached "_relearn/pageTree.gotmpl" (dict "page" . "format" $format) .Path $format }}
+		{{- $children = $children | append (slice $tree) }}
+		{{- $html = printf "%s%s" $html $tree.html }}
+		{{- $child := . }}
+		{{- range .Site.Params.relearn.dependencies }}
+			{{- $has := printf "has%s" .name }}
+			{{- $hasnested := printf "relearnHasNested%s" .name }}
+			{{- $page.Store.Set $hasnested (or ($page.Store.Get $hasnested) ($child.Store.Get $hasnested) ($child.Store.Get $has)) }}
+		{{- end }}
+	{{- end }}
+{{- end }}
+
+{{- $article := "" }}
+{{- /* a page without a title is left out, but its subpages are not; a taxonomy
+  or term always comes with its list, even if a content file of its own leaves
+  the title empty; a page can leave out itself of an EPUB, which has a table of
+  contents already */}}
+{{- if and (or $page.Title (in (slice "taxonomy" "term") $page.Kind)) (not (and (eq $format "epub") $page.Params.disableEpubPage)) }}
+	{{- $article = $page.Render "article" }}
+{{- end }}
+{{- /* every page starts with the breadcrumbs leading to it, which carry its
+  divider; they only depend on the page itself, so a page nested into its
+  parent's print is the same as printed on its own */}}
+{{- with findRE `<article[^>]*>` $article 1 }}
+	{{- /* on paper they are the only hint where a page belongs, so they are
+	  shown regardless of `disableBreadcrumb` */}}
+	{{- $breadcrumb := "" }}
+	{{- with $page.Parent }}
+		{{- $breadcrumb = partialCached "_relearn/pageBreadcrumb.gotmpl" $page .Path }}
+	{{- end }}
+	{{- /* the address tells which page this is, written like the links to it;
+	  Hugo adapts it like them if the site is set to `relativeURLs`, as it
+	  looks for `url=` */}}
+	{{- $url := partial "permalink.gotmpl" (dict "to" $page) }}
+	{{- $tag := index . 0 }}
+	{{- $article = replace $article $tag (printf "%s data-r-url=\"%s\">\n  <div class=\"article-breadcrumbs\">%s</div>" (strings.TrimSuffix ">" $tag) (htmlEscape $url) (htmlEscape $breadcrumb)) 1 }}
+{{- end }}
+{{- if len $html }}
+	{{- $title := partial "title.gotmpl" (dict "page" $page "linkTitle" true) }}
+	{{- $html = printf `%s
+          <section>
+            <h1 class="a11y-only">%s</h1>%s
+          </section>` $article (T "Subsections" $title | htmlEscape) $html }}
+{{- else }}
+	{{- $html = $article }}
+{{- end }}
+{{- return dict "page" $page "article" $article "html" $html "children" $children }}

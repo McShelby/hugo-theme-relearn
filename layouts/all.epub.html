@@ -1,0 +1,544 @@
+{{- /*
+Writes a page and its visible subpages as the unzipped files of an EPUB, into a
+directory next to the page. Hugo can't zip it, that's up to a tool of its own.
+
+All of the files are published from here and the template itself writes nothing,
+so Hugo creates no file for the output format. It would minify it as HTML, which
+is no XML anymore.
+*/}}
+{{- .Store.Set "relearnOutputFormat" "epub" }}
+{{- $page := . }}
+{{- $title := partial "title.gotmpl" (dict "page" .) }}
+{{- $target := (urls.Parse (.OutputFormats.Get "epub").RelPermalink).Path }}
+{{- $target = strings.TrimPrefix (relURL "") (replaceRE `[^/]*$` "" $target) }}
+
+{{- /* 1. the pages of the book, each a chapter in a file of its own */}}
+{{- $tree := partialCached "_relearn/pageTree.gotmpl" (dict "page" . "format" "epub") .Path "epub" }}
+{{- $chapters := slice }}
+{{- $files := dict }}
+{{- range $i, $node := partial "inline/epub/nodes" $tree }}
+  {{- $file := printf "chapter-%d.xhtml" (add $i 1) }}
+  {{- $files = merge $files (dict $node.page.Path $file) }}
+  {{- $chapters = $chapters | append (dict "page" $node.page "file" $file "article" $node.article) }}
+{{- end }}
+{{- /* the title page already tells what is above the content of a book of a
+  single page, which starts with an empty divider instead */}}
+{{- if and (eq (len $chapters) 1) $tree.article }}
+  {{- $article := $tree.article }}
+  {{- $id := "" }}
+  {{- range findRE `(?s)<h1\b.*?</h1>` $article 1 }}
+    {{- if eq (trim (plainify . | htmlUnescape) " \n\r\t") (trim ($title | plainify | htmlUnescape) " \n\r\t") }}
+      {{- $article = replace $article . "" 1 }}
+      {{- range findRE `^<h1[^>]*\sid="[^"]*"` . 1 }}
+        {{- /* a link to the title has to lead somewhere */}}
+        {{- $id = replaceRE `^.*(\sid=)` "$1" . }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- range slice `(?s)<header class="headline">.*?</header>` `(?s)<div class="article-subheading">.*?</div>` }}
+    {{- range findRE . $article 1 }}
+      {{- $article = replace $article . "" 1 }}
+    {{- end }}
+  {{- end }}
+  {{- $article = replaceRE `<div class="article-breadcrumbs">[^<]*</div>` (printf `<div class="article-breadcrumbs article-start"%s></div>` $id) $article 1 }}
+  {{- $chapters = slice (merge (index $chapters 0) (dict "article" $article)) }}
+{{- end }}
+{{- $urls := dict }}
+{{- range $chapters }}
+  {{- $urls = merge $urls (dict (partial "inline/epub/url" (dict "url" "" "page" .page)).key .file) }}
+{{- end }}
+{{- /* what leads to a page that is left out, leads to the first of its subpages
+  instead or to the title page */}}
+{{- $movedUrls := dict }}
+{{- range partial "inline/epub/omitted" $tree }}
+  {{- $omitted := .page }}
+  {{- $file := "" }}
+  {{- if eq .page.Path $page.Path }}
+    {{- $file = "titlepage.xhtml" }}
+  {{- else }}
+    {{- range partial "inline/epub/nodes" . | first 1 }}
+      {{- $file = index $files .page.Path }}
+    {{- end }}
+  {{- end }}
+  {{- with $file }}
+    {{- $movedUrls = merge $movedUrls (dict (partial "inline/epub/url" (dict "url" "" "page" $omitted)).key .) }}
+  {{- end }}
+{{- end }}
+
+{{- /* the title page is no chapter; it shows the logo of the variant the book has
+  the look of */}}
+{{- $urls = merge $urls (dict (partial "inline/epub/url" (dict "url" (replaceRE `[^/]*$` "nav.xhtml" (.OutputFormats.Get "epub").RelPermalink) "page" .)).key "nav.xhtml") }}
+{{- $titlepage := partial "epub-titlepage.html" . }}
+{{- $variant := (partialCached "_relearn/themeVariants.gotmpl" site.Home).printidentifier }}
+{{- range findRE `(?s)<span class="logo-image [^>]*data-r-logo-variant=.*?</span>` $titlepage }}
+  {{- if not (findRE (printf `^[^>]*data-r-logo-variant="(?:[^"]* )?%s[ "]` $variant) . 1) }}
+    {{- $titlepage = replace $titlepage . "" }}
+  {{- end }}
+{{- end }}
+
+{{- /* 2. the content, with links and images leading to what the book contains */}}
+{{- $media := dict }}
+{{- $isDescribed := true }}
+{{- $hasNavLink := false }}
+{{- $items := slice }}
+{{- $content := "" }}
+{{- range slice (dict "page" . "file" "titlepage.xhtml" "article" $titlepage "isTitlepage" true) | append $chapters }}
+  {{- $chapter := . }}
+  {{- /* there is no script to copy or scroll to the address of a heading */}}
+  {{- $html := .article | replaceRE `(?s)<span class="btn [^"]*\banchor\b[^"]*"><button.*?</button></span>` "" }}
+  {{- $html = partial "_relearn/xhtml.gotmpl" $html }}
+  {{- /* open like in print, but an app that knows how can close them; of a group
+    with a name only one could be open */}}
+  {{- range findRE `<details(?:\s(?:[^>"]|"[^"]*")*)?>` $html | uniq }}
+    {{- $html = replace $html . (print `<details open=""` (replaceRE `^<details|\s(?:name|open)="[^"]*"` "" .)) }}
+  {{- end }}
+  {{- $content = print $content $html }}
+
+  {{- range findRE `\shref="[^"]*"` $html | uniq }}
+    {{- $href := . | replaceRE `^\shref="|"$` "" | htmlUnescape }}
+    {{- if not (strings.HasPrefix $href "#") }}
+      {{- /* a link that leads nowhere from inside of a book is none */}}
+      {{- $link := "" }}
+      {{- with partial "inline/epub/url" (dict "url" $href "page" $chapter.page) }}
+        {{- $file := index $urls .key }}
+        {{- if $file }}
+          {{- $link = print $file .fragment }}
+        {{- else if index $movedUrls .key }}
+          {{- $link = index $movedUrls .key }}
+        {{- else if .isAbs }}
+          {{- $link = print .url .fragment }}
+        {{- end }}
+      {{- end }}
+      {{- $html = replace $html . (cond (ne $link "") (printf ` href="%s"` (htmlEscape $link)) "") }}
+    {{- end }}
+  {{- end }}
+
+  {{- range findRE `<img\s(?:[^>"]|"[^"]*")*>` $html | uniq }}
+    {{- $img := . }}
+    {{- $src := "" }}{{ range findRESubmatch `\ssrc="([^"]*)"` . 1 }}{{ $src = index . 1 | htmlUnescape }}{{ end }}
+    {{- $alt := "" }}{{ range findRESubmatch `\salt="([^"]*)"` . 1 }}{{ $alt = index . 1 }}{{ end }}
+    {{- if not (strings.HasPrefix $src "data:") }}
+      {{- $url := (partial "inline/epub/url" (dict "url" $src "page" $chapter.page)).url }}
+      {{- /* an image that can't be put into the book is told by its text */}}
+      {{- $new := $alt }}
+      {{- with partial "inline/epub/file" (dict "url" $url "target" $target) }}
+        {{- $media = merge $media (dict .file .type) }}
+        {{- $new = $img | replaceRE `\ssrc="[^"]*"` (printf ` src="%s"` .file) | replaceRE `\s(?:sizes|srcset)="[^"]*"` "" }}
+        {{- /* only the author knows what an image without a text shows; the logo
+          has none next to the name of the site */}}
+        {{- $isDescribed = and $isDescribed (or $chapter.isTitlepage (ne $alt "")) }}
+      {{- else }}
+        {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-epub-image" "msg" (printf "%q: image '%s' can't be put into the EPUB, its alternative text is used instead" $chapter.page.Path $src)) }}
+      {{- end }}
+      {{- $html = replace $html $img $new }}
+    {{- end }}
+  {{- end }}
+
+  {{- $document := partial "inline/epub/document" (dict "page" $page "title" (partial "title.gotmpl" (dict "page" .page)) "content" $html) }}
+  {{- if (try (transform.Unmarshal $document)).Err }}
+    {{- partial "_relearn/warn.gotmpl" (dict "id" "relearn-epub-xhtml" "msg" (printf "%q: HTML is not well-formed, so reading apps may not show the page in the EPUB; check the raw HTML of its content for tags that are not closed" .page.Path)) }}
+  {{- end }}
+  {{- $_ := (resources.FromString (print $target .file) $document).Publish }}
+
+  {{- /* the package has to tell which chapters contain one of these */}}
+  {{- $properties := slice }}
+  {{- range $element, $property := dict "<form" "scripted" "<math" "mathml" "<svg" "svg" }}
+    {{- if strings.Contains $html $element }}
+      {{- $properties = $properties | append $property }}
+    {{- end }}
+  {{- end }}
+  {{- $hasNavLink = or $hasNavLink (strings.Contains $html ` href="nav.xhtml"`) }}
+  {{- $items = $items | append (dict "file" .file "properties" (delimit $properties " ") "hasImages" (and (not .isTitlepage) (or (strings.Contains $html "<img ") (strings.Contains $html "<svg")))) }}
+{{- end }}
+
+{{- /* 3. the styles, with the fonts and icons the content uses */}}
+{{- $styles := partialCached "_relearn/epubStyles.gotmpl" site.Home }}
+{{- $css := "" }}
+{{- range $styles.fontfaces }}
+  {{- $chars := "" }}
+  {{- range findRESubmatch `unicode-range\s*:\s*([^;}]*)` . 1 }}
+    {{- if not (strings.Contains (index . 1) "?") }}
+      {{- $chars = index . 1 | replaceRE `(?i)U\+([0-9a-f]+)-([0-9a-f]+)` `\x{$1}-\x{$2}` | replaceRE `(?i)U\+([0-9a-f]+)` `\x{$1}` | replaceRE `[,\s]` "" }}
+    {{- end }}
+  {{- end }}
+  {{- if or (not $chars) (findRE (printf "[%s]" $chars) $content 1) }}
+    {{- $css = print $css . "\n" }}
+  {{- end }}
+{{- end }}
+{{- $css = print $css $styles.css (partial "inline/epub/icons" $content) }}
+{{- /* a book can't load anything, so what isn't found is left out */}}
+{{- range findRESubmatch `url\(\s*['"]?([^'")]+?)['"]?\s*\)` $css | uniq }}
+  {{- $match := . }}
+  {{- $url := index . 1 }}
+  {{- if not (findRE `^(?:data:|#)` $url 1) }}
+    {{- $new := "none" }}
+    {{- $path := $url | replaceRE `[?#].*$` "" }}
+    {{- $path = cond (strings.HasPrefix $path "/") $path (path.Join "css" $path) }}
+    {{- with and (not (findRE `^(?:[a-z]+:|//)` $url 1)) (or (resources.Get $path) (partial "_relearn/staticResource.gotmpl" (strings.TrimPrefix "/" $path))) }}
+      {{- $file := printf "%ss/%s%s" .MediaType.MainType (md5 $path) .MediaType.FirstSuffix.FullSuffix }}
+      {{- $media = merge $media (dict $file .MediaType.Type) }}
+      {{- $_ := (resources.Copy (print $target $file) .).Publish }}
+      {{- $new = printf "url('%s')" $file }}
+    {{- end }}
+    {{- $css = replace $css (index $match 0) $new }}
+  {{- end }}
+{{- end }}
+
+{{- /* 4. what makes the files a book; its cover is the image of the page that is
+  shown on social media as well */}}
+{{- $cover := "" }}
+{{- range partial "_funcs/get-page-images" . | first 1 }}
+  {{- with partial "inline/epub/file" (dict "url" .Permalink "target" $target) }}
+    {{- $media = merge $media (dict .file .type) }}
+    {{- $cover = .file }}
+  {{- end }}
+{{- end }}
+{{- $entries := partial "inline/epub/nav" (dict "tree" $tree "files" $files) }}
+{{- if not $chapters }}
+  {{- /* a table of contents must not be empty */}}
+  {{- $chapters = slice (dict "page" . "file" "titlepage.xhtml") }}
+  {{- $entries = printf `<li><a href="titlepage.xhtml">%s</a></li>` ($title | plainify | htmlUnescape | htmlEscape) }}
+{{- end }}
+{{- $nav := printf `<nav epub:type="toc"><h1>%s</h1><ol>%s</ol></nav>` (T "Toc-toggle" | plainify | htmlUnescape | htmlEscape) $entries }}
+{{- range $file, $content := dict
+  "mimetype" "application/epub+zip"
+  "META-INF/container.xml" `<?xml version="1.0" encoding="utf-8"?>
+<container version="1.0" xmlns="urn:oasis:names:tc:opendocument:xmlns:container">
+  <rootfiles>
+    <rootfile full-path="content.opf" media-type="application/oebps-package+xml"/>
+  </rootfiles>
+</container>`
+  "content.opf" (partial "inline/epub/package" (dict "page" . "title" $title "chapters" $chapters "items" $items "media" $media "isDescribed" $isDescribed "hasNavLink" $hasNavLink "cover" $cover))
+  "toc.ncx" (partial "inline/epub/ncx" (dict "page" . "title" $title "chapters" $chapters))
+  "nav.xhtml" (partial "inline/epub/document" (dict "page" . "title" $title "content" $nav))
+  "format-epub.css" $css
+}}
+  {{- $_ := (resources.FromString (print $target $file) (string $content)).Publish }}
+{{- end }}
+
+{{- /* the pages of a tree that have content, in reading order */}}
+{{- define "_partials/inline/epub/nodes" }}
+  {{- $nodes := slice }}
+  {{- if .article }}
+    {{- $nodes = $nodes | append (slice .) }}
+  {{- end }}
+  {{- range .children }}
+    {{- $nodes = $nodes | append (partial "inline/epub/nodes" .) }}
+  {{- end }}
+  {{- return $nodes }}
+{{- end }}
+
+{{- /* the pages of a tree that are left out */}}
+{{- define "_partials/inline/epub/omitted" }}
+  {{- $nodes := slice }}
+  {{- if not .article }}
+    {{- $nodes = $nodes | append (slice .) }}
+  {{- end }}
+  {{- range .children }}
+    {{- $nodes = $nodes | append (partial "inline/epub/omitted" .) }}
+  {{- end }}
+  {{- return $nodes }}
+{{- end }}
+
+{{- /* resolves a URL the way a browser does on the given page; `key` is alike for
+  all ways to write the URL of a page */}}
+{{- define "_partials/inline/epub/url" }}
+  {{- $result := dict "url" "" "fragment" "" "isAbs" false "key" "" }}
+  {{- with (try (urls.Parse .url)).Value }}
+    {{- $u := (urls.Parse $.page.Permalink).ResolveReference . }}
+    {{- $parts := split $u.String "#" }}
+    {{- $result = dict
+      "url" (index $parts 0)
+      "fragment" (cond (gt (len $parts) 1) (print "#" $u.EscapedFragment) "")
+      "isAbs" $u.IsAbs
+      "key" (strings.TrimSuffix "index.html" (index $parts 0))
+    }}
+  {{- end }}
+  {{- return $result }}
+{{- end }}
+
+{{- /* puts the image a URL leads to into the book */}}
+{{- define "_partials/inline/epub/file" }}
+  {{- $file := "" }}
+  {{- with partialCached "inline/epub/image" .url .url }}
+    {{- $file = dict "file" (printf "images/%s%s" (md5 $.url) .MediaType.FirstSuffix.FullSuffix) "type" .MediaType.Type }}
+    {{- $_ := (resources.Copy (print $.target $file.file) .).Publish }}
+  {{- end }}
+  {{- return $file }}
+{{- end }}
+
+{{- /* the image a URL leads to: a file of a page, of `assets` or of `static`, or
+  one of another site; nothing if there is none */}}
+{{- define "_partials/inline/epub/image" }}
+  {{- $image := "" }}
+  {{- $base := urls.Parse (absURL "") }}
+  {{- $u := urls.Parse . }}
+  {{- if eq $u.Host $base.Host }}
+    {{- $file := strings.TrimPrefix $base.Path $u.Path }}
+    {{- with index (partialCached "inline/epub/images" "") $u.Path }}
+      {{- $image = . }}
+    {{- else with partial "inline/epub/unlisted" $u.Path }}
+      {{- $image = . }}
+    {{- else with and $file (resources.Get $file) }}
+      {{- $image = . }}
+    {{- else with and $file (partial "_relearn/staticResource.gotmpl" $file) }}
+      {{- $image = . }}
+    {{- end }}
+  {{- else if $u.IsAbs }}
+    {{- with (try (resources.GetRemote .)).Value }}
+      {{- $image = . }}
+    {{- end }}
+  {{- end }}
+  {{- if and $image (ne $image.MediaType.MainType "image") }}
+    {{- $image = "" }}
+  {{- end }}
+  {{- return $image }}
+{{- end }}
+
+{{- /* the file of a page that is in none of the lists of its site, so it can only
+  be found by its name */}}
+{{- define "_partials/inline/epub/unlisted" }}
+  {{- $image := "" }}
+  {{- $file := strings.TrimPrefix (replaceRE `[^/]*$` "" (urls.Parse site.Home.RelPermalink).Path) . }}
+  {{- with site.GetPage (print "/" (path.Dir $file)) }}
+    {{- with .Resources.Get (path.Base $file) }}
+      {{- $image = . }}
+    {{- end }}
+  {{- end }}
+  {{- return $image }}
+{{- end }}
+
+{{- /* the images of all pages by their path, as an image on a page may belong to
+  another one, like that of a card, even in another language */}}
+{{- define "_partials/inline/epub/images" }}
+  {{- $images := dict }}
+  {{- range hugo.Sites }}
+    {{- range .Pages }}
+      {{- range .Resources.ByType "image" }}
+        {{- $images = merge $images (dict (urls.Parse .RelPermalink).Path .) }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- return $images }}
+{{- end }}
+
+{{- /* the rules for the icons in the content: the font of each style and the
+  character of each icon, looked up in the stylesheet of Font Awesome */}}
+{{- define "_partials/inline/epub/icons" }}
+  {{- $css := "" }}
+  {{- $classes := slice }}
+  {{- range findRESubmatch `<i\s[^>]*?class="([^"]*\bfa-[^"]*)"` . | uniq }}
+    {{- $classes = $classes | append (split (index . 1) " ") }}
+  {{- end }}
+  {{- $classes = uniq $classes }}
+  {{- range slice
+    (dict "style" "solid" "short" (slice "fa" "fas") "weight" 900)
+    (dict "style" "regular" "short" (slice "far") "weight" 400)
+    (dict "style" "brands" "short" (slice "fab") "weight" 400)
+  }}
+    {{- $style := .style }}
+    {{- $weight := .weight }}
+    {{- with intersect $classes (.short | append (printf "fa-%s" .style)) }}
+      {{- $css = printf `%s
+@font-face {
+  font-family: 'Icons %s';
+  src: url('../fonts/fontawesome/webfonts/fa-%s-%d.woff2') format('woff2');
+}
+.%s {
+  font-family: 'Icons %s';
+}` $css $style $style $weight (delimit . ",\n.") $style }}
+    {{- end }}
+  {{- end }}
+  {{- with resources.Get "/fonts/fontawesome/css/all.min.css" }}
+    {{- $fontawesome := .Content }}
+    {{- range $classes }}
+      {{- if strings.HasPrefix . "fa-" }}
+        {{- $class := . }}
+        {{- range findRESubmatch (printf `\.%s(?:,[^{}]*)?\{--fa:("[^"]*")` $class) $fontawesome 1 }}
+          {{- $css = printf "%s\n.%s::before {\n  content: %s;\n}" $css $class (index . 1) }}
+        {{- end }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- return $css }}
+{{- end }}
+
+{{- define "_partials/inline/epub/document" }}
+  {{- $lang := .page.Language.Locale }}
+  {{- $dir := .page.Language.Direction | default (T "Reading-direction") | default "ltr" }}
+  {{- return printf `<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="%s" xml:lang="%s" dir="%s" data-r-output-format="epub">
+<head>
+<title>%s</title>
+<link href="format-epub.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+%s
+</body>
+</html>
+` $lang $lang $dir (.title | plainify | htmlUnescape | htmlEscape) .content }}
+{{- end }}
+
+{{- /* a page that is left out of the book leaves its subpages to its parent */}}
+{{- define "_partials/inline/epub/nav" }}
+  {{- $files := .files }}
+  {{- $entries := "" }}
+  {{- range .tree.children }}
+    {{- $entries = print $entries (partial "inline/epub/nav" (dict "tree" . "files" $files)) }}
+  {{- end }}
+  {{- with .tree }}
+    {{- if .article }}
+      {{- $title := partial "title.gotmpl" (dict "page" .page "linkTitle" true) | plainify | htmlUnescape | htmlEscape }}
+      {{- $entries = printf `<li><a href="%s">%s</a>%s</li>` (index $files .page.Path) $title (cond (ne $entries "") (printf "<ol>%s</ol>" $entries) "") }}
+    {{- end }}
+  {{- end }}
+  {{- return $entries }}
+{{- end }}
+
+{{- /* the table of contents for reading apps that don't know the one of EPUB 3 */}}
+{{- define "_partials/inline/epub/ncx" }}
+  {{- $points := "" }}
+  {{- range $i, $chapter := .chapters }}
+    {{- $title := partial "title.gotmpl" (dict "page" .page "linkTitle" true) | plainify | htmlUnescape | htmlEscape }}
+    {{- $points = printf "%s\n    <navPoint id=\"nav-%d\" playOrder=\"%d\"><navLabel><text>%s</text></navLabel><content src=\"%s\"/></navPoint>" $points (add $i 1) (add $i 1) $title .file }}
+  {{- end }}
+  {{- return printf `<?xml version="1.0" encoding="utf-8"?>
+<ncx xmlns="http://www.daisy.org/z3986/2005/ncx/" version="2005-1">
+  <head>
+    <meta name="dtb:uid" content="%s"/>
+  </head>
+  <docTitle><text>%s</text></docTitle>
+  <navMap>%s
+  </navMap>
+</ncx>
+` (htmlEscape .page.Permalink) (.title | plainify | htmlUnescape | htmlEscape) $points }}
+{{- end }}
+
+{{- /* what is known about the book, taken from the same places as the meta tags of
+  the page; what is not known is left out */}}
+{{- define "_partials/inline/epub/metadata" }}
+  {{- $metadata := slice }}
+  {{- with (partial "_relearn/author.gotmpl" .page).name | plainify | htmlUnescape }}
+    {{- $metadata = $metadata | append (printf `<dc:creator>%s</dc:creator>` (htmlEscape .)) }}
+  {{- end }}
+  {{- with trim (or .page.Description .page.Summary | plainify | htmlUnescape) "\n\r\t " }}
+    {{- $metadata = $metadata | append (printf `<dc:description>%s</dc:description>` (htmlEscape .)) }}
+  {{- end }}
+  {{- with or .page.PublishDate .page.Date }}
+    {{- $metadata = $metadata | append (printf `<dc:date>%s</dc:date>` (.Format "2006-01-02")) }}
+  {{- end }}
+  {{- range .page.GetTerms "tags" }}
+    {{- $metadata = $metadata | append (printf `<dc:subject>%s</dc:subject>` (partial "title.gotmpl" (dict "page" .Page "linkTitle" true) | plainify | htmlUnescape | htmlEscape)) }}
+  {{- end }}
+  {{- with trim (or .page.Params.copyright site.Copyright | plainify | htmlUnescape) "\n\r\t " }}
+    {{- $metadata = $metadata | append (printf `<dc:rights>%s</dc:rights>` (htmlEscape .)) }}
+  {{- end }}
+  {{- with .page.Params.series_weight }}
+    {{- $position := string . }}
+    {{- range $.page.GetTerms "series" | first 1 }}
+      {{- $series := partial "title.gotmpl" (dict "page" .Page "linkTitle" true) | plainify | htmlUnescape | htmlEscape }}
+      {{- $metadata = $metadata | append
+        (printf `<meta property="belongs-to-collection" id="series">%s</meta>` $series)
+        `<meta refines="#series" property="collection-type">series</meta>`
+        (printf `<meta refines="#series" property="group-position">%s</meta>` $position)
+      }}
+      {{- /* many reading apps only know the names Calibre gave them */}}
+      {{- $metadata = $metadata | append
+        (printf `<meta name="calibre:series" content="%s"/>` $series)
+        (printf `<meta name="calibre:series_index" content="%s"/>` $position)
+      }}
+    {{- end }}
+  {{- end }}
+  {{- with .cover }}
+    {{- $metadata = $metadata | append (printf `<meta name="cover" content="media-%s"/>` (md5 .)) }}
+  {{- end }}
+
+  {{- /* what a reader has to be able to do to read the book */}}
+  {{- $hasImages := false }}
+  {{- $hasMath := false }}
+  {{- range .items }}
+    {{- $hasImages = or $hasImages .hasImages }}
+    {{- $hasMath = or $hasMath (in .properties "mathml") }}
+  {{- end }}
+  {{- $hazard := "none" }}
+  {{- range .media }}
+    {{- /* it may be animated, and flash */}}
+    {{- if eq . "image/gif" }}
+      {{- $hazard = "unknown" }}
+    {{- end }}
+  {{- end }}
+  {{- $accessibility := slice "accessMode:textual" }}
+  {{- if $hasImages }}
+    {{- $accessibility = $accessibility | append "accessMode:visual" }}
+  {{- end }}
+  {{- if .isDescribed }}
+    {{- $accessibility = $accessibility | append "accessModeSufficient:textual" }}
+    {{- if $hasImages }}
+      {{- $accessibility = $accessibility | append "accessibilityFeature:alternativeText" }}
+    {{- end }}
+  {{- end }}
+  {{- if $hasMath }}
+    {{- $accessibility = $accessibility | append "accessibilityFeature:MathML" }}
+  {{- end }}
+  {{- $accessibility = $accessibility | append
+    "accessibilityFeature:displayTransformability"
+    "accessibilityFeature:readingOrder"
+    "accessibilityFeature:structuralNavigation"
+    "accessibilityFeature:tableOfContents"
+    (print "accessibilityHazard:" $hazard)
+  }}
+  {{- range $accessibility }}
+    {{- $parts := split . ":" }}
+    {{- $metadata = $metadata | append (printf `<meta property="schema:%s">%s</meta>` (index $parts 0) (index $parts 1)) }}
+  {{- end }}
+  {{- return delimit $metadata "\n    " }}
+{{- end }}
+
+{{- define "_partials/inline/epub/package" }}
+  {{- $lang := .page.Language.Locale }}
+  {{- $dir := .page.Language.Direction | default (T "Reading-direction") | default "ltr" }}
+  {{- /* the book is as new as the newest of its pages */}}
+  {{- $modified := time.AsTime 0 }}
+  {{- range .chapters }}
+    {{- if .page.Lastmod.After $modified }}
+      {{- $modified = .page.Lastmod }}
+    {{- end }}
+  {{- end }}
+  {{- if not $modified.Unix }}
+    {{- $modified = now }}
+  {{- end }}
+  {{- $manifest := "" }}
+  {{- $spine := "" }}
+  {{- range .items }}
+    {{- $id := strings.TrimSuffix ".xhtml" .file }}
+    {{- $manifest = printf "%s\n    <item id=\"%s\" href=\"%s\" media-type=\"application/xhtml+xml\"%s/>" $manifest $id .file (cond (ne .properties "") (printf ` properties="%s"` .properties) "") }}
+    {{- $spine = printf "%s\n    <itemref idref=\"%s\"/>" $spine $id }}
+  {{- end }}
+  {{- /* a page that is linked has to be in the reading order; this one is only read
+    by following the link */}}
+  {{- if .hasNavLink }}
+    {{- $spine = printf "%s\n    <itemref idref=\"nav\" linear=\"no\"/>" $spine }}
+  {{- end }}
+  {{- range $file, $type := .media }}
+    {{- $manifest = printf "%s\n    <item id=\"media-%s\" href=\"%s\" media-type=\"%s\"%s/>" $manifest (md5 $file) $file $type (cond (eq $file $.cover) ` properties="cover-image"` "") }}
+  {{- end }}
+  {{- return printf `<?xml version="1.0" encoding="utf-8"?>
+<package xmlns="http://www.idpf.org/2007/opf" version="3.0" unique-identifier="id" xml:lang="%s">
+  <metadata xmlns:dc="http://purl.org/dc/elements/1.1/">
+    <dc:identifier id="id">%s</dc:identifier>
+    <dc:title>%s</dc:title>
+    <dc:language>%s</dc:language>
+    <meta property="dcterms:modified">%s</meta>
+    %s
+  </metadata>
+  <manifest>
+    <item id="nav" href="nav.xhtml" media-type="application/xhtml+xml" properties="nav"/>
+    <item id="css" href="format-epub.css" media-type="text/css"/>
+    <item id="ncx" href="toc.ncx" media-type="application/x-dtbncx+xml"/>%s
+  </manifest>
+  <spine toc="ncx" page-progression-direction="%s">%s
+  </spine>
+</package>
+` $lang (htmlEscape .page.Permalink) (.title | plainify | htmlUnescape | htmlEscape) $lang ($modified.UTC.Format "2006-01-02T15:04:05Z") (partial "inline/epub/metadata" .) $manifest $dir $spine }}
+{{- end }}

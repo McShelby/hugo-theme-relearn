@@ -2,10 +2,14 @@
 categories:
 - howto
 description: What formats can a page be displayed in
+frontmatter:
+- disableEpubPage
+- version
 outputs:
 - html
 - rss
 - print
+- epub
 - markdown
 - source
 title: Available Output Formats
@@ -58,27 +62,127 @@ If you don't like the URLs, you can reconfigure `outputFormats.print` in your pr
     noUgly = true
 {{< /multiconfig >}}
 
-## Converting to EPUB
+## EPUB Support
 
-Neither Hugo nor the theme generates EPUBs. But the print format carries what an external tool needs to convert a page, a chapter or the whole site into one. You have to install and run such a tool yourself, each time your content changes.
+An EPUB is easier to read on phones and e-readers than a PDF. Add the `epub` output format to get the files of one for a page and its [visible subpages](configuration/content/hidden), the same ones that are part of its [print version](#print-support).
 
-The following uses [pandoc](https://pandoc.org) and needs [print support](#print-support) to be enabled.
+> [!note]
+> This doesn't give you a finished EPUB. An EPUB is a ZIP file with its content in a certain order, which Hugo can't write. You have to [zip the files](#zipping-the-files) yourself, each time your content changes.
 
-While your site is served, give pandoc the address of a page's print version:
+As most sites only need a few books, you may want to add it in the front matter of the page a book should start with. To stay with the [initial example](authoring/structure): Suppose you want a book of the `log` chapter with all its days, open `content/log/_index.md` and add the following front matter:
 
-````bash
-pandoc -f html-native_divs-native_spans http://localhost:1313/story/index.print.html --epub-cover-image=content/story/featured.png -o story.epub
+{{< multiconfig fm=true file="content/log/_index.md" >}}
+outputs = ['html', 'print', 'epub']
+{{< /multiconfig >}}
+
+When you build your site, this writes the files of the book into a directory `epub` next to the generated page:
+
+````tree
+- public | folder
+  - log | folder
+    - epub | folder
+      - META-INF | folder
+        - container.xml | file-alt
+      - chapter-1.xhtml | file-alt
+      - content.opf | file-alt
+      - mimetype | file-alt
+      - ... | file-alt
+    - index.html | file-alt | secondary
 ````
 
-Each printed page becomes a chapter of the book. Leave out `--epub-cover-image` if the page has no featured image.
+By default this adds a book icon in the topbar but [can be deactivated](authoring/frontmatter/topbar/#epub-button). Clicking it switches to the title page of the book, from where you can have a look at its chapters.
 
-Pandoc takes the title, language, [author](authoring/meta#author) and [description](authoring/meta#page-description) from the page. The [copyright](authoring/meta#copyright) and the [series](authoring/meta#series) have to be given, so reading apps that support it can group the books of a series in the right order:
+### Zipping the Files
 
-````bash
-pandoc -f html-native_divs-native_spans http://localhost:1313/story/index.print.html --epub-cover-image=content/story/featured.png --metadata rights="© 2000 Santa Claus" --metadata belongs-to-collection="Christmas Stories" --metadata group-position=2 -o story.epub
+After you've built your site, change from the root directory of your site into the generated directory of the book, not into the one of its content, and zip the files:
+
+{{< tabs >}}
+{{% tab title="Linux, macOS" %}}
+````shell
+cd public/log/epub
+zip -X0 ../log.epub mimetype
+zip -Xr ../log.epub . -x mimetype
+````
+{{% /tab %}}
+{{% tab title="Windows (PowerShell 7)" %}}
+````powershell
+cd public/log/epub
+Compress-Archive mimetype ../log.zip -CompressionLevel NoCompression -Force
+Compress-Archive (Get-ChildItem -Exclude mimetype) ../log.zip -Update
+Move-Item ../log.zip ../log.epub -Force
+````
+{{% /tab %}}
+{{< /tabs >}}
+
+This writes the finished book to `public/log/log.epub`, next to the directory with its files. Delete an earlier one before you zip the files again.
+
+If you use another tool, the file `mimetype` has to come first and must not be compressed.
+
+The [script](development/epub) from the theme's development tools zips the files, too, and also turns diagrams into pictures.
+
+### What the Book Contains
+
+The book starts with a title page, showing your logo, the title, description, author and series, the date, version and copyright. A book of a single page doesn't repeat its title and header above its content. Create a `layouts/_partials/epub-titlepage.html` to have [your own](configuration/customization/partials).
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} The version is the one you set with `version` for the page the book starts with. Without it, only the date is shown.
+
+{{< multiconfig fm=true section=params >}}
+version = '1.2.0'
+{{< /multiconfig >}}
+
+Each page becomes a chapter. Links between them lead to the chapters, all others to your site.
+
+- Only the active tab of a tab view is included.
+- Expandable boxes are open. Reading apps that support it can close them.
+- Diagrams show their source, unless the script turned them into pictures.
+- Audio, video, frames and everything else that needs a script is left out.
+- An image that can't be found is replaced by its alternative text. Hugo warns you about it, as well as about pages with raw HTML that isn't well-formed, which reading apps may not show.
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} A page that only lists its subpages repeats what is in the table of contents. Leave it out of the book by setting `disableEpubPage` to `true`. Its subpages stay in, and links to it lead to the first of them, or to the title page if the book starts with it.
+
+{{< multiconfig fm=true section=params >}}
+disableEpubPage = true
+{{< /multiconfig >}}
+
+What reading apps and libraries show about the book is taken from the page it starts with:
+
+- the [author](authoring/meta#author) and [description](authoring/meta#page-description)
+- the date and tags
+- the [copyright](authoring/meta#copyright)
+- the [series](authoring/meta#series) and the place in it, so reading apps that support it can group the books of a series in the right order
+- the cover, which is the image of the page [selected by Hugo](https://gohugo.io/templates/embedded/#configuration-open-graph), like a `featured.png` in its page bundle
+
+### Changing the Look
+
+A book can't switch its color variant, so its fonts and dividers are those your default variant [prints with](configuration/branding/colors#theme-variant-print). For an auto mode variant, it's the print variant of its light variant. It has no colors, so it follows the day and night mode of the reading app.
+
+To change more, add rules to your [`assets/css/custom.css`](configuration/customization/extending#simple-solution), limited to the output format:
+
+````css {title="assets/css/custom.css"}
+:root[data-r-output-format='epub'] .only-on-screen {
+  display: none;
+}
 ````
 
-Pandoc doesn't keep the look of the print format and doesn't draw diagrams. If you need this, [export the EPUB](development/epub) with the separate script from the theme's development tools instead.
+Keep them simple, as many reading apps don't know newer CSS. The theme replaces variables with their values.
+
+To change the content, create a `layouts/article.epub.html`, as [described for your own output formats](configuration/customization/outputformats#creating-an-output-format).
+
+### Changing the Directory
+
+If you don't like the name of the directory, you can reconfigure `outputFormats.epub` in your project configuration to something other than the default of:
+
+{{< multiconfig file=hugo >}}
+[outputFormats]
+  [outputFormats.epub]
+    name = 'epub'
+    baseName = 'epub/content'
+    isHTML = true
+    mediaType = 'text/html'
+    notAlternative = true
+    permalinkable = false
+    noUgly = true
+{{< /multiconfig >}}
 
 ## Markdown Support
 

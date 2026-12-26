@@ -1,45 +1,33 @@
 ---
 categories:
 - howto
-description: How to export the print format of a site as an EPUB
-title: Exporting EPUBs
+description: How to make a book of the files of the EPUB output format
+title: Packing EPUBs
 weight: 6
 ---
 
-The theme itself doesn't generate EPUBs. A script in the [infra repository](development/developing) converts what a page prints into an EPUB that keeps the look of the print format, with its fonts, dividers, icons and logo.
+The [`epub` output format](configuration/sitemanagement/outputformats#epub-support) only writes the files of an EPUB. A script in the [infra repository](development/developing) makes a book of them and turns their diagrams into pictures, which needs a browser.
 
-It works with any site that uses the theme and has [print support](configuration/sitemanagement/outputformats#print-support) enabled, not only with the docs.
+It works with any site that uses the theme, not only with the docs.
 
-## Exporting a Page
+## Packing a Book
 
 Check out the infra repository and run `npm ci` once in it.
 
-While your site is served, no matter by which server, call the script from the root of the infra repository with the address of a page's print version and the file to write:
+Build your site and call the script from the root of the infra repository with the generated directory of the book and the file to write:
 
 ````shell
-npm run epub -- http://localhost:1313/story/index.print.html story.epub
+npm run epub -- ../my-site/public/log/epub log.epub
 ````
 
-Every printed page becomes a chapter. So the print version of a section makes a book of all its pages, and the one of your home page a book of the whole site.
+While your site is served, you can also give it the address of the directory:
 
-## What the Book Contains
+````shell
+npm run epub -- http://localhost:1313/log/epub/ log.epub
+````
 
-The script opens the page in a browser and takes over what is visible in print. To change what is in the book, change what your site prints.
+## Diagrams
 
-- Only the active tab of a tab view is included.
-- Expandable boxes are open. Reading apps that support it can close them.
-- Diagrams are turned into pictures.
-- Audio, video, frames and API specifications are left out. The script lists them once it's done.
-- Links to pages that aren't in the book become plain text.
-- Wide tables may run off the page on small screens.
+Mermaid diagrams become pictures in the Mermaid theme used for print. A diagram that can't be drawn keeps its source and is listed once the script is done.
 
-## Metadata and Cover
-
-What the book tells about itself comes from the meta tags of the exported page:
-
-- the [author](authoring/meta#author) and [description](authoring/meta#page-description)
-- the date and keywords
-- the [copyright](authoring/meta#copyright)
-- the [series](authoring/meta#series) and the place in it, so reading apps that support it can group the books of a series in the right order
-
-The cover is the image of the page [selected by Hugo](https://gohugo.io/templates/embedded/#configuration-open-graph), like a `featured.png` in its page bundle. If there is none, the script draws a cover with the logo, title and author.
+The `mermaid.initialize` option of your site is not known to the script. To configure a diagram, use the [front matter or directives](shortcodes/mermaid#providing-initialization-options-for-the-mermaid-library) of its graph.

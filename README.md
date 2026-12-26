@@ -49,7 +49,7 @@ It carries on the spirit of the much-loved [Learn theme](https://github.com/matc
   - [Comprehensive taxonomy support](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/taxonomy)
   - [Social media integration](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/meta#social-media-images)
   - [Chapter and site-wide printing capabilities](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats#print-support)
-  - [Print format prepared for conversion to EPUB](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats#converting-to-epub) with external tools
+  - [Files of an EPUB](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats#epub-support), to be zipped into a book
   - [Versatile search options: in-page, popup, and dedicated search page](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search)
   - [Support for hidden pages](https://mcshelby.github.io/hugo-theme-relearn/configuration/content/hidden)
   - [Versioning support](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/versioning)

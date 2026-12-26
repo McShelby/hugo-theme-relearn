@@ -421,6 +421,12 @@
   # This can be overridden in the page's frontmatter.
   disablePrintButton: false
 
+  # Hide the EPUB button.
+  # Default: false
+  # This hides the EPUB button if you activated the EPUB output format.
+  # This can be overridden in the page's frontmatter.
+  disableEpubButton: false
+
   # Hide Next and Previous navigation buttons.
   # Default: false
   # If the navigation buttons are hidden, also the keyboard shortcuts are
@@ -451,8 +457,8 @@
   # - `type` is mandatory. The type of the element, either one of the theme's
   #    predefined elements `sidebarbutton`, `tocbutton`, `breadcrumbs`,
   #    `editbutton`, `sourcebutton`, `markdownbutton`, `printbutton`,
-  #    `prevbutton`, `nextbutton` and `morebutton` or the name of your own
-  #    element template in `layouts/_partials/topbar/element`.
+  #    `epubbutton`, `prevbutton`, `nextbutton` and `morebutton` or the name of
+  #    your own element template in `layouts/_partials/topbar/element`.
   # - `onwidths`, `onwidthm`, `onwidthl`, optional. What to do with the element
   #    in the small (mobile), medium and large layout: `show`, `hide` or
   #    `area-<NAME>` to move it into another area. Default: depending on the
@@ -479,7 +485,7 @@
 
   # The elements of the topbar's end area.
   # Default: see notes
-  # - the edit, source, markdown and print buttons if configured
+  # - the edit, source, markdown, print and EPUB buttons if configured
   # - the previous and next buttons
   # - the more button showing the more area
   topbarend:
@@ -501,6 +507,9 @@
       titleonwidthm: show
       titleonwidthl: show
     - type: printbutton
+      titleonwidthm: show
+      titleonwidthl: show
+    - type: epubbutton
       titleonwidthm: show
       titleonwidthl: show
 

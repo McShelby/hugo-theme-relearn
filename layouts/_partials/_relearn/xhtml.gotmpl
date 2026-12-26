@@ -1,0 +1,51 @@
+{{- /*
+Returns HTML written as XHTML, which is XML and allows none of the shortcuts of
+HTML: every attribute needs a value in quotes, every tag an end, and only a few
+named entities are known.
+
+	{{ $xhtml := partial "_relearn/xhtml.gotmpl" $html }}
+
+Elements that need a script or a browser are left out. A tag that is closed in
+the wrong place, or not at all, is not repaired.
+*/}}
+{{- $html := . | replaceRE `(?s)<!--.*?-->` "" }}
+{{- range slice "audio" "canvas" "iframe" "object" "script" "style" "template" "video" }}
+	{{- $html = $html | replaceRE (printf `(?is)<%s\b.*?</%s\s*>` . .) "" }}
+{{- end }}
+{{- $html = $html | replaceRE `(?i)<(?:embed|source|track)\b[^>]*>` "" }}
+
+{{- /* named entities become the character they stand for, except for those XML
+  knows, too; an ampersand that belongs to none is escaped */}}
+{{- $html = $html | replaceRE `&(amp|apos|gt|lt|quot|#\d+|#[xX][0-9a-fA-F]+);` "&amp;$1;" | htmlUnescape }}
+{{- $html = replace $html "&" "&amp;" | replaceRE `&amp;(amp|apos|gt|lt|quot|#\d+|#[xX][0-9a-fA-F]+);` "&$1;" }}
+
+{{- $name := `(?:(?:epub|xlink|xml|xmlns):)?[a-zA-Z_][\w.-]*` }}
+{{- $valid := printf `^<%s(?:\s+%s="[^"<]*")*\s*/?>$` $name $name }}
+{{- range findRE `<[a-zA-Z](?:[^>"']|"[^"]*"|'[^']*')*>` $html | uniq }}
+	{{- $tag := . }}
+	{{- $isSvg := and (findRE `^<svg[\s>]` $tag 1) (not (strings.Contains $tag "xmlns=")) }}
+	{{- if or $isSvg (not (findRE $valid $tag 1)) }}
+		{{- $element := index (findRE `^<[^\s/>]+` $tag 1) 0 }}
+		{{- $end := cond (strings.HasSuffix $tag "/>") "/>" ">" }}
+		{{- $xhtml := $element }}
+		{{- if $isSvg }}
+			{{- $xhtml = print $xhtml ` xmlns="http://www.w3.org/2000/svg"` }}
+			{{- if and (strings.Contains $html "xlink:") (not (strings.Contains $tag "xmlns:xlink")) }}
+				{{- $xhtml = print $xhtml ` xmlns:xlink="http://www.w3.org/1999/xlink"` }}
+			{{- end }}
+		{{- end }}
+		{{- $seen := slice }}
+		{{- range findRESubmatch "([^\\s\"'<>/=]+)(?:\\s*=\\s*(?:\"([^\"]*)\"|'([^']*)'|([^\\s\"'=<>`]+)))?" (strings.TrimSuffix $end (strings.TrimPrefix $element $tag)) }}
+			{{- $key := index . 1 }}
+			{{- if and (findRE (printf `^%s$` $name) $key 1) (not (in $seen $key)) }}
+				{{- $seen = $seen | append $key }}
+				{{- $value := print (index . 2) (index . 3) (index . 4) }}
+				{{- $xhtml = printf `%s %s="%s"` $xhtml $key (replace (replace $value `"` "&#34;") "<" "&lt;") }}
+			{{- end }}
+		{{- end }}
+		{{- $html = replace $html $tag (print $xhtml $end) }}
+	{{- end }}
+{{- end }}
+
+{{- $html = $html | replaceRE `(?i)<(area|base|br|col|hr|img|input|link|meta|wbr)((?:\s(?:[^>"]|"[^"]*")*?)?)\s*/?>` "<$1$2/>" }}
+{{- return $html }}

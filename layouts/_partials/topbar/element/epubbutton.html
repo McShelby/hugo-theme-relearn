@@ -1,0 +1,32 @@
+{{- $element := .element | default dict }}
+{{- $onwidths := cond (isset $element "onwidths") $element.onwidths "area-more" }}
+{{- $onwidthm := cond (isset $element "onwidthm") $element.onwidthm "show" }}
+{{- $onwidthl := cond (isset $element "onwidthl") $element.onwidthl "show" }}
+{{- $titleonwidths := cond (isset $element "titleonwidths") $element.titleonwidths "hide" }}
+{{- $titleonwidthm := cond (isset $element "titleonwidthm") $element.titleonwidthm "hide" }}
+{{- $titleonwidthl := cond (isset $element "titleonwidthl") $element.titleonwidthl "hide" }}
+{{- with .page }}
+	{{- $format := .OutputFormats.Get "epub" }}
+	{{- $show := and $format (not (.Param "disableEpubButton")) }}
+	{{- if $show }}
+		{{- $show = not (hasPrefix .Path "/_relearn") }}
+	{{- end }}
+	{{- if $show }}
+		{{- /* the format has no file of its own, only those of the book */}}
+		{{- $titlepage := dict "RelPermalink" (replaceRE `[^/]*$` "titlepage.xhtml" $format.RelPermalink) }}
+		{{- partial "topbar/func/button.html" (dict
+			"page" .
+			"class" "topbar-button-epub"
+			"linkObject" $titlepage
+			"icon" "book-open-reader"
+			"onwidths" $onwidths
+			"onwidthm" $onwidthm
+			"onwidthl" $onwidthl
+			"titleonwidths" $titleonwidths
+			"titleonwidthm" $titleonwidthm
+			"titleonwidthl" $titleonwidthl
+			"title" (T "Show-EPUB")
+			"hint" (T "Show-EPUB")
+		)}}
+	{{- end }}
+{{- end }}
