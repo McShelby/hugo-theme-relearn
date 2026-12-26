@@ -5,9 +5,16 @@
 }
 .card-container .card {
   break-inside: avoid;
-  height: 100%;
+  /* the grid stretches it */
+  height: auto;
   max-height: none;
   min-height: 0;
+  /* not cut off, so it can keep a divider that follows, see breaks.css */
+  overflow: visible;
+}
+/* so the image, which is always on top, has to follow the corners by itself */
+.card-container .card-image {
+  border-radius: 11px 11px 0 0;
 }
 @media print and (width >= 220mm) {
   /* portrait A4 is about as wide as the content of a screen, which the number

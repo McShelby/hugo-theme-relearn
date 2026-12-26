@@ -1,8 +1,10 @@
 /* paper can't be clicked, so what is collapsed on screen is shown; nothing rolls
-   out, as the browser would print it halfway */
+   out, as the browser would print it halfway, so it needs no row to grow in and
+   isn't cut off */
 .expand::details-content {
   content-visibility: visible;
-  grid-template-rows: 1fr;
+  display: block;
+  overflow: visible;
   transition: none;
 }
 .expand > .box-content {

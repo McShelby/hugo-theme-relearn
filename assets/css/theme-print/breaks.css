@@ -97,14 +97,15 @@ div.highlight tr {
 pre > code > span:nth-child(-n + 3) {
   break-after: avoid;
 }
-pre > code > span:nth-last-child(-n + 3) {
+pre > code > span:nth-last-child(-n + 3):not(:first-child) {
   break-before: avoid;
 }
 /* the room below the last line and the frame stay with it, or they would take
    a sheet of their own if the code ends right at the end of a sheet; the last
-   line reaching into the frame would make the code scroll by that much */
+   line reaching into the frame must not make the code scroll by that much, and
+   what hangs below it to keep a divider must not be cut off */
 #R-body pre:not(.mermaid, td > pre):has(> code > span) {
-  overflow-y: hidden;
+  overflow: clip visible;
   padding-bottom: 0;
 }
 pre:not(td > pre) > code > span:last-child {
@@ -124,6 +125,48 @@ figure.quote > figcaption {
    leave the frame empty up to the end of the sheet; so it breaks where it is */
 :is(.box-content, .tab-content-text) :is(pre, blockquote, figure.quote, .box, .tab-panel) {
   break-inside: auto;
+}
+
+/* a divider closes what comes before it, so it never starts a sheet on its own;
+   this includes the one closing the printout, which follows the footer of the
+   last printed page */
+hr,
+.footline,
+:is(#R-main > .flex-block-wrapper, section) > article:not(.card):last-child:not(#R-main > .flex-block-wrapper section:not(:last-child) *)::after,
+#R-body #R-main > .flex-block-wrapper::after {
+  break-before: avoid;
+}
+/* not every browser follows the rule above; so, like for the headings, an empty
+   box hanging below the last piece that stays together, makes it move on by
+   itself if there is no room for the divider; the piece is what comes before the
+   divider or, however deep it is nested, what this ends with; only one of the
+   tabs is shown, so each has a last piece, and code and graphs are followed by
+   their buttons;
+   Hugo's minifier drops the space in front of a pseudo-class, the `*` keeps it */
+:has(+ hr, + p:empty + hr),
+:is(#R-main > .flex-block-wrapper, section) > article:not(.card):last-child:not(#R-main > .flex-block-wrapper section:not(:last-child) *) > :has(+ .footline) {
+  --print-divider-room: 3rem;
+
+  &:is(p:not(:empty)),
+  & p:not(:empty):last-child:not(& *:not(:last-child, .tab-content, pre) *) {
+    display: flow-root;
+  }
+  &:is(p:not(:empty), figure:not(.quote), .mermaid),
+  & .mermaid:not(svg),
+  & *:is(p:not(:empty), :is(li, dd):not(:has(> :is(div, dl, figure, ol, p, pre, ul))), pre > code > span > span, figure:not(.quote), figcaption, .card):last-child:not(& *:not(:last-child, .tab-content, pre) *) {
+    break-inside: avoid;
+
+    &::after {
+      content: '';
+      display: block;
+      height: var(--print-divider-room);
+      margin-bottom: calc(var(--print-divider-room) * -1);
+    }
+  }
+}
+/* the room has to hold what the footer shows as well */
+:is(#R-main > .flex-block-wrapper, section) > article:not(.card):last-child:not(#R-main > .flex-block-wrapper section:not(:last-child) *) > :has(+ .footline > *) {
+  --print-divider-room: 5rem;
 }
 
 article:not(.card) {
