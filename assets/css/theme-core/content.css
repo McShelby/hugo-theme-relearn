@@ -526,7 +526,9 @@ figure.quote > figcaption::before {
 }
 
 p:empty {
-  /* in case of image render hook, Hugo may generate empty <p>s that we want to ignore */
+  /* a figure written inside of a line of text ends up in a <p>, which can't hold
+     it; so the browser closes the <p> in front of the figure and makes an empty
+     one of the closing tag left over */
   display: none;
 }
 
