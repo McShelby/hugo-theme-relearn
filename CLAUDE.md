@@ -170,6 +170,18 @@ cd <site>
 test-hugo min
 ```
 
+### EPUB Tool
+
+Turns what a page of a running site prints into an EPUB that keeps the look of
+the print format. Every printed page becomes a chapter. The book holds what the
+print format shows; media and API specifications are left out.
+
+```bash
+cd ../hugo-theme-relearn-infra
+npm ci
+npm run epub -- http://localhost:1313/story/index.print.html story.epub
+```
+
 ## Architecture
 
 ### Directory Structure

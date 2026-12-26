@@ -8,6 +8,7 @@ options:
 - author
 - author.email
 - author.name
+- copyright
 title: Meta Information
 weight: 4
 ---
@@ -29,6 +30,16 @@ author = 'Santa Claus'
 {{< /multiconfig >}}
 
 A page can [name its own author](authoring/meta#author).
+
+## Site Copyright
+
+{{% badge style="option" %}}Option{{% /badge %}} The `copyright` will be used in RSS feeds and meta tags.
+
+{{< multiconfig file=hugo >}}
+copyright = '© 2000 Santa Claus'
+{{< /multiconfig >}}
+
+A page can [set its own copyright](authoring/meta#copyright).
 
 ## Site Title
 

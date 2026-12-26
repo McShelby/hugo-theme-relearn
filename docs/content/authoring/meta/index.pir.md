@@ -6,11 +6,14 @@ frontmatter:
 - author
 - author.email
 - author.name
+- copyright
 - headingPost
 - headingPre
 - hidden
 - LastModifierDisplayName
 - LastModifierEmail
+- series
+- series_weight
 title: Meta Information
 weight: 3
 ---

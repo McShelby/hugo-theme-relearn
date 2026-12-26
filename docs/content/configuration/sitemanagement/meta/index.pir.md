@@ -8,6 +8,7 @@ options:
 - author
 - author.email
 - author.name
+- copyright
 title: Meta Information
 weight: 4
 ---

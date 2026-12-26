@@ -48,8 +48,12 @@
     {{- with $.Parent }}
       {{- $breadcrumb = partialCached "_relearn/pageBreadcrumb.gotmpl" $ .Path }}
     {{- end }}
+    {{- /* the address tells which page this is, written like the links to it;
+      Hugo adapts it like them if the site is set to `relativeURLs`, as it
+      looks for `url=` */}}
+    {{- $url := partial "permalink.gotmpl" (dict "to" $) }}
     {{- $tag := index . 0 }}
-    {{- $article = replace $article $tag (printf "%s\n  <div class=\"article-breadcrumbs\">%s</div>" $tag (htmlEscape $breadcrumb)) 1 }}
+    {{- $article = replace $article $tag (printf "%s data-r-url=\"%s\">\n  <div class=\"article-breadcrumbs\">%s</div>" (strings.TrimSuffix ">" $tag) (htmlEscape $url) (htmlEscape $breadcrumb)) 1 }}
   {{- end }}
   {{- if len $html }}
     {{- $title := partial "title.gotmpl" (dict "page" . "linkTitle" true) }}

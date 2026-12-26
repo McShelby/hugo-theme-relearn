@@ -55,3 +55,18 @@ Keywords precedence:
 {{- with delimit $keywords `,` }}
     <meta itemprop="keywords" content="{{ . }}">
 {{- end }}
+
+{{- with trim (or .Params.copyright site.Copyright | plainify | htmlUnescape) " \n\r\t" }}
+    <meta itemprop="copyrightNotice" content="{{ . }}">
+{{- end }}
+
+{{- /* `series_weight` is Hugo's front matter for the order of the pages in the
+  `series` taxonomy; without it, the page is not a part of the series but may be
+  its overview */}}
+{{- with .Params.series_weight }}
+  {{- $position := . }}
+  {{- range $.GetTerms "series" | first 1 }}
+    <meta itemprop="isPartOf" content="{{ partialCached "title.gotmpl" (dict "page" .Page "linkTitle" true) .Page.Path "linkTitle" | plainify | htmlUnescape }}">
+    <meta itemprop="position" content="{{ $position }}">
+  {{- end }}
+{{- end }}

@@ -58,6 +58,28 @@ If you don't like the URLs, you can reconfigure `outputFormats.print` in your pr
     noUgly = true
 {{< /multiconfig >}}
 
+## Converting to EPUB
+
+Neither Hugo nor the theme generates EPUBs. But the print format carries what an external tool needs to convert a page, a chapter or the whole site into one. You have to install and run such a tool yourself, each time your content changes.
+
+The following uses [pandoc](https://pandoc.org) and needs [print support](#print-support) to be enabled.
+
+While your site is served, give pandoc the address of a page's print version:
+
+````bash
+pandoc -f html-native_divs-native_spans http://localhost:1313/story/index.print.html --epub-cover-image=content/story/featured.png -o story.epub
+````
+
+Each printed page becomes a chapter of the book. Leave out `--epub-cover-image` if the page has no featured image.
+
+Pandoc takes the title, language, [author](authoring/meta#author) and [description](authoring/meta#page-description) from the page. The [copyright](authoring/meta#copyright) and the [series](authoring/meta#series) have to be given, so reading apps that support it can group the books of a series in the right order:
+
+````bash
+pandoc -f html-native_divs-native_spans http://localhost:1313/story/index.print.html --epub-cover-image=content/story/featured.png --metadata rights="© 2000 Santa Claus" --metadata belongs-to-collection="Christmas Stories" --metadata group-position=2 -o story.epub
+````
+
+Pandoc doesn't keep the look of the print format and doesn't draw diagrams. If you need this, [export the EPUB](development/epub) with the separate script from the theme's development tools instead.
+
 ## Markdown Support
 
 Enable support to show the Markdown source of a page. Add the `markdown` output format to your home, section, and page in your project configuration:

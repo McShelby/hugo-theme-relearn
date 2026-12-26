@@ -6,11 +6,14 @@ frontmatter:
 - author
 - author.email
 - author.name
+- copyright
 - headingPost
 - headingPre
 - hidden
 - LastModifierDisplayName
 - LastModifierEmail
+- series
+- series_weight
 title: Meta Information
 weight: 3
 ---
@@ -51,6 +54,25 @@ If you only need the name, you can also set it directly.
 
 {{< multiconfig fm=true section=params >}}
 author = 'Santa Claus'
+{{< /multiconfig >}}
+
+## Copyright
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} The `copyright` is used for the page in meta tags.
+
+If not set, the [copyright of your site](configuration/sitemanagement/meta#site-copyright) is used.
+
+{{< multiconfig fm=true section=params >}}
+copyright = '© 2000 Santa Claus'
+{{< /multiconfig >}}
+
+## Series
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} If your site has a [taxonomy](https://gohugo.io/content-management/taxonomies/) named `series`, the series of a page and its place in it are added to the meta tags. The place is given by [Hugo's `series_weight`](https://gohugo.io/content-management/taxonomies/#taxonomic-weight), which also orders the pages of the series. A page without it is not marked as a part of the series.
+
+{{< multiconfig fm=true >}}
+series = [ 'Christmas Stories' ]
+series_weight = 2
 {{< /multiconfig >}}
 
 ## Social Media Images
