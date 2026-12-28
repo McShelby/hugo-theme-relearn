@@ -22,7 +22,11 @@ Here's a list of partials you can safely override:
 
 - `layouts/_partials/custom-footer.html`: For adding custom JavaScript. Remember to include the `script` HTML tag.
 
-- `layouts/_partials/epub-titlepage.html`: The title page of an [EPUB](configuration/sitemanagement/outputformats#epub-support), written as XHTML. By default, it shows the logo, title, description, author, series, date, version and copyright.
+- `layouts/_partials/epub-cover-book.html`: What an [EPUB](configuration/sitemanagement/outputformats#changing-the-title-pages) tells about itself on its title page. By default, it shows the logo, title, description, author, series, date, version and copyright.
+
+- `layouts/_partials/epub-cover-episode.html`: What an [EPUB](configuration/sitemanagement/outputformats#changing-the-title-pages) tells about an episode of a series. By default, it shows the place in the series, title, description, date and version, as well as the author and copyright if they differ from the book.
+
+- `layouts/_partials/epub-cover-chapter.html`: What an [EPUB](configuration/sitemanagement/outputformats#changing-the-title-pages) tells about a chapter. By default, it shows the title.
 
 - `layouts/_partials/favicon.html`: The favicon. You should definitely customize this.
 

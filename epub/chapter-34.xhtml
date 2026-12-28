@@ -1,0 +1,514 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en" dir="ltr" data-r-output-format="epub">
+<head>
+<title>Custom Variants</title>
+<link href="format-epub.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+
+<article class="default" data-r-url="/hugo-theme-relearn/configuration/branding/variants/index.html">
+  <header class="epub-cover epub-cover-chapter" id="custom-variants">
+  <h1>Custom Variants</h1>
+</header>
+  
+
+
+
+<p>Your own color variants are configured in the <code>themeVariant</code> option like the <a href="chapter-33.xhtml#shipped-variants">shipped variants</a>. They can build on a shipped variant, change its settings and add <a href="chapter-34.xhtml#effects">effects</a> to it.</p>
+<h2 id="modifying-variants">Modifying Variants</h2>
+<p>In case you like a shipped variant but only want to tweak some aspects, you have two choices. <strong>Don’t edit the file in the theme’s directory!</strong> You will lose the ability to later easily upgrade your theme to a newer version.</p>
+<h3 id="copy-and-change">Copy and Change</h3>
+<p>Copy the shipped variant file from the theme’s <code>themes/hugo-theme-relearn/assets/css</code> directory to the site’s <code>assets/css</code> directory and either store it with the same name or give it a new name. Edit the settings and save the new file. Afterwards, you can use it in your project configuration by the chosen name.</p>
+<h3 id="import-and-change">Import and Change</h3>
+<p>Create a new variant file in the site’s <code>assets/css</code> directory and give it a new name. Import the shipped variant, add the settings you want to change and save the new file. Afterwards, you can use it in your project configuration by the chosen name.</p>
+<p>For example, you want to use the <code>relearn-light</code> variant but want to change its primary color to the one of your brand. For that, create a new <code>assets/css/theme-my-branding.css</code> in your site’s directory and add the following lines:</p>
+<div class="tab-panel" data-tab-group="R-tabs-b657c308c98c2c5558470b317883f1c2">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-7ca9c4b11599023b8037bc86003190e0-0-tab" aria-controls="R-tab-id-7ca9c4b11599023b8037bc86003190e0-0" aria-selected="true"
+        data-tab-item="R-tab-1d0e7577390b23d2c46ecc92963ebda9"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">assets/css/theme-my-branding.css</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-7ca9c4b11599023b8037bc86003190e0-0" role="tabpanel" aria-labelledby="R-tab-id-7ca9c4b11599023b8037bc86003190e0-0-tab"
+      data-tab-item="R-tab-1d0e7577390b23d2c46ecc92963ebda9"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-css" data-lang="css"><span class="line"><span class="cl"><span class="p">@</span><span class="k">import</span> <span class="s2">&#34;theme-relearn-light.css&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">:</span><span class="nd">root</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">--PRIMARY-color</span><span class="p">:</span> <span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">204</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> <span class="c">/* color of your brand */</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">--PRIMARY-HOVER-color</span><span class="p">:</span> <span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">82</span><span class="p">,</span> <span class="mi">163</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> <span class="c">/* color of your brand when hovered */</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><p>Afterwards, put this in your project configuration to use your new variant:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-a6874b5c49274f892d225905d5993d1e">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-a6874b5c49274f892d225905d5993d1e">
+      <button
+        role="tab" id="R-tab-id-a6874b5c49274f892d225905d5993d1e-0-tab" aria-controls="R-tab-id-a6874b5c49274f892d225905d5993d1e-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-a6874b5c49274f892d225905d5993d1e-1-tab" aria-controls="R-tab-id-a6874b5c49274f892d225905d5993d1e-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-a6874b5c49274f892d225905d5993d1e-2-tab" aria-controls="R-tab-id-a6874b5c49274f892d225905d5993d1e-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-a6874b5c49274f892d225905d5993d1e-0" role="tabpanel" aria-labelledby="R-tab-id-a6874b5c49274f892d225905d5993d1e-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">themeVariant</span><span class="p">:</span><span class="w"> </span><span class="l">my-branding</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-a6874b5c49274f892d225905d5993d1e-1" role="tabpanel" aria-labelledby="R-tab-id-a6874b5c49274f892d225905d5993d1e-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">themeVariant</span> <span class="p">=</span> <span class="s1">&#39;my-branding&#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-a6874b5c49274f892d225905d5993d1e-2" role="tabpanel" aria-labelledby="R-tab-id-a6874b5c49274f892d225905d5993d1e-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;themeVariant&#34;</span><span class="p">:</span> <span class="s2">&#34;my-branding&#34;</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>In comparison to <em>copy and change</em>, this has the advantage that you profit from any adjustments to the <code>relearn-light</code> variant while keeping your modifications.</p>
+<h2 id="imports">Imports</h2>
+<p>A variant can import other variants and effects in two ways, which can be mixed:</p>
+<ul>
+<li>with <code>@import</code> in its file <code>assets/css/theme-&lt;IDENTIFIER&gt;.css</code>, like <code>@import &quot;theme-zen-dark.css&quot;;</code></li>
+<li>with the <code>imports</code> <a href="chapter-33.xhtml#parameters">parameter</a> of the variant in your project configuration, like <code>imports = [ 'theme-zen-dark.css' ]</code></li>
+</ul>
+<p>Both name a file of your site’s or the theme’s <code>assets/css</code> directory, either a variant as <code>theme-&lt;IDENTIFIER&gt;.css</code> or an <a href="chapter-34.xhtml#effects">effect</a> as <code>effect-&lt;NAME&gt;.css</code>. The files are imported in the given order, so a later one wins over an earlier one. A variant must not import itself, not even through other variants.</p>
+<p>The entries of <code>imports</code> are taken as if they were written at the start of the variant’s file, before its own imports and settings, also where another variant imports it. With <code>imports</code>, the variant’s file is optional.</p>
+<p>As an alternative to the example of <a href="chapter-34.xhtml#import-and-change">import and change</a>, you can keep only your settings in a file and leave the imports to the <code>imports</code> parameter. Such a file can bring your settings to several variants:</p>
+<div class="tab-panel" data-tab-group="R-tabs-a8174b5bf2a4e7052bb1fdfc4b5f95a3">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-758d52995c56ca72adb2723ccad0d99b-0-tab" aria-controls="R-tab-id-758d52995c56ca72adb2723ccad0d99b-0" aria-selected="true"
+        data-tab-item="R-tab-1d0e7577390b23d2c46ecc92963ebda9"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">assets/css/theme-my-branding.css</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-758d52995c56ca72adb2723ccad0d99b-0" role="tabpanel" aria-labelledby="R-tab-id-758d52995c56ca72adb2723ccad0d99b-0-tab"
+      data-tab-item="R-tab-1d0e7577390b23d2c46ecc92963ebda9"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-css" data-lang="css"><span class="line"><span class="cl"><span class="p">:</span><span class="nd">root</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">--PRIMARY-color</span><span class="p">:</span> <span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">102</span><span class="p">,</span> <span class="mi">204</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> <span class="c">/* color of your brand */</span>
+</span></span><span class="line"><span class="cl">  <span class="nv">--PRIMARY-HOVER-color</span><span class="p">:</span> <span class="nb">rgba</span><span class="p">(</span><span class="mi">0</span><span class="p">,</span> <span class="mi">82</span><span class="p">,</span> <span class="mi">163</span><span class="p">,</span> <span class="mi">1</span><span class="p">);</span> <span class="c">/* color of your brand when hovered */</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><p>The following <code>my-branding-light</code> and <code>my-branding-dark</code> apply your settings to <code>relearn-light</code> and <code>relearn-dark</code>, and don’t need files of their own:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-08f1895d3cdad073f080752da1d240aa">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-08f1895d3cdad073f080752da1d240aa">
+      <button
+        role="tab" id="R-tab-id-08f1895d3cdad073f080752da1d240aa-0-tab" aria-controls="R-tab-id-08f1895d3cdad073f080752da1d240aa-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-08f1895d3cdad073f080752da1d240aa-1-tab" aria-controls="R-tab-id-08f1895d3cdad073f080752da1d240aa-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-08f1895d3cdad073f080752da1d240aa-2-tab" aria-controls="R-tab-id-08f1895d3cdad073f080752da1d240aa-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-08f1895d3cdad073f080752da1d240aa-0" role="tabpanel" aria-labelledby="R-tab-id-08f1895d3cdad073f080752da1d240aa-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">themeVariant</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l">my-branding-light</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">imports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="l">theme-relearn-light.css</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="l">theme-my-branding.css</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l">my-branding-dark</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">imports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="l">theme-relearn-dark.css</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="l">theme-my-branding.css</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-08f1895d3cdad073f080752da1d240aa-1" role="tabpanel" aria-labelledby="R-tab-id-08f1895d3cdad073f080752da1d240aa-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">identifier</span> <span class="p">=</span> <span class="s1">&#39;my-branding-light&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">imports</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;theme-relearn-light.css&#39;</span><span class="p">,</span> <span class="s1">&#39;theme-my-branding.css&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">identifier</span> <span class="p">=</span> <span class="s1">&#39;my-branding-dark&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">imports</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;theme-relearn-dark.css&#39;</span><span class="p">,</span> <span class="s1">&#39;theme-my-branding.css&#39;</span><span class="p">]</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-08f1895d3cdad073f080752da1d240aa-2" role="tabpanel" aria-labelledby="R-tab-id-08f1895d3cdad073f080752da1d240aa-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;themeVariant&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;identifier&#34;</span><span class="p">:</span> <span class="s2">&#34;my-branding-light&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;imports&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">               <span class="s2">&#34;theme-relearn-light.css&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">               <span class="s2">&#34;theme-my-branding.css&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">]</span>
+</span></span><span class="line"><span class="cl">         <span class="p">},</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;identifier&#34;</span><span class="p">:</span> <span class="s2">&#34;my-branding-dark&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;imports&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">               <span class="s2">&#34;theme-relearn-dark.css&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">               <span class="s2">&#34;theme-my-branding.css&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">]</span>
+</span></span><span class="line"><span class="cl">         <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="p">]</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>An <a href="chapter-33.xhtml#adjust-to-os-settings">auto mode variant</a> and a <a href="chapter-33.xhtml#scripted-variants">scripted variant</a> have no stylesheet of their own and can’t have <code>imports</code>. Give them to their light and dark variant or to the variants their script chooses instead.</p>
+<h2 id="effects">Effects</h2>
+<p>Effects decorate a variant beyond its colors. Unless noted otherwise, they are shown on screen only and don’t apply to print.</p>
+<p>The theme ships with the following effects</p>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><code>text-glowing</code></td>
+      <td>Makes titles, menu entries and boxes glow. Set <code>--TEXT-GLOWING-color</code> for the color of the glow, default is the text color. Made for dark variants.</td>
+    </tr>
+    <tr>
+      <td><code>page-glowing</code></td>
+      <td>Lets a glow shine in from the edges of the screen. Set <code>--PAGE-GLOWING-color</code> for the color of the glow, default is the primary color, <code>--PAGE-GLOWING-LINE-color</code> for the color of the thin line around the screen, default is a translucent shade of the glow, <code>--PAGE-GLOWING-blur</code> for how softly the glow fades out, default is <code>32px</code>, and <code>--PAGE-GLOWING-spread</code> for how far it reaches in before fading out, default is <code>6px</code>.</td>
+    </tr>
+    <tr>
+      <td><code>corner-glowing</code></td>
+      <td>Lets a glow shine in from the upper end corner of the screen, over the content and the topbar, which it makes transparent. Set <code>--CORNER-GLOWING-color</code> for the color of the glow, default is the primary color.</td>
+    </tr>
+    <tr>
+      <td><code>divider-ornamented</code></td>
+      <td>Turns the dividers of the content into a short line with an ornament in its middle and puts one under every title of the content. Set <code>--DIVIDER-ORNAMENTED-content</code> for the ornament, default is <code>'❖'</code>. Also applies to print, in the color of the text.</td>
+    </tr>
+    <tr>
+      <td><code>callout-light</code></td>
+      <td>Shows <a href="chapter-85.xhtml#showing-callouts-light">callouts light</a>, with a bar in their color at the start instead of a filled box with a frame. Also applies to print.</td>
+    </tr>
+    <tr>
+      <td><code>link-underlined</code></td>
+      <td><a href="chapter-59.xhtml#underlined-links">Underlines the links</a> of the content, but not what looks like a control of its own, like buttons or cards. Also applies to print.</td>
+    </tr>
+    <tr>
+      <td><code>menu-marked</code></td>
+      <td><a href="chapter-41.xhtml#marking-the-displayed-entry">Marks the displayed entry</a> of the menu with a rounded box and a bar in the primary color at its start.</td>
+    </tr>
+    <tr>
+      <td><code>menu-expander-start</code></td>
+      <td>Shows the <a href="chapter-41.xhtml#expanders-at-the-start">expanders at the start</a> of the menu entries.</td>
+    </tr>
+    <tr>
+      <td><code>season-winter</code></td>
+      <td>Decorates the page with a winter scene of snow, trees, lights and a lantern.</td>
+    </tr>
+    <tr>
+      <td><code>content-decorated</code></td>
+      <td>Decorates the content with a scene of up to four images of your own, mirrored for right-to-left languages. Set <code>--CONTENT-DECORATED-CORNER-image</code> for the image growing in from the upper end corner, <code>--CONTENT-DECORATED-GROUND-END-image</code> and <code>--CONTENT-DECORATED-GROUND-START-image</code> for the images standing on the bottom at the end and at the start, and <code>--CONTENT-DECORATED-SCATTER-image</code> for the image scattered over the whole content, each like <code>url('my-scene/corner.svg')</code>, default is <code>none</code>. Set them in an <a href="chapter-34.xhtml#writing-your-own-effect">effect of your own</a> that imports <code>content-decorated</code>, as only an effect brings the files it refers to into your site.</td>
+    </tr>
+    <tr>
+      <td><code>backdrop-faded</code></td>
+      <td>Fades the scene behind the content towards the background color, to keep the content readable on top of a scene. Set <code>--BACKDROP-FADED-color</code> for the color, default is the background color of the content.</td>
+    </tr>
+    <tr>
+      <td><code>backdrop-milky</code></td>
+      <td>Lays milky glass over the scene behind the content, blurring it and fading it towards the background color. Set <code>--BACKDROP-MILKY-color</code> for the color, default is the background color of the content.</td>
+    </tr>
+  </tbody>
+</table>
+<p>See the effects in action with <a href="https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/index.html?variant=powder#effects">Powder</a> or <a href="https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/variants/index.html?variant=tome-dark-winter#effects">Winter Tome Dark</a> of this documentation.</p>
+<h3 id="using-effects">Using Effects</h3>
+<p>To use an effect, create your own variant that imports a variant and the effects you want, one after the other. Effects that are alternatives to each other, like <code>backdrop-faded</code> and <code>backdrop-milky</code>, can’t be combined; choose one of them.</p>
+<p>For that, write the imports into the file of your variant</p>
+<div class="tab-panel" data-tab-group="R-tabs-d914af29fbb013fdc3fce795ebdb09c6">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-0ae5505875222369ce92317e7d72767a-0-tab" aria-controls="R-tab-id-0ae5505875222369ce92317e7d72767a-0" aria-selected="true"
+        data-tab-item="R-tab-24f4d93fdf9c1008a08a8d80473c4d03"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">assets/css/theme-my-winter.css</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-0ae5505875222369ce92317e7d72767a-0" role="tabpanel" aria-labelledby="R-tab-id-0ae5505875222369ce92317e7d72767a-0-tab"
+      data-tab-item="R-tab-24f4d93fdf9c1008a08a8d80473c4d03"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-css" data-lang="css"><span class="line"><span class="cl"><span class="p">@</span><span class="k">import</span> <span class="s2">&#34;theme-zen-dark.css&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">@</span><span class="k">import</span> <span class="s2">&#34;effect-season-winter.css&#34;</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">@</span><span class="k">import</span> <span class="s2">&#34;effect-backdrop-faded.css&#34;</span><span class="p">;</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><p>and put this in your project configuration to use your new variant:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-09d887a932aa7d743f9c0f7a3cd38712">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-09d887a932aa7d743f9c0f7a3cd38712">
+      <button
+        role="tab" id="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-0-tab" aria-controls="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-1-tab" aria-controls="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-2-tab" aria-controls="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-0" role="tabpanel" aria-labelledby="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">themeVariant</span><span class="p">:</span><span class="w"> </span><span class="l">my-winter</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-1" role="tabpanel" aria-labelledby="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">themeVariant</span> <span class="p">=</span> <span class="s1">&#39;my-winter&#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-2" role="tabpanel" aria-labelledby="R-tab-id-09d887a932aa7d743f9c0f7a3cd38712-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;themeVariant&#34;</span><span class="p">:</span> <span class="s2">&#34;my-winter&#34;</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Instead, you can list them in the <a href="chapter-34.xhtml#imports"><code>imports</code></a> parameter of your variant. As your variant is made of nothing but imports, it then doesn’t need a file:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-b1a98f5e91530fb96f9b2e444bba8b0d">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-b1a98f5e91530fb96f9b2e444bba8b0d">
+      <button
+        role="tab" id="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-0-tab" aria-controls="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-1-tab" aria-controls="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-2-tab" aria-controls="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-0" role="tabpanel" aria-labelledby="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">themeVariant</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l">my-winter</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">imports</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="l">theme-zen-dark.css</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="l">effect-season-winter.css</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span>- <span class="l">effect-backdrop-faded.css</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-1" role="tabpanel" aria-labelledby="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">identifier</span> <span class="p">=</span> <span class="s1">&#39;my-winter&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">imports</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;theme-zen-dark.css&#39;</span><span class="p">,</span> <span class="s1">&#39;effect-season-winter.css&#39;</span><span class="p">,</span> <span class="s1">&#39;effect-backdrop-faded.css&#39;</span><span class="p">]</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-2" role="tabpanel" aria-labelledby="R-tab-id-b1a98f5e91530fb96f9b2e444bba8b0d-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;themeVariant&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;identifier&#34;</span><span class="p">:</span> <span class="s2">&#34;my-winter&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;imports&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">               <span class="s2">&#34;theme-zen-dark.css&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">               <span class="s2">&#34;effect-season-winter.css&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">               <span class="s2">&#34;effect-backdrop-faded.css&#34;</span>
+</span></span><span class="line"><span class="cl">            <span class="p">]</span>
+</span></span><span class="line"><span class="cl">         <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="p">]</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<h3 id="writing-your-own-effect">Writing Your Own Effect</h3>
+<p>You can write your own effect as <code>assets/css/effect-&lt;NAME&gt;.css</code>. An effect can import other effects with <code>@import</code>, like <code>@import &quot;effect-backdrop-faded.css&quot;;</code>, but no variants. Files it refers to with <code>url()</code> must be placed in your <code>assets</code> directory and given relative to the effect, like <code>url('../images/my-effect/snow.svg')</code>. Wrap its rules as shown for <a href="chapter-34.xhtml#screen-only-rules">screen-only rules</a>.</p>
+<h2 id="screen-only-rules">Screen-only Rules</h2>
+<p>The style rules of a variant also apply when it is used as a <a href="chapter-33.xhtml#theme-variant-print">print variant</a>. If your variant contains style rules that are meant for the screen only, wrap them as follows. The print version of a page is shown on screen too, so <code>@media screen</code> alone is not enough.</p>
+<div class="tab-panel" data-tab-group="R-tabs-c83fbe6916c7efd2d74815a52999865f">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-319175e8b962b4f88a98cc179b7c04f1-0-tab" aria-controls="R-tab-id-319175e8b962b4f88a98cc179b7c04f1-0" aria-selected="true"
+        data-tab-item="R-tab-40a44195faa533dcea7b15c54d1db2f9"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">assets/css/theme-my-dark.css</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-319175e8b962b4f88a98cc179b7c04f1-0" role="tabpanel" aria-labelledby="R-tab-id-319175e8b962b4f88a98cc179b7c04f1-0-tab"
+      data-tab-item="R-tab-40a44195faa533dcea7b15c54d1db2f9"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-css" data-lang="css"><span class="line"><span class="cl"><span class="p">:</span><span class="nd">root</span><span class="p">:</span><span class="nd">not</span><span class="o">([</span><span class="nt">data-r-output-format</span><span class="o">=</span><span class="s1">&#39;print&#39;</span><span class="o">])</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">  <span class="p">@</span><span class="k">media</span> <span class="nt">screen</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nt">h1</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="k">text-shadow</span><span class="p">:</span> <span class="mi">0</span> <span class="mi">0</span> <span class="mi">4</span><span class="kt">px</span> <span class="nb">rgba</span><span class="p">(</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">255</span><span class="p">,</span> <span class="mi">1</span> <span class="p">);</span> <span class="c">/* a glow, only for the screen */</span>
+</span></span><span class="line"><span class="cl">    <span class="p">}</span>
+</span></span><span class="line"><span class="cl">  <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><h2 id="non-standard-modifications">Non-standard Modifications</h2>
+<p>You may feel tempted to add further modifications besides just setting CSS variables in your custom variant stylesheet.</p>
+<p>While this is possible, please note that due to the way the theme uses the variant files, the following will not work:</p>
+<ul>
+<li><code>@font-face</code> rules - they need to be moved to <code>assets/css/fonts.css</code>, <code>assets/css/custom.css</code> or <code>layouts/_partials/custom-header.html</code></li>
+<li>rules selecting the <code>html</code> element - replace <code>html</code> with <code>:root</code></li>
+</ul>
+
+  
+</article>
+</body>
+</html>

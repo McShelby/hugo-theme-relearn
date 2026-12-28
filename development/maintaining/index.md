@@ -156,6 +156,7 @@ After a successful run of the action
 - the releasenotes at `introduction/releasenotes/<major>/<minor>.en.md` are updated, including release version and release date
 - missing generic upper level files for english and piratish are created
 - the version number for the `<meta generator>` is updated
+- the `version` and `date` front matter of the documentation's home page are updated for english and piratish
 - the [SBOM](#sbom) at `sbom.cdx.json` is regenerated
 - the updated files are committed
 - the milestone is closed

@@ -22,7 +22,7 @@ body {
 /* Thorium adds room above and below the whole chapter, not each of its pages, so
    the first one starts lower than the one beside it and the last may be blank;
    the id only outweighs its `!important` */
-:root.r2-css-paginated:not(#R) > body:has(> article) {
+:root.r2-css-paginated:not(#R) > body:has(> article, > .epub-cover, > .epub-cover-image) {
   padding-bottom: 0 !important;
   padding-top: 0 !important;
 }
@@ -93,40 +93,18 @@ h1 {
   text-align: center;
   text-box: trim-both cap alphabetic;
 }
-.article-breadcrumbs,
-.headline,
-.footline {
-  font-size: 0.85em;
-}
-.article-breadcrumbs {
-  text-align: end;
-}
-.headline {
-  break-after: avoid;
-  margin-top: 0.8rem;
-}
-/* the line of the text before it brings some room of its own */
-.headline + h1 {
-  margin-top: 1.5rem;
-}
-.headline a,
-.footline a {
-  text-decoration: none;
-}
-.footline {
-  margin-top: 2em;
-}
-/* like in print, a line stands under the breadcrumbs and the title of a page, in
-   place of the dividers of its content and at its end; it takes no room of its
-   own but is laid onto the edge of what it belongs to, so the room around it is
-   the same with and without an ornament */
-.article-breadcrumbs,
+/* like in print, a line stands under the title of a page, in place of the dividers
+   of its content and at its end; it takes no room of its own but is laid onto the
+   edge of what it belongs to, so the room around it is the same with and without
+   an ornament; a page whose title is on a page of its own just starts with it */
+.article-start,
 h1,
 hr {
   position: relative;
 }
-.article-breadcrumbs {
+.article-start {
   break-after: avoid;
+  margin-bottom: 1.8rem;
   padding-bottom: 0.75rem;
 }
 h1 {
@@ -144,7 +122,7 @@ hr {
 h1 + hr {
   margin-top: calc(-1.4rem - 1px);
 }
-.article-breadcrumbs::after,
+.article-start::after,
 h1::after,
 hr::after {
   bottom: 0;
@@ -153,7 +131,7 @@ hr::after {
   position: absolute;
   right: 0;
 }
-.article-breadcrumbs::after,
+.article-start::after,
 h1::after,
 hr::after,
 article[data-r-url]::after {
@@ -167,26 +145,16 @@ article[data-r-url]::after {
 }
 /* the line at the end never stands on a page of its own, but takes the last lines
    of the text along */
-.footline,
 article[data-r-url]::after {
   break-before: avoid;
 }
-/* the page at the top has no breadcrumbs, so there is nothing to divide */
-.article-breadcrumbs:empty {
-  display: none;
-}
-/* the only page of a book just starts like it ends */
-.article-breadcrumbs.article-start {
-  display: block;
-  margin-bottom: 1.8rem;
-}
-.titlepage {
+.epub-cover {
   text-align: center;
 }
-.titlepage a {
+.epub-cover a {
   text-decoration: none;
 }
-.titlepage-logo {
+.epub-cover-logo {
   font-family: "Roboto Flex", "Roboto Flex Fallback", "Roboto Flex Fallback Roboto", "Helvetica", "Tahoma", "Geneva", "Arial", sans-serif;
   font-size: 1.4em;
   font-variation-settings: "wdth" 118, "GRAD" 0, "YTFI" 710;
@@ -194,52 +162,77 @@ article[data-r-url]::after {
   line-height: 1.2;
   margin: 0.5em 0 1.8em;
 }
-.titlepage-logo .logo-image,
-.titlepage-logo .logo-title {
+.epub-cover-logo .logo-image,
+.epub-cover-logo .logo-title {
   display: block;
 }
-.titlepage-logo .manual-wrap .logo-title {
+.epub-cover-logo .manual-wrap .logo-title {
   white-space: pre-line;
 }
-.titlepage-logo img,
-.titlepage-logo svg {
+.epub-cover-logo img,
+.epub-cover-logo svg {
   height: 3em;
   width: auto;
 }
 /* a logo of a single color is as readable as the text; parts that are left blank
    or have a color of their own keep it */
-.titlepage-logo svg:not([fill='none']),
-.titlepage-logo svg [fill='black'],
-.titlepage-logo svg [fill='#000'],
-.titlepage-logo svg [fill='#000000'] {
+.epub-cover-logo svg:not([fill='none']),
+.epub-cover-logo svg [fill='black'],
+.epub-cover-logo svg [fill='#000'],
+.epub-cover-logo svg [fill='#000000'] {
   fill: currentColor;
 }
-.titlepage-logo svg[stroke='black'],
-.titlepage-logo svg[stroke='#000'],
-.titlepage-logo svg[stroke='#000000'],
-.titlepage-logo svg [stroke='black'],
-.titlepage-logo svg [stroke='#000'],
-.titlepage-logo svg [stroke='#000000'] {
+.epub-cover-logo svg[stroke='black'],
+.epub-cover-logo svg[stroke='#000'],
+.epub-cover-logo svg[stroke='#000000'],
+.epub-cover-logo svg [stroke='black'],
+.epub-cover-logo svg [stroke='#000'],
+.epub-cover-logo svg [stroke='#000000'] {
   stroke: currentColor;
 }
 /* below the title, everything is of the same size and told apart by the room
    around it */
-.titlepage-description {
+.epub-cover-description {
   font-size: 0.85em;
   font-style: italic;
   margin: 0 0 1.6rem;
 }
-.titlepage-author,
-.titlepage-series {
+.epub-cover-author,
+.epub-cover-series {
   font-size: 0.85em;
   margin: 0 0 0.35em;
 }
-.titlepage-imprint {
+.epub-cover-imprint {
   font-size: 0.85em;
   margin-top: 2.4rem;
 }
-.titlepage-imprint p {
+.epub-cover-imprint p {
   margin: 0.35em 0;
+}
+
+/* a cover fills its page, but never quite, as an app may take some of the height
+   for itself and would move the rest to a page of its own; image and colors are
+   added for each cover */
+.epub-cover-background {
+  background-position: center;
+  background-size: cover;
+  box-sizing: border-box;
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  min-height: 90vh;
+  padding: 1.5rem;
+}
+.epub-cover-background .epub-cover-imprint {
+  margin-top: auto;
+  padding-top: 2.4rem;
+}
+.epub-cover-image {
+  break-inside: avoid;
+  text-align: center;
+}
+.epub-cover-image img {
+  max-height: 90vh;
 }
 /* a side an author chose is the same in every language */
 .align-left {
@@ -392,9 +385,12 @@ i.expander-icon {
 }
 
 /* what print leaves out, too */
-.R-taxonomy,
-h1 + .footline,
-.article-start + .footline {
+.R-taxonomy {
+  display: none;
+}
+
+/* the first heading of an included file, if asked for */
+.include.hide-first-heading > :is(h1, h2, h3, h4, h5, h6):not(:is(h1, h2, h3, h4, h5, h6) ~ *) {
   display: none;
 }
 
@@ -424,7 +420,4 @@ h1 + .footline,
 }
 .fa-markdown::before {
   content: "\f60f";
-}
-.fa-layer-group::before {
-  content: "\f5fd";
 }

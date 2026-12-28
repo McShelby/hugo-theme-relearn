@@ -3,8 +3,8 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="height=device-height, width=device-width, initial-scale=1.0, minimum-scale=1.0">
-    <meta name="generator" content="Hugo 0.173.1">
-    <meta name="generator" content="Relearn 9.7.1+63f850a8e03f61c04bdb3eba620ff794dd3aead5">
+    <meta name="generator" content="Hugo 0.173.2">
+    <meta name="generator" content="Relearn 9.7.1+3664c09d7508c1c71e9d996b34edf48c46999c96">
     <meta name="description" content="What formats can a page be displayed in">
     <meta name="author" content="Sören Weber">
     <meta name="twitter:card" content="summary_large_image">
@@ -21,9 +21,9 @@
     <meta property="og:image" content="https://mcshelby.github.io/hugo-theme-relearn/images/hero.png">
     <meta itemprop="name" content="Available Output Formats :: Hugo Relearn Theme">
     <meta itemprop="description" content="What formats can a page be displayed in">
-    <meta itemprop="wordCount" content="1648">
+    <meta itemprop="wordCount" content="2167">
     <meta itemprop="image" content="https://mcshelby.github.io/hugo-theme-relearn/images/hero.png">
-    <meta itemprop="keywords" content="Howto,DisableEpubPage,Version">
+    <meta itemprop="keywords" content="Howto,DisableEpubPage,EpubCover.color,EpubCover.style,Version">
     <title>Available Output Formats :: Hugo Relearn Theme</title>
     <link href="https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats/index.html" rel="alternate" hreflang="x-default">
     <link href="https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats/index.html" rel="alternate" hreflang="en">
@@ -36,7 +36,7 @@
     <link href="/hugo-theme-relearn/css/theme-search.min.19b8eb7faa53e727a407aa2d781e21185a35cfc9330628acc11df190f919f003.css" rel="stylesheet">
     <script data-src="/hugo-theme-relearn/js/theme-search.108224f41e32df4b2412dbabd60d6bd8.min.776a8395bba5291d69672a8ca27b5a5148af51e0e05ab79c1919c1509d6f1c29.js" data-home="/hugo-theme-relearn/" data-language-name="en" data-rel-base-path="../../.." data-rel-base-uri="../../../.." id="R-search-page-config"></script>
     <script type="application/json" id="R-search-site-config">{
-      "indexFile": "searchindex.en.min.93d8721ee3dbeba460a99a71807f78ceed97b29e035bc6475018e63b259c4090.js"
+      "indexFile": "searchindex.en.min.fd91a13b701799b769d9b401fb2d9a5a650c19b0992107785eb423374ccde876.js"
     }</script>
     <link href="/hugo-theme-relearn/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet" media="print" class="R-async-style"><noscript><link href="/hugo-theme-relearn/fonts/fontawesome/css/all.min.e0b69df26e19596d4b81bf7eb0c54b6047e7221ec18d5d4d40c11eefd3ef8a4b.css" rel="stylesheet"></noscript>
     <link href="/hugo-theme-relearn/css/theme.min.49f6cf87fd8bea89e15477fa3a47e8d84e5d90d45abb56091ac817575fdd0438.css" rel="stylesheet">
@@ -87,6 +87,8 @@
       <ul>
         <li><a href="#zipping-the-files">Zipping the Files</a></li>
         <li><a href="#what-the-book-contains">What the Book Contains</a></li>
+        <li><a href="#covers">Covers</a></li>
+        <li><a href="#changing-the-title-pages">Changing the Title Pages</a></li>
         <li><a href="#changing-the-look">Changing the Look</a></li>
         <li><a href="#changing-the-directory">Changing the Directory</a></li>
       </ul>
@@ -555,7 +557,34 @@
 <p>If you use another tool, the file <code>mimetype</code> has to come first and must not be compressed.</p>
 <p>The <a href="/hugo-theme-relearn/development/epub/index.html">script</a> from the theme&rsquo;s development tools zips the files, too, and also turns diagrams into pictures.</p>
 <h3 id="what-the-book-contains">What the Book Contains<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
-<p>The book starts with a title page, showing your logo, the title, description, author and series, the date, version and copyright. A book of a single page doesn&rsquo;t repeat its title and header above its content. Create a <code>layouts/_partials/epub-titlepage.html</code> to have <a href="/hugo-theme-relearn/configuration/customization/partials/index.html">your own</a>.</p>
+<p>The book starts with a title page, followed by its pages in the order of the menu. What a page starts with depends on its place in the book:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Page</th>
+      <th>Told by</th>
+      <th>Shows</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>Book</strong></td>
+      <td>the page the book starts with</td>
+      <td>your logo, the title, description, author and series, the date, version and copyright on a title page</td>
+    </tr>
+    <tr>
+      <td><strong>Episode</strong></td>
+      <td>its <a href="/hugo-theme-relearn/authoring/meta/index.html#series"><code>series_weight</code></a>, unless a page above it already has a place in the same series</td>
+      <td>its place in the series, the title, description, date and version on a title page of its own, as well as the author and copyright if they differ from the book</td>
+    </tr>
+    <tr>
+      <td><strong>Chapter</strong></td>
+      <td>all other pages</td>
+      <td>the title above its content</td>
+    </tr>
+  </tbody>
+</table>
+<p>So a book can consist of chapters, of episodes, or of episodes with chapters of their own. An episode is shown as a book if you make a book of it alone.</p>
 <p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> The version is the one you set with <code>version</code> for the page the book starts with. Without it, only the date is shown.</p>
 <div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
@@ -621,15 +650,16 @@
     </div>
   </div>
 </div>
-<p>Each page becomes a chapter. Links between them lead to the chapters, all others to your site.</p>
+<p>Links between the pages of the book stay inside of it, all others lead to your site.</p>
 <ul>
+<li>The breadcrumbs, header and footer of a page are left out.</li>
 <li>Only the active tab of a tab view is included.</li>
 <li>Expandable boxes are open. Reading apps that support it can close them.</li>
 <li>Diagrams show their source, unless the script turned them into pictures.</li>
 <li>Audio, video, frames and everything else that needs a script is left out.</li>
 <li>An image that can&rsquo;t be found is replaced by its alternative text. Hugo warns you about it, as well as about pages with raw HTML that isn&rsquo;t well-formed, which reading apps may not show.</li>
 </ul>
-<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> A page that only lists its subpages repeats what is in the table of contents. Leave it out of the book by setting <code>disableEpubPage</code> to <code>true</code>. Its subpages stay in, and links to it lead to the first of them, or to the title page if the book starts with it.</p>
+<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> A page that only lists its subpages repeats what is in the table of contents. Leave it out of the book by setting <code>disableEpubPage</code> to <code>true</code>. Its subpages stay in, and links to it lead to the first of them, or to the title page if the book starts with it. An episode keeps its title page.</p>
 <div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
@@ -700,17 +730,170 @@
 <li>the date and tags</li>
 <li>the <a href="/hugo-theme-relearn/authoring/meta/index.html#copyright">copyright</a></li>
 <li>the <a href="/hugo-theme-relearn/authoring/meta/index.html#series">series</a> and the place in it, so reading apps that support it can group the books of a series in the right order</li>
-<li>the cover, which is the image of the page <a class="print-url" href="https://gohugo.io/templates/embedded/#configuration-open-graph" rel="external" target="_self">selected by Hugo</a>, like a <code>featured.png</code> in its page bundle</li>
+<li>the <a href="/hugo-theme-relearn/configuration/sitemanagement/outputformats/index.html#covers">cover</a></li>
 </ul>
-<h3 id="changing-the-look">Changing the Look<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
-<p>A book can&rsquo;t switch its color variant, so its fonts and dividers are those your default variant <a href="/hugo-theme-relearn/configuration/branding/colors/index.html#theme-variant-print">prints with</a>. For an auto mode variant, it&rsquo;s the print variant of its light variant. It has no colors, so it follows the day and night mode of the reading app.</p>
-<p>To change more, add rules to your <a href="/hugo-theme-relearn/configuration/customization/extending/index.html#simple-solution"><code>assets/css/custom.css</code></a>, limited to the output format:</p>
-<div class="tab-panel" data-tab-group="R-tabs-abde1f77fc27e1b6ed2d0f2c70d14d12">
+<h3 id="covers">Covers<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>The cover of a book or an episode is an image named <code>epub</code>, like <code>epub.jpg</code>, in its page bundle. Without one, it is the image of the page <a class="print-url" href="https://gohugo.io/templates/embedded/#configuration-open-graph" rel="external" target="_self">selected by Hugo</a>, like a <code>featured.png</code> in its page bundle. This way, you can have an upright cover for the book besides a wide image for social media.</p>
+<p>A chapter only has a cover if there is an image named <code>epub</code>.</p>
+<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> Set <code>epubCover.style</code> to choose how the cover of a page is shown in the book.</p>
+<ul>
+<li><code>background</code>: The title and further information are written on the cover, in black or white, whichever is easier to read. The cover is slightly dimmed for that. This is the default.</li>
+<li><code>page</code>: The cover is shown unchanged on a page of its own. Use this if it has the title on it already.</li>
+<li><code>none</code>: The cover is not shown. Reading apps still get the one of the book for their library.</li>
+</ul>
+<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> If you don&rsquo;t like the color of the text on a <code>background</code> cover, set <code>epubCover.color</code> to any CSS color. The cover isn&rsquo;t dimmed then. An SVG can only be used as <code>background</code> if you set a color.</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
     <div class="tab-nav-list" role="tablist">
       <button
-        role="tab" id="R-tab-id-fff6e497b6dda11de4df1ef62a9cdcde-0-tab" aria-controls="R-tab-id-fff6e497b6dda11de4df1ef62a9cdcde-0" aria-selected="true"
+        role="tab" id="R-tab-id-74f966041f92bdb8a86f55a1c378703d-0-tab" aria-controls="R-tab-id-74f966041f92bdb8a86f55a1c378703d-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-74f966041f92bdb8a86f55a1c378703d-1-tab" aria-controls="R-tab-id-74f966041f92bdb8a86f55a1c378703d-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-74f966041f92bdb8a86f55a1c378703d-2-tab" aria-controls="R-tab-id-74f966041f92bdb8a86f55a1c378703d-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-74f966041f92bdb8a86f55a1c378703d-0" role="tabpanel" aria-labelledby="R-tab-id-74f966041f92bdb8a86f55a1c378703d-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">epubCover</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">color</span><span class="p">:</span><span class="w"> </span><span class="l">gold</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">style</span><span class="p">:</span><span class="w"> </span><span class="l">background</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nn">---</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-74f966041f92bdb8a86f55a1c378703d-1" role="tabpanel" aria-labelledby="R-tab-id-74f966041f92bdb8a86f55a1c378703d-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="err">+++</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">epubCover</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">color</span> <span class="p">=</span> <span class="s1">&#39;gold&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">style</span> <span class="p">=</span> <span class="s1">&#39;background&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="err">+++</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-74f966041f92bdb8a86f55a1c378703d-2" role="tabpanel" aria-labelledby="R-tab-id-74f966041f92bdb8a86f55a1c378703d-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;epubCover&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">         <span class="nt">&#34;color&#34;</span><span class="p">:</span> <span class="s2">&#34;gold&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">         <span class="nt">&#34;style&#34;</span><span class="p">:</span> <span class="s2">&#34;background&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div role="note" aria-labelledby="R-box-label-d9966872659ff534d1f72302341e5a1a" class="box cstyle callout note">
+  <div id="R-box-label-d9966872659ff534d1f72302341e5a1a" class="box-label">
+    <i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i> 
+    Note
+  </div>
+  <div class="box-content">
+<p>Each page has its own setting. To use the same for a whole book, set it with <a class="print-url" href="https://gohugo.io/content-management/front-matter/#cascade" rel="external" target="_self"><code>cascade</code></a> in the page the book starts with. A page that sets one of the two on its own doesn&rsquo;t inherit the other.</p>
+  </div>
+</div>
+<h3 id="changing-the-title-pages">Changing the Title Pages<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>What is told about a book, an episode and a chapter comes from <a href="/hugo-theme-relearn/configuration/customization/partials/index.html">partials</a> you can replace by your own:</p>
+<ul>
+<li><code>layouts/_partials/epub-cover-book.html</code></li>
+<li><code>layouts/_partials/epub-cover-episode.html</code></li>
+<li><code>layouts/_partials/epub-cover-chapter.html</code></li>
+</ul>
+<p>They only contain the text. The theme puts it onto the cover, a title page or above the content.</p>
+<p>Each is called with these parameters:</p>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Notes</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td><strong>page</strong></td>
+      <td>The page itself.</td>
+    </tr>
+    <tr>
+      <td><strong>book</strong></td>
+      <td>The page the book starts with.</td>
+    </tr>
+    <tr>
+      <td><strong>position</strong></td>
+      <td>The position among the pages of the same level, starting with 1. It is 0 for the book.</td>
+    </tr>
+    <tr>
+      <td><strong>path</strong></td>
+      <td>The positions of all levels leading to the page as a list.</td>
+    </tr>
+  </tbody>
+</table>
+<p>By default, chapters are not numbered. To change this, create your own partial:</p>
+<div class="tab-panel" data-tab-group="R-tabs-8212802f3a3fe9daecc75bbdb1be36ae">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-f558897ff8390617dc15228f10ae76fc-0-tab" aria-controls="R-tab-id-f558897ff8390617dc15228f10ae76fc-0" aria-selected="true"
+        data-tab-item="R-tab-2049f78f94b850d2dd3b511a5f054c32"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">layouts/_partials/epub-cover-chapter.html</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-f558897ff8390617dc15228f10ae76fc-0" role="tabpanel" aria-labelledby="R-tab-id-f558897ff8390617dc15228f10ae76fc-0-tab"
+      data-tab-item="R-tab-2049f78f94b850d2dd3b511a5f054c32"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nx">p</span><span class="p">&gt;{{</span><span class="w"> </span><span class="nx">T</span><span class="w"> </span><span class="s">&#34;Chapter&#34;</span><span class="w"> </span><span class="p">.</span><span class="nx">position</span><span class="w"> </span><span class="p">}}&lt;</span><span class="o">/</span><span class="nx">p</span><span class="p">&gt;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nx">h1</span><span class="p">&gt;{{</span><span class="w"> </span><span class="nx">partial</span><span class="w"> </span><span class="s">&#34;title.gotmpl&#34;</span><span class="w"> </span><span class="p">(</span><span class="nx">dict</span><span class="w"> </span><span class="s">&#34;page&#34;</span><span class="w"> </span><span class="p">.</span><span class="nx">page</span><span class="p">)</span><span class="w"> </span><span class="p">}}&lt;</span><span class="o">/</span><span class="nx">h1</span><span class="p">&gt;</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><p>The table of contents only shows the titles.</p>
+<h3 id="changing-the-look">Changing the Look<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
+<p>A book can&rsquo;t switch its color variant, so its fonts and dividers are those your default variant <a href="/hugo-theme-relearn/configuration/branding/colors/index.html#theme-variant-print">prints with</a>. For an auto mode variant, it&rsquo;s the print variant of its light variant. It has no colors, so it follows the day and night mode of the reading app.</p>
+<p>To change more, add rules to your <a href="/hugo-theme-relearn/configuration/customization/extending/index.html#simple-solution"><code>assets/css/custom.css</code></a>, limited to the output format:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c11285f15682e013aa1f2a51f6777c80">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-af2c3517a4d7c71cb70541148fbaf31d-0-tab" aria-controls="R-tab-id-af2c3517a4d7c71cb70541148fbaf31d-0" aria-selected="true"
         data-tab-item="R-tab-311a161192e4ffa168423a7a9943b548"
         class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
       >
@@ -720,7 +903,7 @@
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-fff6e497b6dda11de4df1ef62a9cdcde-0" role="tabpanel" aria-labelledby="R-tab-id-fff6e497b6dda11de4df1ef62a9cdcde-0-tab"
+      id="R-tab-id-af2c3517a4d7c71cb70541148fbaf31d-0" role="tabpanel" aria-labelledby="R-tab-id-af2c3517a4d7c71cb70541148fbaf31d-0-tab"
       data-tab-item="R-tab-311a161192e4ffa168423a7a9943b548"
       class="tab-content tab-panel-style cstyle code active codify">
       <div class="tab-content-text">
@@ -731,29 +914,29 @@
     </div>
   </div>
 </div><p>Keep them simple, as many reading apps don&rsquo;t know newer CSS. The theme replaces variables with their values.</p>
-<p>To change the content, create a <code>layouts/article.epub.html</code>, as <a href="/hugo-theme-relearn/configuration/customization/outputformats/index.html#creating-an-output-format">described for your own output formats</a>.</p>
+<p>To change the content, create a <code>layouts/article.epub.html</code>, as <a href="/hugo-theme-relearn/configuration/customization/outputformats/index.html#creating-an-output-format">described for your own output formats</a>. The title in it is replaced by the one of the <a href="/hugo-theme-relearn/configuration/sitemanagement/outputformats/index.html#changing-the-title-pages">partials above</a>.</p>
 <h3 id="changing-the-directory">Changing the Directory<span class="btn cstyle anchor copyanchor scrollanchor link noborder notitle interactive"><button type="button" title="Copy link to clipboard" aria-label="Copy link to clipboard"><i class="fa-fw fas fa-link fa-lg" aria-hidden="true"></i></button></span></h3>
 <p>If you don&rsquo;t like the name of the directory, you can reconfigure <code>outputFormats.epub</code> in your project configuration to something other than the default of:</p>
 <div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
-    <div class="tab-nav-title" id="R-tabs-title-32109e6b349c8a15521260916ff1ddd7">hugo.</div>
-    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-32109e6b349c8a15521260916ff1ddd7">
+    <div class="tab-nav-title" id="R-tabs-title-2da90d6d508cbdaa6efbc5fd10467714">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-2da90d6d508cbdaa6efbc5fd10467714">
       <button
-        role="tab" id="R-tab-id-32109e6b349c8a15521260916ff1ddd7-0-tab" aria-controls="R-tab-id-32109e6b349c8a15521260916ff1ddd7-0" aria-selected="true"
+        role="tab" id="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-0-tab" aria-controls="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-0" aria-selected="true"
         data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
         class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
       >
         <span class="tab-nav-text">yaml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-32109e6b349c8a15521260916ff1ddd7-1-tab" aria-controls="R-tab-id-32109e6b349c8a15521260916ff1ddd7-1" aria-selected="false"
+        role="tab" id="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-1-tab" aria-controls="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-1" aria-selected="false"
         data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
         <span class="tab-nav-text">toml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-32109e6b349c8a15521260916ff1ddd7-2-tab" aria-controls="R-tab-id-32109e6b349c8a15521260916ff1ddd7-2" aria-selected="false"
+        role="tab" id="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-2-tab" aria-controls="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-2" aria-selected="false"
         data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
@@ -763,7 +946,7 @@
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-32109e6b349c8a15521260916ff1ddd7-0" role="tabpanel" aria-labelledby="R-tab-id-32109e6b349c8a15521260916ff1ddd7-0-tab"
+      id="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-0" role="tabpanel" aria-labelledby="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-0-tab"
       data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
       class="tab-content tab-panel-style cstyle code active codify">
       <div class="tab-content-text">
@@ -779,7 +962,7 @@
       </div>
     </div>
     <div
-      id="R-tab-id-32109e6b349c8a15521260916ff1ddd7-1" role="tabpanel" aria-labelledby="R-tab-id-32109e6b349c8a15521260916ff1ddd7-1-tab"
+      id="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-1" role="tabpanel" aria-labelledby="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-1-tab"
       data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">
@@ -795,7 +978,7 @@
       </div>
     </div>
     <div
-      id="R-tab-id-32109e6b349c8a15521260916ff1ddd7-2" role="tabpanel" aria-labelledby="R-tab-id-32109e6b349c8a15521260916ff1ddd7-2-tab"
+      id="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-2" role="tabpanel" aria-labelledby="R-tab-id-2da90d6d508cbdaa6efbc5fd10467714-2-tab"
       data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">
@@ -820,24 +1003,24 @@
 <p>Enable support to show the Markdown source of a page. Add the <code>markdown</code> output format to your home, section, and page in your project configuration:</p>
 <div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
-    <div class="tab-nav-title" id="R-tabs-title-755535568bf11e332703f866ecc18a06">hugo.</div>
-    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-755535568bf11e332703f866ecc18a06">
+    <div class="tab-nav-title" id="R-tabs-title-f5c6c2f6074e32b423c9d4495f66455c">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-f5c6c2f6074e32b423c9d4495f66455c">
       <button
-        role="tab" id="R-tab-id-755535568bf11e332703f866ecc18a06-0-tab" aria-controls="R-tab-id-755535568bf11e332703f866ecc18a06-0" aria-selected="true"
+        role="tab" id="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-0-tab" aria-controls="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-0" aria-selected="true"
         data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
         class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
       >
         <span class="tab-nav-text">yaml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-755535568bf11e332703f866ecc18a06-1-tab" aria-controls="R-tab-id-755535568bf11e332703f866ecc18a06-1" aria-selected="false"
+        role="tab" id="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-1-tab" aria-controls="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-1" aria-selected="false"
         data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
         <span class="tab-nav-text">toml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-755535568bf11e332703f866ecc18a06-2-tab" aria-controls="R-tab-id-755535568bf11e332703f866ecc18a06-2" aria-selected="false"
+        role="tab" id="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-2-tab" aria-controls="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-2" aria-selected="false"
         data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
@@ -847,7 +1030,7 @@
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-755535568bf11e332703f866ecc18a06-0" role="tabpanel" aria-labelledby="R-tab-id-755535568bf11e332703f866ecc18a06-0-tab"
+      id="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-0" role="tabpanel" aria-labelledby="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-0-tab"
       data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
       class="tab-content tab-panel-style cstyle code active codify">
       <div class="tab-content-text">
@@ -866,7 +1049,7 @@
       </div>
     </div>
     <div
-      id="R-tab-id-755535568bf11e332703f866ecc18a06-1" role="tabpanel" aria-labelledby="R-tab-id-755535568bf11e332703f866ecc18a06-1-tab"
+      id="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-1" role="tabpanel" aria-labelledby="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-1-tab"
       data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">
@@ -877,7 +1060,7 @@
       </div>
     </div>
     <div
-      id="R-tab-id-755535568bf11e332703f866ecc18a06-2" role="tabpanel" aria-labelledby="R-tab-id-755535568bf11e332703f866ecc18a06-2-tab"
+      id="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-2" role="tabpanel" aria-labelledby="R-tab-id-f5c6c2f6074e32b423c9d4495f66455c-2-tab"
       data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">
@@ -909,24 +1092,24 @@
 <p>Enable support to show the source code of a page if it was generated from a file. Add the <code>source</code> output format to your home, section, and page in your project configuration:</p>
 <div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
-    <div class="tab-nav-title" id="R-tabs-title-871535d7ce22aea93ff0485dfe6e7011">hugo.</div>
-    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-871535d7ce22aea93ff0485dfe6e7011">
+    <div class="tab-nav-title" id="R-tabs-title-48ea6268f9d6488b84016b684a4ad986">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-48ea6268f9d6488b84016b684a4ad986">
       <button
-        role="tab" id="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-0-tab" aria-controls="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-0" aria-selected="true"
+        role="tab" id="R-tab-id-48ea6268f9d6488b84016b684a4ad986-0-tab" aria-controls="R-tab-id-48ea6268f9d6488b84016b684a4ad986-0" aria-selected="true"
         data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
         class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
       >
         <span class="tab-nav-text">yaml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-1-tab" aria-controls="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-1" aria-selected="false"
+        role="tab" id="R-tab-id-48ea6268f9d6488b84016b684a4ad986-1-tab" aria-controls="R-tab-id-48ea6268f9d6488b84016b684a4ad986-1" aria-selected="false"
         data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
         <span class="tab-nav-text">toml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-2-tab" aria-controls="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-2" aria-selected="false"
+        role="tab" id="R-tab-id-48ea6268f9d6488b84016b684a4ad986-2-tab" aria-controls="R-tab-id-48ea6268f9d6488b84016b684a4ad986-2" aria-selected="false"
         data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
@@ -936,7 +1119,7 @@
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-0" role="tabpanel" aria-labelledby="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-0-tab"
+      id="R-tab-id-48ea6268f9d6488b84016b684a4ad986-0" role="tabpanel" aria-labelledby="R-tab-id-48ea6268f9d6488b84016b684a4ad986-0-tab"
       data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
       class="tab-content tab-panel-style cstyle code active codify">
       <div class="tab-content-text">
@@ -955,7 +1138,7 @@
       </div>
     </div>
     <div
-      id="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-1" role="tabpanel" aria-labelledby="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-1-tab"
+      id="R-tab-id-48ea6268f9d6488b84016b684a4ad986-1" role="tabpanel" aria-labelledby="R-tab-id-48ea6268f9d6488b84016b684a4ad986-1-tab"
       data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">
@@ -966,7 +1149,7 @@
       </div>
     </div>
     <div
-      id="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-2" role="tabpanel" aria-labelledby="R-tab-id-871535d7ce22aea93ff0485dfe6e7011-2-tab"
+      id="R-tab-id-48ea6268f9d6488b84016b684a4ad986-2" role="tabpanel" aria-labelledby="R-tab-id-48ea6268f9d6488b84016b684a4ad986-2-tab"
       data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">
@@ -998,24 +1181,24 @@
 <p>If you don&rsquo;t like the URLs, you can reconfigure <code>outputFormats.source</code> in your project configuration to something other than the default of:</p>
 <div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
-    <div class="tab-nav-title" id="R-tabs-title-cad45f48196c24b98ed411579e557947">hugo.</div>
-    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-cad45f48196c24b98ed411579e557947">
+    <div class="tab-nav-title" id="R-tabs-title-292bc298b759cfbedbe55e95c6c48a92">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-292bc298b759cfbedbe55e95c6c48a92">
       <button
-        role="tab" id="R-tab-id-cad45f48196c24b98ed411579e557947-0-tab" aria-controls="R-tab-id-cad45f48196c24b98ed411579e557947-0" aria-selected="true"
+        role="tab" id="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-0-tab" aria-controls="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-0" aria-selected="true"
         data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
         class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
       >
         <span class="tab-nav-text">yaml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-cad45f48196c24b98ed411579e557947-1-tab" aria-controls="R-tab-id-cad45f48196c24b98ed411579e557947-1" aria-selected="false"
+        role="tab" id="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-1-tab" aria-controls="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-1" aria-selected="false"
         data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
         <span class="tab-nav-text">toml</span>
       </button>
       <button
-        role="tab" id="R-tab-id-cad45f48196c24b98ed411579e557947-2-tab" aria-controls="R-tab-id-cad45f48196c24b98ed411579e557947-2" aria-selected="false"
+        role="tab" id="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-2-tab" aria-controls="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-2" aria-selected="false"
         data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
         class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
       >
@@ -1025,7 +1208,7 @@
   </div>
   <div class="tab-content-container">
     <div
-      id="R-tab-id-cad45f48196c24b98ed411579e557947-0" role="tabpanel" aria-labelledby="R-tab-id-cad45f48196c24b98ed411579e557947-0-tab"
+      id="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-0" role="tabpanel" aria-labelledby="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-0-tab"
       data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
       class="tab-content tab-panel-style cstyle code active codify">
       <div class="tab-content-text">
@@ -1040,7 +1223,7 @@
       </div>
     </div>
     <div
-      id="R-tab-id-cad45f48196c24b98ed411579e557947-1" role="tabpanel" aria-labelledby="R-tab-id-cad45f48196c24b98ed411579e557947-1-tab"
+      id="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-1" role="tabpanel" aria-labelledby="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-1-tab"
       data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">
@@ -1055,7 +1238,7 @@
       </div>
     </div>
     <div
-      id="R-tab-id-cad45f48196c24b98ed411579e557947-2" role="tabpanel" aria-labelledby="R-tab-id-cad45f48196c24b98ed411579e557947-2-tab"
+      id="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-2" role="tabpanel" aria-labelledby="R-tab-id-292bc298b759cfbedbe55e95c6c48a92-2-tab"
       data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
       class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
       <div class="tab-content-text">

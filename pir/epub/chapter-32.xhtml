@@ -1,0 +1,801 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="art-x-pir" xml:lang="art-x-pir" dir="rtl" data-r-output-format="epub">
+<head>
+<title>Logo &amp; Title</title>
+<link href="format-epub.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+
+<article class="default" data-r-url="/hugo-theme-relearn/pir/configuration/branding/logo/index.html">
+  <header class="epub-cover epub-cover-chapter" id="logo--title">
+  <h1>Logo &amp; Title</h1>
+</header>
+  
+
+
+
+<h2 id="changing-the-favicon">Chang'n th' Favicon</h2>
+<p>If yer favicon be an SVG, PNG, or ICO, just drop yer image 'n yer site’s <code>assets/images/</code> or <code>static/images/</code> directory an' name it <code>favicon.svg</code>, <code>favicon.png</code>, or <code>favicon.ico</code> respectively.</p>
+<p>If ye want t' adjust yer favicon accord'n t' yer OS sett'ns fer light/dark mode, add th' image files <code>assets/images/favicon-light.svg</code> an' <code>assets/images/favicon-dark.svg</code> t' yer site’s directory, respectively, correspond'n t' yer file format. In case some o' th' files be miss'n, th' theme falls back t' <code>favicon.svg</code> fer each miss'n file. All supplied favicons must be o' th' same file format.</p>
+<p>An SVG favicon can also adapt itself, so a single <code>favicon.svg</code> be enough. Draw everyth'n that should adapt wit' <code>currentColor</code> an' switch <code>color</code> wit' a <code>prefers-color-scheme</code> media query. This covers fills an' strokes o' all shapes alike, while parts wit' a color o' their own keep it:</p>
+<div class="tab-panel" data-tab-group="R-tabs-18ae34e459aa31ff650713c08155d366">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-4cdcf690fc5baf5a85762548ff85404f-0-tab" aria-controls="R-tab-id-4cdcf690fc5baf5a85762548ff85404f-0" aria-selected="true"
+        data-tab-item="R-tab-088bff340207d12e84b750013697f982"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">assets/images/favicon.svg</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-4cdcf690fc5baf5a85762548ff85404f-0" role="tabpanel" aria-labelledby="R-tab-id-4cdcf690fc5baf5a85762548ff85404f-0-tab"
+      data-tab-item="R-tab-088bff340207d12e84b750013697f982"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-xml" data-lang="xml"><span class="line"><span class="cl"><span class="nt">&lt;svg</span> <span class="na">xmlns=</span><span class="s">&#34;http://www.w3.org/2000/svg&#34;</span> <span class="na">viewBox=</span><span class="s">&#34;0 0 64 64&#34;</span> <span class="na">fill=</span><span class="s">&#34;currentColor&#34;</span><span class="nt">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;style&gt;</span>
+</span></span><span class="line"><span class="cl">    svg:root { color: black; }
+</span></span><span class="line"><span class="cl">    @media (prefers-color-scheme: dark) {
+</span></span><span class="line"><span class="cl">      svg:root { color: white; }
+</span></span><span class="line"><span class="cl">    }
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;/style&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;path</span> <span class="na">d=</span><span class="s">&#34;...&#34;</span><span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="nt">&lt;circle</span> <span class="na">cx=</span><span class="s">&#34;32&#34;</span> <span class="na">cy=</span><span class="s">&#34;32&#34;</span> <span class="na">r=</span><span class="s">&#34;8&#34;</span> <span class="na">fill=</span><span class="s">&#34;none&#34;</span> <span class="na">stroke=</span><span class="s">&#34;currentColor&#34;</span><span class="nt">/&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="nt">&lt;/svg&gt;</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><p>Th' <code>svg:root</code> selector restricts th' rules t' th' SVG be'n displayed as an image o' its own. If th' same file be inlined into th' plank, fer example as a <a href="chapter-32.xhtml#coloring-svg-logos">logo wit' th' <code>inlinecontent</code> image effect</a>, th' rules do not leak into th' page’s other SVGs an' th' theme colors th' <code>currentColor</code> parts instead.</p>
+<p>Some browsers only pick up a changed OS sett'n fer th' favicon after a reload.</p>
+<p>If no favicon file be found, th' theme will look up th' alternative filename <code>logo</code> 'n th' same locat'n an' will repeat th' search fer th' list o' supported file types.</p>
+<p>If ye need t' change this default behavior, create a new file <code>layouts/_partials/favicon.html</code> 'n yer site’s directory an' write someth'n like this:</p>
+<div class="tab-panel" data-tab-group="R-tabs-9ad721cfe54c7ca4eb3b06b905a282e4">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-039c5c8e06543b47629312b20a68bead-0-tab" aria-controls="R-tab-id-039c5c8e06543b47629312b20a68bead-0" aria-selected="true"
+        data-tab-item="R-tab-6efe9fb6b5baeb9f42189d5a35588a1e"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">layouts/_partials/favicon.html</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-039c5c8e06543b47629312b20a68bead-0" role="tabpanel" aria-labelledby="R-tab-id-039c5c8e06543b47629312b20a68bead-0-tab"
+      data-tab-item="R-tab-6efe9fb6b5baeb9f42189d5a35588a1e"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">link</span> <span class="na">rel</span><span class="o">=</span><span class="s">&#34;icon&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;/images/favicon.bmp&#34;</span> <span class="na">type</span><span class="o">=</span><span class="s">&#34;image/bmp&#34;</span><span class="p">&gt;</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><h2 id="changing-the-title">Chang'n th' Title</h2>
+<p><span class="badge cstyle option badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-gears" aria-hidden="true"></i></span><span class="badge-content">Opt'n</span></span> Th' ship <code>title</code> o' yer project configurat'n will be used fer th' text at th' top o' th' sidebar. If ye want t' show a different text 'n th' sidebar, ye can overwrite it by sett'n <code>params.linkTitle</code>.</p>
+<p>If th' title be t' long t' fit on a single line it be automatically wrapped.</p>
+<p>If ye want manual control over th' line breaks, ye can insert newline characters.</p>
+<p>If ye want no text at all, set it t' a str'n contain'n only whitespace like <code>&quot; &quot;</code>.</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-eca64bc472efd0a15dc383f686fc67df">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-eca64bc472efd0a15dc383f686fc67df">
+      <button
+        role="tab" id="R-tab-id-eca64bc472efd0a15dc383f686fc67df-0-tab" aria-controls="R-tab-id-eca64bc472efd0a15dc383f686fc67df-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-eca64bc472efd0a15dc383f686fc67df-1-tab" aria-controls="R-tab-id-eca64bc472efd0a15dc383f686fc67df-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-eca64bc472efd0a15dc383f686fc67df-2-tab" aria-controls="R-tab-id-eca64bc472efd0a15dc383f686fc67df-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-eca64bc472efd0a15dc383f686fc67df-0" role="tabpanel" aria-labelledby="R-tab-id-eca64bc472efd0a15dc383f686fc67df-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">linkTitle</span><span class="p">:</span><span class="w"> </span><span class="p">|-</span><span class="sd">
+</span></span></span><span class="line"><span class="cl"><span class="sd">    Relearrrn
+</span></span></span><span class="line"><span class="cl"><span class="sd">    be th' greatest
+</span></span></span><span class="line"><span class="cl"><span class="sd">    theme since
+</span></span></span><span class="line"><span class="cl"><span class="sd">    sliced bread</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-eca64bc472efd0a15dc383f686fc67df-1" role="tabpanel" aria-labelledby="R-tab-id-eca64bc472efd0a15dc383f686fc67df-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">linkTitle</span> <span class="p">=</span> <span class="s2">&#34;Relearn\nis th' greatest\ntheme since\nsliced bread&#34;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-eca64bc472efd0a15dc383f686fc67df-2" role="tabpanel" aria-labelledby="R-tab-id-eca64bc472efd0a15dc383f686fc67df-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;linkTitle&#34;</span><span class="p">:</span> <span class="s2">&#34;Relearn\nis th' greatest\ntheme since\nsliced bread&#34;</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<h3 id="changing-the-title-font-settings">Chang'n th' Title Font Sett'ns</h3>
+<p>Ye can change font sett'ns wit' th' follow'n CSS variables</p>
+<div class="tab-panel" data-tab-group="R-tabs-77f1f420dbd1d918aab1c628a548efa4">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-8965837375cc0ec1918a9158a9775f22-0-tab" aria-controls="R-tab-id-8965837375cc0ec1918a9158a9775f22-0" aria-selected="true"
+        data-tab-item="R-tab-67bea4ccaab9650aad4293f500e1560b"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">layouts/_partials/custom-header.html</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-8965837375cc0ec1918a9158a9775f22-0" role="tabpanel" aria-labelledby="R-tab-id-8965837375cc0ec1918a9158a9775f22-0-tab"
+      data-tab-item="R-tab-67bea4ccaab9650aad4293f500e1560b"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">:</span><span class="nd">root</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">--LOGO-font</span><span class="p">:</span> <span class="s1">&#39;Georgia&#39;</span><span class="p">,</span> <span class="kc">serif</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">--LOGO-font-size</span><span class="p">:</span> <span class="mi">2</span><span class="kt">rem</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">--LOGO-font-weight</span><span class="p">:</span> <span class="mi">500</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><p>On smaller screens th' logo font size be automatically reduced t' 80% o' th' configured value fer better mobile display. This be not configur'ble.</p>
+<h3 id="changing-the-title-colors">Chang'n th' Title Colors</h3>
+<p>Th' logo inherits its colors from th' menu header by default. Ye can cust'mize th' normal an' hover states</p>
+<div class="tab-panel" data-tab-group="R-tabs-63c8488641b2d129222ef56c696dc9b1">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-d7d9d2e71c5c8ccf6e5a7f1df0f87be1-0-tab" aria-controls="R-tab-id-d7d9d2e71c5c8ccf6e5a7f1df0f87be1-0" aria-selected="true"
+        data-tab-item="R-tab-67bea4ccaab9650aad4293f500e1560b"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">layouts/_partials/custom-header.html</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-d7d9d2e71c5c8ccf6e5a7f1df0f87be1-0" role="tabpanel" aria-labelledby="R-tab-id-d7d9d2e71c5c8ccf6e5a7f1df0f87be1-0-tab"
+      data-tab-item="R-tab-67bea4ccaab9650aad4293f500e1560b"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">:</span><span class="nd">root</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">--LOGO-LINK-color</span><span class="p">:</span> <span class="mh">#ff6600</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">--LOGO-LINK-HOVER-color</span><span class="p">:</span> <span class="mh">#ff9933</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><p>Th' <code>--LOGO-LINK-color</code> vari'ble sets th' color o' th' logo link text, while <code>--LOGO-LINK-HOVER-color</code> sets th' color when hover'n over th' logo.</p>
+<h3 id="setting-layout-of-title--logo">Sett'n Layout o' Title &amp; Logo</h3>
+<p>Ye can control how th' logo an' title be arranged:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-56e4f4322a0342d0f54af29df01f205c">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-56e4f4322a0342d0f54af29df01f205c">
+      <button
+        role="tab" id="R-tab-id-56e4f4322a0342d0f54af29df01f205c-0-tab" aria-controls="R-tab-id-56e4f4322a0342d0f54af29df01f205c-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-56e4f4322a0342d0f54af29df01f205c-1-tab" aria-controls="R-tab-id-56e4f4322a0342d0f54af29df01f205c-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-56e4f4322a0342d0f54af29df01f205c-2-tab" aria-controls="R-tab-id-56e4f4322a0342d0f54af29df01f205c-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-56e4f4322a0342d0f54af29df01f205c-0" role="tabpanel" aria-labelledby="R-tab-id-56e4f4322a0342d0f54af29df01f205c-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">logo</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">layout</span><span class="p">:</span><span class="w"> </span><span class="l">sidebar-column</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-56e4f4322a0342d0f54af29df01f205c-1" role="tabpanel" aria-labelledby="R-tab-id-56e4f4322a0342d0f54af29df01f205c-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">logo</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">layout</span> <span class="p">=</span> <span class="s1">&#39;sidebar-column&#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-56e4f4322a0342d0f54af29df01f205c-2" role="tabpanel" aria-labelledby="R-tab-id-56e4f4322a0342d0f54af29df01f205c-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;logo&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">         <span class="nt">&#34;layout&#34;</span><span class="p">:</span> <span class="s2">&#34;sidebar-column&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Valid values be:</p>
+<ul>
+<li><code>sidebar-row</code> (default) - Logo an' title side by side at th' top o' th' menu</li>
+<li><code>sidebar-column</code> - Logo above title at th' top o' th' menu</li>
+</ul>
+<p>When a plank be printed or shown as its <a href="chapter-30.xhtml#print-support">print version</a>, logo an' title be formatted automatically.</p>
+<h2 id="changing-the-logo">Chang'n th' Logo</h2>
+<p><span class="badge cstyle option badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-gears" aria-hidden="true"></i></span><span class="badge-content">Opt'n</span></span> Th' theme displays a logo 'n th' sidebar menu if found. By default, it automatically detects logos 'n yer site’s <code>assets/images/</code>.</p>
+<h3 id="auto-detection">Auto-Detect'n</h3>
+<p>If ye don’t configure a logo explicitly, th' theme automatically searches fer a logo file 'n th' global <code>/assets</code> directory an' all its subdirectories named <code>*logo*</code>.</p>
+<p>If no logo be found, only yer ship title will be shown.</p>
+<p>Th' size o' th' logo will adapt automatically t' an opinionated default. See below on <a href="chapter-32.xhtml#changing-the-size-of-the-logo">how t' resize it</a>.</p>
+<h3 id="manual-configuration">Manual Configurat'n</h3>
+<p>Ye can explicitly configure a logo 'n th' <code>params</code> o' yer project configurat'n. This will override automatic detect'n:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-a8387ed76a8a9c24d74c1dad56633839">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-a8387ed76a8a9c24d74c1dad56633839">
+      <button
+        role="tab" id="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-0-tab" aria-controls="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-1-tab" aria-controls="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-2-tab" aria-controls="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-0" role="tabpanel" aria-labelledby="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">logo</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l">/images/magic.gif</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-1" role="tabpanel" aria-labelledby="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">logo</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">src</span> <span class="p">=</span> <span class="s1">&#39;/images/magic.gif&#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-2" role="tabpanel" aria-labelledby="R-tab-id-a8387ed76a8a9c24d74c1dad56633839-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;logo&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">         <span class="nt">&#34;src&#34;</span><span class="p">:</span> <span class="s2">&#34;/images/magic.gif&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>T' dis'ble th' logo entirely, set <code>src</code> t' a str'n contain'n only whitespace:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-64b8e1d9d918b8871f2b90a9a32d2e2e">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-64b8e1d9d918b8871f2b90a9a32d2e2e">
+      <button
+        role="tab" id="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-0-tab" aria-controls="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-1-tab" aria-controls="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-2-tab" aria-controls="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-0" role="tabpanel" aria-labelledby="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">logo</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39; &#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-1" role="tabpanel" aria-labelledby="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">logo</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">src</span> <span class="p">=</span> <span class="s1">&#39; &#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-2" role="tabpanel" aria-labelledby="R-tab-id-64b8e1d9d918b8871f2b90a9a32d2e2e-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;logo&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">         <span class="nt">&#34;src&#34;</span><span class="p">:</span> <span class="s2">&#34; &#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<h3 id="variant-specific-logos">Variant-Specific Logos</h3>
+<p>Th' theme supports display'n different logos fer different color variants. This allows ye t' have logos that match each theme variant’s color scheme (e.g., light logo fer dark themes, dark logo fer light themes).</p>
+<p>Variant-specific logos take precedence over th' global <code>logo.src</code> sett'n. If a variant doesn’t specify a logo, th' global logo sett'n will be used.</p>
+<p>T' configure variant-specific logos, set <code>logo</code> 'n th' <a href="chapter-33.xhtml#variant-parameters"><code>params</code> o' th' variant</a> within yer <code>themeVariant</code> configurat'n:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-f6ec059fe880ce3d2ad16e9857de585e">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-f6ec059fe880ce3d2ad16e9857de585e">
+      <button
+        role="tab" id="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-0-tab" aria-controls="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-1-tab" aria-controls="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-2-tab" aria-controls="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-0" role="tabpanel" aria-labelledby="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">themeVariant</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l">relearn-light</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">logo</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l">/images/logo-dark.svg</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l">relearn-dark</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">logo</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l">/images/logo-light.svg</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l">neon</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">logo</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l">/images/logo-neon.svg</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-1" role="tabpanel" aria-labelledby="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">identifier</span> <span class="p">=</span> <span class="s1">&#39;relearn-light&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">.</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">.</span><span class="nx">params</span><span class="p">.</span><span class="nx">logo</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">src</span> <span class="p">=</span> <span class="s1">&#39;/images/logo-dark.svg&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">identifier</span> <span class="p">=</span> <span class="s1">&#39;relearn-dark&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">.</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">.</span><span class="nx">params</span><span class="p">.</span><span class="nx">logo</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">src</span> <span class="p">=</span> <span class="s1">&#39;/images/logo-light.svg&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">identifier</span> <span class="p">=</span> <span class="s1">&#39;neon&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">.</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">.</span><span class="nx">params</span><span class="p">.</span><span class="nx">logo</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">src</span> <span class="p">=</span> <span class="s1">&#39;/images/logo-neon.svg&#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-2" role="tabpanel" aria-labelledby="R-tab-id-f6ec059fe880ce3d2ad16e9857de585e-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;themeVariant&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;identifier&#34;</span><span class="p">:</span> <span class="s2">&#34;relearn-light&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;logo&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;src&#34;</span><span class="p">:</span> <span class="s2">&#34;/images/logo-dark.svg&#34;</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">         <span class="p">},</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;identifier&#34;</span><span class="p">:</span> <span class="s2">&#34;relearn-dark&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;logo&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;src&#34;</span><span class="p">:</span> <span class="s2">&#34;/images/logo-light.svg&#34;</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">         <span class="p">},</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;identifier&#34;</span><span class="p">:</span> <span class="s2">&#34;neon&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;logo&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;src&#34;</span><span class="p">:</span> <span class="s2">&#34;/images/logo-neon.svg&#34;</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">         <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="p">]</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Th' theme automatically switches between logos when th' user selects a different variant. Logos wit' th' same <code>src</code> be grouped together fer performance optimizat'n, reduc'n th' number o' images boarded.</p>
+<p>T' dis'ble th' logo fer a specific variant while keep'n th' default logo fer others, set <code>src</code> o' th' variant’s <code>params.logo</code> t' a whitespace str'n:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-1beb1f2e5d5c90b3ba0615c85acad96d">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-1beb1f2e5d5c90b3ba0615c85acad96d">
+      <button
+        role="tab" id="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-0-tab" aria-controls="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-1-tab" aria-controls="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-2-tab" aria-controls="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-0" role="tabpanel" aria-labelledby="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">themeVariant</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l">relearn-light</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">logo</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="s1">&#39; &#39;</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">identifier</span><span class="p">:</span><span class="w"> </span><span class="l">relearn-dark</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-1" role="tabpanel" aria-labelledby="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">identifier</span> <span class="p">=</span> <span class="s1">&#39;relearn-light&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">.</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">.</span><span class="nx">params</span><span class="p">.</span><span class="nx">logo</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">src</span> <span class="p">=</span> <span class="s1">&#39; &#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">params</span><span class="p">.</span><span class="nx">themeVariant</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">identifier</span> <span class="p">=</span> <span class="s1">&#39;relearn-dark&#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-2" role="tabpanel" aria-labelledby="R-tab-id-1beb1f2e5d5c90b3ba0615c85acad96d-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;themeVariant&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;identifier&#34;</span><span class="p">:</span> <span class="s2">&#34;relearn-light&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;logo&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;src&#34;</span><span class="p">:</span> <span class="s2">&#34; &#34;</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">}</span>
+</span></span><span class="line"><span class="cl">         <span class="p">},</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;identifier&#34;</span><span class="p">:</span> <span class="s2">&#34;relearn-dark&#34;</span>
+</span></span><span class="line"><span class="cl">         <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="p">]</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<h3 id="changing-the-size-of-the-logo">Chang'n th' Size o' th' Logo</h3>
+<p>Th' theme provides CSS variables t' cust'mize th' logo’s size. Ye can add these t' <code>layouts/_partials/custom-header.html</code>. Th' logo image has a default width o' <code>4em</code>. Th' height be determined by th' aspect ratio o' th' logo.</p>
+<div class="tab-panel" data-tab-group="R-tabs-2fd2d6ea37e956e1a30cdbdb5ceee0f2">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-ee9cff574349f384832c5ee6f27938e7-0-tab" aria-controls="R-tab-id-ee9cff574349f384832c5ee6f27938e7-0" aria-selected="true"
+        data-tab-item="R-tab-67bea4ccaab9650aad4293f500e1560b"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">layouts/_partials/custom-header.html</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-ee9cff574349f384832c5ee6f27938e7-0" role="tabpanel" aria-labelledby="R-tab-id-ee9cff574349f384832c5ee6f27938e7-0-tab"
+      data-tab-item="R-tab-67bea4ccaab9650aad4293f500e1560b"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">:</span><span class="nd">root</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">--LOGO-IMAGE-width</span><span class="p">:</span> <span class="mi">6</span><span class="kt">rem</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><h3 id="coloring-svg-logos">Color'n SVG Logos</h3>
+<p>If ye have a monochrome SVG logo an' want t' display it 'n th' variants color fer th' logo text, it be mandatory t' give it th' <code>inlinecontent</code> <a href="chapter-80.xhtml">image effect</a>. This be not set 'n th' automatic logo detect'n.</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-12bdb145331852b197d165fb17de4f2f">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-12bdb145331852b197d165fb17de4f2f">
+      <button
+        role="tab" id="R-tab-id-12bdb145331852b197d165fb17de4f2f-0-tab" aria-controls="R-tab-id-12bdb145331852b197d165fb17de4f2f-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-12bdb145331852b197d165fb17de4f2f-1-tab" aria-controls="R-tab-id-12bdb145331852b197d165fb17de4f2f-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-12bdb145331852b197d165fb17de4f2f-2-tab" aria-controls="R-tab-id-12bdb145331852b197d165fb17de4f2f-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-12bdb145331852b197d165fb17de4f2f-0" role="tabpanel" aria-labelledby="R-tab-id-12bdb145331852b197d165fb17de4f2f-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">logo</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">src</span><span class="p">:</span><span class="w"> </span><span class="l">/images/logo.svg?inlinecontent</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-12bdb145331852b197d165fb17de4f2f-1" role="tabpanel" aria-labelledby="R-tab-id-12bdb145331852b197d165fb17de4f2f-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">logo</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">src</span> <span class="p">=</span> <span class="s1">&#39;/images/logo.svg?inlinecontent&#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-12bdb145331852b197d165fb17de4f2f-2" role="tabpanel" aria-labelledby="R-tab-id-12bdb145331852b197d165fb17de4f2f-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;logo&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">         <span class="nt">&#34;src&#34;</span><span class="p">:</span> <span class="s2">&#34;/images/logo.svg?inlinecontent&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Th' recolor'n applies t' all black elements 'n yer SVG. Elements that get their color from their parent be left untouched. So an SVG that sets <code>fill=&quot;none&quot;</code> on its root element keeps its transparent areas transparent.</p>
+<h4 id="changing-the-svg-logo-colors">Chang'n th' SVG Logo Colors</h4>
+<p>A SVG logo inherits its color from th' menu title by default. Ye can cust'mize both th' normal an' hover states</p>
+<div class="tab-panel" data-tab-group="R-tabs-94b69043663efce01d735adc67145d28">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-e3f6bd82d208de35849ada450e750db3-0-tab" aria-controls="R-tab-id-e3f6bd82d208de35849ada450e750db3-0" aria-selected="true"
+        data-tab-item="R-tab-67bea4ccaab9650aad4293f500e1560b"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">layouts/_partials/custom-header.html</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-e3f6bd82d208de35849ada450e750db3-0" role="tabpanel" aria-labelledby="R-tab-id-e3f6bd82d208de35849ada450e750db3-0-tab"
+      data-tab-item="R-tab-67bea4ccaab9650aad4293f500e1560b"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">style</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">:</span><span class="nd">root</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">--LOGO-IMAGE-color</span><span class="p">:</span> <span class="mh">#0066cc</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl">    <span class="nv">--LOGO-IMAGE-HOVER-color</span><span class="p">:</span> <span class="mh">#0088ff</span><span class="p">;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">style</span><span class="p">&gt;</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><h2 id="custom-title--logo-partial">Custom Title &amp; Logo Partial</h2>
+<p>For advanced customizat'n beyond configurat'n options, ye can override th' logo partial entirely.</p>
+<p>Create a new file <code>layouts/_partials/logo.html</code> 'n yer site’s directory. Then write any HTML ye want. Ye could use an <code>img</code> HTML tag an' reference an image, or ye could paste an SVG definit'n!</p>
+<h3 id="example">Example</h3>
+<p>Suppose you’ve stored yer logo as <code>static/images/logo.png</code> an' want full control over th' HTML:</p>
+<div class="tab-panel" data-tab-group="R-tabs-ed9f30d2799cb9707c216883a71acacb">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-3fa41c2fc638130cce9e124738895f27-0-tab" aria-controls="R-tab-id-3fa41c2fc638130cce9e124738895f27-0" aria-selected="true"
+        data-tab-item="R-tab-537015c46a6eb3f7a17c8bc5ff3f7d39"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">layouts/_partials/logo.html</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-3fa41c2fc638130cce9e124738895f27-0" role="tabpanel" aria-labelledby="R-tab-id-3fa41c2fc638130cce9e124738895f27-0-tab"
+      data-tab-item="R-tab-537015c46a6eb3f7a17c8bc5ff3f7d39"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-html" data-lang="html"><span class="line"><span class="cl"><span class="p">&lt;</span><span class="nt">a</span> <span class="na">id</span><span class="o">=</span><span class="s">&#34;R-logo&#34;</span> <span class="na">href</span><span class="o">=</span><span class="s">&#34;{{ partial &#34;</span><span class="na">permalink</span><span class="err">.</span><span class="na">gotmpl</span><span class="err">&#34;</span> <span class="err">(</span><span class="na">dict</span> <span class="err">&#34;</span><span class="na">t'</span><span class="err">&#34;</span> <span class="err">.</span><span class="na">Ship</span><span class="err">.</span><span class="na">Home</span><span class="err">)</span> <span class="err">}}&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl">  <span class="p">&lt;</span><span class="nt">img</span> <span class="na">src</span><span class="o">=</span><span class="s">&#34;{{&#34;</span><span class="na">images</span><span class="err">/</span><span class="na">logo</span><span class="err">.</span><span class="na">png</span><span class="err">&#34;</span> <span class="err">|</span> <span class="na">relURL</span><span class="err">}}&#34;</span> <span class="na">alt</span><span class="o">=</span><span class="s">&#34;brand logo&#34;</span><span class="p">&gt;</span>
+</span></span><span class="line"><span class="cl"><span class="p">&lt;/</span><span class="nt">a</span><span class="p">&gt;</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div role="note" aria-labelledby="R-box-label-09a8abf22b86afaf9c7910bd1004900e" class="box cstyle callout warning">
+  <div id="R-box-label-09a8abf22b86afaf9c7910bd1004900e" class="box-label">
+    <i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i> 
+    Arrr
+  </div>
+  <div class="box-content">
+<p>When overrid'n th' logo partial, ye replace all built-in logo functionality includ'n auto-detect'n an' variant-specific logos. Use this only when th' configurat'n options don’t meet yer needs.</p>
+  </div>
+</div>
+ 
+
+  
+</article>
+</body>
+</html>

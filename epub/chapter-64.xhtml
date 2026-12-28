@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en" dir="ltr" data-r-output-format="epub">
+<head>
+<title>Content Security Policy</title>
+<link href="format-epub.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+
+<article class="default" data-r-url="/hugo-theme-relearn/configuration/publishing/csp/index.html">
+  <header class="epub-cover epub-cover-chapter" id="content-security-policy">
+  <h1>Content Security Policy</h1>
+</header>
+  
+
+
+
+<p>The theme writes no inline JavaScript. Its settings travel as JSON data blocks and all of its code comes from script files, so your site can be served with a strict <a class="print-url" href="https://developer.mozilla.org/en-US/docs/Web/HTTP/Guides/CSP" rel="external" target="_self">Content Security Policy</a>.</p>
+<h2 id="policy">Policy</h2>
+<p>This policy covers every feature of the theme</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-http" data-lang="http"><span class="line"><span class="cl"><span class="err">Content-Security-Policy: default-src &#39;self&#39;; script-src &#39;self&#39;; style-src &#39;self&#39;; style-src-attr &#39;unsafe-inline&#39;; img-src &#39;self&#39; data:; font-src &#39;self&#39; data:</span></span></span></code></pre></div>
+<p><code>style-src-attr 'unsafe-inline'</code> allows <code>style</code> attributes: the theme writes colors and image sizes given in your content as such, and Hugo colors highlighted code this way unless you <a href="chapter-35.xhtml#change-syntax-highlighting">set <code>markup.highlight.noClasses</code> to <code>false</code></a>. If none of this applies, you use no Mermaid and your <a href="chapter-91.xhtml#output-of-the-formulae">math output</a> is <code>mathml</code>, you can leave it out: Mermaid and the other math outputs write <code>style</code> attributes as well. Inline <code>&lt;style&gt;</code> elements stay forbidden; the theme writes none.</p>
+<h2 id="what-needs-more">What Needs More</h2>
+<ul>
+<li><strong>Inlined SVGs</strong>: an SVG shown with the <a href="chapter-80.xhtml"><code>inlinecontent</code> image effect</a> brings its own <code>&lt;style&gt;</code> elements into the page, if it has any. Add <code>style-src-elem 'self' 'unsafe-inline'</code> - with <code>'self'</code> repeated, as it replaces <code>style-src</code> for all style elements.</li>
+<li><strong>Your own inline JavaScript</strong>: a <code>javascript:</code> URL as the <code>href</code> of a <a href="chapter-84.xhtml">button</a>, <a href="chapter-86.xhtml">card</a> or <a href="chapter-54.xhtml#button">topbar button</a> is blocked. Give it an <code>action</code> instead and <a href="chapter-84.xhtml#button-with-own-action">handle that in a script file</a>.</li>
+</ul>
+<h2 id="subresource-integrity">Subresource Integrity</h2>
+<p>Set <code>enableSubresourceIntegrity</code> to <code>true</code> to have the theme add an <a class="print-url" href="https://developer.mozilla.org/en-US/docs/Web/Security/Subresource_Integrity" rel="external" target="_self">integrity hash</a> to each script and stylesheet it links, including the search index and the stylesheets of the OpenAPI shortcode. A browser then refuses a file that changed after the build.</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-9d7e86dc2190afe410b70963e4d04679">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-9d7e86dc2190afe410b70963e4d04679">
+      <button
+        role="tab" id="R-tab-id-9d7e86dc2190afe410b70963e4d04679-0-tab" aria-controls="R-tab-id-9d7e86dc2190afe410b70963e4d04679-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-9d7e86dc2190afe410b70963e4d04679-1-tab" aria-controls="R-tab-id-9d7e86dc2190afe410b70963e4d04679-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-9d7e86dc2190afe410b70963e4d04679-2-tab" aria-controls="R-tab-id-9d7e86dc2190afe410b70963e4d04679-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-9d7e86dc2190afe410b70963e4d04679-0" role="tabpanel" aria-labelledby="R-tab-id-9d7e86dc2190afe410b70963e4d04679-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">enableSubresourceIntegrity</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-9d7e86dc2190afe410b70963e4d04679-1" role="tabpanel" aria-labelledby="R-tab-id-9d7e86dc2190afe410b70963e4d04679-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">enableSubresourceIntegrity</span> <span class="p">=</span> <span class="kc">true</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-9d7e86dc2190afe410b70963e4d04679-2" role="tabpanel" aria-labelledby="R-tab-id-9d7e86dc2190afe410b70963e4d04679-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;enableSubresourceIntegrity&#34;</span><span class="p">:</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+
+<div role="note" aria-labelledby="R-box-label-8e77b9f659a6c6b3dafe7a9be32229f6" class="box cstyle callout warning">
+  <div id="R-box-label-8e77b9f659a6c6b3dafe7a9be32229f6" class="box-label">
+    <i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i> 
+    Not for the file system
+  </div>
+  <div class="box-content">
+<p>A browser can not check an integrity hash for a page opened from the file system and refuses the file instead, which leaves the page without any script or style. Keep this off if your site must work that way.</p>
+  </div>
+</div>
+
+  
+</article>
+</body>
+</html>

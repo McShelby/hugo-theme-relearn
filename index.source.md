@@ -5,11 +5,16 @@ cascade:
       render: never
   target:
     path: /introduction/changelog/*/*/*
+- params:
+    epubCover:
+      style: none
+date: 2026-12-22
 description: A theme for Hugo designed for documentation.
 params:
   imageEffects:
     bg-white: false
     border: false
+  version: 9.7.1
 title: Hugo Relearn Theme
 type: home
 ---

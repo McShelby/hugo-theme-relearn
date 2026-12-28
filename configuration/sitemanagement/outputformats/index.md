@@ -106,7 +106,15 @@ The [script](development/epub) from the theme's development tools zips the files
 
 ### What the Book Contains
 
-The book starts with a title page, showing your logo, the title, description, author and series, the date, version and copyright. A book of a single page doesn't repeat its title and header above its content. Create a `layouts/_partials/epub-titlepage.html` to have [your own](configuration/customization/partials).
+The book starts with a title page, followed by its pages in the order of the menu. What a page starts with depends on its place in the book:
+
+| Page | Told by | Shows |
+| --- | --- | --- |
+| **Book** | the page the book starts with | your logo, the title, description, author and series, the date, version and copyright on a title page |
+| **Episode** | its [`series_weight`](authoring/meta#series), unless a page above it already has a place in the same series | its place in the series, the title, description, date and version on a title page of its own, as well as the author and copyright if they differ from the book |
+| **Chapter** | all other pages | the title above its content |
+
+So a book can consist of chapters, of episodes, or of episodes with chapters of their own. An episode is shown as a book if you make a book of it alone.
 
 {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} The version is the one you set with `version` for the page the book starts with. Without it, only the date is shown.
 
@@ -114,15 +122,16 @@ The book starts with a title page, showing your logo, the title, description, au
 version = '1.2.0'
 {{< /multiconfig >}}
 
-Each page becomes a chapter. Links between them lead to the chapters, all others to your site.
+Links between the pages of the book stay inside of it, all others lead to your site.
 
+- The breadcrumbs, header and footer of a page are left out.
 - Only the active tab of a tab view is included.
 - Expandable boxes are open. Reading apps that support it can close them.
 - Diagrams show their source, unless the script turned them into pictures.
 - Audio, video, frames and everything else that needs a script is left out.
 - An image that can't be found is replaced by its alternative text. Hugo warns you about it, as well as about pages with raw HTML that isn't well-formed, which reading apps may not show.
 
-{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} A page that only lists its subpages repeats what is in the table of contents. Leave it out of the book by setting `disableEpubPage` to `true`. Its subpages stay in, and links to it lead to the first of them, or to the title page if the book starts with it.
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} A page that only lists its subpages repeats what is in the table of contents. Leave it out of the book by setting `disableEpubPage` to `true`. Its subpages stay in, and links to it lead to the first of them, or to the title page if the book starts with it. An episode keeps its title page.
 
 {{< multiconfig fm=true section=params >}}
 disableEpubPage = true
@@ -134,7 +143,57 @@ What reading apps and libraries show about the book is taken from the page it st
 - the date and tags
 - the [copyright](authoring/meta#copyright)
 - the [series](authoring/meta#series) and the place in it, so reading apps that support it can group the books of a series in the right order
-- the cover, which is the image of the page [selected by Hugo](https://gohugo.io/templates/embedded/#configuration-open-graph), like a `featured.png` in its page bundle
+- the [cover](#covers)
+
+### Covers
+
+The cover of a book or an episode is an image named `epub`, like `epub.jpg`, in its page bundle. Without one, it is the image of the page [selected by Hugo](https://gohugo.io/templates/embedded/#configuration-open-graph), like a `featured.png` in its page bundle. This way, you can have an upright cover for the book besides a wide image for social media.
+
+A chapter only has a cover if there is an image named `epub`.
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} Set `epubCover.style` to choose how the cover of a page is shown in the book.
+
+- `background`: The title and further information are written on the cover, in black or white, whichever is easier to read. The cover is slightly dimmed for that. This is the default.
+- `page`: The cover is shown unchanged on a page of its own. Use this if it has the title on it already.
+- `none`: The cover is not shown. Reading apps still get the one of the book for their library.
+
+{{% badge style="frontmatter" %}}Front Matter{{% /badge %}} If you don't like the color of the text on a `background` cover, set `epubCover.color` to any CSS color. The cover isn't dimmed then. An SVG can only be used as `background` if you set a color.
+
+{{< multiconfig fm=true section=params >}}
+epubCover.style = 'background'
+epubCover.color = 'gold'
+{{< /multiconfig >}}
+
+> [!note]
+> Each page has its own setting. To use the same for a whole book, set it with [`cascade`](https://gohugo.io/content-management/front-matter/#cascade) in the page the book starts with. A page that sets one of the two on its own doesn't inherit the other.
+
+### Changing the Title Pages
+
+What is told about a book, an episode and a chapter comes from [partials](configuration/customization/partials) you can replace by your own:
+
+- `layouts/_partials/epub-cover-book.html`
+- `layouts/_partials/epub-cover-episode.html`
+- `layouts/_partials/epub-cover-chapter.html`
+
+They only contain the text. The theme puts it onto the cover, a title page or above the content.
+
+Each is called with these parameters:
+
+| Name | Notes |
+| --- | --- |
+| **page** | The page itself. |
+| **book** | The page the book starts with. |
+| **position** | The position among the pages of the same level, starting with 1. It is 0 for the book. |
+| **path** | The positions of all levels leading to the page as a list. |
+
+By default, chapters are not numbered. To change this, create your own partial:
+
+````go {title="layouts/_partials/epub-cover-chapter.html"}
+<p>{{ T "Chapter" .position }}</p>
+<h1>{{ partial "title.gotmpl" (dict "page" .page) }}</h1>
+````
+
+The table of contents only shows the titles.
 
 ### Changing the Look
 
@@ -150,7 +209,7 @@ To change more, add rules to your [`assets/css/custom.css`](configuration/custom
 
 Keep them simple, as many reading apps don't know newer CSS. The theme replaces variables with their values.
 
-To change the content, create a `layouts/article.epub.html`, as [described for your own output formats](configuration/customization/outputformats#creating-an-output-format).
+To change the content, create a `layouts/article.epub.html`, as [described for your own output formats](configuration/customization/outputformats#creating-an-output-format). The title in it is replaced by the one of the [partials above](#changing-the-title-pages).
 
 ### Changing the Directory
 

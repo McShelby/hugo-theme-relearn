@@ -1,0 +1,191 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en" dir="ltr" data-r-output-format="epub">
+<head>
+<title>What&#39;s New</title>
+<link href="format-epub.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+
+<article class="default" data-r-url="/hugo-theme-relearn/introduction/releasenotes/index.html">
+  <header class="epub-cover epub-cover-chapter" id="whats-new">
+  <h1>What&#39;s New</h1>
+</header>
+  
+
+
+See the <a href="chapter-15.xhtml">changelog of this version</a> for a detailed list of changes.
+<hr/>
+
+<ul>
+<li><p><span class="badge cstyle hugo badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-hackerrank" aria-hidden="true"></i></span><span class="badge-content">0.170.0</span></span> Minimum required Hugo version</p></li>
+<li><p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> Change requiring action after upgrade</p></li>
+<li><p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> Change of behavior, may require action</p></li>
+<li><p><span class="badge cstyle new badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-plus-circle" aria-hidden="true"></i></span><span class="badge-content">New</span></span> New behavior, often introducing new options</p></li>
+</ul>
+<hr/>
+
+<p>Like what's new? Spread the love with a <a href="https://github.com/McShelby/hugo-theme-relearn" rel="external" target="_self">★ on GitHub</a> and make a maintainer smile.</p>
+
+<h1 id="version-10">Version 10</h1>
+<h2 id="10-0-0">10.0.0 (XXXX-XX-XX)</h2>
+<h3 id="hugo-01700">Hugo 0.170.0</h3>
+<ul>
+<li><span class="badge cstyle hugo badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-hackerrank" aria-hidden="true"></i></span><span class="badge-content">0.170.0</span></span> This release requires a newer Hugo version.</li>
+</ul>
+<h3 id="breaking">Breaking</h3>
+<ul>
+<li>
+<p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> Version 10.0.0, the Decade Release, clears out ten years of baggage. It removes all features that triggered a <code>DEPRECATED</code> message during a build with the latest 9.x release, as well as the <code>UNSUPPORTED</code> hints for features that were already dropped. With 10.0.0, these messages are gone. Old usages simply stop working, either silently or with a build error.</p>
+<p>If your site builds on the latest 9.x release without <code>DEPRECATED</code>, <code>UNSUPPORTED</code> or <code>WARNING</code> messages from the theme, you can update to 10.0.0 without changing anything. Otherwise, <a href="chapter-4.xhtml#planning-the-upgrade">upgrade in steps</a>: update to the latest 9.x release first, fix the messages there, as each one names the replacement, and then update to 10.0.0.</p>
+<p>The removals are grouped by the part of your site they affect. Each names its replacement and links the migration instructions.</p>
+</li>
+<li>
+<p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> Removed from the shortcodes:</p>
+<ul>
+<li>the <code>attachments</code> shortcode, use the <a href="chapter-95.xhtml"><code>resources</code> shortcode</a> instead; see the <a href="https://mcshelby.github.io/hugo-theme-relearn/shortcodes/attachments/index.html#migration">migration instructions</a></li>
+<li>the <code>children</code> shortcode and the <code>params.children</code> front matter, use the <a href="chapter-94.xhtml"><code>pages</code> shortcode</a> and the <code>params.pages</code> front matter instead; see the <a href="https://mcshelby.github.io/hugo-theme-relearn/shortcodes/children/index.html#migration">migration instructions</a></li>
+<li>the <code>expand</code> shortcode, use the <a href="chapter-87.xhtml"><code>details</code> shortcode</a> instead; see the <a href="https://mcshelby.github.io/hugo-theme-relearn/shortcodes/expand/index.html#migration">migration instructions</a></li>
+<li>the <code>notice</code> shortcode, use the <a href="chapter-85.xhtml"><code>callout</code> shortcode</a> instead; see the <a href="https://mcshelby.github.io/hugo-theme-relearn/shortcodes/notice/index.html#migration">migration instructions</a></li>
+<li>the <code>iconposition</code> parameter of the <a href="chapter-84.xhtml"><code>button</code> shortcode</a>, the icon is always shown in front of the title; see the <a href="chapter-6.xhtml#9-5-0">migration instructions</a></li>
+<li>the <code>target</code> parameter of the <a href="chapter-84.xhtml"><code>button</code> shortcode</a>, use <a href="chapter-79.xhtml">link effects</a> instead; see the <a href="chapter-8.xhtml#7-4-0">migration instructions</a></li>
+<li>the <code>name</code> parameter of the <a href="chapter-97.xhtml"><code>tab</code> shortcode</a>, use <code>title</code> instead; see the <a href="chapter-10.xhtml#5-16-0">migration instructions</a></li>
+<li>delimiters around the formula of the <a href="chapter-91.xhtml"><code>math</code> shortcode</a>, codefence and partial, which are now taken as part of the formula; remove them and set <code>displayMode</code> to <code>false</code> for an inline formula instead; see the <a href="chapter-6.xhtml#9-5-0">migration instructions</a></li>
+</ul>
+</li>
+<li>
+<p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> Removed from links and images:</p>
+<ul>
+<li>the <code>featherlight</code> <a href="chapter-80.xhtml">image effect</a>, use <code>lightbox</code> instead; see the <a href="chapter-10.xhtml#5-11-0">migration instructions</a></li>
+<li>links into another language written with a language prefix like <code>/pir/my-page</code>, and with them the option <code>enableLegacyLanguageLinks</code>, use the <a href="chapter-78.xhtml"><code>lang</code> query parameter</a> like <code>/my-page?lang=pir</code> instead; see the <a href="chapter-6.xhtml#9-2-0">migration instructions</a></li>
+<li>the <code>externalLinkTarget</code> front matter and option, use <a href="chapter-72.xhtml#opening-links"><code>link.externalTarget</code></a> instead; see the <a href="chapter-6.xhtml#9-6-0">migration instructions</a></li>
+</ul>
+</li>
+<li>
+<p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> Removed from the front matter and options of pages and menus:</p>
+<ul>
+<li>the <code>pre</code> and <code>post</code> front matter, use <code>menuPre</code> and <code>menuPost</code> instead; see the <a href="chapter-10.xhtml#5-0-0">migration instructions</a></li>
+<li>the <code>menuTitle</code> front matter for the title of a sidebar menu, use <code>linkTitle</code> instead; see the <a href="chapter-6.xhtml#9-1-0">migration instructions</a></li>
+<li>the options <code>versions</code>, <code>version</code> and <code>versionIndexURL</code>, use <a href="chapter-28.xhtml">Hugo’s <code>versions</code></a> instead; see the <a href="chapter-28.xhtml#migration-for-relearn-9">migration instructions</a></li>
+</ul>
+</li>
+<li>
+<p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> Removed from the configuration of dependencies:</p>
+<ul>
+<li>the <code>location</code> parameter of a dependency in your project configuration, query the <code>location</code> parameter inside your <a href="chapter-51.xhtml#adding-javascript-or-stylesheets-to-all-pages">dependency loader</a> instead; see the <a href="chapter-10.xhtml#5-27-0">migration instructions</a></li>
+<li>the <code>disable&lt;Dependency&gt;</code> front matter and options, like <code>disableMermaid</code>, use <code>&lt;dependency&gt;.disable</code> or <code>&lt;dependency&gt;.force</code> instead; see the <a href="chapter-7.xhtml#8-0-0">migration instructions</a></li>
+<li>the <code>disableMathJax</code> front matter and option, use <code>math</code> or <code>math.force</code> with the inverted value instead; see the <a href="chapter-8.xhtml#7-0-0">migration instructions</a></li>
+<li>options of Hugo’s <code>transform.ToMath</code> function set directly in <code>math</code> of your front matter or project configuration, set them in <a href="chapter-91.xhtml#providing-options-for-katex"><code>math.toMath</code></a> instead; see the <a href="chapter-6.xhtml#9-5-0">migration instructions</a></li>
+<li>the <code>customMermaidURL</code> front matter and option, <a href="chapter-92.xhtml#using-a-different-version-of-the-mermaid-library">store your own version of the library</a> in the <code>assets</code> directory of your site instead; see the <a href="chapter-6.xhtml#9-2-0">migration instructions</a></li>
+<li>the <code>mermaidZoom</code> and <code>mermaidInitialize</code> front matter and options, use <a href="chapter-92.xhtml#configuring-pan-and-zoom"><code>mermaid.zoom</code></a> and <a href="chapter-92.xhtml#providing-initialization-options-for-the-mermaid-library"><code>mermaid.initialize</code></a> instead; see the <a href="chapter-6.xhtml#9-6-0">migration instructions</a></li>
+<li>the <code>customOpenapiURL</code> front matter and option, <a href="chapter-93.xhtml#using-a-different-version-of-the-swagger-ui-library">store your own version of the library</a> in the <code>assets</code> directory of your site instead; see the <a href="chapter-6.xhtml#9-2-0">migration instructions</a></li>
+</ul>
+</li>
+<li>
+<p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> Removed from the branding:</p>
+<ul>
+<li>the <code>relearn</code> <a href="chapter-33.xhtml#shipped-variants">color variant</a>, use <code>relearn-light</code> instead; see the <a href="chapter-6.xhtml#9-3-0">migration instructions</a></li>
+<li>the <code>relearn-bright</code> <a href="chapter-33.xhtml#shipped-variants">color variant</a>, copy <code>theme-relearn-bright.css</code> of an earlier release into your site’s <code>assets/css</code> under a different name instead; see the <a href="chapter-6.xhtml#9-3-0">migration instructions</a></li>
+<li>the <code>chroma-neon.css</code> stylesheet, set <code>--CODE-theme</code> of your own variant to <code>unicorn-dark</code> instead; see the <a href="chapter-6.xhtml#9-7-0">migration instructions</a></li>
+<li>the <code>logo.direction</code> option, use <a href="chapter-32.xhtml#setting-layout-of-title--logo"><code>logo.layout</code></a> with <code>sidebar-row</code> or <code>sidebar-column</code> instead; see the <a href="chapter-6.xhtml#9-2-0">migration instructions</a></li>
+<li>the <code>logo</code> option of a <a href="chapter-33.xhtml#variant-parameters">variant</a>, set <code>params.logo</code> of the variant instead; see the <a href="chapter-6.xhtml#9-3-0">migration instructions</a></li>
+<li>the <code>link.underline</code> option, import the <a href="chapter-59.xhtml#underlined-links"><code>link-underlined</code> effect</a> into your variant instead; see the <a href="chapter-6.xhtml#9-6-0">migration instructions</a></li>
+<li>the <code>assets/css/format-print-variables.css</code> file of your site, mark the values to keep on paper <code>!important</code> in your <a href="chapter-33.xhtml#theme-variant-print">print variant</a> instead; see the <a href="chapter-6.xhtml#9-7-0">migration instructions</a></li>
+<li>the <code>assets/css/format-html.css</code> and <code>assets/css/format-print.css</code> files of your site, move their rules into <a href="chapter-51.xhtml#simple-solution"><code>assets/css/custom.css</code></a> instead, limited to an output format by <code>@media print</code> or <code>:root[data-r-output-format=&quot;print&quot;]</code>; see the <a href="chapter-6.xhtml#9-7-0">migration instructions</a></li>
+</ul>
+</li>
+<li>
+<p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> Removed from the templates and partials of your site:</p>
+<ul>
+<li>a <a href="chapter-40.xhtml#customizing-the-search-index-generation">custom search index template</a> returning JavaScript, return only the JSON data from a template ending in <code>.json</code> instead; see the <a href="chapter-6.xhtml#9-4-0">migration instructions</a></li>
+<li>the <code>assetbusting.gotmpl</code> and <code>assetbusting.hugo</code> partials, call <code>asset.gotmpl</code> instead; see the <a href="chapter-6.xhtml#9-1-0">migration instructions</a></li>
+<li>the <code>dependencies.gotmpl</code> partial, call <code>dependencies.html</code> instead; see the <a href="chapter-7.xhtml#8-0-0">migration instructions</a></li>
+<li>the <code>topbar/button/&lt;NAME&gt;.html</code> partials, call <code>topbar/element/&lt;NAME&gt;button.html</code> or configure the element in a <code>topbar&lt;AREA&gt;</code> option instead; see the <a href="chapter-54.xhtml#migration-for-relearn-9">migration instructions</a></li>
+<li>the <code>topbar/area/&lt;AREA&gt;.html</code> templates of your site, configure the elements of the area in its <code>topbar&lt;AREA&gt;</code> option instead; see the <a href="chapter-54.xhtml#migration-for-relearn-9">migration instructions</a></li>
+<li>the parameters of a topbar element’s configuration given directly to your own <a href="chapter-54.xhtml#defining-own-elements">element templates</a>, read them from <code>element</code> instead, like <code>.element.onwidths</code>; see the <a href="chapter-6.xhtml#9-5-0">migration instructions</a></li>
+<li>parameters given next to <code>page</code> when calling one of the theme’s topbar elements like <code>topbar/element/editbutton.html</code> from your templates, pass them as <code>element</code> instead; see the <a href="chapter-6.xhtml#9-5-0">migration instructions</a></li>
+<li>the fallback to <code>html</code> for <a href="chapter-56.xhtml">HTML based output format templates</a> not telling the theme their output format, set it with a <code>storeOutputFormat</code> block instead; see the <a href="chapter-56.xhtml#for-html-output-formats">migration instructions</a></li>
+</ul>
+</li>
+<li>
+<p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> The template of the <a href="chapter-40.xhtml#customizing-the-search-page-layout">dedicated search page</a> moved. If your site has its own <code>layouts/_relearn_searchpage/article.html</code>, move it to <code>layouts/_relearn/searchpage/article.html</code>; the old file is ignored without a message. If your CSS uses the class <code>_relearn_searchpage</code>, change its selector to <code>._relearn\/searchpage</code>.</p>
+</li>
+<li>
+<p><span class="badge cstyle breaking badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-triangle" aria-hidden="true"></i></span><span class="badge-content">Breaking</span></span> The theme doesn’t support the VS Code Front Matter CMS extension anymore and its snippets for the shortcodes are gone. If your <code>frontmatter.json</code> refers to the theme’s <code>vscode-frontmatter</code> directory in <code>frontMatter.extends</code>, remove that entry.</p>
+</li>
+</ul>
+<h3 id="change">Change</h3>
+<ul>
+<li>
+<p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> <a href="chapter-78.xhtml">Links</a> to a page elsewhere in your site need its path now. Before, the name of the page was enough, but that could also lead to the wrong page or fail the build. This also applies to <code>menuPageRef</code> and the <code>pageRef</code> of your <code>sidebarmenus</code>. Use a path relative to the current page or one starting at your content directory, like <code>/log/third-day</code> instead of <code>third-day</code>. To find affected links, set <a href="chapter-72.xhtml"><code>link.errorlevel</code></a> to <code>warning</code>.</p>
+</li>
+<li>
+<p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> If your site has its own <code>layouts/list.html</code> or <code>layouts/list.print.html</code>, it now also applies to the taxonomy and term pages. To keep the theme’s look for them, copy the theme’s <code>layouts/all.html</code> to <code>layouts/taxonomy.html</code> and <code>layouts/term.html</code> in your site, and likewise its <code>layouts/all.print.html</code> to <code>layouts/taxonomy.print.html</code> and <code>layouts/term.print.html</code>. Your own <code>layouts/all.html</code> or <code>layouts/all.print.html</code> now applies to all pages.</p>
+</li>
+<li>
+<p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> Taxonomy and term pages are now shown with the <a href="chapter-55.xhtml">page design</a> like all other pages. If your site has its own <code>layouts/article.html</code>, it now applies to them as well, and a <code>type</code> given to them in their front matter or by a cascade selects the design of that type. Your design keeps showing their list of terms or pages as long as it calls <code>{{ partial &quot;article-content.html&quot; . }}</code>.</p>
+</li>
+<li>
+<p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> The theme has updated its Mermaid dependency to 13.0.0, which changes how your graphs look and are laid out. <a href="chapter-92.xhtml">ZenUML diagrams</a> can now be drawn without an additional plugin.</p>
+<p>Check your graphs for the following:</p>
+<ul>
+<li>Mermaid renamed its themes <code>default</code> and <code>dark</code> to <code>classic</code> and <code>classic-dark</code>; the old names now select new designs. If you’ve set <code>--MERMAID-theme</code> in your <a href="chapter-34.xhtml#modifying-variants">color variant</a> or a theme in a graph to one of them, use the new name to keep the appearance.</li>
+<li>The option <code>look</code> has no effect anymore, and graphs set to the <code>elk</code> layout use Mermaid’s default layout.</li>
+<li>Labels only support simple formatting. Other HTML and math formulas are shown as text.</li>
+<li>The popup menus of actors in sequence diagrams and icon packs you’ve registered yourself aren’t available anymore. Font Awesome icons and click callbacks keep working.</li>
+</ul>
+<p>To keep your graphs as they are, <a href="chapter-92.xhtml#using-a-different-version-of-the-mermaid-library">store Mermaid 12 in your site</a>.</p>
+</li>
+<li>
+<p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> The experimental <code>orama-esm</code> search adapter is gone, as the <a href="chapter-40.xhtml#experimental-adapters"><code>orama</code> adapter</a> does the same. If you’ve set <code>search.adapter.identifier</code> to <code>orama-esm</code>, set it to <code>orama</code> instead.</p>
+</li>
+<li>
+<p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> Hugo now bundles the theme’s scripts, and with that writes a <code>jsconfig.json</code> into your project’s <code>assets</code> directory. To keep it from doing so, add <code>build.noJSConfigInAssets: true</code> to your project configuration, as the <a href="chapter-66.xhtml#hugo-configuration">recommended Hugo settings</a> do now.</p>
+</li>
+<li>
+<p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> The Ukrainian translation is now stored under the correct language code <code>uk</code> instead of <code>ua</code>. If your site uses <code>ua</code> as its language, set the <code>locale</code> of that language to <code>uk</code> in your project configuration. The language key, and with it your URLs and file names, can stay as they are.</p>
+</li>
+<li>
+<p><span class="badge cstyle change badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i></span><span class="badge-content">Change</span></span> The IDs the theme gives to tabs, boxes, and enlarged images and graphs are the same in every build now, so the option <code>disableRandomIds</code> is gone; remove it from your project configuration.</p>
+</li>
+</ul>
+<h3 id="new">New</h3>
+<ul>
+<li>
+<p><span class="badge cstyle new badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-plus-circle" aria-hidden="true"></i></span><span class="badge-content">New</span></span> The new <a href="chapter-30.xhtml#epub-support"><code>epub</code> output format</a> writes the files of an EPUB for a page and its subpages, in the fonts and with the dividers your default variant prints with. The book and the episodes of a series have title pages of their own, showing their <a href="chapter-30.xhtml#covers">covers</a>. You have to zip them yourself to get a book. A new topbar button shows its title page and <a href="chapter-73.xhtml#epub-button">can be hidden</a> with <code>disableEpubButton</code>.</p>
+</li>
+<li>
+<p><span class="badge cstyle new badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-plus-circle" aria-hidden="true"></i></span><span class="badge-content">New</span></span> A page can now name its <a href="chapter-75.xhtml#author">own author</a> with <code>params.author</code> in its front matter, which takes precedence over the <a href="chapter-29.xhtml#site-author-information">author of your site</a>. Both can be given as a string or with <code>name</code> and <code>email</code>.</p>
+</li>
+<li>
+<p><span class="badge cstyle new badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-plus-circle" aria-hidden="true"></i></span><span class="badge-content">New</span></span> The meta tags of a page tell more about it:</p>
+<ul>
+<li>the copyright of your site, or the <a href="chapter-75.xhtml#copyright">page’s own</a> if set with <code>params.copyright</code> in its front matter</li>
+<li>its <a href="chapter-75.xhtml#series">series</a> and its place in it, if your site has a <code>series</code> taxonomy and the page sets <code>series_weight</code></li>
+</ul>
+</li>
+<li>
+<p><span class="badge cstyle new badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-plus-circle" aria-hidden="true"></i></span><span class="badge-content">New</span></span> The <code>--CODE-theme</code> of your color variant can now name any of <a class="print-url" href="https://gohugo.io/quick-reference/syntax-highlighting-styles/" rel="external" target="_self">Hugo’s syntax highlighting styles</a>, like <code>dracula</code>, without providing a <code>chroma-&lt;NAME&gt;.css</code> file. See <a href="chapter-35.xhtml#change-syntax-highlighting">how to change the syntax highlighting</a> of your variant.</p>
+</li>
+<li>
+<p><span class="badge cstyle new badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-plus-circle" aria-hidden="true"></i></span><span class="badge-content">New</span></span> Each warning and error of the theme now ends with its ID. Add the ID of a warning you’ve decided to live with to Hugo’s <code>ignoreLogs</code> option to <a href="chapter-4.xhtml#planning-the-upgrade">stop it from showing</a>.</p>
+</li>
+</ul>
+<hr/>
+<h2 id="older-versions">Older Versions</h2>
+<ul class="pages pages-tree">
+<li><a href="chapter-6.xhtml">Version 9</a></li>
+<li><a href="chapter-7.xhtml">Version 8</a></li>
+<li><a href="chapter-8.xhtml">Version 7</a></li>
+<li><a href="chapter-9.xhtml">Version 6</a></li>
+<li><a href="chapter-10.xhtml">Version 5</a></li>
+<li><a href="chapter-11.xhtml">Version 4</a></li>
+<li><a href="chapter-12.xhtml">Version 3</a></li>
+<li><a href="chapter-13.xhtml">Version 2</a></li>
+<li><a href="chapter-14.xhtml">Version 1</a></li>
+</ul>
+
+  
+</article>
+</body>
+</html>

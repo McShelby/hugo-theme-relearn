@@ -1,0 +1,700 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en" dir="ltr" data-r-output-format="epub">
+<head>
+<title>Versioning</title>
+<link href="format-epub.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+
+<article class="default" data-r-url="/hugo-theme-relearn/configuration/sitemanagement/versioning/index.html">
+  <header class="epub-cover epub-cover-chapter" id="versioning">
+  <h1>Versioning</h1>
+</header>
+  
+
+
+
+<p>The theme supports <a class="print-url" href="https://gohugo.io/configuration/versions/" rel="external" target="_self">Hugo’s versions</a> of your site. This is useful if you want to keep older versions of your site available while also providing links to the current version. All versions are generated together in one build of your project.</p>
+<p>A version switcher will be displayed at the top of the sidebar if more than one version is configured. If the user selects a different version, the theme will navigate to the same page in the selected version. If this page does not exist in the selected version, the home page of that version will be displayed.</p>
+<p>If you want to have more control, where the version switcher is positioned or you want to configure a different icon, see the <a href="chapter-41.xhtml#defining-sidebar-menus">chapter on sidebar configuration</a>.</p>
+<h2 id="example-versioning-an-existing-nonversioned-site">Example: Versioning an Existing Nonversioned Site</h2>
+<p>Assume, you have written a documentation for an app. At some point you are a releasing a new major version. This new version requires enhanced documentation while the older documentation must still be available for users of the older app version.</p>
+<p>Your content resides in the directory <code>content</code> of your project. The current URL of your site (the value set in <code>baseURL</code> in your project configuration) is <code>https://example.com/</code>. When done, the URL of the latest version of your site should not change. The archived version of your site should be available at the URL <code>https://example.com/v1.0.0/</code>.</p>
+<p>To setup versioning, you have to do the following steps:</p>
+<ol>
+<li>
+<p>Copy the directory <code>content</code> to a new directory <code>content-v1.0.0</code> for the archived version</p>
+</li>
+<li>
+<p>Prepare your project configuration for versioning.</p>
+<ul>
+<li>add all available <code>versions</code></li>
+<li>add information, which of these versions is the latest by setting <code>defaultContentVersion</code> (here to <code>v2.0.0</code>)</li>
+<li>mount each content directory to the version it belongs to</li>
+</ul>
+<p>After the modifications the config file looks like:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-ca12159c169aae73100079fa95583f64">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-ca12159c169aae73100079fa95583f64">
+      <button
+        role="tab" id="R-tab-id-ca12159c169aae73100079fa95583f64-0-tab" aria-controls="R-tab-id-ca12159c169aae73100079fa95583f64-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-ca12159c169aae73100079fa95583f64-1-tab" aria-controls="R-tab-id-ca12159c169aae73100079fa95583f64-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-ca12159c169aae73100079fa95583f64-2-tab" aria-controls="R-tab-id-ca12159c169aae73100079fa95583f64-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-ca12159c169aae73100079fa95583f64-0" role="tabpanel" aria-labelledby="R-tab-id-ca12159c169aae73100079fa95583f64-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">baseURL</span><span class="p">:</span><span class="w"> </span><span class="l">https://example.com/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">defaultContentVersion</span><span class="p">:</span><span class="w"> </span><span class="l">v2.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">module</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">mounts</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">sites</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="l">v1.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l">content-v1.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">sites</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="l">v2.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">v1.0.0</span><span class="p">:</span><span class="w"> </span>{}<span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">v2.0.0</span><span class="p">:</span><span class="w"> </span>{}</span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-ca12159c169aae73100079fa95583f64-1" role="tabpanel" aria-labelledby="R-tab-id-ca12159c169aae73100079fa95583f64-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nx">baseURL</span> <span class="p">=</span> <span class="s1">&#39;https://example.com/&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">defaultContentVersion</span> <span class="p">=</span> <span class="s1">&#39;v2.0.0&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">module</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">source</span> <span class="p">=</span> <span class="s1">&#39;content-v1.0.0&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">.</span><span class="nx">matrix</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">versions</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;v1.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">source</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">.</span><span class="nx">matrix</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">versions</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;v2.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">versions</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">versions</span><span class="p">.</span><span class="s1">&#39;v1.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">versions</span><span class="p">.</span><span class="s1">&#39;v2.0.0&#39;</span><span class="p">]</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-ca12159c169aae73100079fa95583f64-2" role="tabpanel" aria-labelledby="R-tab-id-ca12159c169aae73100079fa95583f64-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;baseURL&#34;</span><span class="p">:</span> <span class="s2">&#34;https://example.com/&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;defaultContentVersion&#34;</span><span class="p">:</span> <span class="s2">&#34;v2.0.0&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;module&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;mounts&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;sites&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;matrix&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                     <span class="s2">&#34;v1.0.0&#34;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">]</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;content-v1.0.0&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span>
+</span></span><span class="line"><span class="cl">         <span class="p">},</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;sites&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;matrix&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                     <span class="s2">&#34;v2.0.0&#34;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">]</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span>
+</span></span><span class="line"><span class="cl">         <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="p">]</span>
+</span></span><span class="line"><span class="cl">   <span class="p">},</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;v1.0.0&#34;</span><span class="p">:</span> <span class="p">{},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;v2.0.0&#34;</span><span class="p">:</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+</li>
+<li>
+<p>Generate your site and deploy the resulting directory to <code>baseURL</code> as before</p>
+</li>
+<li>
+<p>Now you’re ready to edit the content of your current version and proceed with your usual workflow.</p>
+</li>
+</ol>
+<p><strong>A few things to note here:</strong></p>
+<ul>
+<li>the version switcher shows the names of your versions as they are configured</li>
+<li>the default version is generated to the root of your site, all other versions into a subdirectory named like the version; set Hugo’s <code>defaultContentVersionInSubdir</code> to <code>true</code> if you want the default version in a subdirectory, too</li>
+<li>once you define a mount, Hugo no longer applies its default mounts for that component; if your project has further mounts, keep them in the list</li>
+<li>only content, layouts and static files can be mounted for a version; everything else, like your configuration and the theme, is shared by all versions</li>
+<li>the source of a mount is not limited to your project and can also be a directory of a different checkout of your version control system</li>
+<li>for a multilingual site, no further configuration is necessary; each version is generated for each language</li>
+<li>copying the whole content is the easiest way but not necessary; you can also <a href="chapter-28.xhtml#example-storing-only-what-has-changed">store only what has changed</a></li>
+</ul>
+<p>See Hugo’s documentation for the <a class="print-url" href="https://gohugo.io/configuration/versions/" rel="external" target="_self">version configuration</a> and the <a class="print-url" href="https://gohugo.io/configuration/module/#mounts" rel="external" target="_self">mount configuration</a> for all available settings.</p>
+<h2 id="example-add-a-new-version-to-a-versioned-site">Example: Add a New Version to a Versioned Site</h2>
+<p>At some point, your version 2 of the app may be deprecated, too, as you’ve released a new version 3.</p>
+<ol>
+<li>
+<p>Copy the directory <code>content</code> to a new directory <code>content-v2.0.0</code> for the new archived version</p>
+</li>
+<li>
+<p>Add the new version to your project configuration</p>
+<ul>
+<li>add the new version to the <code>versions</code></li>
+<li>change <code>defaultContentVersion</code> to the new version (here to <code>v3.0.0</code>)</li>
+<li>change the mount of <code>content</code> to the new version and add a mount for the new archived version</li>
+</ul>
+<p>After the modifications the config file looks like:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-179742618e6140ca23ea8ed54c98132d">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-179742618e6140ca23ea8ed54c98132d">
+      <button
+        role="tab" id="R-tab-id-179742618e6140ca23ea8ed54c98132d-0-tab" aria-controls="R-tab-id-179742618e6140ca23ea8ed54c98132d-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-179742618e6140ca23ea8ed54c98132d-1-tab" aria-controls="R-tab-id-179742618e6140ca23ea8ed54c98132d-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-179742618e6140ca23ea8ed54c98132d-2-tab" aria-controls="R-tab-id-179742618e6140ca23ea8ed54c98132d-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-179742618e6140ca23ea8ed54c98132d-0" role="tabpanel" aria-labelledby="R-tab-id-179742618e6140ca23ea8ed54c98132d-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">baseURL</span><span class="p">:</span><span class="w"> </span><span class="l">https://example.com/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">defaultContentVersion</span><span class="p">:</span><span class="w"> </span><span class="l">v3.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">module</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">mounts</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">sites</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="l">v1.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l">content-v1.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">sites</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="l">v2.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l">content-v2.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">sites</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="l">v3.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">v1.0.0</span><span class="p">:</span><span class="w"> </span>{}<span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">v2.0.0</span><span class="p">:</span><span class="w"> </span>{}<span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">v3.0.0</span><span class="p">:</span><span class="w"> </span>{}</span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-179742618e6140ca23ea8ed54c98132d-1" role="tabpanel" aria-labelledby="R-tab-id-179742618e6140ca23ea8ed54c98132d-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nx">baseURL</span> <span class="p">=</span> <span class="s1">&#39;https://example.com/&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">defaultContentVersion</span> <span class="p">=</span> <span class="s1">&#39;v3.0.0&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">module</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">source</span> <span class="p">=</span> <span class="s1">&#39;content-v1.0.0&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">.</span><span class="nx">matrix</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">versions</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;v1.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">source</span> <span class="p">=</span> <span class="s1">&#39;content-v2.0.0&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">.</span><span class="nx">matrix</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">versions</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;v2.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">source</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">.</span><span class="nx">matrix</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">versions</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;v3.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">versions</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">versions</span><span class="p">.</span><span class="s1">&#39;v1.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">versions</span><span class="p">.</span><span class="s1">&#39;v2.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">versions</span><span class="p">.</span><span class="s1">&#39;v3.0.0&#39;</span><span class="p">]</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-179742618e6140ca23ea8ed54c98132d-2" role="tabpanel" aria-labelledby="R-tab-id-179742618e6140ca23ea8ed54c98132d-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;baseURL&#34;</span><span class="p">:</span> <span class="s2">&#34;https://example.com/&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;defaultContentVersion&#34;</span><span class="p">:</span> <span class="s2">&#34;v3.0.0&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;module&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;mounts&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;sites&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;matrix&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                     <span class="s2">&#34;v1.0.0&#34;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">]</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;content-v1.0.0&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span>
+</span></span><span class="line"><span class="cl">         <span class="p">},</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;sites&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;matrix&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                     <span class="s2">&#34;v2.0.0&#34;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">]</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;content-v2.0.0&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span>
+</span></span><span class="line"><span class="cl">         <span class="p">},</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;sites&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;matrix&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                     <span class="s2">&#34;v3.0.0&#34;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">]</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span>
+</span></span><span class="line"><span class="cl">         <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="p">]</span>
+</span></span><span class="line"><span class="cl">   <span class="p">},</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;v1.0.0&#34;</span><span class="p">:</span> <span class="p">{},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;v2.0.0&#34;</span><span class="p">:</span> <span class="p">{},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;v3.0.0&#34;</span><span class="p">:</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+</li>
+<li>
+<p>Generate your site and deploy the resulting directory to <code>baseURL</code></p>
+</li>
+</ol>
+<h2 id="example-storing-only-what-has-changed">Example: Storing Only What Has Changed</h2>
+<p>Copying the whole content for each archived version is the easiest way to start, but most pages usually don’t differ between two versions. Instead, an archived version can share the content of the current version and store only the pages that are different.</p>
+<p>To stay with the first example, the directory <code>content-v1.0.0</code> then only contains</p>
+<ul>
+<li>the pages that have changed since, in the state they had in version 1</li>
+<li>the pages that were removed since</li>
+</ul>
+<p>The configuration is the same, with one further mount at the end that adds the shared content to the archived version. The added lines are highlighted:</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-17e8bf442d7cddf3e076f9f23b354583">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-17e8bf442d7cddf3e076f9f23b354583">
+      <button
+        role="tab" id="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-0-tab" aria-controls="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-1-tab" aria-controls="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-2-tab" aria-controls="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-0" role="tabpanel" aria-labelledby="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">baseURL</span><span class="p">:</span><span class="w"> </span><span class="l">https://example.com/</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">defaultContentVersion</span><span class="p">:</span><span class="w"> </span><span class="l">v2.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">module</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">mounts</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">sites</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="l">v1.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l">content-v1.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span>- <span class="nt">sites</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">        </span>- <span class="l">v2.0.0</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">  </span>- <span class="nt">files</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">    </span>- <span class="s1">&#39;! whats-new-in-v2/**&#39;</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">    </span><span class="nt">sites</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">      </span><span class="nt">matrix</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">        </span><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">        </span>- <span class="l">v1.0.0</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">    </span><span class="nt">source</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line hl"><span class="cl"><span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">content</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">versions</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">v1.0.0</span><span class="p">:</span><span class="w"> </span>{}<span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">v2.0.0</span><span class="p">:</span><span class="w"> </span>{}</span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-1" role="tabpanel" aria-labelledby="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nx">baseURL</span> <span class="p">=</span> <span class="s1">&#39;https://example.com/&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="nx">defaultContentVersion</span> <span class="p">=</span> <span class="s1">&#39;v2.0.0&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">module</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">source</span> <span class="p">=</span> <span class="s1">&#39;content-v1.0.0&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">.</span><span class="nx">matrix</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">versions</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;v1.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">  <span class="p">[[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">]]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">source</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line"><span class="cl">    <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">      <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">.</span><span class="nx">matrix</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">        <span class="nx">versions</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;v2.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">
+</span></span><span class="line hl"><span class="cl">  <span class="p">[[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">]]</span>
+</span></span><span class="line hl"><span class="cl">    <span class="nx">files</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;! whats-new-in-v2/**&#39;</span><span class="p">]</span>
+</span></span><span class="line hl"><span class="cl">    <span class="nx">source</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line hl"><span class="cl">    <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;content&#39;</span>
+</span></span><span class="line hl"><span class="cl">
+</span></span><span class="line hl"><span class="cl">    <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">]</span>
+</span></span><span class="line hl"><span class="cl">      <span class="p">[</span><span class="nx">module</span><span class="p">.</span><span class="nx">mounts</span><span class="p">.</span><span class="nx">sites</span><span class="p">.</span><span class="nx">matrix</span><span class="p">]</span>
+</span></span><span class="line hl"><span class="cl">        <span class="nx">versions</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;v1.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line hl"><span class="cl">
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">versions</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">versions</span><span class="p">.</span><span class="s1">&#39;v1.0.0&#39;</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">versions</span><span class="p">.</span><span class="s1">&#39;v2.0.0&#39;</span><span class="p">]</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-2" role="tabpanel" aria-labelledby="R-tab-id-17e8bf442d7cddf3e076f9f23b354583-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;baseURL&#34;</span><span class="p">:</span> <span class="s2">&#34;https://example.com/&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;defaultContentVersion&#34;</span><span class="p">:</span> <span class="s2">&#34;v2.0.0&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;module&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;mounts&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;sites&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;matrix&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                     <span class="s2">&#34;v1.0.0&#34;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">]</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;content-v1.0.0&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span>
+</span></span><span class="line"><span class="cl">         <span class="p">},</span>
+</span></span><span class="line"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;sites&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">               <span class="nt">&#34;matrix&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">                  <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">                     <span class="s2">&#34;v2.0.0&#34;</span>
+</span></span><span class="line"><span class="cl">                  <span class="p">]</span>
+</span></span><span class="line"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">            <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span>
+</span></span><span class="line"><span class="cl">         <span class="p">},</span>
+</span></span><span class="line hl"><span class="cl">         <span class="p">{</span>
+</span></span><span class="line hl"><span class="cl">            <span class="nt">&#34;files&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line hl"><span class="cl">               <span class="s2">&#34;! whats-new-in-v2/**&#34;</span>
+</span></span><span class="line hl"><span class="cl">            <span class="p">],</span>
+</span></span><span class="line hl"><span class="cl">            <span class="nt">&#34;sites&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line hl"><span class="cl">               <span class="nt">&#34;matrix&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line hl"><span class="cl">                  <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line hl"><span class="cl">                     <span class="s2">&#34;v1.0.0&#34;</span>
+</span></span><span class="line hl"><span class="cl">                  <span class="p">]</span>
+</span></span><span class="line hl"><span class="cl">               <span class="p">}</span>
+</span></span><span class="line hl"><span class="cl">            <span class="p">},</span>
+</span></span><span class="line hl"><span class="cl">            <span class="nt">&#34;source&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span><span class="p">,</span>
+</span></span><span class="line hl"><span class="cl">            <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;content&#34;</span>
+</span></span><span class="line hl"><span class="cl">         <span class="p">}</span>
+</span></span><span class="line"><span class="cl">      <span class="p">]</span>
+</span></span><span class="line"><span class="cl">   <span class="p">},</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;versions&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;v1.0.0&#34;</span><span class="p">:</span> <span class="p">{},</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;v2.0.0&#34;</span><span class="p">:</span> <span class="p">{}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p><strong>A few things to note here:</strong></p>
+<ul>
+<li>if two mounts of a version contain the same file, the mount listed first is used; this is why the mount of <code>content-v1.0.0</code> comes before the mounts of <code>content</code> in the examples</li>
+<li>the pages that were added after version 1 would show up in the archived version as well; leave them out with the <code>files</code> option of the shared mount</li>
+<li>a shared page that links to a page not available in the archived version will cause a warning during the build; store a copy of the shared page in <code>content-v1.0.0</code> and adjust its link</li>
+<li>with each further archived version, an older version can be put together from its own directory, followed by the directories of the newer archived versions, followed by <code>content</code></li>
+</ul>
+<h2 id="moved-pages">Moved Pages</h2>
+<p>If a page moved between two versions, the version switcher can not find it by its path. Add the former path to the <a class="print-url" href="https://gohugo.io/content-management/urls/#aliases" rel="external" target="_self"><code>aliases</code></a> front matter of the page in the newer version, which you may have done anyway to keep old links working.</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-1748e3daf13c53f263f3737bdc5fbc3d">content/publishing/gdpr/_index.md</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-1748e3daf13c53f263f3737bdc5fbc3d">
+      <button
+        role="tab" id="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-0-tab" aria-controls="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-1-tab" aria-controls="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-2-tab" aria-controls="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-0" role="tabpanel" aria-labelledby="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">aliases</span><span class="p">:</span><span class="w"> </span><span class="l">/sitemanagement/gdpr</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nn">---</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-1" role="tabpanel" aria-labelledby="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="err">+++</span>
+</span></span><span class="line"><span class="cl"><span class="nx">aliases</span> <span class="p">=</span> <span class="s1">&#39;/sitemanagement/gdpr&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="err">+++</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-2" role="tabpanel" aria-labelledby="R-tab-id-1748e3daf13c53f263f3737bdc5fbc3d-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;aliases&#34;</span><span class="p">:</span> <span class="s2">&#34;/sitemanagement/gdpr&#34;</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>The version switcher then navigates between both pages in either direction. If a page moves again, add the further path and keep the former ones.</p>
+<p>A page at the same path always takes precedence over a page found by an alias.</p>
+<h2 id="linking-to-other-versions">Linking to Other Versions</h2>
+<p>Your content can <a href="chapter-78.xhtml#links-to-other-page-versions">link to a page of another version</a> by giving the query parameter <code>version</code>, containing the name of the version, e.g. <code>[some archived page](my-page?version=v1.0.0)</code>.</p>
+<p>Unlike the version switcher, such a link does not follow aliases. The page has to exist in the given version under the path you link to.</p>
+<h2 id="hiding-the-versioning-warning">Hiding the Versioning Warning</h2>
+<p><span class="badge cstyle option badge-with-title"><span class="badge-title"><i class="fa-fw fas fa-gears" aria-hidden="true"></i></span><span class="badge-content">Option</span></span> If visitors navigate to an archived version of your site, they will see a versioning warning at the top of each page.</p>
+<p>You can disable it be setting the <code>disableVersioningWarning</code> option to <code>true</code> in your project configuration.</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-46504b91814da36a64d3657b8736b9bf">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-46504b91814da36a64d3657b8736b9bf">
+      <button
+        role="tab" id="R-tab-id-46504b91814da36a64d3657b8736b9bf-0-tab" aria-controls="R-tab-id-46504b91814da36a64d3657b8736b9bf-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-46504b91814da36a64d3657b8736b9bf-1-tab" aria-controls="R-tab-id-46504b91814da36a64d3657b8736b9bf-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-46504b91814da36a64d3657b8736b9bf-2-tab" aria-controls="R-tab-id-46504b91814da36a64d3657b8736b9bf-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-46504b91814da36a64d3657b8736b9bf-0" role="tabpanel" aria-labelledby="R-tab-id-46504b91814da36a64d3657b8736b9bf-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">disableVersioningWarning</span><span class="p">:</span><span class="w"> </span><span class="kc">true</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-46504b91814da36a64d3657b8736b9bf-1" role="tabpanel" aria-labelledby="R-tab-id-46504b91814da36a64d3657b8736b9bf-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">disableVersioningWarning</span> <span class="p">=</span> <span class="kc">true</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-46504b91814da36a64d3657b8736b9bf-2" role="tabpanel" aria-labelledby="R-tab-id-46504b91814da36a64d3657b8736b9bf-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;disableVersioningWarning&#34;</span><span class="p">:</span> <span class="kc">true</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="adjusting-the-versioning-warning">Adjusting the Versioning Warning</h2>
+<h3 id="method-1">Method 1</h3>
+<p>You can adjust the text of the versioning warning by overriding the key <code>Versioning-warning</code> in your i18n files.</p>
+<p>The following parameters are available to be included in the text:</p>
+<ul>
+<li><code>pageVersion</code> - the displayed page’s version</li>
+<li><code>pageUrl</code> - the URL of the displayed page</li>
+<li><code>latestVersion</code> - the default version</li>
+<li><code>latestUrl</code> - the URL of the displayed page in the default version, or of its home page if the page does not exist there</li>
+</ul>
+<p>A version has the following fields:</p>
+<ul>
+<li><code>identifier</code> - the name of the version</li>
+<li><code>title</code> - the text shown in the version switcher</li>
+<li><code>baseURL</code> - the URL of the home page of the version</li>
+</ul>
+<h3 id="method-2">Method 2</h3>
+<p>You can override <code>layouts/_partials/versioning-warning.html</code>. This is called once a version conflict was recognized. So the only thing for you to do is writing the message.</p>
+<p>The following parameters are available in this partial:</p>
+<ul>
+<li><code>page</code> - the current <a class="print-url" href="https://gohugo.io/methods/page/" rel="external" target="_self">Page</a></li>
+<li><code>pageVersion</code> - the displayed page’s version</li>
+<li><code>pageUrl</code> - the URL of the displayed page</li>
+<li><code>latestVersion</code> - the default version</li>
+<li><code>latestUrl</code> - the URL of the displayed page in the default version, or of its home page if the page does not exist there</li>
+</ul>
+<h2 id="migration-for-relearn-9">Migration for Relearn 9</h2>
+<p>Previously, versions were configured with the theme’s options <code>versions</code>, <code>version</code> and <code>versionIndexURL</code>. Each version was a separate project that had to be generated and deployed on its own, and an archived version asked the latest version for the list of available versions when a page was displayed.</p>
+<p>This configuration is not used anymore.</p>
+<p>To migrate</p>
+<ul>
+<li>bring the content of your separate projects into one project and mount it as shown in the <a href="chapter-28.xhtml#example-versioning-an-existing-nonversioned-site">example above</a></li>
+<li>name Hugo’s <code>versions</code> in a way that the subdirectories of your archived versions stay the same, so links from other sites into your archived versions don’t break</li>
+<li>remove <code>versions</code>, <code>version</code> and <code>versionIndexURL</code> from the <code>params</code> of your project configuration</li>
+<li>deploy all versions from the one build and stop deploying your archived versions separately</li>
+</ul>
+
+  
+</article>
+</body>
+</html>

@@ -1,0 +1,131 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en" dir="ltr" data-r-output-format="epub">
+<head>
+<title>Upgrade</title>
+<link href="format-epub.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+
+<article class="default" data-r-url="/hugo-theme-relearn/introduction/upgrade/index.html">
+  <header class="epub-cover epub-cover-chapter" id="upgrade">
+  <h1>Upgrade</h1>
+</header>
+  
+
+
+
+<p>Consider Hugo and the theme one unit. If you upgrade the theme, in many cases, you need also to upgrade Hugo and vice versa.</p>
+<p>The <a href="chapter-5.xhtml">releasenotes of the theme</a> mention if a newer version of Hugo is required.</p>
+<p>Note, that it is only necessary to upgrade if you are experiencing fixed bugs or want to use new features. It is perfectly fine to stay with arbitrary old versions of Hugo and the theme if everything works for you.</p>
+<h2 id="semver">Semver</h2>
+<p>Recent releases of the theme follow the <a class="print-url" href="https://semver.org/" rel="external" target="_self">semver standard</a>.</p>
+<h2 id="theme-repo-organization">Theme Repo Organization</h2>
+<p>The <code>main</code> branch of the source code repo contains all versions with the development version at the HEAD. This means, pulling from the <code>main</code> branch may give you a beta version.</p>
+<p>As this is not suitable for production, the repository contains stable tags for each released version in the form of <code>7.2.1</code>.</p>
+<p>In addition, the repository contains floating tags for</p>
+<ul>
+<li>the latest bugfix release of a minor version in the form of <code>7.2.x</code></li>
+<li>the latest feature release of a major version in the form of <code>7.x</code></li>
+<li>the latest stable release of the theme as <code>latest</code></li>
+</ul>
+<p>Choose a tag that best fits your needs.</p>
+<h2 id="planning-the-upgrade">Planning the Upgrade</h2>
+<p>Depending on your previously used version of Hugo and the theme, you might need to upgrade files of your project.</p>
+<p>The <a href="chapter-5.xhtml">releasenotes</a> announce theme related modifications and help you identifying spots in your files that require changes.</p>
+<p>Also watch the console during build of your project, as it may show further warnings or errors with hints of what’s wrong and how to fix it.</p>
+<p>Note that these <a class="print-url" href="https://gohugo.io/troubleshooting/deprecation" rel="external" target="_self">hints may be removed after a while</a> by Hugo or the theme. In case you are updating from rather far beyond versions, consider to do the upgrade in steps:</p>
+<p>Say, you are using Relearn 4.0.1 and want to upgrade your project to the latest version (say 7.2.1):</p>
+<ul>
+<li>find out the <a href="chapter-20.xhtml">last theme release of version 4</a> (which is 4.2.5) and the <a href="chapter-11.xhtml">required Hugo version</a> (at least 0.93.0) and upgrade</li>
+<li>run <code>hugo server</code> and fix any errors</li>
+<li>find out the <a href="chapter-19.xhtml">last theme release of version 5</a> (which is 5.27.0) and the <a href="chapter-10.xhtml">required Hugo version</a> (at least 0.121.0) and upgrade</li>
+<li>run <code>hugo server</code> and fix any errors</li>
+<li>etc. until done</li>
+</ul>
+<p>This procedure may lead to more work than updating in one single step, but it will be far easier to make adaptions and can be divided into smaller units of work.</p>
+<p>Each message of the theme ends with its ID. If you’ve checked a warning and want to keep your project as it is, add its ID to Hugo’s <a class="print-url" href="https://gohugo.io/configuration/all/#ignorelogs" rel="external" target="_self"><code>ignoreLogs</code></a> option to stop it from showing.</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title" id="R-tabs-title-67f9dce56f3c6765ef9023c19f225c4a">hugo.</div>
+    <div class="tab-nav-list" role="tablist" aria-labelledby="R-tabs-title-67f9dce56f3c6765ef9023c19f225c4a">
+      <button
+        role="tab" id="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-0-tab" aria-controls="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-1-tab" aria-controls="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-2-tab" aria-controls="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-0" role="tabpanel" aria-labelledby="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">ignoreLogs</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl">- <span class="l">relearn-search-lunr-language</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-1" role="tabpanel" aria-labelledby="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="nx">ignoreLogs</span> <span class="p">=</span> <span class="p">[</span><span class="s1">&#39;relearn-search-lunr-language&#39;</span><span class="p">]</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-2" role="tabpanel" aria-labelledby="R-tab-id-67f9dce56f3c6765ef9023c19f225c4a-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;ignoreLogs&#34;</span><span class="p">:</span> <span class="p">[</span>
+</span></span><span class="line"><span class="cl">      <span class="s2">&#34;relearn-search-lunr-language&#34;</span>
+</span></span><span class="line"><span class="cl">   <span class="p">]</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>An error names its ID as well, but ignoring it lets a broken build pass.</p>
+<h2 id="upgrade-the-theme">Upgrade the Theme</h2>
+<p>Updating the theme depends on the way <a href="chapter-3.xhtml#install-the-theme">how you’ve installed it</a>.</p>
+<p>Run all following commands from the root of your Hugo project.</p>
+<h3 id="use-a-downloaded-archive">Use a Downloaded Archive</h3>
+<p>Download the archive of a certain version of the theme from GitHub and extract it into the <code>themes/hugo-theme-relearn</code> directory.</p>
+<p>Eg. to upgrade to version 7.2.1</p>
+<p><strong>Remove the old version</strong> of the theme by removing the <code>themes/hugo-theme-relearn</code> directory.</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">mkdir <span class="s2">&#34;themes/hugo-theme-relearn&#34;</span>
+</span></span><span class="line"><span class="cl">curl -L https://github.com/McShelby/hugo-theme-relearn/archive/refs/tags/7.2.1.tar.gz <span class="p">|</span> tar -xz --strip-components<span class="o">=</span><span class="m">1</span> -C <span class="s2">&#34;themes/hugo-theme-relearn&#34;</span></span></span></code></pre></div>
+<p>This doesn’t work in Windows PowerShell 5.1. Use <code>cmd</code> or PowerShell 7 instead.</p>
+<h3 id="use-as-a-git-submodule">Use as a Git Submodule</h3>
+<p>Upgrade the Relearn theme using <a class="print-url" href="https://git-scm.com/" rel="external" target="_self">Git</a> to a certain version.</p>
+<p>Eg. to upgrade to version 7.2.1</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">git -C themes/hugo-theme-relearn fetch --depth <span class="m">1</span> -f origin tag 7.2.1
+</span></span><span class="line"><span class="cl">git -C themes/hugo-theme-relearn checkout 7.2.1</span></span></code></pre></div>
+<h3 id="use-hugos-module-system">Use Hugo’s Module System</h3>
+<p>Upgrade the Relearn theme using <a class="print-url" href="https://gohugo.io/hugo-modules/use-modules/#update" rel="external" target="_self">Hugo’s module system</a> to a certain version.</p>
+<p>Eg. to upgrade to version 7.2.1</p>
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-shell" data-lang="shell"><span class="line"><span class="cl">hugo mod get -u github.com/McShelby/hugo-theme-relearn@7.2.1</span></span></code></pre></div>
+
+  
+</article>
+</body>
+</html>

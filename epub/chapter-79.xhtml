@@ -1,0 +1,305 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:epub="http://www.idpf.org/2007/ops" lang="en" xml:lang="en" dir="ltr" data-r-output-format="epub">
+<head>
+<title>Link Effects</title>
+<link href="format-epub.css" rel="stylesheet" type="text/css"/>
+</head>
+<body>
+
+<article class="default" data-r-url="/hugo-theme-relearn/authoring/linking/linkeffects/index.html">
+  <header class="epub-cover epub-cover-chapter" id="link-effects">
+  <h1>Link Effects</h1>
+</header>
+  
+
+
+
+<p>The theme offers <a href="chapter-76.xhtml#link-effects">effects</a> for your linked links.</p>
+<p>You can <a href="chapter-52.xhtml">define additional custom link effects and set defaults</a> in your configuration.</p>
+<p>The default link effects shipped with the theme are</p>
+<table>
+  <thead>
+    <tr>
+      <th>Name</th>
+      <th>Description</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>download</td>
+      <td>Causes the linked resource to be downloaded instead of shown in your browser.<br/><br/>- <code>false</code>: a usual link sending you to the location in your browser<br/>- <code>true</code>: a link to download the resource<br/>- <em>&lt;string&gt;</em>: a link to download the resource with the given filename</td>
+    </tr>
+    <tr>
+      <td>target</td>
+      <td>Whether to show the link in a separate browser tab.<br/><br/>- <code>false</code>: shown in the same tab<br/>- <em>&lt;string&gt;</em>: <a class="print-url" href="https://developer.mozilla.org/en-US/docs/Web/HTML/Element/a#target" rel="external" target="_self">a valid <code>a</code> <code>target</code> value</a><br/><br/>If the URL is external and <a href="chapter-72.xhtml#opening-links"><code>link.externalTarget</code> is set</a>, it replaces the value of the link effect configured on the same level (eg. in your project configuration or in the page’s front matter). Nervertheless the resulting value can still be overwritten by the URL query parameter.</td>
+    </tr>
+  </tbody>
+</table>
+<p>One way to use them is to add them as URL query parameter to each individual link.</p>
+<p>This can become cumbersome to be done consistently for the whole site. Instead, you can <a href="chapter-52.xhtml">configure the defaults</a> in your project configuration as well as overriding these defaults in a page’s front matter.</p>
+<h2 id="effect-priority">Effect Priority</h2>
+<p>Link effects are applied in the following priority order (lowest to highest):</p>
+<ol>
+<li>Built-in defaults</li>
+<li>Site-wide configuration in your project configuration</li>
+<li>Page front matter configuration</li>
+<li>URL query parameters</li>
+<li>Template caller <code>attributes</code> parameter (highest priority)</li>
+</ol>
+<p>Explicitly set URL query parameter will override the defaults set for a page or your site. When calling the link partial directly from templates, effects passed via the <code>attributes</code> parameter have the highest priority and will override all other settings.</p>
+<p>If an effect accepts boolean values, only setting the parameter name without a value in the URL will set it to <code>true</code>.</p>
+<p>Without any settings in your project configuration, <code>linkEffects</code> defaults to</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-86582e0945be738f3e96929da38e0d0d-0-tab" aria-controls="R-tab-id-86582e0945be738f3e96929da38e0d0d-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-86582e0945be738f3e96929da38e0d0d-1-tab" aria-controls="R-tab-id-86582e0945be738f3e96929da38e0d0d-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-86582e0945be738f3e96929da38e0d0d-2-tab" aria-controls="R-tab-id-86582e0945be738f3e96929da38e0d0d-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-86582e0945be738f3e96929da38e0d0d-0" role="tabpanel" aria-labelledby="R-tab-id-86582e0945be738f3e96929da38e0d0d-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">linkEffects</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">download</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-86582e0945be738f3e96929da38e0d0d-1" role="tabpanel" aria-labelledby="R-tab-id-86582e0945be738f3e96929da38e0d0d-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">linkEffects</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">download</span> <span class="p">=</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">target</span> <span class="p">=</span> <span class="kc">false</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-86582e0945be738f3e96929da38e0d0d-2" role="tabpanel" aria-labelledby="R-tab-id-86582e0945be738f3e96929da38e0d0d-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;linkEffects&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;download&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> This can be overridden in a pages front matter for example by</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-0-tab" aria-controls="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-1-tab" aria-controls="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-2-tab" aria-controls="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-0" role="tabpanel" aria-labelledby="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nn">---</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nt">params</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">linkEffects</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">    </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">_blank</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="nn">---</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-1" role="tabpanel" aria-labelledby="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="err">+++</span>
+</span></span><span class="line"><span class="cl"><span class="p">[</span><span class="nx">params</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="p">[</span><span class="nx">params</span><span class="p">.</span><span class="nx">linkEffects</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">    <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;_blank&#39;</span>
+</span></span><span class="line"><span class="cl"><span class="err">+++</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-2" role="tabpanel" aria-labelledby="R-tab-id-bf686fc54081ec185d9ca2b3c1ae88bd-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;params&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;linkEffects&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">         <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;_blank&#34;</span>
+</span></span><span class="line"><span class="cl">      <span class="p">}</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<p>Or by explicitly override settings by URL query parameter</p>
+<div class="tab-panel" data-tab-group="R-tabs-0204927692c8a1f4cfc25801ed8eb848">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-ac0d901c181d35b5c8f5d12b4ccea352-0-tab" aria-controls="R-tab-id-ac0d901c181d35b5c8f5d12b4ccea352-0" aria-selected="true"
+        data-tab-item="R-tab-e6b391a8d2c4d45902a23a8b6585703d"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">URL</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-ac0d901c181d35b5c8f5d12b4ccea352-0" role="tabpanel" aria-labelledby="R-tab-id-ac0d901c181d35b5c8f5d12b4ccea352-0-tab"
+      data-tab-item="R-tab-e6b391a8d2c4d45902a23a8b6585703d"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-md" data-lang="md"><span class="line"><span class="cl">[<span class="nt">Magic in new window</span>](<span class="na">images/magic.gif?target=_self</span>)</span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><p>The settings applied to the above link would be</p>
+<div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-e2053b18d4598946b17f92e13df5dae5-0-tab" aria-controls="R-tab-id-e2053b18d4598946b17f92e13df5dae5-0" aria-selected="true"
+        data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">yaml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-e2053b18d4598946b17f92e13df5dae5-1-tab" aria-controls="R-tab-id-e2053b18d4598946b17f92e13df5dae5-1" aria-selected="false"
+        data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">toml</span>
+      </button>
+      <button
+        role="tab" id="R-tab-id-e2053b18d4598946b17f92e13df5dae5-2-tab" aria-controls="R-tab-id-e2053b18d4598946b17f92e13df5dae5-2" aria-selected="false"
+        data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+        class="tab-nav-button tab-panel-style cstyle code" tabindex="-1"
+      >
+        <span class="tab-nav-text">json</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-e2053b18d4598946b17f92e13df5dae5-0" role="tabpanel" aria-labelledby="R-tab-id-e2053b18d4598946b17f92e13df5dae5-0-tab"
+      data-tab-item="R-tab-6eedc03a68a69933c763e674f2d7c42f"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-yaml" data-lang="yaml"><span class="line"><span class="cl"><span class="nt">linkEffects</span><span class="p">:</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">download</span><span class="p">:</span><span class="w"> </span><span class="kc">false</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="w">  </span><span class="nt">target</span><span class="p">:</span><span class="w"> </span><span class="l">_self</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-e2053b18d4598946b17f92e13df5dae5-1" role="tabpanel" aria-labelledby="R-tab-id-e2053b18d4598946b17f92e13df5dae5-1-tab"
+      data-tab-item="R-tab-ec18ad9a83c312380533fa93ac6fc61c"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-toml" data-lang="toml"><span class="line"><span class="cl"><span class="p">[</span><span class="nx">linkEffects</span><span class="p">]</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">download</span> <span class="p">=</span> <span class="kc">false</span>
+</span></span><span class="line"><span class="cl">  <span class="nx">target</span> <span class="p">=</span> <span class="s1">&#39;_self&#39;</span></span></span></code></pre></div>
+      </div>
+    </div>
+    <div
+      id="R-tab-id-e2053b18d4598946b17f92e13df5dae5-2" role="tabpanel" aria-labelledby="R-tab-id-e2053b18d4598946b17f92e13df5dae5-2-tab"
+      data-tab-item="R-tab-466deec76ecdf5fca6d38571f6324d54"
+      class="tab-content tab-panel-style cstyle code codify" hidden="until-found">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-json" data-lang="json"><span class="line"><span class="cl"><span class="p">{</span>
+</span></span><span class="line"><span class="cl">   <span class="nt">&#34;linkEffects&#34;</span><span class="p">:</span> <span class="p">{</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;download&#34;</span><span class="p">:</span> <span class="kc">false</span><span class="p">,</span>
+</span></span><span class="line"><span class="cl">      <span class="nt">&#34;target&#34;</span><span class="p">:</span> <span class="s2">&#34;_self&#34;</span>
+</span></span><span class="line"><span class="cl">   <span class="p">}</span>
+</span></span><span class="line"><span class="cl"><span class="p">}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div>
+<h2 id="template-usage">Template Usage</h2>
+<p>When calling the link partial directly from templates, you can pass effect preferences via the <code>attributes</code> parameter. Effect names can be prefixed with <code>no</code> to disable them.</p>
+<div class="tab-panel" data-tab-group="R-tabs-47a31cb220c4e60bef525dab2fc189ac">
+  <div class="tab-nav">
+    <div class="tab-nav-title">&#8203;</div>
+    <div class="tab-nav-list" role="tablist">
+      <button
+        role="tab" id="R-tab-id-110178565edf57ecf86822503be1242d-0-tab" aria-controls="R-tab-id-110178565edf57ecf86822503be1242d-0" aria-selected="true"
+        data-tab-item="R-tab-278c491bdd8a53618c149c4ac790da34"
+        class="tab-nav-button tab-panel-style cstyle code active" tabindex="0"
+      >
+        <span class="tab-nav-text">Template</span>
+      </button>
+    </div>
+  </div>
+  <div class="tab-content-container">
+    <div
+      id="R-tab-id-110178565edf57ecf86822503be1242d-0" role="tabpanel" aria-labelledby="R-tab-id-110178565edf57ecf86822503be1242d-0-tab"
+      data-tab-item="R-tab-278c491bdd8a53618c149c4ac790da34"
+      class="tab-content tab-panel-style cstyle code active codify">
+      <div class="tab-content-text">
+<div class="highlight actionbar-wrapper wrap-code" dir="auto"><pre class="chroma"><code class="language-go" data-lang="go"><span class="line"><span class="cl"><span class="p">{{</span><span class="o">-</span><span class="w"> </span><span class="err">$</span><span class="nx">attributes</span><span class="w"> </span><span class="o">:=</span><span class="w"> </span><span class="nx">dict</span><span class="w"> </span><span class="s">&#34;class&#34;</span><span class="w"> </span><span class="s">&#34;download&#34;</span><span class="w"> </span><span class="p">}}</span><span class="w">
+</span></span></span><span class="line"><span class="cl"><span class="p">{{</span><span class="w"> </span><span class="nx">partial</span><span class="w"> </span><span class="s">&#34;shortcodes/link.html&#34;</span><span class="w"> </span><span class="p">(</span><span class="nx">dict</span><span class="w"> </span><span class="s">&#34;page&#34;</span><span class="w"> </span><span class="p">.</span><span class="w"> </span><span class="s">&#34;url&#34;</span><span class="w"> </span><span class="s">&#34;file.pdf&#34;</span><span class="w"> </span><span class="s">&#34;content&#34;</span><span class="w"> </span><span class="s">&#34;Download PDF&#34;</span><span class="w"> </span><span class="s">&#34;attributes&#34;</span><span class="w"> </span><span class="err">$</span><span class="nx">attributes</span><span class="p">)</span><span class="w"> </span><span class="p">}}</span></span></span></code></pre></div>
+      </div>
+    </div>
+  </div>
+</div><p>This approach has the highest priority and will override all other effect settings, including URL query parameters. Effect classes are processed but not added to the final HTML <code>class</code> attribute. Non-effect classes pass through unchanged.</p>
+<p>For example, <code>class = &quot;download custom-link-class&quot;</code> will enable the download effect and add <code>custom-link-class</code> to the HTML output, but <code>download</code> will not appear in the final class attribute.</p>
+
+  
+</article>
+</body>
+</html>

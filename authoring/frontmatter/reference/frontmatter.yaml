@@ -326,8 +326,29 @@
   # Leave the page out of an EPUB.
   # Default: false
   # Its subpages stay in the book. Links to the page lead to the first of them or
-  # to the title page if the book starts with it.
+  # to the title page if the book starts with it. An episode of a series only
+  # leaves out its content.
   disableEpubPage: false
+
+  # How the cover of a page is shown in an EPUB.
+  # The cover is an image `epub.*` in the page bundle or else the image Hugo
+  # selects for social media. A chapter only uses the first.
+  epubCover:
+    # Where to show the cover.
+    # Default: 'background'
+    # - `background` shows it behind the title and further information, in black
+    #   or white, whichever is easier to read.
+    # - `page` shows it unchanged on a page of its own.
+    # - `none` doesn't show it in the book, but reading apps still get the cover
+    #   of the book for their library.
+    style: background
+
+    # The color of the text on the cover.
+    # Default: not set
+    # Any CSS color. If set, the cover is not dimmed to make the text easier to
+    # read. Only used if `style` is `background`, and necessary to use an SVG that
+    # way.
+    color: ''
 
   # The version of the page.
   # Default: not set
