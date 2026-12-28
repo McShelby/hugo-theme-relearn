@@ -126,16 +126,29 @@ is no XML anymore.
 {{- $heads := dict }}
 {{- $items := slice }}
 {{- $content := "" }}
+{{- $colors := dict }}
 {{- range $docs }}
   {{- $chapter := . }}
-  {{- /* there is no script to copy or scroll to the address of a heading */}}
-  {{- $html := .article | replaceRE `(?s)<span class="btn [^"]*\banchor\b[^"]*"><button.*?</button></span>` "" }}
+  {{- /* there is no script a button could run */}}
+  {{- $html := .article | replaceRE `(?s)<span class="btn [^"]*"><button.*?</button></span>` "" }}
+  {{- /* apps enlarge an image on their own, a link around it would get in their way;
+    a link to the enlarged one leads to the image */}}
+  {{- $html = $html | replaceRE `(?s)<a href="#(R-image-[^"]*)" class="lightbox-link"[^>]*>(.*?)</a>\s*<span class="lightbox-back".*?class="lightbox-close".*?</a></span>` `<span id="$1">$2</span>` }}
   {{- $html = partial "_relearn/xhtml.gotmpl" $html }}
   {{- /* open like in print, but an app that knows how can close them; of a group
     with a name only one could be open */}}
   {{- range findRE `<details(?:\s(?:[^>"]|"[^"]*")*)?>` $html | uniq }}
     {{- $html = replace $html . (print `<details open=""` (replaceRE `^<details|\s(?:name|open)="[^"]*"` "" .)) }}
   {{- end }}
+  {{- /* a color of its own becomes a class, as many apps don't know variables */}}
+  {{- range findRESubmatch `((?:<i |<[^<>]*\sclass="(?:badge-content|box|btn|tab-content|tab-nav-button)\b)[^<>]*)\sstyle="(?:--VARIABLE-BOX-color|background-color|color): ([^"]*?);?"` $html | uniq }}
+    {{- $color := index . 2 | htmlUnescape }}
+    {{- $class := printf "epub-color-%s" (md5 $color) }}
+    {{- $colors = merge $colors (dict $class $color) }}
+    {{- $html = replace $html (index . 0) (index . 1 | replaceRE `\sclass="([^"]*)"` (printf ` class="$1 %s"` $class)) }}
+  {{- end }}
+  {{- /* without it, Apple Books turns the text white in its dark themes */}}
+  {{- $html = $html | replaceRE `(<[^<>]*\sclass="(?:badge-content|box-label|btn))\b` "$1 ibooks-dark-theme-use-custom-text-color" }}
   {{- $content = print $content $html }}
 
   {{- range findRE `\shref="[^"]*"` $html | uniq }}
@@ -211,7 +224,7 @@ is no XML anymore.
     {{- $css = print $css . "\n" }}
   {{- end }}
 {{- end }}
-{{- $css = print $css $styles.css (partial "inline/epub/icons" $content) $covers }}
+{{- $css = print $css (partial "inline/epub/colors" (dict "content" $content "colors" $colors "variables" $styles.variables)) $styles.css (partial "inline/epub/icons" $content) $covers }}
 {{- /* a book can't load anything, so what isn't found is left out */}}
 {{- range findRESubmatch `url\(\s*['"]?([^'")]+?)['"]?\s*\)` $css | uniq }}
   {{- $match := . }}
@@ -381,6 +394,18 @@ is no XML anymore.
   {{- return $targets }}
 {{- end }}
 
+{{- /* all pages of a tree that only lead elsewhere */}}
+{{- define "_partials/inline/epub/crosslinks" }}
+  {{- $pages := slice }}
+  {{- if or .page.Params.menuPageRef .page.Params.menuUrl }}
+    {{- $pages = $pages | append .page }}
+  {{- end }}
+  {{- range .children }}
+    {{- $pages = $pages | append (partial "inline/epub/crosslinks" .) }}
+  {{- end }}
+  {{- return $pages }}
+{{- end }}
+
 {{- /* the text of a page without what belongs to a website: its breadcrumbs, header
   and footer; its title is replaced by what is told about it, or by an empty
   divider if a page in front of it did so already */}}
@@ -394,18 +419,6 @@ is no XML anymore.
     {{- if in (slice (trim (partial "title.gotmpl" (dict "page" $page) | plainify | htmlUnescape) " \n\r\t") (trim ($heading | plainify | htmlUnescape) " \n\r\t")) $text }}
       {{- $article = replace $article . "" 1 }}
       {{- range findRE `^<h1[^>]*\sid="[^"]*"` . 1 }}
-{{- /* all pages of a tree that only lead elsewhere */}}
-{{- define "_partials/inline/epub/crosslinks" }}
-  {{- $pages := slice }}
-  {{- if or .page.Params.menuPageRef .page.Params.menuUrl }}
-    {{- $pages = $pages | append .page }}
-  {{- end }}
-  {{- range .children }}
-    {{- $pages = $pages | append (partial "inline/epub/crosslinks" .) }}
-  {{- end }}
-  {{- return $pages }}
-{{- end }}
-
         {{- /* a link to the title has to lead somewhere */}}
         {{- $id = replaceRE `^.*(\sid=)` "$1" . }}
       {{- end }}
@@ -553,7 +566,8 @@ is no XML anymore.
 {{- define "_partials/inline/epub/unlisted" }}
   {{- $image := "" }}
   {{- $file := strings.TrimPrefix (replaceRE `[^/]*$` "" (urls.Parse site.Home.RelPermalink).Path) . }}
-  {{- with site.GetPage (print "/" (path.Dir $file)) }}
+  {{- /* only Windows finds a page by a path starting with two slashes */}}
+  {{- with site.GetPage (print "/" (strings.TrimLeft "/" (path.Dir $file))) }}
     {{- with .Resources.Get (path.Base $file) }}
       {{- $image = . }}
     {{- end }}
@@ -573,6 +587,63 @@ is no XML anymore.
     {{- end }}
   {{- end }}
   {{- return $images }}
+{{- end }}
+
+{{- /* the rules for the colors of the box styles the content uses, and of those that
+  are set in place of one, by their class; only what has a color for its text,
+  too, is filled, so it is readable in any mode of an app */}}
+{{- define "_partials/inline/epub/colors" }}
+  {{- $css := "" }}
+  {{- $classes := slice }}
+  {{- range findRESubmatch `\sclass="([^"]*\bcstyle\b[^"]*)"` .content | uniq }}
+    {{- $classes = $classes | append (split (index . 1) " ") }}
+  {{- end }}
+  {{- $rules := slice }}
+  {{- with intersect (slice "default" "filled" "initial") $classes }}
+    {{- /* the light grey of the neutral boxes gets lost as a frame, like in print */}}
+    {{- $rules = $rules | append (dict "classes" . "color" "var(--INTERNAL-BOX-NEUTRAL-color)" "caption" "var(--INTERNAL-BOX-NEUTRAL-CAPTION-color)" "isFillOnly" true) }}
+  {{- end }}
+  {{- range partialCached "_relearn/boxStyles.gotmpl" site.Home }}
+    {{- /* code is printed in black only, so it keeps the color of the text */}}
+    {{- if and (not (in (slice "code" "inline") .identifier)) (or .color .textcolor .captioncolor .bgcolor .style) (in $classes .identifier) }}
+      {{- $name := printf "--INTERNAL-BOX-%s" (upper .identifier) }}
+      {{- $rules = $rules | append (dict "classes" (slice .identifier) "color" (printf "var(%s-color)" $name) "caption" (printf "var(%s-CAPTION-color)" $name) "isFillOnly" false) }}
+    {{- end }}
+  {{- end }}
+  {{- range $class, $color := .colors }}
+    {{- $rules = $rules | append (dict "classes" (slice $class) "color" $color "caption" "" "isFillOnly" false) }}
+  {{- end }}
+  {{- range $rules }}
+    {{- $color := partial "inline/epub/color" (dict "color" .color "variables" $.variables) }}
+    {{- $caption := partial "inline/epub/color" (dict "color" .caption "variables" $.variables) }}
+    {{- if and $color (ne $color "transparent") }}
+      {{- $fills := slice }}
+      {{- $frames := slice }}
+      {{- $icons := slice }}
+      {{- range .classes }}
+        {{- $fills = $fills | append (printf ".badge.%s > .badge-content" .) (printf ".badge > .badge-content.%s" .) (printf ".btn.%s" .) (printf ".box.%s > .box-label" .) }}
+        {{- $frames = $frames | append (printf ".box.%s" .) (printf ".tab-nav-button.%s" .) (printf ".tab-content.%s" .) }}
+        {{- $icons = $icons | append (printf "i.%s" .) }}
+      {{- end }}
+      {{- $text := "" }}
+      {{- with $caption }}
+        {{- $text = printf "\n  color: %s !important;\n  -webkit-text-fill-color: %s !important;" . . }}
+      {{- end }}
+      {{- $css = printf "%s\n%s {\n  background-color: %s;\n  border-color: %s;%s\n}" $css (delimit $fills ",\n") $color $color $text }}
+      {{- if not .isFillOnly }}
+        {{- $css = printf "%s\n%s {\n  border-color: %s;\n}\n%s {\n  color: %s;\n}" $css (delimit $frames ",\n") $color (delimit $icons ",\n") $color }}
+      {{- end }}
+    {{- end }}
+  {{- end }}
+  {{- return print $css "\n" }}
+{{- end }}
+
+{{- /* the value of a color, which must not end the rule it is put into; empty if it
+  asks for a variable nobody sets */}}
+{{- define "_partials/inline/epub/color" }}
+  {{- $color := partialCached "inline/epubStyles/resolve" (dict "css" .color "variables" .variables "isColor" true) .color }}
+  {{- $color = trim ($color | replaceRE `(?s)[;{}].*$` "") " " }}
+  {{- return cond (strings.Contains $color "var(") "" $color }}
 {{- end }}
 
 {{- /* the rules for the icons in the content: the font of each style and the

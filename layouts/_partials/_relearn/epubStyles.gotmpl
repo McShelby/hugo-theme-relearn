@@ -4,6 +4,8 @@ Returns the styles of an EPUB as a dict of
 - `css`       - the content of `format-epub.css`
 - `fontfaces` - the `@font-face` rules of the families it asks for; each book
                 only takes those it has characters of
+- `variables` - the stylesheets setting the variables, for the colors of the
+                styles a book uses
 
 	{{ $styles := partialCached "_relearn/epubStyles.gotmpl" site.Home }}
 
@@ -13,11 +15,8 @@ the theme that asks for a variable nobody sets is left out, like the ornament
 of a print variant that has none; of the site's own rules, that's only the
 declaration.
 */}}
-{{- $sources := slice }}
-{{- with resources.Get "/css/theme-core/variables.css" }}
-	{{- $sources = $sources | append .Content }}
-{{- end }}
-{{- $sources = $sources | append (partialCached "_relearn/themeVariants.gotmpl" site.Home).printstyle }}
+{{- $themevariants := partialCached "_relearn/themeVariants.gotmpl" site.Home }}
+{{- $sources := slice $themevariants.variables | append $themevariants.printstyle }}
 {{- $variables := slice }}
 {{- range $sources }}
 	{{- $variables = $variables | append (replaceRE `(?s)/\*.*?\*/` "" .) }}
@@ -53,10 +52,11 @@ declaration.
 		{{- end }}
 	{{- end }}
 {{- end }}
-{{- return dict "css" $css "fontfaces" $fontfaces }}
+{{- return dict "css" $css "fontfaces" $fontfaces "variables" $variables }}
 
 {{- /* replaces variables by their values, which may hold variables again; one that
-  is not set takes its fallback, one without a fallback stays */}}
+  is not set takes its fallback, one without a fallback stays; colors are only
+  resolved if asked for */}}
 {{- define "_partials/inline/epubStyles/resolve" }}
 	{{- $css := .css }}
 	{{- $variables := .variables }}
@@ -64,10 +64,10 @@ declaration.
 		{{- $before := $css }}
 		{{- range findRESubmatch `var\(\s*--([\w-]+)\s*(?:,((?:[^()]|\((?:[^()]|\([^()]*\))*\))*))?\)` $css }}
 			{{- $value := "" }}
-			{{- if strings.HasSuffix (index . 1) "-BG-color" }}
-				{{- /* a book has no colors, so it follows the day and night mode of the app */}}
+			{{- if and (not $.isColor) (strings.HasSuffix (index . 1) "-BG-color") }}
+				{{- /* the text has no colors, so it follows the day and night mode of the app */}}
 				{{- $value = "transparent" }}
-			{{- else if strings.HasSuffix (index . 1) "-color" }}
+			{{- else if and (not $.isColor) (strings.HasSuffix (index . 1) "-color") }}
 				{{- $value = "currentColor" }}
 			{{- else }}
 				{{- $value = partial "inline/epubStyles/value" (dict "name" (index . 1) "variables" $variables) | default (trim (index . 2) " \n\t") }}

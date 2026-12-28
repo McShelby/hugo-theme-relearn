@@ -14,22 +14,42 @@ svg {
   height: auto;
   max-width: 100%;
 }
-img.left {
-  float: left;
-  margin: 0.3em 1em 0.6em 0;
+/* an image stands on its own unless the author puts it into the line */
+article .figure-image:not(.inline) {
+  display: block;
+  margin: 0 auto;
 }
-img.right {
-  float: right;
-  margin: 0.3em 0 0.6em 1em;
+article .figure-image.left {
+  margin-left: 0;
+}
+article .figure-image.right {
+  margin-right: 0;
 }
 figure {
   margin: 1.5em 0;
+}
+figure:not(.quote) {
+  break-inside: avoid;
+  text-align: center;
+}
+figcaption p {
+  font-size: 0.85em;
+  margin: 0.3em 0 0;
+}
+.figure-title {
+  font-weight: bold;
 }
 
 blockquote {
   border-inline-start: 0.17em solid;
   margin: 1.5em 0;
   padding-inline-start: 1.3em;
+}
+figure.quote > blockquote {
+  margin: 0 0 0.5em;
+}
+figure.quote > figcaption {
+  text-align: end;
 }
 
 code,
@@ -47,15 +67,56 @@ pre {
   /* there is no way to scroll */
   white-space: pre-wrap;
 }
-pre code {
+pre code,
+table code {
   font-size: inherit;
 }
+kbd {
+  border: 1px solid;
+  border-radius: 0.3em;
+  padding: 0 0.3em;
+}
 
+.ln,
+.lnt {
+  margin-inline-end: 1em;
+}
+.hl {
+  font-weight: bold;
+}
+
+/* small, as there is no way to scroll and an app cuts off what is too wide */
 table {
   border-collapse: collapse;
+  font-size: 0.85em;
 }
 th,
 td {
   border: 1px solid;
-  padding: 0.3em 0.6em;
+  padding: 0.3em 0.45em;
+}
+/* code with its line numbers beside it is framed like any other */
+.lntable {
+  border: 1px solid;
+  border-collapse: separate;
+  border-radius: 0.3em;
+  border-spacing: 0;
+  font-size: inherit;
+  margin: 1em 0;
+  padding: 0.6em 0.9em;
+  width: 100%;
+}
+.lntd {
+  border: 0;
+  padding: 0;
+  vertical-align: top;
+}
+.lntd pre {
+  border: 0;
+  margin: 0;
+  padding: 0;
+}
+
+.list-tree i {
+  margin-inline-end: 0.25em;
 }

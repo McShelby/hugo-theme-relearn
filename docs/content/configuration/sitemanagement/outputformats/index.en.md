@@ -231,7 +231,7 @@ The table of contents only shows the titles.
 
 ### Changing the Look
 
-A book can't switch its color variant, so its fonts and dividers are those your default variant [prints with](configuration/branding/colors#theme-variant-print). For an auto mode variant, it's the print variant of its light variant. It has no colors, so it follows the day and night mode of the reading app.
+A book can't switch its color variant, so its fonts, dividers and the colors of its boxes, tabs, badges, buttons and icons are those your default variant [prints with](configuration/branding/colors#theme-variant-print). For an auto mode variant, it's the print variant of its light variant. Everything else, including code, has no colors, so it follows the day and night mode of the reading app.
 
 To change more, add rules to your [`assets/css/custom.css`](configuration/customization/extending#simple-solution), limited to the output format:
 

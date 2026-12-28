@@ -6,6 +6,22 @@
   margin: 1.2em 0;
   padding: 0.6em 0.9em;
 }
+/* the label may be filled with the color of the style, so it reaches the frame */
+.box {
+  padding: 0;
+}
+.box.link,
+.box.transparent {
+  border-color: transparent;
+}
+.box-label {
+  border-radius: 0.2em 0.2em 0 0;
+  break-after: avoid;
+  padding: 0.2em 0.9em;
+}
+.box-content {
+  padding: 0.6em 0.9em;
+}
 .box-label,
 .card-title,
 .tab-nav-title,
@@ -13,10 +29,12 @@
   font-weight: bold;
 }
 .box-content > :first-child,
+.card-content-text > :first-child,
 .tab-content-text > :first-child {
   margin-top: 0;
 }
 .box-content > :last-child,
+.card-content-text > :last-child,
 .tab-content-text > :last-child {
   margin-bottom: 0;
 }
@@ -29,7 +47,21 @@
   padding: 0;
 }
 
-.badge,
+/* there is no script it could run, so it is only text */
+button {
+  background: none;
+  border: 0;
+  color: inherit;
+  font: inherit;
+  padding: 0;
+}
+
+.badge {
+  display: inline-block;
+  line-height: 1.35;
+}
+.badge-content,
+.badge-title,
 .btn {
   border: 1px solid;
   border-radius: 0.3em;
@@ -40,33 +72,91 @@
 .btn a {
   text-decoration: none;
 }
-.badge-title {
-  border-inline-end: 1px solid;
-  margin-inline-end: 0.35em;
-  padding-inline-end: 0.35em;
+.badge-title:not(:last-child) {
+  border-end-end-radius: 0;
+  border-inline-end: 0;
+  border-start-end-radius: 0;
+}
+.badge-title + .badge-content {
+  border-end-start-radius: 0;
+  border-start-start-radius: 0;
 }
 
 .card-container {
   list-style: none;
   padding: 0;
 }
+/* the image stands small beside the text, so a page has room for several cards */
+.card {
+  break-inside: avoid;
+  display: flex;
+  gap: 1em;
+  margin: 0.8em 0;
+}
+.card-content {
+  flex: 1;
+  min-width: 0;
+}
+.card-content + .card-image {
+  flex: none;
+  width: min(30%, 7em);
+}
+.card-image img {
+  display: block;
+  max-height: 12em;
+}
 
 /* like in print, only the tab that is active */
-.tab-nav-title,
-.tab-nav-list {
-  display: inline;
-}
-.tab-nav-button {
-  background: none;
-  border: 0;
-  color: inherit;
-  font: inherit;
-  padding: 0;
-}
 .tab-nav-button:not(.active),
 .tab-content:not(.active) {
   display: none;
 }
-.tab-nav + .tab-content-container > .tab-content {
-  margin-top: 0.3em;
+.tab-panel {
+  margin: 1.2em 0;
+}
+.tab-nav {
+  align-items: flex-end;
+  break-after: avoid;
+  display: flex;
+  flex-wrap: wrap;
+  overflow: hidden;
+}
+.tab-nav-list {
+  display: flex;
+}
+/* the tab sits on its content, so it is told from the title beside it */
+.tab-nav-title,
+.tab-nav-button {
+  margin-inline-start: 0.6em;
+  padding: 0.1em 0;
+}
+.tab-nav-button {
+  border: 1px solid;
+  border-bottom: 0;
+  border-radius: 0.3em 0.3em 0 0;
+  padding: 0.1em 0.6em;
+  position: relative;
+}
+/* the tab is open to its content; there is no background known that could cover
+   the frame below it, so the frame is drawn from the tab to both sides */
+.tab-nav-button::before,
+.tab-nav-button::after {
+  border-bottom: 1px solid;
+  border-color: inherit;
+  bottom: 0;
+  content: '';
+  position: absolute;
+  width: 100vw;
+}
+.tab-nav-button::before {
+  inset-inline-end: 100%;
+}
+.tab-nav-button::after {
+  inset-inline-start: 100%;
+}
+.tab-content-container > .tab-content {
+  border-top: 0;
+  border-start-end-radius: 0;
+  border-start-start-radius: 0;
+  margin: 0;
 }
