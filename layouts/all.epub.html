@@ -27,6 +27,13 @@ is no XML anymore.
 {{- $children := partial "inline/epub/nodes" (dict "trees" $tree.children "path" slice "placed" $placed) }}
 {{- $nodes := slice $book | append (partial "inline/epub/flatten" $children) }}
 
+{{- /* in the table of contents, the page the book starts with stands beside its
+  episodes and chapters, not above them; it must not be empty */}}
+{{- $entries := $children }}
+{{- if or $tree.article (not $children) }}
+  {{- $entries = slice $book | append $children }}
+{{- end }}
+
 {{- /* what is written: `docs` are the documents in reading order, `files` tells
   for the path of a page what a link to it and to one of its headings leads to */}}
 {{- $docs := slice }}
@@ -87,7 +94,7 @@ is no XML anymore.
   {{- /* its text; an episode that is left out still tells its title */}}
   {{- $hasText := gt (len (print .article $head)) 0 }}
   {{- if $hasText }}
-    {{- $docs = $docs | append (dict "page" .page "file" $text "article" (partial "inline/epub/text" (dict "node" $node "head" $head))) }}
+    {{- $docs = $docs | append (dict "page" .page "file" $text "isText" true "article" (partial "inline/epub/text" (dict "node" $node "head" $head))) }}
   {{- end }}
   {{- if or $isBook (not $file) }}
     {{- $file = cond $hasText $text "titlepage.xhtml" }}
@@ -97,14 +104,14 @@ is no XML anymore.
 
 {{- /* what leads to a page that is left out, leads to the first of its subpages
   instead or to the title page */}}
-{{- $urls := dict (partial "inline/epub/url" (dict "url" (replaceRE `[^/]*$` "nav.xhtml" (.OutputFormats.Get "epub").RelPermalink) "page" .)).key (dict "file" "nav.xhtml" "text" "") }}
+{{- $urls := dict }}
 {{- range partial "inline/epub/targets" (dict "tree" $tree "files" $files) }}
   {{- $urls = merge $urls (dict (partial "inline/epub/url" (dict "url" "" "page" .page)).key .target) }}
 {{- end }}
 
 {{- /* 2. the content, with links and images leading to what the book contains */}}
 {{- $isDescribed := true }}
-{{- $hasNavLink := false }}
+{{- $heads := dict }}
 {{- $items := slice }}
 {{- $content := "" }}
 {{- range $docs }}
@@ -172,7 +179,9 @@ is no XML anymore.
       {{- $properties = $properties | append $property }}
     {{- end }}
   {{- end }}
-  {{- $hasNavLink = or $hasNavLink (strings.Contains $html ` href="nav.xhtml"`) }}
+  {{- if not .isText }}
+    {{- $heads = merge $heads (dict .file $html) }}
+  {{- end }}
   {{- $items = $items | append (dict "file" .file "properties" (delimit $properties " ") "hasImages" (and (not .isCover) (or (strings.Contains $html "<img ") (strings.Contains $html "<svg")))) }}
 {{- end }}
 
@@ -218,18 +227,47 @@ is no XML anymore.
     {{- $cover = .file }}
   {{- end }}
 {{- end }}
-{{- /* the page it starts with stands beside its episodes and chapters, not above
-  them; a table of contents must not be empty */}}
-{{- $entries := $children }}
-{{- if or $tree.article (not $children) }}
-  {{- $entries = slice $book | append $children }}
-{{- end }}
 {{- $toc := T "Toc-toggle" | plainify | htmlUnescape | htmlEscape }}
 {{- $nav := printf `<nav epub:type="toc"><h1>%s</h1>%s</nav>` $toc (partial "inline/epub/nav" (dict "nodes" $entries "files" $files)) }}
-{{- /* where an app finds the table of contents and the start of the text */}}
+{{- /* where an app finds the start of the text; not the table of contents, as only
+  what is in the reading order may be linked */}}
 {{- $start := index $entries 0 }}
 {{- $nav = printf `%s
-<nav epub:type="landmarks" hidden=""><ol><li><a epub:type="toc" href="nav.xhtml">%s</a></li><li><a epub:type="bodymatter" href="%s">%s</a></li></ol></nav>` $nav $toc (index $files $start.page.Path).file (partial "inline/epub/title" $start.page) }}
+<nav epub:type="landmarks" hidden=""><ol><li><a epub:type="bodymatter" href="%s">%s</a></li></ol></nav>` $nav (index $files $start.page.Path).file (partial "inline/epub/title" $start.page) }}
+
+{{- /* 5. the covers and title pages for the site, as there is no reading app to turn
+  the pages; they look like those of the book but have a link to the next page, the
+  first one also the table of contents; the book doesn't list them, so apps don't
+  show them */}}
+{{- $web := dict }}
+{{- range $i, $doc := $docs }}
+  {{- $name := .file }}
+  {{- if not $i }}
+    {{- $name = "index.html" }}
+  {{- else if not .isText }}
+    {{- $name = replace .file ".xhtml" ".html" }}
+  {{- end }}
+  {{- $web = merge $web (dict .file $name) }}
+{{- end }}
+{{- range $i, $doc := $docs }}
+  {{- with index $heads .file }}
+    {{- $html := . }}
+    {{- with index $docs (add $i 1) }}
+      {{- $html = printf `%s
+<p class="epub-next"><a href="%s">%s</a></p>` $html (index $web .file) (T "Next-page" | plainify | htmlUnescape | htmlEscape) }}
+    {{- end }}
+    {{- if and (not $i) (gt (len (partial "inline/epub/flatten" $entries)) 1) }}
+      {{- $html = printf `%s
+<nav><h1>%s</h1>%s</nav>` $html $toc (partial "inline/epub/nav" (dict "nodes" $entries "files" $files "web" $web)) }}
+    {{- end }}
+    {{- /* a browser takes them for HTML, not for XML */}}
+    {{- $html = partial "inline/epub/document" (dict "page" $page "title" (partial "title.gotmpl" (dict "page" $doc.page)) "content" $html) | replaceRE `^<\?xml[^>]*>\s*` "" | replaceRE `<head>` `<head>
+<meta charset="utf-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1"/>` }}
+    {{- $_ := (resources.FromString (print $target (index $web $doc.file)) $html).Publish }}
+  {{- end }}
+{{- end }}
+
 {{- range $file, $content := dict
   "mimetype" "application/epub+zip"
   "META-INF/container.xml" `<?xml version="1.0" encoding="utf-8"?>
@@ -238,7 +276,7 @@ is no XML anymore.
     <rootfile full-path="content.opf" media-type="application/oebps-package+xml"/>
   </rootfiles>
 </container>`
-  "content.opf" (partial "inline/epub/package" (dict "page" . "title" $title "nodes" $nodes "items" $items "media" $media "isDescribed" $isDescribed "hasNavLink" $hasNavLink "cover" $cover))
+  "content.opf" (partial "inline/epub/package" (dict "page" . "title" $title "nodes" $nodes "items" $items "media" $media "isDescribed" $isDescribed "cover" $cover))
   "toc.ncx" (partial "inline/epub/ncx" (dict "page" . "title" $title "nodes" $entries "files" $files))
   "nav.xhtml" (partial "inline/epub/document" (dict "page" . "title" $title "content" $nav))
   "format-epub.css" $css
@@ -560,15 +598,21 @@ is no XML anymore.
 ` $lang $lang $dir (.title | plainify | htmlUnescape | htmlEscape) .content }}
 {{- end }}
 
+{{- /* `web` tells for the files of the book what is shown on the site instead */}}
 {{- define "_partials/inline/epub/nav" }}
   {{- $files := .files }}
+  {{- $web := .web }}
   {{- $entries := "" }}
   {{- range .nodes }}
     {{- $below := "" }}
     {{- with .children }}
-      {{- $below = partial "inline/epub/nav" (dict "nodes" . "files" $files) }}
+      {{- $below = partial "inline/epub/nav" (dict "nodes" . "files" $files "web" $web) }}
     {{- end }}
-    {{- $entries = printf `%s<li><a href="%s">%s</a>%s</li>` $entries (index $files .page.Path).file (partial "inline/epub/title" .page) $below }}
+    {{- $file := (index $files .page.Path).file }}
+    {{- with $web }}
+      {{- $file = index . $file }}
+    {{- end }}
+    {{- $entries = printf `%s<li><a href="%s">%s</a>%s</li>` $entries $file (partial "inline/epub/title" .page) $below }}
   {{- end }}
   {{- return printf "<ol>%s</ol>" $entries }}
 {{- end }}
@@ -702,11 +746,6 @@ is no XML anymore.
     {{- $id := strings.TrimSuffix ".xhtml" .file }}
     {{- $manifest = printf "%s\n    <item id=\"%s\" href=\"%s\" media-type=\"application/xhtml+xml\"%s/>" $manifest $id .file (cond (ne .properties "") (printf ` properties="%s"` .properties) "") }}
     {{- $spine = printf "%s\n    <itemref idref=\"%s\"/>" $spine $id }}
-  {{- end }}
-  {{- /* a page that is linked has to be in the reading order; this one is only read
-    by following the link */}}
-  {{- if .hasNavLink }}
-    {{- $spine = printf "%s\n    <itemref idref=\"nav\" linear=\"no\"/>" $spine }}
   {{- end }}
   {{- range $file, $type := .media }}
     {{- $manifest = printf "%s\n    <item id=\"media-%s\" href=\"%s\" media-type=\"%s\"%s/>" $manifest (md5 $file) $file $type (cond (eq $file $.cover) ` properties="cover-image"` "") }}

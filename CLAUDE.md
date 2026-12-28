@@ -231,7 +231,7 @@ npm run epub -- ../my-site/public/story/epub story.epub
 
 Theme supports custom output formats:
 - **print** - Printable versions of pages
-- **epub** - Files of an EPUB, one directory per book; rendered from the same page tree as print (`_relearn/pageTree.gotmpl`), published by `all.epub.html` file by file, as Hugo's minifier would break the XHTML
+- **epub** - Files of an EPUB, one directory per book; rendered from the same page tree as print (`_relearn/pageTree.gotmpl`), published by `all.epub.html` file by file, as Hugo's minifier would break the XHTML; `index.html` and `cover-*.html` show the covers on the site, where no reading app turns the pages
 - **source** - Markdown source view
 - Define in `hugo.yaml` under `outputFormats`
 

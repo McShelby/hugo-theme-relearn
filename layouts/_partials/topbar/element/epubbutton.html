@@ -13,11 +13,11 @@
 	{{- end }}
 	{{- if $show }}
 		{{- /* the format has no file of its own, only those of the book */}}
-		{{- $titlepage := dict "RelPermalink" (replaceRE `[^/]*$` "titlepage.xhtml" $format.RelPermalink) }}
+		{{- $index := dict "RelPermalink" (replaceRE `[^/]*$` "index.html" $format.RelPermalink) }}
 		{{- partial "topbar/func/button.html" (dict
 			"page" .
 			"class" "topbar-button-epub"
-			"linkObject" $titlepage
+			"linkObject" $index
 			"icon" "book-open-reader"
 			"onwidths" $onwidths
 			"onwidthm" $onwidthm

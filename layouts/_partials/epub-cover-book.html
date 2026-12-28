@@ -1,6 +1,5 @@
 {{- /* what the title page of an EPUB tells about the book; what is not known is
   left out */}}
-{{- $toc := replaceRE `[^/]*$` "nav.xhtml" (.page.OutputFormats.Get "epub").RelPermalink }}
 {{- with .page }}
   {{- /* a book has no home page the logo could lead to */}}
   <div class="epub-cover-logo">
@@ -22,7 +21,6 @@
   <p class="epub-cover-series">{{ $series }}{{ with $page.Params.series_weight }} · {{ . }}{{ end }}</p>
   {{- end }}
 {{- end }}
-  <div class="epub-cover-imprint">
 {{- $edition := slice }}
 {{- with or .PublishDate .Date }}
   {{- $edition = $edition | append (. | time.Format (site.Params.dateFormat | default ":date_medium")) }}
@@ -30,12 +28,15 @@
 {{- with .Params.version }}
   {{- $edition = $edition | append (printf "%s %v" (T "Version") .) }}
 {{- end }}
-{{- with $edition }}
+{{- $copyright := trim (or .Params.copyright site.Copyright | plainify | htmlUnescape) "\n\r\t " }}
+{{- if or $edition $copyright }}
+  <div class="epub-cover-imprint">
+  {{- with $edition }}
     <p>{{ delimit . " · " }}</p>
-{{- end }}
-{{- with trim (or .Params.copyright site.Copyright | plainify | htmlUnescape) "\n\r\t " }}
+  {{- end }}
+  {{- with $copyright }}
     <p>{{ . }}</p>
-{{- end }}
-    <p><a href="{{ $toc }}">{{ T "Toc-toggle" }}</a></p>
+  {{- end }}
   </div>
+{{- end }}
 {{- end }}
