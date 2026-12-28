@@ -77,7 +77,7 @@ is no XML anymore.
   {{- if $isImagePage }}
     {{- $file = cond $isBook "cover.xhtml" (printf "%s.xhtml" $name) }}
     {{- $alt := partial "title.gotmpl" (dict "page" .page) | plainify | htmlUnescape | htmlEscape }}
-    {{- $docs = $docs | append (dict "page" .page "file" $file "article" (printf `<section class="epub-cover-image" epub:type="cover"><img src="%s" alt="%s"></section>` (htmlEscape $url) $alt)) }}
+    {{- $docs = $docs | append (dict "page" .page "file" $file "article" (printf `<section class="epub-cover-image" epub:type="cover"><img role="doc-cover" src="%s" alt="%s"></section>` (htmlEscape $url) $alt)) }}
   {{- end }}
   {{- if or $isBook $background (and (eq .role "episode") (not $isImagePage)) }}
     {{- $file = printf "%s.xhtml" $name }}
@@ -228,7 +228,7 @@ is no XML anymore.
   {{- end }}
 {{- end }}
 {{- $toc := T "Toc-toggle" | plainify | htmlUnescape | htmlEscape }}
-{{- $nav := printf `<nav epub:type="toc"><h1>%s</h1>%s</nav>` $toc (partial "inline/epub/nav" (dict "nodes" $entries "files" $files)) }}
+{{- $nav := printf `<nav epub:type="toc" role="doc-toc"><h1>%s</h1>%s</nav>` $toc (partial "inline/epub/nav" (dict "nodes" $entries "files" $files)) }}
 {{- /* where an app finds the start of the text; not the table of contents, as only
   what is in the reading order may be linked */}}
 {{- $start := index $entries 0 }}
@@ -258,7 +258,7 @@ is no XML anymore.
     {{- end }}
     {{- if and (not $i) (gt (len (partial "inline/epub/flatten" $entries)) 1) }}
       {{- $html = printf `%s
-<nav><h1>%s</h1>%s</nav>` $html $toc (partial "inline/epub/nav" (dict "nodes" $entries "files" $files "web" $web)) }}
+<nav role="doc-toc"><h1>%s</h1>%s</nav>` $html $toc (partial "inline/epub/nav" (dict "nodes" $entries "files" $files "web" $web)) }}
     {{- end }}
     {{- /* a browser takes them for HTML, not for XML */}}
     {{- $html = partial "inline/epub/document" (dict "page" $page "title" (partial "title.gotmpl" (dict "page" $doc.page)) "content" $html) | replaceRE `^<\?xml[^>]*>\s*` "" | replaceRE `<head>` `<head>
@@ -383,6 +383,10 @@ is no XML anymore.
     {{- range findRE . $article 1 }}
       {{- $article = replace $article . "" 1 }}
     {{- end }}
+  {{- end }}
+  {{- /* Hugo doesn't know of the title, so a heading may have the same */}}
+  {{- if and $id (in $article $id) }}
+    {{- $id = "" }}
   {{- end }}
   {{- $start := printf `<div class="article-start"%s></div>` $id }}
   {{- with .head }}
