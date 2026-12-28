@@ -109,6 +109,17 @@ is no XML anymore.
 {{- range partial "inline/epub/targets" (dict "tree" $tree "files" $files) }}
   {{- $urls = merge $urls (dict (partial "inline/epub/url" (dict "url" "" "page" .page)).key .target) }}
 {{- end }}
+{{- /* a page that only leads elsewhere does so in the book, if that is part of it */}}
+{{- range $page := partial "inline/epub/crosslinks" $tree }}
+  {{- $crosslink := partial "inline/epub/url" (dict "url" (partialCached "_relearn/menuCrosslink.gotmpl" . .Path) "page" .) }}
+  {{- with index $urls $crosslink.key }}
+    {{- $file := .file }}
+    {{- if and $crosslink.fragment .text }}
+      {{- $file = print .text $crosslink.fragment }}
+    {{- end }}
+    {{- $urls = merge $urls (dict (partial "inline/epub/url" (dict "url" "" "page" $page)).key (dict "file" $file "text" "")) }}
+  {{- end }}
+{{- end }}
 
 {{- /* 2. the content, with links and images leading to what the book contains */}}
 {{- $isDescribed := true }}
@@ -383,6 +394,18 @@ is no XML anymore.
     {{- if in (slice (trim (partial "title.gotmpl" (dict "page" $page) | plainify | htmlUnescape) " \n\r\t") (trim ($heading | plainify | htmlUnescape) " \n\r\t")) $text }}
       {{- $article = replace $article . "" 1 }}
       {{- range findRE `^<h1[^>]*\sid="[^"]*"` . 1 }}
+{{- /* all pages of a tree that only lead elsewhere */}}
+{{- define "_partials/inline/epub/crosslinks" }}
+  {{- $pages := slice }}
+  {{- if or .page.Params.menuPageRef .page.Params.menuUrl }}
+    {{- $pages = $pages | append .page }}
+  {{- end }}
+  {{- range .children }}
+    {{- $pages = $pages | append (partial "inline/epub/crosslinks" .) }}
+  {{- end }}
+  {{- return $pages }}
+{{- end }}
+
         {{- /* a link to the title has to lead somewhere */}}
         {{- $id = replaceRE `^.*(\sid=)` "$1" . }}
       {{- end }}

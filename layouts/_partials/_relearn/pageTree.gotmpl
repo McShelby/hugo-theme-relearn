@@ -56,6 +56,20 @@ rendered for one format is not reused for another.
 {{- if and (or $page.Title (in (slice "taxonomy" "term") $page.Kind)) (not (and (eq $format "epub") $page.Params.disableEpubPage)) }}
 	{{- $article = $page.Render "article" }}
 {{- end }}
+{{- /* a page that only leads elsewhere can't do so on its own here, so it names
+  where its content is found: the breadcrumbs of a page, or else the address */}}
+{{- if and $article (or $page.Params.menuPageRef $page.Params.menuUrl) }}
+	{{- with partialCached "_relearn/menuCrosslink.gotmpl" $page $page.Path }}
+		{{- $url := . }}
+		{{- $text := $url }}
+		{{- with $page.Params.menuPageRef }}
+			{{- with partial "_relearn/linkObject.gotmpl" (dict "url" . "page" $page "searchLocal" false "searchResource" false) }}
+				{{- $text = trim (partial "breadcrumbs.html" (dict "page" .) | plainify | htmlUnescape | replaceRE `\x{00A0} +` " ") "\n\r\t " }}
+			{{- end }}
+		{{- end }}
+		{{- $article = replace $article "</h1>" (printf "</h1>\n<p><a href=\"%s\">%s</a></p>" (htmlEscape $url) (htmlEscape $text)) 1 }}
+	{{- end }}
+{{- end }}
 {{- /* every page starts with the breadcrumbs leading to it, which carry its
   divider; they only depend on the page itself, so a page nested into its
   parent's print is the same as printed on its own */}}
