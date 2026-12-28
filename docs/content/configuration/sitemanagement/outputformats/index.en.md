@@ -45,7 +45,7 @@ If you want to print the lists of your taxonomies and their terms as well, add i
 
 The results of the dedicated search page [can be printed](configuration/sidebar/search#printing-the-search-results) if your home page can.
 
-By default this adds a printer icon in the topbar but [can be deactived](authoring/frontmatter/topbar/#print-button). Clicking it switches to print preview, showing the page and its [visible subpages](configuration/content/hidden) in a printer-friendly format. Use your browser's print function to print or save as PDF.
+By default this adds a printer icon in the topbar but [can be deactived](authoring/frontmatter/topbar/#print-button). Clicking it switches to print preview, showing the page and its [visible subpages](configuration/content/hidden) in a printer-friendly format. Use your browser's print function to print or save as PDF. Links between the shown pages lead to their place in the document, so they also work in a PDF.
 
 As paper can't follow a link, external links written in the Markdown of your content show their URL behind the link text, unless that text already is the URL.
 

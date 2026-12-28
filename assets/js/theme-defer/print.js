@@ -1,4 +1,65 @@
-// what a printout of the screen version needs
+// what a printout needs
+
+import { isPrint } from './core.js';
+
+// the print version puts several pages into one document, so a link from one to
+// another leads to its place in there instead of the site; that way, it also
+// works in a PDF. pages may use the same identifier, and a link goes to the first
+// element having it, so what is linked but isn't the first gets another anchor
+export function initPrintLinks() {
+  if (!isPrint) {
+    return;
+  }
+  // a link may leave out the file name of a page
+  var getKey = function (url) {
+    return url.replace(/\/index\.html$/, '/');
+  };
+  var articles = document.querySelectorAll('article[data-r-url]');
+  var pages = new Map();
+  articles.forEach(function (article) {
+    pages.set(getKey(new URL(article.dataset.rUrl, document.baseURI).href), article);
+  });
+  var anchors = new Map();
+  var getAnchor = function (e) {
+    if (e.id && document.getElementById(e.id) == e) {
+      return e.id;
+    }
+    if (!anchors.has(e)) {
+      var id = 'R-print-' + anchors.size;
+      anchors.set(e, id);
+      if (e.id) {
+        // others may refer to its identifier, so it is kept
+        var anchor = document.createElement('span');
+        anchor.id = id;
+        e.prepend(anchor);
+      } else {
+        e.id = id;
+      }
+    }
+    return anchors.get(e);
+  };
+  articles.forEach(function (article) {
+    article.querySelectorAll('a[href]:not(svg *)').forEach(function (link) {
+      var isLocal = link.getAttribute('href').startsWith('#');
+      var parts = link.href.split('#');
+      var page = isLocal ? article : pages.get(getKey(parts[0]));
+      var id = parts[1];
+      if (!page || (isLocal && !id)) {
+        return;
+      }
+      try {
+        id = id && decodeURIComponent(id);
+      } catch (e) {
+        // not encoded, so it is taken as it is
+      }
+      var target = id ? page.querySelector('#' + CSS.escape(id)) : page;
+      if (target) {
+        link.setAttribute('href', '#' + encodeURIComponent(getAnchor(target)));
+        link.removeAttribute('target');
+      }
+    });
+  });
+}
 
 // the menu is not printed, so on paper its logo leads the topbar instead, like
 // in the print version; for the time of printing, the topbar gets a copy of it.

@@ -19,7 +19,7 @@ import { initMermaid } from './mermaid.js';
 import { initOpenapi } from './openapi.js';
 import { initSearch } from './search.js';
 import { initEdits, initIcons, initOverflowTitle } from './a11y.js';
-import { initPrintLogo } from './print.js';
+import { initPrintLinks, initPrintLogo } from './print.js';
 
 ready(function () {
   initTopbar();
@@ -49,6 +49,7 @@ ready(function () {
   initOverflowTitle();
   initScrollPositionSaver();
   initEdits();
+  initPrintLinks();
   initPrintLogo();
   initToast();
 });
