@@ -22,6 +22,7 @@ It carries on the spirit of the much-loved [Learn theme](https://github.com/matc
   - [Accessible by screen reader](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/accessibility) and [keyboard](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/shortcuts/)
   - [Privacy-friendly and usable offline](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/deployment#offline-usage), no third parties involved
   - [Usable from your local file system without a web server](https://mcshelby.github.io/hugo-theme-relearn/configuration/publishing/deployment#file-system) via `file://` protocol
+  - [Files of an EPUB](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats#epub-support), to be zipped into a book
   - [Looks nice on paper](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats/index.print.html) - if it has to
 
 - **Customizable Appearance**
@@ -49,7 +50,6 @@ It carries on the spirit of the much-loved [Learn theme](https://github.com/matc
   - [Comprehensive taxonomy support](https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/taxonomy)
   - [Social media integration](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/meta#social-media-images)
   - [Chapter and site-wide printing capabilities](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats#print-support)
-  - [Files of an EPUB](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/outputformats#epub-support), to be zipped into a book
   - [Versatile search options: in-page, popup, and dedicated search page](https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search)
   - [Support for hidden pages](https://mcshelby.github.io/hugo-theme-relearn/configuration/content/hidden)
   - [Versioning support](https://mcshelby.github.io/hugo-theme-relearn/configuration/sitemanagement/versioning)
