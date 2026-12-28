@@ -87,12 +87,15 @@ When you build your site, this writes the files of the book into a directory `ep
         - container.xml | file-alt
       - chapter-1.xhtml | file-alt
       - content.opf | file-alt
+      - index.html | file-alt
       - mimetype | file-alt
+      - nav.xhtml | file-alt
+      - titlepage.xhtml | file-alt
       - ... | file-alt
     - index.html | file-alt | secondary
 ````
 
-By default this adds a book icon in the topbar but [can be deactivated](authoring/frontmatter/topbar/#epub-button). Clicking it switches to the title page of the book, from where you can have a look at its chapters.
+By default this adds a book icon in the topbar but [can be deactivated](authoring/frontmatter/topbar/#epub-button). Clicking it shows the [book on your site](#the-book-on-your-site).
 
 ### Zipping the Files
 
@@ -120,7 +123,18 @@ This writes the finished book to `public/log/log.epub`, next to the directory wi
 
 If you use another tool, the file `mimetype` has to come first and must not be compressed.
 
+The HTML files are only used [on your site](#the-book-on-your-site). They end up in the book, too, but it doesn't list them, so reading apps don't show them.
+
 The [script](development/epub) from the theme's development tools zips the files, too, and also turns diagrams into pictures.
+
+### The Book on Your Site
+
+Browsers can't open an EPUB, but your readers can have a look at the book on your site before you zip it. As there is no reading app to turn the pages or to show the table of contents, the theme adds HTML files with links to do so:
+
+- `index.html` looks like the first page of the book. Below it are a link to the next page and the table of contents, which is left out if it only had a single entry.
+- Each further cover and title page has an HTML file of the same name, like `cover-1.html` for `cover-1.xhtml`, with a link to the next page below it.
+
+They show the same as the pages of the book, including your [own title pages](#changing-the-title-pages). The content of a page has no link to the next page.
 
 ### What the Book Contains
 
@@ -139,6 +153,8 @@ So a book can consist of chapters, of episodes, or of episodes with chapters of 
 {{< multiconfig fm=true section=params >}}
 version = '1.2.0'
 {{< /multiconfig >}}
+
+The table of contents is not a page of the book. Reading apps show it on their own.
 
 Links between the pages of the book stay inside of it, all others lead to your site.
 
@@ -193,7 +209,7 @@ What is told about a book, an episode and a chapter comes from [partials](config
 - `layouts/_partials/epub-cover-episode.html`
 - `layouts/_partials/epub-cover-chapter.html`
 
-They only contain the text. The theme puts it onto the cover, a title page or above the content.
+They only contain the text. The theme puts it onto the cover, a title page or above the content, in the book as well as [on your site](#the-book-on-your-site). There is no need to add links to other pages of the book.
 
 Each is called with these parameters:
 

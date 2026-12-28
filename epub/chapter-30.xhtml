@@ -8,7 +8,7 @@
 <body>
 
 <article class="default" data-r-url="/hugo-theme-relearn/configuration/sitemanagement/outputformats/index.html">
-  <header class="epub-cover epub-cover-chapter" id="available-output-formats">
+  <header class="epub-cover epub-cover-chapter" id="R-title-1d9f347284df388ffbac7e96545077bb">
   <h1>Available Output Formats</h1>
 </header>
   
@@ -359,7 +359,10 @@
 </li>
 <li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>chapter-1.xhtml</span></li>
 <li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>content.opf</span></li>
+<li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>index.html</span></li>
 <li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>mimetype</span></li>
+<li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>nav.xhtml</span></li>
+<li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>titlepage.xhtml</span></li>
 <li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>…</span></li>
 </ul>
 </li>
@@ -370,7 +373,7 @@
 </li>
 </ul>
 </div>
-<p>By default this adds a book icon in the topbar but <a href="chapter-73.xhtml#epub-button">can be deactivated</a>. Clicking it switches to the title page of the book, from where you can have a look at its chapters.</p>
+<p>By default this adds a book icon in the topbar but <a href="chapter-73.xhtml#epub-button">can be deactivated</a>. Clicking it shows the <a href="chapter-30.xhtml#the-book-on-your-site">book on your site</a>.</p>
 <h3 id="zipping-the-files">Zipping the Files</h3>
 <p>After you’ve built your site, change from the root directory of your site into the generated directory of the book, not into the one of its content, and zip the files:</p>
 <div class="tab-panel" data-tab-group="R-tabs-736bd70cf70317399d2fdeab455f5bbb">
@@ -419,7 +422,15 @@
 </div>
 <p>This writes the finished book to <code>public/log/log.epub</code>, next to the directory with its files. Delete an earlier one before you zip the files again.</p>
 <p>If you use another tool, the file <code>mimetype</code> has to come first and must not be compressed.</p>
+<p>The HTML files are only used <a href="chapter-30.xhtml#the-book-on-your-site">on your site</a>. They end up in the book, too, but it doesn’t list them, so reading apps don’t show them.</p>
 <p>The <a href="https://mcshelby.github.io/hugo-theme-relearn/development/epub/index.html">script</a> from the theme’s development tools zips the files, too, and also turns diagrams into pictures.</p>
+<h3 id="the-book-on-your-site">The Book on Your Site</h3>
+<p>Browsers can’t open an EPUB, but your readers can have a look at the book on your site before you zip it. As there is no reading app to turn the pages or to show the table of contents, the theme adds HTML files with links to do so:</p>
+<ul>
+<li><code>index.html</code> looks like the first page of the book. Below it are a link to the next page and the table of contents, which is left out if it only had a single entry.</li>
+<li>Each further cover and title page has an HTML file of the same name, like <code>cover-1.html</code> for <code>cover-1.xhtml</code>, with a link to the next page below it.</li>
+</ul>
+<p>They show the same as the pages of the book, including your <a href="chapter-30.xhtml#changing-the-title-pages">own title pages</a>. The content of a page has no link to the next page.</p>
 <h3 id="what-the-book-contains">What the Book Contains</h3>
 <p>The book starts with a title page, followed by its pages in the order of the menu. What a page starts with depends on its place in the book:</p>
 <table>
@@ -514,6 +525,7 @@
     </div>
   </div>
 </div>
+<p>The table of contents is not a page of the book. Reading apps show it on their own.</p>
 <p>Links between the pages of the book stay inside of it, all others lead to your site.</p>
 <ul>
 <li>The breadcrumbs, header and footer of a page are left out.</li>
@@ -695,7 +707,7 @@
 <li><code>layouts/_partials/epub-cover-episode.html</code></li>
 <li><code>layouts/_partials/epub-cover-chapter.html</code></li>
 </ul>
-<p>They only contain the text. The theme puts it onto the cover, a title page or above the content.</p>
+<p>They only contain the text. The theme puts it onto the cover, a title page or above the content, in the book as well as <a href="chapter-30.xhtml#the-book-on-your-site">on your site</a>. There is no need to add links to other pages of the book.</p>
 <p>Each is called with these parameters:</p>
 <table>
   <thead>

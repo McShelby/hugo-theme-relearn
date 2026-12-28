@@ -8,7 +8,7 @@
 <body>
 
 <article class="default" data-r-url="/hugo-theme-relearn/pir/configuration/sitemanagement/outputformats/index.html">
-  <div class="article-start" id="available-output-formats"></div>
+  <div class="article-start" id="R-title-1d9f347284df388ffbac7e96545077bb"></div>
   
 
 
@@ -357,7 +357,10 @@
 </li>
 <li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>chapter-1.xhtml</span></li>
 <li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>rrrambl'n.opf</span></li>
+<li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>index.html</span></li>
 <li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>mimetype</span></li>
+<li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>nav.xhtml</span></li>
+<li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>titlepage.xhtml</span></li>
 <li><i class="fa-fw fas fa-file-alt" aria-hidden="true"></i><span>…</span></li>
 </ul>
 </li>
@@ -368,7 +371,7 @@
 </li>
 </ul>
 </div>
-<p>By default this adds a book ay'con 'n th' topbar but <a href="https://mcshelby.github.io/hugo-theme-relearn/pir/authoring/frontmatter/topbar/index.html#epub-button">can be deactivated</a>. Click'n it switches t' th' title plank o' th' book, from whar' ye can have a look at its chapters.</p>
+<p>By default this adds a book ay'con 'n th' topbar but <a href="https://mcshelby.github.io/hugo-theme-relearn/pir/authoring/frontmatter/topbar/index.html#epub-button">can be deactivated</a>. Click'n it shows th' <a href="chapter-1.xhtml#the-book-on-your-site">book on yer ship</a>.</p>
 <h3 id="zipping-the-files">Zipp'n th' Files</h3>
 <p>Aft you’ve built yer ship, change from th' root directory o' yer ship into th' generated directory o' th' book, not into th' one o' its rrrambl'n, an' zip th' files:</p>
 <div class="tab-panel" data-tab-group="R-tabs-736bd70cf70317399d2fdeab455f5bbb">
@@ -417,7 +420,15 @@
 </div>
 <p>This writes th' finished book t' <code>public/log/log.epub</code>, next t' th' directory wit' its files. Delete an earlier one before ye zip th' files again.</p>
 <p>If ye use another tool, th' file <code>mimetype</code> has t' come first an' must not be compressed.</p>
+<p>Th' HTML files be only used <a href="chapter-1.xhtml#the-book-on-your-site">on yer ship</a>. They end up 'n th' book, too, but it doesn’t list them, so read'n apps don’t show them.</p>
 <p>Th' <a href="https://mcshelby.github.io/hugo-theme-relearn/pir/development/epub/index.html">script</a> from th' theme’s development tools zips th' files, too, an' also turns diagrams into pictures.</p>
+<h3 id="the-book-on-your-site">Th' Book on Yer Ship</h3>
+<p>Browsers can’t open an EPUB, but yer readers can have a look at th' book on yer ship before ye zip it. As there be no read'n app t' turn th' planks or t' show th' table o' contents, th' theme adds HTML files wit' links t' do so:</p>
+<ul>
+<li><code>index.html</code> looks like th' first plank o' th' book. Below it be a link t' th' next plank an' th' table o' contents, which be left out if it only had a single entry.</li>
+<li>Each further cover an' title plank has an HTML file o' th' same name, like <code>cover-1.html</code> fer <code>cover-1.xhtml</code>, wit' a link t' th' next plank below it.</li>
+</ul>
+<p>They show th' same as th' planks o' th' book, includ'n yer <a href="chapter-1.xhtml#changing-the-title-pages">own title planks</a>. Th' rrrambl'n o' a plank has no link t' th' next plank.</p>
 <h3 id="what-the-book-contains">What th' Book Contains</h3>
 <p>Th' book starts wit' a title plank, followed by its planks 'n th' order o' th' menu. What a plank starts wit' depends on its place 'n th' book:</p>
 <table>
@@ -512,6 +523,7 @@
     </div>
   </div>
 </div>
+<p>Th' table o' contents be not a plank o' th' book. Read'n apps show it on their own.</p>
 <p>Links between th' planks o' th' book stay inside o' it, all others lead t' yer ship.</p>
 <ul>
 <li>Th' breadcrumbs, header an' footer o' a plank be left out.</li>
@@ -693,7 +705,7 @@
 <li><code>layouts/_partials/epub-cover-episode.html</code></li>
 <li><code>layouts/_partials/epub-cover-chapter.html</code></li>
 </ul>
-<p>They only contain th' text. Th' theme puts it onto th' cover, a title plank or above th' rrrambl'n.</p>
+<p>They only contain th' text. Th' theme puts it onto th' cover, a title plank or above th' rrrambl'n, 'n th' book as well as <a href="chapter-1.xhtml#the-book-on-your-site">on yer ship</a>. There be no need t' add links t' other planks o' th' book.</p>
 <p>Each be called wit' these parameters:</p>
 <table>
   <thead>

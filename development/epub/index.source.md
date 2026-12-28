@@ -26,6 +26,8 @@ While your site is served, you can also give it the address of the directory:
 npm run epub -- http://localhost:1313/log/epub/ log.epub
 ````
 
+The book contains the same files as one [zipped by hand](configuration/sitemanagement/outputformats#zipping-the-files), but none of an earlier build.
+
 ## Diagrams
 
 Mermaid diagrams become pictures in the Mermaid theme used for print. A diagram that can't be drawn keeps its source and is listed once the script is done.

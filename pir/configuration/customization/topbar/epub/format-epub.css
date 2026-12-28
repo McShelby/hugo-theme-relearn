@@ -151,6 +151,14 @@ article[data-r-url]::after {
 .epub-cover {
   text-align: center;
 }
+/* on a page of its own, all sizes depend on this one; large fonts and small
+   screens must not move the end of the text to another page */
+section.epub-cover {
+  font-size: min(1em, max(2vh, 0.75rem));
+}
+section.epub-cover h1 {
+  margin: 0.7em 0 0.55em;
+}
 .epub-cover a {
   text-decoration: none;
 }
@@ -195,7 +203,7 @@ article[data-r-url]::after {
 .epub-cover-description {
   font-size: 0.85em;
   font-style: italic;
-  margin: 0 0 1.6rem;
+  margin: 0 0 1.9em;
 }
 .epub-cover-author,
 .epub-cover-series {
@@ -204,15 +212,24 @@ article[data-r-url]::after {
 }
 .epub-cover-imprint {
   font-size: 0.85em;
-  margin-top: 2.4rem;
+  margin-top: 2.8em;
 }
 .epub-cover-imprint p {
   margin: 0.35em 0;
 }
 
-/* a cover fills its page, but never quite, as an app may take some of the height
-   for itself and would move the rest to a page of its own; image and colors are
-   added for each cover */
+/* a cover fills its page, but not more, or the rest moves to a page of its own;
+   an app takes some of the height for its margins, which `vh` doesn't know of but
+   a percentage does if it is handed down; without a height to start from, the
+   cover is as high as its text */
+:root:has(> body > .epub-cover-background, > body > .epub-cover-image),
+body:has(> .epub-cover-background, > .epub-cover-image) {
+  box-sizing: border-box;
+  height: 100%;
+  margin-bottom: 0;
+  margin-top: 0;
+}
+/* image and colors are added for each cover */
 .epub-cover-background {
   background-position: center;
   background-size: cover;
@@ -220,19 +237,32 @@ article[data-r-url]::after {
   break-inside: avoid;
   display: flex;
   flex-direction: column;
-  min-height: 90vh;
-  padding: 1.5rem;
+  min-height: 90%;
+  padding: 1.5em;
 }
 .epub-cover-background .epub-cover-imprint {
   margin-top: auto;
-  padding-top: 2.4rem;
+  padding-top: 2.8em;
 }
 .epub-cover-image {
+  align-items: center;
   break-inside: avoid;
-  text-align: center;
+  display: flex;
+  flex-direction: column;
+  height: 90%;
 }
 .epub-cover-image img {
+  flex: 0 1 auto;
   max-height: 90vh;
+  min-height: 0;
+  object-fit: contain;
+}
+
+/* what leads into the book on the site */
+.epub-next {
+  font-size: 0.85em;
+  margin: 2.4rem 0;
+  text-align: center;
 }
 /* a side an author chose is the same in every language */
 .align-left {
