@@ -51,9 +51,15 @@
   ) }}
   {{- if and $grouped .Label }}
     {{- if eq $display "cards" }}
-      {{- /* cards are HTML, called with `{{< >}}` a Markdown heading would show as text */}}
+      {{- /* cards are HTML, called with `{{< >}}` a Markdown heading would show as text;
+        Hugo doesn't tell its ID apart from others on the page, so a shortcode
+        generates one; `toc-id.html` leads to those of a taxonomy or term page */}}
+      {{- $id := .Label | plainify | anchorize }}
+      {{- with $.ordinal }}
+        {{- $id = printf "R-pages-%s" (partial "_relearn/elementId.gotmpl" (dict "page" $p.origin "ordinal" (printf "%v/%d" . $i) "content" $id)) }}
+      {{- end }}
 
-{{ printf `<h%d id="%s">%s</h%d>` $headingLevel (.Label | plainify | anchorize) (.Label | htmlEscape) $headingLevel | safeHTML }}
+{{ printf `<h%d id="%s">%s</h%d>` $headingLevel $id (.Label | htmlEscape) $headingLevel | safeHTML }}
     {{- else }}
 
 {{ strings.Repeat $headingLevel "#" }} {{ .Label }}
