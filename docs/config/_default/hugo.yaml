@@ -9,6 +9,10 @@
 build:
   noJSConfigInAssets: true
 
+# the home page carries the date of the release; keeps Hugo from leaving it out if
+# the site is built before that date has begun in UTC
+buildFuture: true
+
 # this is a required setting for this theme to appear on https://themes.gohugo.io/
 # change this to a value appropriate for you; if your site is served from a subdirectory
 # set it like 'https://example.com/mysite/'
@@ -58,7 +62,7 @@ cascade:
 # add showcase-specific output formats
 # `markdown` and `source` are costly to build for every page, so they are
 # only activated in the front matter of the pages showing them; the `github`
-# environment activates them for all pages
+# environment activates them for all pages, and `epub` for the home page
 outputs:
   # `print` - activate the themes feature to print whole chapters or leaf pages
   home:

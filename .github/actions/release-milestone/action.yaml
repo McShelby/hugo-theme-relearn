@@ -106,6 +106,21 @@ runs:
       run: |
         echo -n "$MILESTONE" > layouts/_partials/version.txt
 
+    # Shown on the title page of the documentation's EPUB. Only the front matter
+    # is touched, and a page that lost its version or date fails the release here,
+    # while nothing is committed yet.
+    - name: Update documentation version and date
+      shell: bash
+      env:
+        MILESTONE: ${{ inputs.milestone }}
+        DATE: ${{ steps.date.outputs.time }}
+      run: |
+        for FILE in docs/content/_index.en.md docs/content/_index.pir.md; do
+          sed -i -E "2,/^---\$/{s/^(date: ).*\$/\1$DATE/;s/^(  version: ).*\$/\1$MILESTONE/}" "$FILE"
+          grep -qxF "date: $DATE" "$FILE"
+          grep -qxF "  version: $MILESTONE" "$FILE"
+        done
+
     - name: Generate english releasenotes
       shell: bash
       env:
