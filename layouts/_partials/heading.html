@@ -1,2 +1,4 @@
 {{- $title := partial "title.gotmpl" (dict "page" .) }}
-<h1 id="{{ $title | plainify | anchorize }}">{{ $title }}</h1>
+{{- /* Hugo doesn't know of the title, so an ID made of its text could be the one
+  of a heading in the content */}}
+<h1 id="R-title-{{ partial "_relearn/elementId.gotmpl" (dict "page" . "ordinal" "title") }}">{{ $title }}</h1>

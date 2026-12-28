@@ -384,10 +384,6 @@ is no XML anymore.
       {{- $article = replace $article . "" 1 }}
     {{- end }}
   {{- end }}
-  {{- /* Hugo doesn't know of the title, so a heading may have the same */}}
-  {{- if and $id (in $article $id) }}
-    {{- $id = "" }}
-  {{- end }}
   {{- $start := printf `<div class="article-start"%s></div>` $id }}
   {{- with .head }}
     {{- $start = printf "<header class=\"epub-cover epub-cover-%s\"%s>\n%s\n</header>" $.node.role $id . }}
