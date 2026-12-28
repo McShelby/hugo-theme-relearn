@@ -85,7 +85,8 @@ is no XML anymore.
     {{- with $background }}
       {{- $covers = print $covers .css }}
       {{- $media = merge $media (dict .file .type) }}
-      {{- $class = printf "%s epub-cover-background epub-%s" $class $name }}
+      {{- /* without the last one, Apple Books turns the text white in its dark themes */}}
+      {{- $class = printf "%s epub-cover-background epub-%s ibooks-dark-theme-use-custom-text-color" $class $name }}
     {{- end }}
     {{- $docs = $docs | append (dict "page" .page "file" $file "isCover" true "article" (printf "<section class=\"%s\" epub:type=\"titlepage\">\n%s\n</section>" $class $head)) }}
     {{- $head = "" }}
@@ -445,10 +446,13 @@ is no XML anymore.
     {{- with partial "inline/epub/file" (dict "url" .url "target" .target) }}
       {{- $result = merge . (dict "css" (printf `
 :root:not(#R) .epub-%s {%s
-  background-image: %surl('%s');
+  background-image: %surl('%s');%s
+}
+:root:not(#R) .epub-%s,
+:root:not(#R) .epub-%s * {
   color: %s !important;
-  -webkit-text-fill-color: %s;%s
-}` $.name $background $veil .file $color $color $shadow)) }}
+  -webkit-text-fill-color: %s !important;
+}` $.name $background $veil .file $shadow $.name $.name $color $color)) }}
     {{- end }}
   {{- end }}
   {{- return $result }}
