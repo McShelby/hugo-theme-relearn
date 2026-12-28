@@ -131,7 +131,7 @@ The [script](development/epub) from the theme's development tools zips the files
 
 Browsers can't open an EPUB, but your readers can have a look at the book on your site before you zip it. As there is no reading app to turn the pages or to show the table of contents, the theme adds HTML files with links to do so:
 
-- `index.html` looks like the first page of the book. Below it are a link to the next page and the table of contents, which is left out if it only had a single entry.
+- `index.html` looks like the first page of the book. Below it are the table of contents and links to it and to the next page. The table of contents and its link are left out if it only had a single entry.
 - Each further cover and title page has an HTML file of the same name, like `cover-1.html` for `cover-1.xhtml`, with a link to the next page below it.
 
 They show the same as the pages of the book, including your [own title pages](#changing-the-title-pages). The content of a page has no link to the next page.

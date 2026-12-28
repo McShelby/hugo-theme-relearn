@@ -238,8 +238,8 @@ is no XML anymore.
 
 {{- /* 5. the covers and title pages for the site, as there is no reading app to turn
   the pages; they look like those of the book but have a link to the next page, the
-  first one also the table of contents; the book doesn't list them, so apps don't
-  show them */}}
+  first one also the table of contents and, as the cover hides it at first, a link
+  to it; the book doesn't list them, so apps don't show them */}}
 {{- $web := dict }}
 {{- range $i, $doc := $docs }}
   {{- $name := .file }}
@@ -253,13 +253,21 @@ is no XML anymore.
 {{- range $i, $doc := $docs }}
   {{- with index $heads .file }}
     {{- $html := . }}
-    {{- with index $docs (add $i 1) }}
-      {{- $html = printf `%s
-<p class="epub-next"><a href="%s">%s</a></p>` $html (index $web .file) (T "Next-page" | plainify | htmlUnescape | htmlEscape) }}
+    {{- $hasToc := and (not $i) (gt (len (partial "inline/epub/flatten" $entries)) 1) }}
+    {{- $links := slice }}
+    {{- if $hasToc }}
+      {{- $links = $links | append (printf `<a href="#R-toc">%s</a>` $toc) }}
     {{- end }}
-    {{- if and (not $i) (gt (len (partial "inline/epub/flatten" $entries)) 1) }}
+    {{- with index $docs (add $i 1) }}
+      {{- $links = $links | append (printf `<a href="%s">%s</a>` (index $web .file) (T "Next-page" | plainify | htmlUnescape | htmlEscape)) }}
+    {{- end }}
+    {{- with $links }}
       {{- $html = printf `%s
-<nav role="doc-toc"><h1>%s</h1>%s</nav>` $html $toc (partial "inline/epub/nav" (dict "nodes" $entries "files" $files "web" $web)) }}
+<p class="epub-next">%s</p>` $html (delimit . " · ") }}
+    {{- end }}
+    {{- if $hasToc }}
+      {{- $html = printf `%s
+<nav id="R-toc" role="doc-toc"><h1>%s</h1>%s</nav>` $html $toc (partial "inline/epub/nav" (dict "nodes" $entries "files" $files "web" $web)) }}
     {{- end }}
     {{- /* a browser takes them for HTML, not for XML */}}
     {{- $html = partial "inline/epub/document" (dict "page" $page "title" (partial "title.gotmpl" (dict "page" $doc.page)) "content" $html) | replaceRE `^<\?xml[^>]*>\s*` "" | replaceRE `<head>` `<head>
