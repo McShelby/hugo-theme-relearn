@@ -110,7 +110,7 @@ weight: 0
 
 ### New
 
-- {{% badge style="new" %}}New{{% /badge %}} The new [`epub` output format](configuration/sitemanagement/outputformats#epub-support) writes the files of an EPUB for a page and its subpages, in the fonts and with the dividers your default variant prints with. You have to zip them yourself to get a book. A new topbar button shows its title page and [can be hidden](authoring/frontmatter/topbar#epub-button) with `disableEpubButton`.
+- {{% badge style="new" %}}New{{% /badge %}} The new [`epub` output format](configuration/sitemanagement/outputformats#epub-support) writes the files of an EPUB for a page and its subpages, in the fonts and with the dividers your default variant prints with. The book and the episodes of a series have title pages of their own, showing their [covers](configuration/sitemanagement/outputformats#covers). You have to zip them yourself to get a book. A new topbar button shows its title page and [can be hidden](authoring/frontmatter/topbar#epub-button) with `disableEpubButton`.
 
 - {{% badge style="new" %}}New{{% /badge %}} A page can now name its [own author](authoring/meta#author) with `params.author` in its front matter, which takes precedence over the [author of your site](configuration/sitemanagement/meta#site-author-information). Both can be given as a string or with `name` and `email`.
 

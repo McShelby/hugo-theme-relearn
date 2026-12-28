@@ -4,6 +4,8 @@ categories:
 description: What formats can a page be displayed in
 frontmatter:
 - disableEpubPage
+- epubCover.color
+- epubCover.style
 - version
 outputs:
 - html

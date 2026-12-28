@@ -1,0 +1,40 @@
+{{- /* what an EPUB tells about one of the episodes of its series; author and
+  copyright are only told if they are not those of the book */}}
+{{- $page := .page }}
+{{- $book := .book }}
+{{- range $page.GetTerms "series" | first 1 }}
+  <p class="epub-cover-series">{{ partial "title.gotmpl" (dict "page" .Page "linkTitle" true) }} · {{ $page.Params.series_weight }}</p>
+{{- end }}
+  <h1>{{ partial "title.gotmpl" (dict "page" $page) }}</h1>
+{{- with $page.Description | plainify | htmlUnescape }}
+  <p class="epub-cover-description">{{ . }}</p>
+{{- end }}
+{{- $author := (partial "_relearn/author.gotmpl" $page).name }}
+{{- if ne $author (partial "_relearn/author.gotmpl" $book).name }}
+  {{- with $author | plainify | htmlUnescape }}
+  <p class="epub-cover-author">{{ . }}</p>
+  {{- end }}
+{{- end }}
+{{- $edition := slice }}
+{{- with or $page.PublishDate $page.Date }}
+  {{- $edition = $edition | append (. | time.Format (site.Params.dateFormat | default ":date_medium")) }}
+{{- end }}
+{{- with $page.Params.version }}
+  {{- $edition = $edition | append (printf "%s %v" (T "Version") .) }}
+{{- end }}
+{{- $copyright := "" }}
+{{- with $page.Params.copyright }}
+  {{- if ne . (or $book.Params.copyright site.Copyright) }}
+    {{- $copyright = trim (. | plainify | htmlUnescape) "\n\r\t " }}
+  {{- end }}
+{{- end }}
+{{- if or $edition $copyright }}
+  <div class="epub-cover-imprint">
+  {{- with $edition }}
+    <p>{{ delimit . " · " }}</p>
+  {{- end }}
+  {{- with $copyright }}
+    <p>{{ . }}</p>
+  {{- end }}
+  </div>
+{{- end }}

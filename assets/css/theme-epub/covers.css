@@ -1,0 +1,86 @@
+.epub-cover {
+  text-align: center;
+}
+.epub-cover a {
+  text-decoration: none;
+}
+.epub-cover-logo {
+  font-family: var(--INTERNAL-LOGO-font);
+  font-size: 1.4em;
+  font-variation-settings: var(--INTERNAL-LOGO-font-variation-settings);
+  font-weight: var(--INTERNAL-LOGO-font-weight);
+  line-height: 1.2;
+  margin: 0.5em 0 1.8em;
+}
+.epub-cover-logo .logo-image,
+.epub-cover-logo .logo-title {
+  display: block;
+}
+.epub-cover-logo .manual-wrap .logo-title {
+  white-space: pre-line;
+}
+.epub-cover-logo img,
+.epub-cover-logo svg {
+  height: 3em;
+  width: auto;
+}
+/* a logo of a single color is as readable as the text; parts that are left blank
+   or have a color of their own keep it */
+.epub-cover-logo svg:not([fill='none']),
+.epub-cover-logo svg [fill='black'],
+.epub-cover-logo svg [fill='#000'],
+.epub-cover-logo svg [fill='#000000'] {
+  fill: currentColor;
+}
+.epub-cover-logo svg[stroke='black'],
+.epub-cover-logo svg[stroke='#000'],
+.epub-cover-logo svg[stroke='#000000'],
+.epub-cover-logo svg [stroke='black'],
+.epub-cover-logo svg [stroke='#000'],
+.epub-cover-logo svg [stroke='#000000'] {
+  stroke: currentColor;
+}
+/* below the title, everything is of the same size and told apart by the room
+   around it */
+.epub-cover-description {
+  font-size: 0.85em;
+  font-style: italic;
+  margin: 0 0 1.6rem;
+}
+.epub-cover-author,
+.epub-cover-series {
+  font-size: 0.85em;
+  margin: 0 0 0.35em;
+}
+.epub-cover-imprint {
+  font-size: 0.85em;
+  margin-top: 2.4rem;
+}
+.epub-cover-imprint p {
+  margin: 0.35em 0;
+}
+
+/* a cover fills its page, but never quite, as an app may take some of the height
+   for itself and would move the rest to a page of its own; image and colors are
+   added for each cover */
+.epub-cover-background {
+  background-position: center;
+  background-size: cover;
+  box-sizing: border-box;
+  break-inside: avoid;
+  display: flex;
+  flex-direction: column;
+  min-height: 90vh;
+  padding: 1.5rem;
+}
+.epub-cover-background .epub-cover-imprint {
+  margin-top: auto;
+  padding-top: 2.4rem;
+}
+.epub-cover-image {
+  break-inside: avoid;
+  text-align: center;
+}
+.epub-cover-image img {
+  max-height: 90vh;
+}

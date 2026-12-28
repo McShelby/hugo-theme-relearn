@@ -1,25 +1,28 @@
-{{- /* the first page of an EPUB; what is not known about the book is left out */}}
-{{- $toc := replaceRE `[^/]*$` "nav.xhtml" (.OutputFormats.Get "epub").RelPermalink }}
-<section class="titlepage" epub:type="titlepage">
-  <div class="titlepage-logo">
-{{ partial "logo.html" . }}
+{{- /* what the title page of an EPUB tells about the book; what is not known is
+  left out */}}
+{{- $toc := replaceRE `[^/]*$` "nav.xhtml" (.page.OutputFormats.Get "epub").RelPermalink }}
+{{- with .page }}
+  {{- /* a book has no home page the logo could lead to */}}
+  <div class="epub-cover-logo">
+{{ partial "logo.html" . | replaceRE `<a\b((?:\s(?:[^>"]|"[^"]*")*)?)\shref="[^"]*"` "<span$1" | replaceRE `</a>` "</span>" | safeHTML }}
   </div>
 {{- $title := partial "title.gotmpl" (dict "page" .) }}
   <h1>{{ $title }}</h1>
 {{- with .Description | plainify | htmlUnescape }}
-  <p class="titlepage-description">{{ . }}</p>
+  <p class="epub-cover-description">{{ . }}</p>
 {{- end }}
 {{- with (partial "_relearn/author.gotmpl" .).name | plainify | htmlUnescape }}
-  <p class="titlepage-author">{{ . }}</p>
+  <p class="epub-cover-author">{{ . }}</p>
 {{- end }}
+{{- $page := . }}
 {{- range .GetTerms "series" | first 1 }}
   {{- $series := partial "title.gotmpl" (dict "page" .Page "linkTitle" true) }}
   {{- /* a book of the whole series has its name already */}}
   {{- if ne $series $title }}
-  <p class="titlepage-series">{{ $series }}{{ with $.Params.series_weight }} · {{ . }}{{ end }}</p>
+  <p class="epub-cover-series">{{ $series }}{{ with $page.Params.series_weight }} · {{ . }}{{ end }}</p>
   {{- end }}
 {{- end }}
-  <div class="titlepage-imprint">
+  <div class="epub-cover-imprint">
 {{- $edition := slice }}
 {{- with or .PublishDate .Date }}
   {{- $edition = $edition | append (. | time.Format (site.Params.dateFormat | default ":date_medium")) }}
@@ -35,4 +38,4 @@
 {{- end }}
     <p><a href="{{ $toc }}">{{ T "Toc-toggle" }}</a></p>
   </div>
-</section>
+{{- end }}
