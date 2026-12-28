@@ -27,7 +27,7 @@ If you want to print the lists of your taxonomies and their terms as well, add i
 
 The results of the dedicated search page [can be printed](configuration/sidebar/search#printing-the-search-results) if your home page can.
 
-By default this adds a printer icon in the topbar but [can be deactived](authoring/frontmatter/topbar/#print-button). Clicking it switches to print preview, showing the page and its [visible subpages](configuration/content/hidden) in a printer-friendly format. Use your browser's print function to print or save as PDF.
+By default this adds a printer icon in the topbar but [can be deactived](authoring/frontmatter/topbar/#print-button). Clicking it switches to print preview, showing the page and its [visible subpages](configuration/content/hidden) in a printer-friendly format. Use your browser's print function to print or save as PDF. Links between the shown pages lead to their place in the document, so they also work in a PDF.
 
 As paper can't follow a link, external links written in the Markdown of your content show their URL behind the link text, unless that text already is the URL.
 
@@ -113,7 +113,7 @@ The [script](development/epub) from the theme's development tools zips the files
 
 Browsers can't open an EPUB, but your readers can have a look at the book on your site before you zip it. As there is no reading app to turn the pages or to show the table of contents, the theme adds HTML files with links to do so:
 
-- `index.html` looks like the first page of the book. Below it are a link to the next page and the table of contents, which is left out if it only had a single entry.
+- `index.html` looks like the first page of the book. Below it are the table of contents and links to it and to the next page. The table of contents and its link are left out if it only had a single entry.
 - Each further cover and title page has an HTML file of the same name, like `cover-1.html` for `cover-1.xhtml`, with a link to the next page below it.
 
 They show the same as the pages of the book, including your [own title pages](#changing-the-title-pages). The content of a page has no link to the next page.
@@ -213,7 +213,7 @@ The table of contents only shows the titles.
 
 ### Changing the Look
 
-A book can't switch its color variant, so its fonts and dividers are those your default variant [prints with](configuration/branding/colors#theme-variant-print). For an auto mode variant, it's the print variant of its light variant. It has no colors, so it follows the day and night mode of the reading app.
+A book can't switch its color variant, so its fonts, dividers and the colors of its boxes, tabs, badges, buttons and icons are those your default variant [prints with](configuration/branding/colors#theme-variant-print). For an auto mode variant, it's the print variant of its light variant. Everything else, including code, has no colors, so it follows the day and night mode of the reading app.
 
 To change more, add rules to your [`assets/css/custom.css`](configuration/customization/extending#simple-solution), limited to the output format:
 

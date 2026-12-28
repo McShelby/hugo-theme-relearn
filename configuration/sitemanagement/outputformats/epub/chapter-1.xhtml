@@ -182,7 +182,7 @@
   </div>
 </div>
 <p>The results of the dedicated search page <a href="https://mcshelby.github.io/hugo-theme-relearn/configuration/sidebar/search/index.html#printing-the-search-results">can be printed</a> if your home page can.</p>
-<p>By default this adds a printer icon in the topbar but <a href="https://mcshelby.github.io/hugo-theme-relearn/authoring/frontmatter/topbar/index.html#print-button">can be deactived</a>. Clicking it switches to print preview, showing the page and its <a href="https://mcshelby.github.io/hugo-theme-relearn/configuration/content/hidden/index.html">visible subpages</a> in a printer-friendly format. Use your browser’s print function to print or save as PDF.</p>
+<p>By default this adds a printer icon in the topbar but <a href="https://mcshelby.github.io/hugo-theme-relearn/authoring/frontmatter/topbar/index.html#print-button">can be deactived</a>. Clicking it switches to print preview, showing the page and its <a href="https://mcshelby.github.io/hugo-theme-relearn/configuration/content/hidden/index.html">visible subpages</a> in a printer-friendly format. Use your browser’s print function to print or save as PDF. Links between the shown pages lead to their place in the document, so they also work in a PDF.</p>
 <p>As paper can’t follow a link, external links written in the Markdown of your content show their URL behind the link text, unless that text already is the URL.</p>
 <p>The URL won’t be <a class="print-url" href="https://gohugo.io/configuration/output-formats/" rel="external" target="_self">configured ugly</a> for <a class="print-url" href="https://gohugo.io/content-management/urls/#ugly-urls" rel="external" target="_self">Hugo’s URL handling</a>, even with <code>uglyURLs</code> set to <code>true</code> in your project configuration. This is because each mime type can only have one suffix.</p>
 <p>If you don’t like the URLs, you can reconfigure <code>outputFormats.print</code> in your project configuration to something other than the default of:</p>
@@ -270,7 +270,7 @@
 
 
 <div role="note" aria-labelledby="R-box-label-6745868d601f87f512d974d10cb347bc" class="box cstyle callout note">
-  <div id="R-box-label-6745868d601f87f512d974d10cb347bc" class="box-label">
+  <div id="R-box-label-6745868d601f87f512d974d10cb347bc" class="box-label ibooks-dark-theme-use-custom-text-color">
     <i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i> 
     Note
   </div>
@@ -425,7 +425,7 @@
 <h3 id="the-book-on-your-site">The Book on Your Site</h3>
 <p>Browsers can’t open an EPUB, but your readers can have a look at the book on your site before you zip it. As there is no reading app to turn the pages or to show the table of contents, the theme adds HTML files with links to do so:</p>
 <ul>
-<li><code>index.html</code> looks like the first page of the book. Below it are a link to the next page and the table of contents, which is left out if it only had a single entry.</li>
+<li><code>index.html</code> looks like the first page of the book. Below it are the table of contents and links to it and to the next page. The table of contents and its link are left out if it only had a single entry.</li>
 <li>Each further cover and title page has an HTML file of the same name, like <code>cover-1.html</code> for <code>cover-1.xhtml</code>, with a link to the next page below it.</li>
 </ul>
 <p>They show the same as the pages of the book, including your <a href="chapter-1.xhtml#changing-the-title-pages">own title pages</a>. The content of a page has no link to the next page.</p>
@@ -458,7 +458,7 @@
   </tbody>
 </table>
 <p>So a book can consist of chapters, of episodes, or of episodes with chapters of their own. An episode is shown as a book if you make a book of it alone.</p>
-<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> The version is the one you set with <code>version</code> for the page the book starts with. Without it, only the date is shown.</p>
+<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content ibooks-dark-theme-use-custom-text-color">Front Matter</span></span> The version is the one you set with <code>version</code> for the page the book starts with. Without it, only the date is shown.</p>
 <div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
@@ -533,7 +533,7 @@
 <li>Audio, video, frames and everything else that needs a script is left out.</li>
 <li>An image that can’t be found is replaced by its alternative text. Hugo warns you about it, as well as about pages with raw HTML that isn’t well-formed, which reading apps may not show.</li>
 </ul>
-<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> A page that only lists its subpages repeats what is in the table of contents. Leave it out of the book by setting <code>disableEpubPage</code> to <code>true</code>. Its subpages stay in, and links to it lead to the first of them, or to the title page if the book starts with it. An episode keeps its title page.</p>
+<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content ibooks-dark-theme-use-custom-text-color">Front Matter</span></span> A page that only lists its subpages repeats what is in the table of contents. Leave it out of the book by setting <code>disableEpubPage</code> to <code>true</code>. Its subpages stay in, and links to it lead to the first of them, or to the title page if the book starts with it. An episode keeps its title page.</p>
 <div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
@@ -609,13 +609,13 @@
 <h3 id="covers">Covers</h3>
 <p>The cover of a book or an episode is an image named <code>epub</code>, like <code>epub.jpg</code>, in its page bundle. Without one, it is the image of the page <a class="print-url" href="https://gohugo.io/templates/embedded/#configuration-open-graph" rel="external" target="_self">selected by Hugo</a>, like a <code>featured.png</code> in its page bundle. This way, you can have an upright cover for the book besides a wide image for social media.</p>
 <p>A chapter only has a cover if there is an image named <code>epub</code>.</p>
-<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> Set <code>epubCover.style</code> to choose how the cover of a page is shown in the book.</p>
+<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content ibooks-dark-theme-use-custom-text-color">Front Matter</span></span> Set <code>epubCover.style</code> to choose how the cover of a page is shown in the book.</p>
 <ul>
 <li><code>background</code>: The title and further information are written on the cover, in black or white, whichever is easier to read. The cover is slightly dimmed for that. This is the default.</li>
 <li><code>page</code>: The cover is shown unchanged on a page of its own. Use this if it has the title on it already.</li>
 <li><code>none</code>: The cover is not shown. Reading apps still get the one of the book for their library.</li>
 </ul>
-<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content">Front Matter</span></span> If you don’t like the color of the text on a <code>background</code> cover, set <code>epubCover.color</code> to any CSS color. The cover isn’t dimmed then. An SVG can only be used as <code>background</code> if you set a color.</p>
+<p><span class="badge cstyle frontmatter badge-with-title"><span class="badge-title"><i class="fa-fw fab fa-markdown" aria-hidden="true"></i></span><span class="badge-content ibooks-dark-theme-use-custom-text-color">Front Matter</span></span> If you don’t like the color of the text on a <code>background</code> cover, set <code>epubCover.color</code> to any CSS color. The cover isn’t dimmed then. An SVG can only be used as <code>background</code> if you set a color.</p>
 <div class="tab-panel" data-tab-group="R-tabs-c9edc9b3721ed1719443e64b6ad9a1a9">
   <div class="tab-nav">
     <div class="tab-nav-title">&#8203;</div>
@@ -690,7 +690,7 @@
 
 
 <div role="note" aria-labelledby="R-box-label-d9966872659ff534d1f72302341e5a1a" class="box cstyle callout note">
-  <div id="R-box-label-d9966872659ff534d1f72302341e5a1a" class="box-label">
+  <div id="R-box-label-d9966872659ff534d1f72302341e5a1a" class="box-label ibooks-dark-theme-use-custom-text-color">
     <i class="fa-fw fas fa-exclamation-circle" aria-hidden="true"></i> 
     Note
   </div>
@@ -760,7 +760,7 @@
   </div>
 </div><p>The table of contents only shows the titles.</p>
 <h3 id="changing-the-look">Changing the Look</h3>
-<p>A book can’t switch its color variant, so its fonts and dividers are those your default variant <a href="https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/index.html#theme-variant-print">prints with</a>. For an auto mode variant, it’s the print variant of its light variant. It has no colors, so it follows the day and night mode of the reading app.</p>
+<p>A book can’t switch its color variant, so its fonts, dividers and the colors of its boxes, tabs, badges, buttons and icons are those your default variant <a href="https://mcshelby.github.io/hugo-theme-relearn/configuration/branding/colors/index.html#theme-variant-print">prints with</a>. For an auto mode variant, it’s the print variant of its light variant. Everything else, including code, has no colors, so it follows the day and night mode of the reading app.</p>
 <p>To change more, add rules to your <a href="https://mcshelby.github.io/hugo-theme-relearn/configuration/customization/extending/index.html#simple-solution"><code>assets/css/custom.css</code></a>, limited to the output format:</p>
 <div class="tab-panel" data-tab-group="R-tabs-c11285f15682e013aa1f2a51f6777c80">
   <div class="tab-nav">

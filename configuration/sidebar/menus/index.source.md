@@ -518,7 +518,7 @@ title = "The Crow's Nest Incident"
 
 {{% badge style="frontmatter" %}}Front Matter{{% /badge %}} If you want to link to an external page instead, you can use `menuUrl` instead of `menuPageRef`.
 
-Pages defining a crosslink are never part of the arrow navigation and are skipped instead.
+Pages defining a crosslink are never part of the arrow navigation and are skipped instead. In the [print version](configuration/sitemanagement/outputformats#print-support) and an [EPUB](configuration/sitemanagement/outputformats#epub-support) they only show their title and a link to the other page.
 
 So with the above example and alphabetical sorting of the menu entries, pressing {{% button style="transparent" icon="chevron-left" %}}{{% /button %}} on `kraken-incident` page will skip the newly added `crows-nest-incident` and instead will load `burning-sail-incident`.
 
