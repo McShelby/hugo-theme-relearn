@@ -8,13 +8,13 @@ cascade:
 - params:
     epubCover:
       style: none
-date: 2026-12-22
+date: 2027-01-01
 description: A theme for Hugo designed for documentation.
 params:
   imageEffects:
     bg-white: false
     border: false
-  version: 9.7.1
+  version: 10.0.0
 title: Hugo Relearn Theme
 type: home
 ---
